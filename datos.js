@@ -263,7 +263,7 @@ export const RECETAS = [
       "Reposo de 15 minutos.",
       "Prueba: salada y dulce a la vez, punto ácido, picor y el jengibre bien presente. Muy salada → caldo; plana → vinagre o jengibre."
     ],
-    claves: ["Con Haday 黄豆酱 (la que encontraste): misma cantidad, 15–20 ml de caldo y empieza con 5 g de azúcar, que ya es dulce. Si la notas pesada, más vinagre y jengibre.", "Con miso el resultado no te convenció: mejor tao jiao (Healthy Boy, cuando lo encuentres) o Haday.", "Aguanta 3–4 días en la nevera, pero lo mejor es hacerla el mismo día."]
+    claves: ["Con Haday 黄豆酱 (la que encontraste): misma cantidad, 15–20 ml de caldo y empieza con 5 g de azúcar, que ya es dulce. Si la notas pesada, más vinagre y jengibre.", "Con miso el resultado no te convenció. Ya tienes la Healthy Boy: es la original, más clara, salada y líquida que la Haday; empieza con los 10 g de azúcar y la cantidad de caldo de la receta.", "Aguanta 3–4 días en la nevera, pero lo mejor es hacerla el mismo día."]
   },
   {
     id: "nam-prik-kapi", region: "salsas", origen: "chat", fecha: "25-nov-2026",
@@ -606,7 +606,8 @@ export const DESPENSA = [
   ]},
   { grupo: "Comprado en Madrid", items: [
     { n: "Arroz glutinoso Sky Swan, variedad Sanpatong (Oriental Market)", c: "Vale para el vapor, el khao khua y el mango sticky rice." },
-    { n: "Pasta de soja amarilla Haday 黄豆酱", c: "Para la salsa del khao man gai, en lugar del tao jiao.", duda: true },
+    { n: "Tao jiao Healthy Boy (เต้าเจี้ยว ตราเด็กสมบูรณ์)", c: "La de verdad para la salsa del khao man gai (encontrada el 27-nov-2026)." },
+    { n: "Pasta de soja amarilla Haday 黄豆酱", c: "La alternativa china, para comparar.", duda: true },
     { n: "Chiles secos Eaglobe 小辣椒干", c: "Para el prik pon.", duda: true },
     { n: "Nam prik larb Mae Chan Nuan (sobres, del norte)", c: "Para el larb khua.", duda: true },
     { n: "Pasta de khao soi Mae Noi", c: "Para el khao soi.", duda: true }
@@ -621,6 +622,6 @@ export const DESPENSA = [
   { grupo: "Para comprar en Madrid (Usera, Oriental Market)", items: [
     { n: "Hierbas: hierba limón, galanga (fresca si la hay; si no, congelada), lima kaffir, cilantro con raíz, menta, cebolleta, culantro, cúrcuma fresca", c: "" },
     { n: "Verdura: papaya verde, judía larga, tomate cherry, lima, chile ojo de pájaro, chiles verdes largos, chalota, espinaca de agua", c: "" },
-    { n: "Despensa: arroz jazmín, fideo fino de arroz, tamarindo en bloque, azúcar de palma, tao jiao Healthy Boy, soja oscura dulce, leche de coco Aroy-D o Chaokoh, moong dal, chiles secos largos (para pastas), pasta de curry rojo, vinagre blanco, cacahuete tostado, salsa de ostras", c: "" }
+    { n: "Despensa: arroz jazmín, fideo fino de arroz, tamarindo en bloque, azúcar de palma, soja oscura dulce, leche de coco Aroy-D o Chaokoh, moong dal, chiles secos largos (para pastas), pasta de curry rojo, vinagre blanco, cacahuete tostado, salsa de ostras", c: "" }
   ]}
 ];
