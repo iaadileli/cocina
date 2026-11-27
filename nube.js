@@ -4,12 +4,12 @@
 import { fusionar } from "./sincro.js";
 
 const CFG = {
-  apiKey: "AIzaSyDZsdeKaLqsjUZpdc_DEr9NrJ229IlW42s",
-  authDomain: "cuaderno-de-catas.firebaseapp.com",
-  projectId: "cuaderno-de-catas",
-  storageBucket: "cuaderno-de-catas.firebasestorage.app",
-  messagingSenderId: "46765293520",
-  appId: "1:46765293520:web:8dbaa4d463e8f8391743d5"
+  apiKey: "AIzaSyCpGscl2j8wjwvJAL13cwbw0dye0MTNUTM",
+  authDomain: "cocina-tailandesa-588f5.firebaseapp.com",
+  projectId: "cocina-tailandesa-588f5",
+  storageBucket: "cocina-tailandesa-588f5.firebasestorage.app",
+  messagingSenderId: "1044395146243",
+  appId: "1:1044395146243:web:9e6f7b45453c5b3402a236"
 };
 const TB = "cocina-th-borradas", DU = "cocina-th-dueno";
 const api = window.cocinaAPI;
