@@ -25,8 +25,8 @@ export const RUTA = [
 export const PLATOS = {
   isan: [
     { th: "ข้าวเหนียว · ข้าวคั่ว · แจ่ว", rom: "khao niao · khao khua · jaew", es: "Paso 1: arroz glutinoso, arroz tostado y jaew", recetas: ["arroz-glutinoso", "khao-khua", "jaew"] },
-    { th: "คอหมูย่าง", rom: "kor moo yang", es: "Paso 2: cuello de cerdo a la brasa (presa o aguja)" },
-    { th: "ไก่ย่าง", rom: "kai yang", es: "Paso 2: pollo a la brasa" },
+    { th: "คอหมูย่าง", rom: "kor moo yang", es: "Paso 2: cuello de cerdo a la brasa (presa o aguja)", recetas: ["kor-moo-yang"] },
+    { th: "ไก่ย่าง", rom: "kai yang", es: "Paso 2: pollo a la brasa", recetas: ["kai-yang"] },
     { th: "น้ำตก · ลาบ", rom: "nam tok · larb", es: "Paso 3: carne a la brasa o picada, aliñada", recetas: ["larb-nam-tok-pla-ra", "nam-tok-jugoso-neng", "nam-tok-magret", "nam-tok-lengua"] },
     { th: "ส้มตำไทย · ตำลาว", rom: "som tum Thai · tum Lao", es: "Paso 4: som tum, primero Thai y luego Lao", recetas: ["som-tum"] },
     { th: "ต้มแซ่บ · แกงอ่อม", rom: "tom saep · kaeng om", es: "Paso 5: sopas Isan" },
@@ -383,6 +383,37 @@ export const RECETAS = [
       "Prueba: ácido, salado y picante a la vez, con el dulce por debajo."
     ],
     claves: ["Tum Lao (Isan): quita el azúcar y la gamba, baja la salsa de pescado a 5 ml y añade 20 ml de pla ra Megachef. Se come con arroz glutinoso.", "Término medio que te propusieron: gamba + 5 ml de pla ra.", "Para el tum Thai, la Claude del móvil también te dio esta otra versión, más cargada (dice «1 ración» con la misma papaya: tómala como la versión más dulce y con tamarindo y cacahuete): 1 ajo, 1–4 chiles, 20 g de azúcar de palma, 20 ml de salsa de pescado, 25 ml de lima, 10 g de tamarindo, 150 g de papaya, 20 g de judía, 60 g de cherry, 8 g de gamba seca y 20 g de cacahuete.", "Con nam poo: en el norte hacen som tum con nam poo (tam nam poo); prueba una cucharadita."]
+  },
+  {
+    id: "kor-moo-yang", region: "isan", origen: "nueva",
+    th: "คอหมูย่าง", rom: "kor moo yang", es: "Cuello de cerdo a la brasa",
+    intro: "El cuello adobado, a la brasa, en láminas, para mojar en jaew. Es la carne del paso 2 y la que luego se aliña en el paso 3 (nam tok). Aquí, con presa, aguja o cabecero; el secreto también le va muy bien.",
+    para: "2",
+    ing: ["400 g de presa, aguja o cabecero ibérico, en filetes de unos 2 cm", "Majado: 3 dientes de ajo, 2 raíces de cilantro (o un puñado de tallos), ½ cucharadita de pimienta blanca en grano", "15 ml de salsa de ostras", "15 ml de salsa de soja clara", "10 ml de salsa de pescado", "10 g de azúcar de palma (o moreno)", "5 ml de soja oscura dulce, para el color (opcional)", "30 ml de leche de coco (opcional: más jugosa y dora mejor)", "Para servir: jaew, arroz glutinoso, col y judía larga crudas"],
+    pasos: [
+      "Machaca en el mortero la pimienta primero, luego la raíz de cilantro y al final el ajo, hasta una pasta.",
+      "Mézclala con las salsas, el azúcar y, si la usas, la leche de coco, hasta disolver el azúcar.",
+      "Unta bien la carne y déjala en la nevera de 2 a 4 horas (o toda la noche).",
+      "Sácala 20 minutos antes. Brasa de calor medio: 8–12 minutos en total, dándole la vuelta cada 1–2 minutos, hasta 63–65 °C en el centro.",
+      "Reposo de 5 minutos. Córtala en láminas finas, a contrafibra, y sírvela con el jaew."
+    ],
+    claves: ["El adobo lleva azúcar y se quema: brasa media, no fuerte, y muchas vueltas. Lo que buscas es caramelizado, no negro.", "Si la vas a usar para nam tok, puedes adobarla solo con ajo, pimienta, salsa de pescado y una pizca de azúcar: el aliño ya pone el resto.", "Sin brasa: plancha o sartén de hierro muy caliente; pierde el ahumado, pero el resto funciona.", "En los puestos suelen asar el cuello en pieza entera y laminarlo después: también vale (unos 15–20 minutos, con la misma temperatura final).", "El adobo que ha tocado la carne cruda no se usa como salsa."]
+  },
+  {
+    id: "kai-yang", region: "isan", origen: "nueva",
+    th: "ไก่ย่าง", rom: "kai yang", es: "Pollo a la brasa estilo Isan",
+    intro: "Pollo adobado con ajo, raíz de cilantro, hierba limón y pimienta blanca, asado despacio. Con jaew y arroz glutinoso, junto a un som tum: la comida Isan de calle por excelencia.",
+    para: "2",
+    ing: ["2–3 contramuslos con hueso y piel (500–600 g); 4 si es plato único", "Majado: 4 dientes de ajo, 3 raíces de cilantro (o tallos), la parte tierna de 1 tallo de hierba limón picada fina, 1 cucharadita (3 g) de pimienta blanca en grano", "20 ml de salsa de pescado", "15 ml de salsa de soja clara", "15 ml de salsa de ostras", "10 g de azúcar de palma (o moreno)", "5 ml de soja oscura dulce, para el color (opcional)", "30 ml de leche de coco (opcional)", "Para servir: jaew (o nam jim kai, la dulce), arroz glutinoso, som tum"],
+    pasos: [
+      "Machaca en el mortero la pimienta, luego la hierba limón, la raíz de cilantro y el ajo, hasta una pasta.",
+      "Mézclala con las salsas, el azúcar y, si la usas, la leche de coco.",
+      "Haz 2–3 cortes en la parte gruesa de cada contramuslo, úntalos bien y a la nevera, mínimo 4 horas (mejor toda la noche).",
+      "Brasa de calor medio-bajo, o a fuego indirecto: 25–35 minutos, dándoles la vuelta cada 5 minutos, hasta 75–80 °C junto al hueso.",
+      "Al final, 1–2 minutos sobre la parte más caliente para dorar la piel.",
+      "Reposo de 5 minutos y a trozos, con el hueso."
+    ],
+    claves: ["Despacio: con brasa fuerte el adobo se quema antes de que el pollo esté hecho.", "Con piel queda más jugoso y es lo típico. Sin piel (como te gusta el pollo del khao man gai) se seca antes: pincela con el adobo que sobre en las primeras vueltas y guíate por el termómetro, no por el reloj.", "El adobo crudo, nunca en los últimos 5 minutos de brasa.", "En Tailandia es un pollo entero abierto, o medio, sujeto entre cañas de bambú. Los contramuslos son la adaptación para casa.", "Sin brasa: horno a 200 °C, 30–35 minutos, hasta 75–80 °C junto al hueso, y 3–4 minutos de grill para dorar.", "El adobo que ha tocado el pollo crudo no se usa como salsa."]
   },
   {
     id: "larb-nam-tok-pla-ra", region: "isan", origen: "chat", fecha: "25-nov-2026",
