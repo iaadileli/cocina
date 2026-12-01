@@ -121,7 +121,7 @@ function detIngrediente(id) {
   const i = INGREDIENTES.find(x => x.id === id); if (!i) return vacio("Elige un ingrediente", "");
   const rs = (i.recetas || []).filter(x => R[x]);
   return `<article class="ficha"><a class="atras" href="#ingredientes">‹ Ingredientes</a><h1>${esc(i.nombre)}</h1>${i.otros?.length ? `<p class="otros">${i.otros.map(esc).join(" · ")}</p>` : ""}
-    <div class="tags">${i.cocina ? `<span class="tag">${esc(i.cocina)}</span>` : ""}${i.tengo ? `<span class="tag casa">En casa</span>` : ""}</div>
+    <div class="tags">${i.cocina ? `<span class="tag">${esc(i.cocina)}</span>` : ""}${i.tengo && !/por confirmar/i.test(i.tengo) ? `<span class="tag casa">En casa</span>` : i.tengo ? `<span class="tag">Por confirmar</span>` : ""}</div>
     ${i.que ? `<p class="lead">${esc(i.que)}</p>` : `<p class="sub">Ficha por completar.</p>`}
     ${i.uso?.length ? `<h2>Cómo se usa</h2><ul>${i.uso.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     <dl class="datos">${[["En casa", i.tengo], ["Dónde comprarlo", i.comprar], ["Sustituto", i.sustituto]].filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -143,7 +143,8 @@ function vInicio() {
   const hoyR = R[hoyId], ids = [...new Set(RUTA.flatMap(p => idsRegion(p.region)))], hT = ids.filter(hecha).length;
   const nuevas = notas().filter(n => !n.estado), ult = docs.filter(x => x.tipo === "intento").sort((a, b) => b.fecha.localeCompare(a.fecha) || b.creado - a.creado).slice(0, 4);
   const preg = PREGUNTAS.length ? PREGUNTAS[new Date().getDate() % PREGUNTAS.length] : null;
-  const casa = INGREDIENTES.filter(i => i.tengo).slice(0, 10);
+  const enCasa = i => i.tengo && !/por confirmar/i.test(i.tengo);
+  const casa = INGREDIENTES.filter(enCasa).slice(0, 10);
   const cuenta = (tipo, SUBS) => Object.entries(SUBS).map(([k, v]) => [k, v, deTipo(tipo, k).length]).filter(x => x[2]);
   return `<div class="bento">
     <section class="t t-buscar"><h1>Cocina</h1><p>${VISIBLES.length} recetas, ${INGREDIENTES.length || "sin"} fichas de ingredientes y ${PREGUNTAS.length || "ninguna"} preguntas resueltas.</p>
