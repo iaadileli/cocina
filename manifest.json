@@ -1,7 +1,7 @@
 {
-  "id": "/cocina-tailandesa/",
-  "name": "Cocina tailandesa",
-  "short_name": "Cocina th",
+  "id": "/cocina/",
+  "name": "Cocina",
+  "short_name": "Cocina",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -10,6 +10,6 @@
   "theme_color": "#ffffff",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }

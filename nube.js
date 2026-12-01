@@ -1,4 +1,5 @@
-// Guardar los intentos en la cuenta de Google (Firebase) para tenerlas en todos los dispositivos.
+// Guardar intentos y notas en la cuenta de Google (Firebase) para tenerlos en todos los dispositivos.
+// Los audios de las notas van aparte, en trozos: users/{uid}/audios/{nota}_{k}.
 // Este navegador sigue teniendo su copia (localStorage): sin conexión todo funciona igual y se sube al volver la red.
 // En la nube: users/{uid}/intentos/{id}. Las reglas de Firestore solo dejan a cada cuenta leer y escribir lo suyo.
 import { fusionar } from "./sincro.js";
@@ -20,14 +21,14 @@ let cargado = false, F = null, auth = null, db = null, user = null, remotos = nu
 // Estado que se pinta en .cuenta (pie de la web)
 function pintar() {
   const em = document.getElementById("entrada-msg");
-  if (em) em.innerHTML = error ? `<span class="aviso">${esc(error)}</span>` : !F && cargado ? `<span class="aviso">Ahora no se puede entrar (¿sin conexión?). Puedes continuar sin entrar.</span>` : "Sin entrar, los intentos se quedan solo en este navegador.";
+  if (em) em.innerHTML = error ? `<span class="aviso">${esc(error)}</span>` : !F && cargado ? `<span class="aviso">Ahora no se puede entrar (¿sin conexión?). Puedes continuar sin entrar.</span>` : "Sin entrar, los intentos y las notas se quedan solo en este navegador.";
   for (const el of document.querySelectorAll(".cuenta")) {
     const corta = el.dataset.corta != null;
-    if (!F) { el.innerHTML = corta ? "" : `<span class="msg">Tus intentos se guardan en este navegador. Entra con tu cuenta para no perderlos.</span>`; continue; }
+    if (!F) { el.innerHTML = corta ? "" : `<span class="msg">Tus intentos y notas se guardan en este navegador. Entra con tu cuenta para no perderlos.</span>`; continue; }
     if (!user) {
       el.innerHTML = corta
         ? `<button type="button" class="enlace" data-nube="entrar">Entrar para guardar en tu cuenta</button>`
-        : `<span class="msg">Ahora tus intentos están solo en este navegador. Entra con tu cuenta de Google y las tendrás en el móvil, el iPad y el ordenador.</span><button type="button" class="btn" data-nube="entrar">Entrar con Google</button>`;
+        : `<span class="msg">Ahora tus intentos y notas están solo en este navegador. Entra con tu cuenta de Google y las tendrás en el móvil, el iPad y el ordenador.</span><button type="button" class="btn" data-nube="entrar">Entrar con Google</button>`;
     } else {
       const est = error ? `<span class="aviso">${esc(error)}</span>` : remotos == null ? "Conectando…" : pendiente ? "Guardado aquí; se subirá al volver la conexión" : "Sincronizado";
       el.innerHTML = corta
@@ -50,13 +51,45 @@ function sincronizar() {
     .catch(e => { error = "No se ha podido subir: " + (e.code || e.message); pintar(); });
 }
 
+// ── Audios ──
+const PARTE = 900000;
+let subiendo = false;
+// Sube los audios grabados en este navegador que aún no están en la cuenta.
+async function subirAudios() {
+  if (!user || subiendo) return; subiendo = true;
+  try {
+    for (const id of api.pendientes()) {
+      const blob = await api.leerAudio(id);
+      if (!blob) { api.subido(id); continue; }
+      const u8 = new Uint8Array(await blob.arrayBuffer()), n = Math.max(1, Math.ceil(u8.length / PARTE));
+      for (let k = 0; k < n; k++)
+        await F.setDoc(F.doc(db, "users", user.uid, "audios", `${id}_${k}`), { id: `${id}_${k}`, nota: id, k, n, mime: blob.type, datos: F.Bytes.fromUint8Array(u8.subarray(k * PARTE, (k + 1) * PARTE)) });
+      api.subido(id);
+    }
+  } catch (e) { error = "No se ha podido subir un audio: " + (e.code || e.message); pintar(); }
+  subiendo = false;
+}
+// Trae de la cuenta un audio que no está en este dispositivo.
+async function bajarAudio(id, n, mime) {
+  if (!user) return null;
+  const ds = await Promise.all(Array.from({ length: n }, (_, k) => F.getDoc(F.doc(db, "users", user.uid, "audios", `${id}_${k}`))));
+  if (ds.some(d => !d.exists())) return null;
+  return new Blob(ds.map(d => d.data().datos.toUint8Array()), { type: mime || ds[0].data().mime });
+}
+function borrarAudio(id, n) {
+  if (!user) return;
+  for (let k = 0; k < n; k++) F.deleteDoc(F.doc(db, "users", user.uid, "audios", `${id}_${k}`)).catch(() => {});
+}
+
 function escuchar() {
   parar?.(); remotos = null; pendiente = false; error = "";
   parar = F.onSnapshot(F.collection(db, "users", user.uid, "intentos"), { includeMetadataChanges: true }, snap => {
     pendiente = snap.metadata.hasPendingWrites;
     // la primera foto sacada solo de la caché puede estar vacía o vieja: se espera a la del servidor si hay red
     if (snap.metadata.fromCache && remotos == null && navigator.onLine) { pintar(); return; }
+    const primera = remotos == null;
     remotos = snap.docs.map(d => d.data()); error = ""; sincronizar(); pintar();
+    if (primera) subirAudios();
   }, e => { error = "No se puede leer la cuenta: " + (e.code || e.message); pintar(); });
 }
 
@@ -106,7 +139,8 @@ try {
     escuchar(); pintar();
   });
   // Cada vez que se guarda, se edita, se borra o se importa algo aquí.
-  window.nube = { cambio: sincronizar };
+  window.nube = { cambio: sincronizar, subirAudios, bajarAudio, borrarAudio, conectado: () => !!user };
+  addEventListener("online", subirAudios);
   addEventListener("storage", e => { if (e.key === TB) sincronizar(); });
 } catch (e) { F = null; console.warn("Nube no disponible", e); }
 cargado = true; avisarListo(); pintar();

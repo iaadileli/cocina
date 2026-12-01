@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cocina tailandesa</title>
+<title>Cocina</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Cuaderno de cocina para una persona que aprende Tailandia entera.
+/* Cuaderno de cocina: recetas propias, intentos y notas. Tailandia es una sección.
    Papel blanco, tinta casi negra; un rojo chile como acento y un verde de hoja como apoyo.
-   El tailandés, siempre primero y grande. */
+   En lo tailandés, el tailandés siempre primero y grande. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1916,#efe9e2);--mute:light-dark(#69625a,#a59c92);
 --line:light-dark(#e7e1da,#332d27);--card:light-dark(#faf8f5,#1d1915);
@@ -29,12 +29,16 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px}h3{font-size:19px}
 .th{font-family:"Noto Sans Thai",system-ui,sans-serif;font-weight:700;line-height:1.35}
 a{color:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 96px}
-header .th{font-size:clamp(26px,5vw,36px);color:var(--chi)}
+.cab-web{display:flex;align-items:center;gap:14px}.cab-web img{flex:none;border-radius:12px}
 header p{color:var(--mute);margin:6px 0 0}
 nav{display:flex;gap:2px;overflow-x:auto;margin:18px 0 24px;border-bottom:1px solid var(--line);scrollbar-width:none}
 nav a{padding:10px 12px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;align-items:center}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--chi)}
-nav a.salsas{color:var(--chi)}
+.chip.salsas{color:var(--chi);border-color:var(--chi)}.chip.salsas[aria-pressed=true]{background:var(--chi);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.buscar{margin:0 0 14px}
+.rec .tit{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:20px;line-height:1.25}
+.sec-th{border-bottom:1px solid var(--line);margin-bottom:18px;padding-bottom:6px}.sec-th .th{font-size:clamp(24px,5vw,32px);color:var(--chi)}.sec-th p{color:var(--mute);margin:4px 0 12px}
 .intro{color:var(--mute);max-width:64ch;margin:8px 0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -73,6 +77,18 @@ nav a.salsas{color:var(--chi)}
 .receta ol{list-style:none;padding:0;margin:0;counter-reset:s}
 .receta ol li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;margin:12px 0}
 .receta ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--chi);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.escala{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.escala label{margin:0;font-size:15px}.escala .campo{display:inline-flex;align-items:center;gap:6px;font-weight:600}.escala input{width:110px}
+.escala .chips{margin:0}.escala .rinde{flex-basis:100%;color:var(--mute);font-size:14px}
+.peso{display:inline-block;min-width:64px;font-variant-numeric:tabular-nums}
+.nota-ing{display:block;color:var(--mute);font-size:14px}
+.sub{color:var(--mute);font-size:14px}
+.grabando{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}.punto{width:12px;height:12px;border-radius:50%;background:var(--chi);animation:lat 1s infinite}
+@keyframes lat{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.punto{animation:none}}
+.audio-listo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}audio{max-width:100%;height:40px}
+.int.nota .audio{margin-top:8px}
+form.nota{border:1px solid var(--chi);border-radius:14px;padding:16px;margin:16px 0;display:grid;gap:14px}
+select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
 .claves{background:var(--hojaSoft);border-radius:12px;padding:14px 18px;margin-top:10px}
 .claves ul{padding-left:18px}
 .guia h2{font-size:20px}
@@ -98,18 +114,18 @@ textarea{min-height:84px;resize:vertical}
 .estrellas button[aria-pressed=true]{color:var(--oro);border-color:var(--oro)}
 :focus-visible{outline:3px solid var(--chi);outline-offset:2px}
 /* Despensa */
-.desp h2{font-size:19px;margin:26px 0 8px}
+.desp h2.grupo{font-size:24px;margin:20px 0 4px}.desp h3{font-size:18px;margin:22px 0 8px}
 .desp li{margin:8px 0}.desp li span{display:block;color:var(--mute);font-size:14px}
 .duda{font-size:12px;font-weight:700;color:var(--oro);border:1px solid var(--oro);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 /* Cuenta y pie */
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 .cuenta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.cuenta .msg{color:var(--mute);font-size:14px}.cuenta .btn{min-height:38px;padding:6px 14px;font-size:14px}
-.aviso{color:var(--chi);font-size:14px;font-weight:600}
+.aviso{color:var(--chi);font-size:14px;font-weight:600}.aviso:empty{display:none}
 .enlace{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:10px 4px;min-height:44px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* Entrada */
 #entrada{display:none;min-height:100svh;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:620px;margin:0 auto;padding:clamp(32px,7vw,84px) max(6vw,20px)}
 :root[data-entrada="1"] #entrada{display:flex}:root[data-entrada="1"] #app{display:none}
-#entrada .th{font-size:clamp(40px,9vw,64px);color:var(--chi)}
+#entrada img{border-radius:20px}
 #entrada h1{margin-top:6px}
 #entrada p{color:var(--mute);max-width:40ch}
 #entrada .botones{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px}
@@ -118,26 +134,26 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 #nuevaVersion{border:0;border-radius:16px;padding:24px;max-width:340px;text-align:center;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 #nuevaVersion::backdrop{background:rgba(0,0,0,.45)}
 #nuevaVersion p{color:var(--mute)}
-@media(max-width:560px){.paso{grid-template-columns:36px minmax(0,1fr)}.paso .prog{grid-column:2;text-align:left}.paso b.n{width:30px;height:30px}}
+@media(max-width:560px){nav a{padding:10px 8px}.paso{grid-template-columns:36px minmax(0,1fr)}.paso .prog{grid-column:2;text-align:left}.paso b.n{width:30px;height:30px}}
 </style>
 </head>
 <body>
 <main id="entrada">
-<div class="th" lang="th">ครัวไทย</div>
-<h1>Cocina tailandesa</h1>
-<p>Entra con tu cuenta de Google y tus intentos estarán en el móvil, el iPad y el ordenador.</p>
+<img src="icon.svg" alt="" width="88" height="88">
+<h1>Cocina</h1>
+<p>Entra con tu cuenta de Google y tus intentos y notas estarán en el móvil, el iPad y el ordenador.</p>
 <div class="botones"><button type="button" class="btn pri" data-nube="entrar">Entrar con Google</button><button type="button" class="enlace" id="sin-cuenta">Continuar sin entrar</button></div>
-<p class="msg" id="entrada-msg">Sin entrar, los intentos se quedan solo en este navegador.</p>
+<p class="msg" id="entrada-msg">Sin entrar, los intentos y las notas se quedan solo en este navegador.</p>
 </main>
 <div id="app" class="wrap">
-<header><div class="th" lang="th">ครัวไทย</div><h1>Cocina tailandesa</h1><p>Toda Tailandia: bases, salsas y las cuatro regiones.</p></header>
+<header class="cab-web"><img src="icon.svg" alt="" width="48" height="48"><div><h1>Cocina</h1><p>Recetas, intentos y notas.</p></div></header>
 <nav aria-label="Secciones">
-<a href="#ruta">Ruta</a><a href="#salsas" class="salsas">Salsas</a><a href="#recetas">Recetas</a><a href="#intentos">Intentos</a><a href="#despensa">Despensa</a>
+<a href="#recetas">Recetas</a><a href="#tailandia">Tailandia</a><a href="#notas">Notas</a><a href="#intentos">Intentos</a><a href="#despensa">Despensa</a>
 </nav>
 <main id="vista"></main>
 <footer><div class="cuenta"></div></footer>
 </div>
-<dialog id="nuevaVersion"><h2>Hay una versión nueva</h2><p>Se borra la copia guardada y se carga la nueva. Tus intentos no se tocan.</p><button type="button" class="btn pri" id="actualizar">Actualizar</button></dialog>
+<dialog id="nuevaVersion"><h2>Hay una versión nueva</h2><p>Se borra la copia guardada y se carga la nueva. Tus intentos y notas no se tocan.</p><button type="button" class="btn pri" id="actualizar">Actualizar</button></dialog>
 <script type="module" src="app.js"></script>
 <script type="module" src="nube.js"></script>
 </body>
