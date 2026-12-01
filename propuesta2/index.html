@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1618" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&family=Figtree:wght@400;600;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ a{color:inherit}
 .logo img{width:30px;height:30px}
 .rail a.s,.rail button.s{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;text-decoration:none;font:600 15px Figtree,sans-serif;color:var(--mute);border:0;background:none;cursor:pointer;text-align:left;min-height:42px}
 .rail .s svg,.barra-movil svg,.mas svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.rail .s:hover{background:var(--soft);color:var(--ink)}.rail .s[aria-current=page]{background:var(--ink);color:var(--bg)}
+.rail .s:hover{background:var(--soft);color:var(--ink)}.rail .s[aria-current=page]{background:var(--acc);color:var(--accT)}
 .rail .s[data-sec=platos][aria-current=page]{background:var(--pl);color:#fff}.rail .s[data-sec=bases][aria-current=page]{background:var(--ba);color:#fff}
 .rail .s.bus{border:1px solid var(--line);margin-bottom:10px;color:var(--ink)}.rail kbd{margin-left:auto;font:600 12px Figtree;color:var(--mute)}
 .rail .cuenta{margin-top:auto;padding:12px 10px 0;font-size:13px}.rail .cuenta .msg{color:var(--mute)}.rail .cuenta .btn{min-height:36px;font-size:13px;padding:4px 12px}
@@ -58,14 +58,14 @@ a{color:inherit}
 .lh.ancho{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.lh.ancho .pills{margin:0}
 .pills a{padding:7px 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
-.pills a b{color:var(--mute);font-weight:600}.pills a[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pills a[aria-pressed=true] b{color:inherit;opacity:.7}
+.pills a b{color:var(--mute);font-weight:600}.pills a[aria-pressed=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}.pills a[aria-pressed=true] b{color:inherit;opacity:.7}
 .grupo{margin-top:22px}.grupo h2{font-size:15px;font-family:Figtree;font-weight:700;color:var(--mute);margin-bottom:4px;letter-spacing:0}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t m" "s m";gap:1px 10px;align-items:center;padding:10px 12px;margin:0 -12px;border-radius:12px;text-decoration:none;position:relative}
 .it:hover{background:var(--soft)}.it[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--ink)}
 .it.k-plato[aria-current=true]{box-shadow:inset 3px 0 0 var(--pl)}.it.k-base[aria-current=true]{box-shadow:inset 3px 0 0 var(--ba)}
 .it-t{grid-area:t;font-weight:700;font-size:16px;line-height:1.3}.it-s{grid-area:s;color:var(--mute);font-size:13.5px}.it-s .th{font-weight:500}
 .m{grid-area:m;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 7px}
-.m.t{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.m.d{background:var(--ink);color:var(--bg)}.m.n{color:var(--mute);border:1px solid var(--line)}
+.m.t{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.m.d{background:var(--acc);color:var(--accT)}.m.n{color:var(--mute);border:1px solid var(--line)}
 .it.k-plato .m.d{background:var(--pl)}.it.k-base .m.d{background:var(--ba)}
 .prog{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--th)}
 .nota-lista{color:var(--mute);font-size:14px;margin-top:18px}
@@ -82,9 +82,9 @@ a.tag:hover{border-color:var(--ink)}.tag.casa{border-color:var(--ba);color:var(-
 .lead{font-size:17px;max-width:68ch;margin:14px 0 0}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .origen{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.origen .tag{color:var(--mute)}
-.est{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}.est.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.est{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}.est.d{background:var(--acc);color:var(--accT);border-color:var(--acc)}
 .btn{font:700 15px Figtree,sans-serif;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}.receta.k-plato .btn.pri{background:var(--pl);border-color:var(--pl);color:#fff}.receta.k-base .btn.pri{background:var(--ba);border-color:var(--ba);color:#fff}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accT)}.receta.k-plato .btn.pri{background:var(--pl);border-color:var(--pl);color:#fff}.receta.k-base .btn.pri{background:var(--ba);border-color:var(--ba);color:#fff}
 .btn.ok{background:var(--th);border-color:var(--th);color:#fff}.btn.sm{min-height:34px;padding:4px 12px;font-size:13px}.btn:disabled{opacity:.4;cursor:default}
 .cuerpo{display:grid;gap:8px 48px;padding:8px clamp(20px,3.5vw,56px) 0}
 @container (min-width:820px){.cuerpo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.c-ing{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;padding-bottom:20px}}
@@ -94,7 +94,7 @@ a.tag:hover{border-color:var(--ink)}.tag.casa{border-color:var(--ba);color:var(-
 .escala{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:14px;background:var(--soft);margin-bottom:8px}
 .escala label{margin:0;font-weight:600}.escala .campo{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .escala input{width:92px;font:inherit;font-size:17px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
-.xs{display:flex;gap:4px}.xs button{font:700 14px Figtree;min-width:44px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.xs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.xs{display:flex;gap:4px}.xs button{font:700 14px Figtree;min-width:44px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.xs button[aria-pressed=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
 .sale{color:var(--mute)}
 .pasos{list-style:none;padding:0;margin:0;counter-reset:p}.pasos li{counter-increment:p;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;margin:0 0 18px;max-width:72ch;font-size:16.5px}
 .pasos li::before{content:counter(p);font-family:"Schibsted Grotesk";font-weight:800;font-size:22px;color:var(--mute)}
@@ -152,7 +152,7 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 /* Tailandia (ruta y regiones dentro del detalle) */
 #detalle>.sec-th,#detalle>.ruta,#detalle>.intro,#detalle>h2,#detalle>.plato,#detalle>.lista,#detalle>.volver{margin-left:clamp(20px,3.5vw,56px);margin-right:clamp(20px,3.5vw,56px)}
 .sec-th{margin-top:28px!important;border-radius:20px;padding:22px;background:color-mix(in srgb,var(--th) 12%,var(--bg))}.sec-th .th{font-size:32px;color:var(--th)}.sec-th h2{font-size:32px}.sec-th p{color:var(--mute);margin:4px 0 12px}
-.sec-th .chips .chip{padding:6px 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}.sec-th .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sec-th .chips .chip{padding:6px 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}.sec-th .chip[aria-pressed=true]{background:var(--acc);color:var(--accT)}
 #detalle>.intro{margin-top:16px;margin-bottom:16px}#detalle>h2{font-size:28px;margin-top:20px}
 .ruta{display:grid;gap:10px}.paso{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none}
 .paso b.n{width:34px;height:34px;border-radius:50%;background:var(--th);color:#fff;display:grid;place-items:center}.paso h3{font-size:19px}.paso h3 .th{font-size:15px;color:var(--th);margin-left:6px;font-weight:500}.paso p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
@@ -172,7 +172,7 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 #cocinar{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) clamp(16px,5vw,80px) max(16px,env(safe-area-inset-bottom))}
 #cocinar[hidden]{display:none}body.cocinando{overflow:hidden}
 .ck-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.ck-top b{font-size:17px;margin-right:auto}.ck-top span{color:var(--mute);font-weight:600}
-.ck-barra{height:6px;border-radius:3px;background:var(--line);margin:14px 0;overflow:hidden}.ck-barra i{display:block;height:100%;background:var(--ink)}
+.ck-barra{height:6px;border-radius:3px;background:var(--line);margin:14px 0;overflow:hidden}.ck-barra i{display:block;height:100%;background:var(--acc)}
 .ck-ing{max-height:30vh;overflow:auto;background:var(--soft);border-radius:16px;padding:4px 18px;margin-bottom:10px}.ck-ing ul{list-style:none;padding:0;margin:0}.ck-ing li{padding:6px 0;border-bottom:1px solid var(--line)}
 .ck-paso{flex:1;display:flex;gap:20px;align-items:center;overflow:auto}.ck-n{font-family:"Schibsted Grotesk";font-weight:800;font-size:clamp(60px,10vw,140px);line-height:1;color:var(--line)}
 .ck-n{flex:none}@media(max-width:699px){.ck-paso{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}.ck-n{font-size:64px}}
@@ -187,7 +187,12 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 :root[data-entrada="1"] #entrada{display:flex}:root[data-entrada="1"] #app,:root[data-entrada="1"] .barra-movil{display:none!important}
 #entrada h1{font-size:72px;margin:16px 0 8px}#entrada p{color:var(--mute);font-size:18px}.enlace{font:600 15px Figtree;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 0}
 /* Paletas: c1 = buscar, c2 = ¿qué cocino hoy?, c3 = ruta; pl/ba = platos y bases */
-:root{--c1:var(--ink);--c1t:var(--bg);--c2:var(--pl);--c2t:#fff;--c3:var(--th);--c3t:#fff}
+:root{--c1:var(--ink);--c1t:var(--bg);--c2:var(--pl);--c2t:#fff;--c3:var(--th);--c3t:#fff;--acc:var(--ink);--accT:var(--bg)}
+/* Crema: fondo crema, lavados muy suaves de morado, azafrán y rojo claro; granate y burdeos para lo que se pulsa. Para leer mucho rato sin cansar la vista. */
+:root[data-paleta=crema]{--bg:light-dark(#fbf6ee,#1c1618);--ink:light-dark(#2e2226,#f3e9e4);--mute:light-dark(#6e5f63,#b8a8ab);--line:light-dark(#ecdfd6,#3a2e31);--soft:light-dark(#f4ece2,#251d20);
+  --pl:light-dark(#8c2f39,#e9a0a8);--plS:light-dark(#f5e3e1,#3a2026);--ba:light-dark(#6b4f96,#c4b0ec);--baS:light-dark(#ede6f4,#2a2238);--th:light-dark(#8a5a12,#e9bc6c);--oro:light-dark(#a8740a,#efc25e);
+  --c1:light-dark(#ece4f2,#2a2234);--c1t:light-dark(#3d2a5c,#e4d6fa);--c2:light-dark(#f6e0dc,#36201f);--c2t:light-dark(#7a2232,#f5c6c8);--c3:light-dark(#f7e7c6,#33280f);--c3t:light-dark(#6b4407,#f3d28d);
+  --acc:light-dark(#7a2638,#e9a0a8);--accT:light-dark(#fff8f1,#1c1618)}
 :root[data-paleta=suave]{--pl:light-dark(#b4532a,#f0a07a);--plS:light-dark(#f8e9e0,#33221a);--ba:light-dark(#5b6b2e,#b9c98a);--baS:light-dark(#eef1e2,#22271a);--th:light-dark(#2f6b55,#8fd0b6);
   --c1:light-dark(#f1ece4,#26231f);--c1t:var(--ink);--c2:light-dark(#f6dfd2,#3a2519);--c2t:light-dark(#5a2412,#ffd9c7);--c3:light-dark(#dbeae1,#1c2e26);--c3t:light-dark(#1f4a3a,#c9eedc)}
 :root[data-paleta=tinta]{--pl:light-dark(#9a3b1e,#e9906f);--plS:light-dark(#f4ebe6,#2b1e19);--ba:light-dark(#3d5a6b,#9cc0d4);--baS:light-dark(#e8eef2,#1a2328);--th:light-dark(#3d5a6b,#9cc0d4);
@@ -222,8 +227,8 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 </nav>
 <dialog id="buscador" aria-label="Buscar"><div class="bq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bq" type="search" placeholder="Recetas, ingredientes, preguntas, técnicas…" autocomplete="off"></div><div id="bres"></div></dialog>
 <div id="cocinar" hidden></div>
-<div class="proto">Propuesta 2 · <a href="../">web actual</a><label class="sr" for="paleta">Color</label><select id="paleta"><option value="">Color: viva</option><option value="suave">Color: suave</option><option value="tinta">Color: tinta</option><option value="azafran">Color: azafrán y azul</option></select></div>
-<script>{const k="cocina-app-paleta",e=document.getElementById("paleta"),v=(()=>{try{return localStorage.getItem(k)||""}catch(x){return ""}})();if(v)document.documentElement.dataset.paleta=v;e.value=v;e.onchange=()=>{document.documentElement.dataset.paleta=e.value;try{localStorage.setItem(k,e.value)}catch(x){}}}</script>
+<div class="proto">Propuesta 2 · <a href="../">web actual</a><label class="sr" for="paleta">Color</label><select id="paleta"><option value="crema">Color: crema</option><option value="viva">Color: viva</option><option value="suave">Color: suave</option><option value="tinta">Color: tinta</option><option value="azafran">Color: azafrán y azul</option></select></div>
+<script>{const k="cocina-app-paleta2",e=document.getElementById("paleta"),v=(()=>{try{return localStorage.getItem(k)||"crema"}catch(x){return "crema"}})();document.documentElement.dataset.paleta=v;e.value=v;e.onchange=()=>{document.documentElement.dataset.paleta=e.value;try{localStorage.setItem(k,e.value)}catch(x){}}}</script>
 <script type="module" src="app.js"></script>
 <script type="module" src="../nube.js"></script>
 </body>
