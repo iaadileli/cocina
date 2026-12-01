@@ -55,6 +55,11 @@ for (const [nom, mot] of [["Chromium", chromium], ["WebKit", webkit]].filter(x =
   await p.click('.escala [data-x="2"]'); ok(await p.inputValue("#esc") === "200" && await pesoDe(p, "Matcha") === "5 g" && await pesoDe(p, "limón") === "46–52 g" && await p.getAttribute('.escala [data-x="2"]', "aria-pressed") === "true", "×2: 200 g, 5 g de matcha, 46–52 g de limón");
   await p.click('.escala [data-x="1"]'); ok(await pesoDe(p, "Matcha") === "2,5 g", "×1 vuelve a la base");
   ok(await sinDesborde(p), "matcha sin desbordes");
+  // Piezas que escalan y cantidades fijas (huevos onsen: 12 huevos, 6000 g de agua de baño fija)
+  await ir(p, "#r/huevos-onsen"); ok(await pesoDe(p, "Huevos") === "12" && await pesoDe(p, "Agua para el baño") === "6000 g", "onsen base: 12 huevos y 6000 g de agua");
+  await p.fill("#esc", "6"); ok(await pesoDe(p, "Huevos") === "6" && await pesoDe(p, "Agua para el baño") === "6000 g" && (await texto(p, "#ing")).includes("No se multiplica") && await pesoDe(p, "Dashi") === "50 g", "a 6 raciones: 6 huevos, el agua del baño no cambia, el tare sí");
+  await p.fill("#esc", "5"); ok(await pesoDe(p, "Huevos") === "5", "5 raciones: 5 huevos");
+  await p.fill("#esc", "12");
   // Tailandia
   await p.click('nav a[href="#tailandia"]'); await p.waitForTimeout(60);
   ok(await p.locator(".paso").count() === 6 && await p.getAttribute('nav a[href="#tailandia"]', "aria-current") === "page", "Tailandia: la ruta de 6 pasos");

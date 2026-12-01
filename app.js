@@ -69,15 +69,20 @@ function estado(id) {
 // ── Escalar: cantidades en gramos ──
 const fmt = v => { const d = v < 1 ? 2 : v < 10 ? 1 : 0, m = 10 ** d; return (Math.round(v * m) / m).toLocaleString("es-ES", { maximumFractionDigits: d }); };
 const pesar = (g, f) => Array.isArray(g) ? `${fmt(g[0] * f)}–${fmt(g[1] * f)} g` : `${fmt(g * f)} g`;
+// piezas (huevos, dientes de ajo…): se redondean a la media unidad
+const unidades = (u, f) => { const v = Array.isArray(u) ? u.map(x => x * f) : [u * f], r = x => Math.max(0.5, Math.round(x * 2) / 2).toLocaleString("es-ES");
+  return v.length > 1 ? `${r(v[0])}–${r(v[1])}` : r(v[0]); };
 const escala = {};   // id de receta → cantidad elegida (g o raciones)
-const unidad = r => r.rinde?.g ? "g" : "raciones";
+const unidad = r => r.rinde?.g ? (r.rinde.de ? `g de ${r.rinde.de}` : "g") : "raciones";
 const base = r => r.rinde?.g || r.rinde?.raciones || 0;
 const ingGeneral = r => { const b = base(r), f = b ? (escala[r.id] ?? b) / b : 1;
-  return r.ing.map(i => `<li>${i.g != null ? `<b class="peso">${pesar(i.g, f)}</b> ` : ""}${esc(i.n)}${i.txt ? `: ${esc(i.txt)}` : ""}${i.nota ? `<span class="nota-ing">${esc(i.nota)}</span>` : ""}</li>`).join(""); };
+  return r.ing.map(i => { const k = i.fijo ? 1 : f;
+    const cant = i.g != null ? pesar(i.g, k) : i.u != null ? unidades(i.u, k) : "";
+    return `<li>${cant ? `<b class="peso">${cant}</b> ` : ""}${esc(i.n)}${i.txt ? `: ${esc(i.txt)}` : ""}${i.fijo && f !== 1 ? `<span class="nota-ing">No se multiplica: es lo que hace falta para cocinar.</span>` : ""}${i.nota ? `<span class="nota-ing">${esc(i.nota)}</span>` : ""}</li>`; }).join(""); };
 
 // ── Vistas ──
 const tarjeta = r => r.general
-  ? `<a class="rec" href="#r/${r.id}"><div><div class="tit">${esc(r.titulo)}</div><div class="es">${esc(CAT[r.cat]?.nombre || "")}</div></div>${estado(r.id)}</a>`
+  ? `<a class="rec" href="#r/${r.id}"><div><div class="tit">${esc(r.titulo)}</div><div class="es">${esc([CAT[r.cat]?.nombre, r.cocina].filter(Boolean).join(" · "))}</div></div>${estado(r.id)}</a>`
   : `<a class="rec" href="#r/${r.id}"><div><div class="th" lang="th">${esc(r.th)}</div><div class="rom">${esc(r.rom)}</div><div class="es">${esc(r.es)} · Tailandia</div></div>${estado(r.id)}</a>`;
 const recetasDe = reg => TH.filter(r => r.region === reg);
 function idsRegion(reg) {
@@ -95,7 +100,7 @@ function enFiltro(r, f) {
   return true;
 }
 const sinTildes = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const textoDe = r => sinTildes([nombre(r), r.th, r.rom, r.intro, ...(r.ing || []).map(i => typeof i === "string" ? i : i.n)].join(" "));
+const textoDe = r => sinTildes([nombre(r), r.th, r.rom, r.intro, r.cocina, ...(r.ing || []).map(i => typeof i === "string" ? i : i.n)].join(" "));
 let busca = "";
 const listaRecetas = f => { const q = sinTildes(busca.trim()), l = RECETAS.filter(r => enFiltro(r, f) && (!q || textoDe(r).includes(q)));
   return l.length ? l.map(tarjeta).join("") : `<p class="empty">Ninguna receta con «${esc(busca)}».</p>`; };
@@ -140,12 +145,12 @@ function vReceta(id, editando) {
   let h = `<article class="receta">`;
   if (r.general) {
     h += `<a class="volver" href="#recetas/${r.cat}">‹ ${esc(CAT[r.cat]?.nombre || "Recetas")}</a><div class="cab"><h1>${esc(r.titulo)}</h1></div>
-      <div class="meta">${origenTag(r)}${estado(r.id)}</div><p class="intro">${esc(r.intro)}</p>`;
+      <div class="meta">${origenTag(r)}${r.cocina ? `<span class="tag">${esc(r.cocina)}</span>` : ""}${estado(r.id)}</div><p class="intro">${esc(r.intro)}</p>`;
     const b = base(r), u = unidad(r);
-    h += `<h2>Ingredientes</h2>${b ? `<div class="escala"><label for="esc">Quiero hacer</label><span class="campo"><input id="esc" type="number" inputmode="decimal" min="0" step="any" value="${fmt(escala[id] ?? b).replace(",", ".")}" data-base="${b}"> ${u}</span>
+    h += `<h2>Ingredientes</h2>${b ? `<div class="escala"><label for="esc">${r.rinde.de ? "Con" : "Quiero hacer"}</label><span class="campo"><input id="esc" type="number" inputmode="decimal" min="0" step="any" value="${fmt(escala[id] ?? b).replace(",", ".")}" data-base="${b}"> ${u}</span>
       <span class="chips" role="group" aria-label="Multiplicar">${[0.5, 1, 2, 5].map(x => `<button type="button" class="chip" data-x="${x}" aria-pressed="${(escala[id] ?? b) === b * x}">×${fmt(x)}</button>`).join("")}</span>
       <span class="rinde">La receta base: ${fmt(b)} ${u}${r.rinde.txt ? ` (${esc(r.rinde.txt)})` : ""}.</span></div>` : ""}
-      <ul id="ing">${ingGeneral(r)}</ul>`;
+      ${!b && r.rinde?.txt ? `<p class="sub">Sale: ${esc(r.rinde.txt)}</p>` : ""}<ul id="ing">${ingGeneral(r)}</ul>`;
   } else {
     const g = REG[r.region];
     h += `<a class="volver" href="#region/${r.region}">‹ ${esc(g.nombre)}</a>

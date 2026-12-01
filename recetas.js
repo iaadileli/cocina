@@ -1,24 +1,31 @@
-// Recetas generales (las tailandesas están en datos-tailandia.js).
+// Recetas generales (las tailandesas están en datos-tailandia.js). Las de cada tanda revisada, en su fichero.
+import { TANDA1 } from "./recetas-tanda1.js";
 // Todo en gramos: se pesa todo, también los líquidos (1 ml de agua = 1 g).
 // origen: "chat" = sale de un chat (con fecha) · "dictada" = dictada por quien cocina · "nueva" = escrita para la web, con dos revisiones.
-// rinde: { g } o { raciones }; sirve para escalar. ing: { n, g } · { n, g: [mín, máx] } · { n, txt } (no escala: pizca, al gusto). nota: opcional.
+// ing: también { n, u } = piezas que se cuentan y escalan (huevos, dientes de ajo; u puede ser [mín, máx]);
+//      fijo: true = no se multiplica al escalar (aceite de freír, agua del baño o «para cubrir»).
+// rinde: { g } o { raciones }; sirve para escalar. Si la cantidad no es el total, `de` dice de qué es (p. ej. { g: 367, de: "pepino neto" }).
+// cocina: país del plato, o "" si no se sabe. ing: { n, g } · { n, g: [mín, máx] } · { n, txt } (no escala: pizca, al gusto). nota: opcional.
 
 export const CATEGORIAS = [
   { id: "bebidas", nombre: "Bebidas" },
   { id: "salsas", nombre: "Salsas" },
   { id: "carnes", nombre: "Carnes" },
-  { id: "pescados", nombre: "Pescados" },
+  { id: "pescados", nombre: "Pescados y mariscos" },
   { id: "huevos", nombre: "Huevos" },
   { id: "arroces", nombre: "Arroces" },
+  { id: "pastas", nombre: "Pastas" },
+  { id: "legumbres", nombre: "Legumbres y tofu" },
   { id: "verduras", nombre: "Verduras" },
   { id: "caldos", nombre: "Caldos y sopas" },
   { id: "conservas", nombre: "Conservas y curados" },
+  { id: "fermentos", nombre: "Fermentos" },
   { id: "dulces", nombre: "Dulces" }
 ];
 
 export const GENERALES = [
   {
-    id: "chupito-matcha", titulo: "Chupito de matcha con limón", cat: "bebidas",
+    id: "chupito-matcha", titulo: "Chupito de matcha con limón", cat: "bebidas", cocina: "",
     origen: "chat", fecha: "16 y 27-nov-2026 · en gramos el 30-nov-2026",
     intro: "Versión casera, con matcha, de los chupitos de té verde con limón sin azúcar que venden en Tailandia (Handy Herb Ener+G Wake Up): verde, ácido limpio y nada de azúcar.",
     rinde: { g: 100, txt: "un chupito grande" },
@@ -46,5 +53,6 @@ export const GENERALES = [
       "El original no es de matcha: según su ficha en Big C (sin comprobar en la etiqueta), lleva unos 5 g de extracto de té verde, 1,1 g de vitamina C y solo 0,05 g de matcha. Para acercarse: infusiona 3 g de sencha en 60 g de agua a 80 °C 2 minutos, quédate con 50 g, y añade 0,2–0,3 g de matcha, 1,1 g de vitamina C, 2–3 g de limón y edulcorante.",
       "Cafeína: unos 50–100 mg con 2,5 g de matcha, según el matcha; más o menos lo de un café."
     ]
-  }
+  },
+  ...TANDA1
 ];
