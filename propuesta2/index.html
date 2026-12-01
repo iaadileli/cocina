@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-paleta="crema">
 <script>{const g=(s,k)=>{try{return s().getItem(k)}catch(e){return null}};if(!g(()=>localStorage,"cocina-th-dueno")&&!g(()=>sessionStorage,"cocina-th-sin-cuenta"))document.documentElement.dataset.entrada="1"}</script>
 <head>
 <meta charset="utf-8">
@@ -227,8 +227,7 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 </nav>
 <dialog id="buscador" aria-label="Buscar"><div class="bq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bq" type="search" placeholder="Recetas, ingredientes, preguntas, técnicas…" autocomplete="off"></div><div id="bres"></div></dialog>
 <div id="cocinar" hidden></div>
-<div class="proto">Propuesta 2 · <a href="../">web actual</a><label class="sr" for="paleta">Color</label><select id="paleta"><option value="crema">Color: crema</option><option value="viva">Color: viva</option><option value="suave">Color: suave</option><option value="tinta">Color: tinta</option><option value="azafran">Color: azafrán y azul</option></select></div>
-<script>{const k="cocina-app-paleta2",e=document.getElementById("paleta"),v=(()=>{try{return localStorage.getItem(k)||"crema"}catch(x){return "crema"}})();document.documentElement.dataset.paleta=v;e.value=v;e.onchange=()=>{document.documentElement.dataset.paleta=e.value;try{localStorage.setItem(k,e.value)}catch(x){}}}</script>
+
 <script type="module" src="app.js"></script>
 <script type="module" src="../nube.js"></script>
 </body>
