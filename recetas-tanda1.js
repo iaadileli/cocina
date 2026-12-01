@@ -33,7 +33,7 @@ export const TANDA1 = [
       {
         "n": "Sal de cura #1 (Prague Powder #1)",
         "g": 30,
-        "nota": "6,25 % de nitrito sódico. Pésala, no la calcules a cucharadas."
+        "nota": "6,25 % de nitrito sódico. Pésala, no la calcules a cucharadas. Solo vale con sal al 6,25 %: la sal nitrificada europea (0,4–0,9 % de nitrito) NO se puede cambiar por esta con la misma cantidad. Mira la etiqueta. No es la «sal rosa» del Himalaya, que no lleva nitrito."
       },
       {
         "n": "Semillas de mostaza",
