@@ -111,22 +111,24 @@ a.tag:hover{border-color:var(--ink)}.tag.casa{border-color:var(--ba);color:var(-
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .t{border-radius:24px;padding:22px;background:var(--soft);display:flex;flex-direction:column;gap:8px;text-decoration:none;grid-column:span 4}
 .t .k{font-size:14px;font-weight:700;color:var(--mute);text-decoration:none}
-.t-buscar{grid-column:span 8;background:var(--ink);color:var(--bg);padding:clamp(22px,3vw,40px);justify-content:space-between;min-height:270px}
-.t-buscar h1{font-size:clamp(48px,7vw,104px)}.t-buscar p{margin:0;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.buscador-btn{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;border-radius:16px;border:0;background:var(--bg);color:var(--mute);font:600 17px Figtree,sans-serif;cursor:pointer;text-align:left;min-height:58px}
+.t-buscar{grid-column:span 4;background:var(--c1);color:var(--c1t);justify-content:space-between;min-height:220px}
+.t-buscar h1{font-size:clamp(34px,3.4vw,52px)}.t-buscar p{margin:0;font-size:14px;color:color-mix(in srgb,var(--c1t) 72%,var(--c1))}
+.buscador-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;border:0;background:var(--bg);color:var(--mute);font:600 16px Figtree,sans-serif;cursor:pointer;text-align:left;min-height:48px}
+.buscador-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1300px){.t-buscar .buscador-btn kbd{display:none}}
 .buscador-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}.buscador-btn kbd{margin-left:auto;font:600 13px Figtree;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.rapidos{display:flex;flex-wrap:wrap;gap:6px}.rapidos button{font:600 14px Figtree;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:none;color:var(--bg);cursor:pointer;min-height:36px}
-.t-hoy{background:var(--pl);color:#fff;justify-content:space-between}.t-hoy .k,.t-hoy .sub{color:rgba(255,255,255,.85)}
-.hoy-t{font-family:"Schibsted Grotesk";font-weight:800;font-size:clamp(26px,2.6vw,38px);line-height:1.05;text-decoration:none}.t-hoy .btn{align-self:flex-start;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff}
-.t-ruta{background:var(--th);color:#fff}.t-ruta .k,.t-ruta span{color:rgba(255,255,255,.9)}.t-ruta .th{font-size:30px;color:#fff}.t-ruta b{font-family:"Schibsted Grotesk";font-size:24px}.t-ruta .sub2{font-size:14px;opacity:.85}.t-ruta .prog{margin-top:auto}
-.t-ruta .prog{background:rgba(255,255,255,.3)}.t-ruta .prog i{background:#fff}
+.rapidos{display:flex;flex-wrap:wrap;gap:6px}.rapidos button{font:600 14px Figtree;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c1t) 35%,transparent);background:none;color:var(--c1t);cursor:pointer;min-height:34px}
+.t-hoy{background:var(--c2);color:var(--c2t);justify-content:space-between}.t-hoy .k,.t-hoy .sub{color:color-mix(in srgb,var(--c2t) 80%,var(--c2))}
+.hoy-t{font-family:"Schibsted Grotesk";font-weight:800;font-size:clamp(26px,2.6vw,38px);line-height:1.05;text-decoration:none}.t-hoy .btn{align-self:flex-start;background:color-mix(in srgb,var(--c2t) 12%,transparent);border-color:color-mix(in srgb,var(--c2t) 40%,transparent);color:var(--c2t)}
+.t-ruta{background:var(--c3);color:var(--c3t)}.t-ruta .k,.t-ruta span{color:color-mix(in srgb,var(--c3t) 88%,var(--c3))}.t-ruta .th{font-size:26px;color:var(--c3t)}.t-ruta b{font-family:"Schibsted Grotesk";font-size:22px}.t-ruta .sub2{font-size:14px;opacity:.85}.t-ruta .prog{margin-top:auto}
+.t-ruta .prog{background:color-mix(in srgb,var(--c3t) 25%,transparent)}.t-ruta .prog i{background:var(--c3t)}
 .t-platos .k{color:var(--pl)}.t-bases .k{color:var(--ba)}
 .cnt{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}.cnt b{font-variant-numeric:tabular-nums}.cnt:hover span{text-decoration:underline}
 .lin{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
 .t .btn{align-self:flex-start;margin-top:auto}
 .preg-t{font-family:"Schibsted Grotesk";font-weight:800;font-size:22px;line-height:1.15;text-decoration:none}
 .t-casa{grid-column:span 12}
-@media(max-width:1300px){.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.t{grid-column:span 3}.t-buscar,.t-casa{grid-column:span 6}.t-hoy{grid-column:span 6}}
+@media(max-width:1300px){.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.t{grid-column:span 3}.t-buscar,.t-hoy,.t-ruta{grid-column:span 2}.t-casa{grid-column:span 6}}
 @media(max-width:699px){.bento{display:flex;flex-direction:column}.t-buscar{min-height:0}}
 /* Cuaderno, despensa, más */
 .ancho-c{max-width:900px}
@@ -184,6 +186,16 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 #entrada{display:none;min-height:100svh;flex-direction:column;justify-content:center;align-items:flex-start;max-width:640px;margin:0 auto;padding:40px 24px}
 :root[data-entrada="1"] #entrada{display:flex}:root[data-entrada="1"] #app,:root[data-entrada="1"] .barra-movil{display:none!important}
 #entrada h1{font-size:72px;margin:16px 0 8px}#entrada p{color:var(--mute);font-size:18px}.enlace{font:600 15px Figtree;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 0}
+/* Paletas: c1 = buscar, c2 = ¿qué cocino hoy?, c3 = ruta; pl/ba = platos y bases */
+:root{--c1:var(--ink);--c1t:var(--bg);--c2:var(--pl);--c2t:#fff;--c3:var(--th);--c3t:#fff}
+:root[data-paleta=suave]{--pl:light-dark(#b4532a,#f0a07a);--plS:light-dark(#f8e9e0,#33221a);--ba:light-dark(#5b6b2e,#b9c98a);--baS:light-dark(#eef1e2,#22271a);--th:light-dark(#2f6b55,#8fd0b6);
+  --c1:light-dark(#f1ece4,#26231f);--c1t:var(--ink);--c2:light-dark(#f6dfd2,#3a2519);--c2t:light-dark(#5a2412,#ffd9c7);--c3:light-dark(#dbeae1,#1c2e26);--c3t:light-dark(#1f4a3a,#c9eedc)}
+:root[data-paleta=tinta]{--pl:light-dark(#9a3b1e,#e9906f);--plS:light-dark(#f4ebe6,#2b1e19);--ba:light-dark(#3d5a6b,#9cc0d4);--baS:light-dark(#e8eef2,#1a2328);--th:light-dark(#3d5a6b,#9cc0d4);
+  --c1:var(--ink);--c1t:var(--bg);--c2:light-dark(#efe9e1,#24211d);--c2t:var(--ink);--c3:light-dark(#efe9e1,#24211d);--c3t:var(--ink)}
+:root[data-paleta=azafran]{--pl:light-dark(#c2410c,#fb923c);--plS:light-dark(#fff1e6,#3a2010);--ba:light-dark(#1d4ed8,#93b4ff);--baS:light-dark(#e8eeff,#151f3a);--th:light-dark(#1d4ed8,#93b4ff);
+  --c1:light-dark(#fff4d6,#2c2410);--c1t:light-dark(#3b2a00,#ffe9a8);--c2:light-dark(#c2410c,#fb923c);--c2t:light-dark(#fff,#1a0d04);--c3:light-dark(#1d4ed8,#93b4ff);--c3t:light-dark(#fff,#0b1430)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.proto select{width:auto;min-height:0;font:inherit;font-size:12px;background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;padding:1px 6px;margin-left:6px}
 .proto{position:fixed;right:12px;bottom:12px;z-index:9;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 12px;border-radius:999px}.proto a{color:inherit}
 @media(max-width:699px){.proto{bottom:calc(66px + env(safe-area-inset-bottom,0px));right:8px}}
 </style>
@@ -210,7 +222,8 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);ba
 </nav>
 <dialog id="buscador" aria-label="Buscar"><div class="bq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bq" type="search" placeholder="Recetas, ingredientes, preguntas, técnicas…" autocomplete="off"></div><div id="bres"></div></dialog>
 <div id="cocinar" hidden></div>
-<div class="proto">Propuesta 2 · <a href="../">web actual</a></div>
+<div class="proto">Propuesta 2 · <a href="../">web actual</a><label class="sr" for="paleta">Color</label><select id="paleta"><option value="">Color: viva</option><option value="suave">Color: suave</option><option value="tinta">Color: tinta</option><option value="azafran">Color: azafrán y azul</option></select></div>
+<script>{const k="cocina-app-paleta",e=document.getElementById("paleta"),v=(()=>{try{return localStorage.getItem(k)||""}catch(x){return ""}})();if(v)document.documentElement.dataset.paleta=v;e.value=v;e.onchange=()=>{document.documentElement.dataset.paleta=e.value;try{localStorage.setItem(k,e.value)}catch(x){}}}</script>
 <script type="module" src="app.js"></script>
 <script type="module" src="../nube.js"></script>
 </body>
