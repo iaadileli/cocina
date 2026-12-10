@@ -1,14 +1,14 @@
 // Primero la red y, si falla o tarda, la copia guardada.
-// Todas las webs de iaadileli.github.io comparten las cachés: aquí solo se tocan las que empiezan por "cocina-app-".
-// (Las «cocina-th-» eran de la web tailandesa vieja: las borra su redirección.)
-const PRE = "cocina-app-", CACHE = PRE + "v2";
-const FILES = ["./", "index.html", "app.js", "datos-tailandia.js", "recetas.js", "recetas-tanda1.js", "audio.js", "manifest.json", "icon.svg", "apple-touch-icon.png", "nube.js", "sincro.js", "vendor/firebase.js"];
+// Todas las webs de iaadileli.github.io comparten las cachés: aquí solo se tocan las de esta web
+// («cocina-cuaderno-»; y las «cocina-app-» de la versión anterior, que se borran).
+const PRE = "cocina-cuaderno-", CACHE = PRE + "v1";
+const FILES = ["./", "index.html", "app.js", "nube.js", "sincro.js", "medios.js", "paginas-base.js", "manifest.json", "icon.svg", "apple-touch-icon.png", "vendor/firebase.js"];
 const load = () => caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: "no-cache" }))));
 
 self.addEventListener("install", e => e.waitUntil(load().then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith(PRE) && k !== CACHE).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => (k.startsWith(PRE) && k !== CACHE) || k.startsWith("cocina-app-")).map(k => caches.delete(k))))
     .then(() => self.clients.claim())));
 
 self.addEventListener("fetch", e => {

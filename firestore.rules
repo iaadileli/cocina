@@ -1,22 +1,29 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cocina: cada cuenta solo lee y escribe lo suyo.
-    // intentos = intentos, recetas dominadas y notas (el nombre viene de la web tailandesa).
-    match /users/{uid}/intentos/{id} {
+    // Cuaderno de cocina: cada cuenta solo lee y escribe lo suyo.
+    // Páginas del cuaderno (texto, y la ficha de sus audios y fotos).
+    match /users/{uid}/paginas/{id} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.id == id
-        && request.resource.data.keys().size() <= 20;
+        && request.resource.data.keys().size() <= 12;
     }
-    // Audios de las notas, en trozos de hasta 900 KB.
-    match /users/{uid}/audios/{id} {
+    // Audios y fotos de las páginas, en trozos de hasta 900 KB.
+    match /users/{uid}/medios/{id} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.id == id
-        && request.resource.data.keys().hasOnly(['id', 'nota', 'k', 'n', 'mime', 'datos'])
+        && request.resource.data.keys().hasOnly(['id', 'medio', 'k', 'n', 'mime', 'datos'])
         && request.resource.data.datos is bytes
         && request.resource.data.datos.size() <= 1000000;
+    }
+    // De la web anterior (intentos, notas y sus audios): solo leer y borrar.
+    match /users/{uid}/intentos/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid}/audios/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
     }
   }
 }
