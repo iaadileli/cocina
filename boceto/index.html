@@ -5,30 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuaderno de cocina · boceto</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#d9cbb5">
+<meta name="theme-color" content="#fbf6ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-/* Boceto: un cuaderno físico. Tapa de cuero burdeos, papel crema con renglones azules y margen rojo,
-   pestañas de colores, páginas que se pasan (de lado en el ordenador; de abajo arriba en el móvil, como un bloc).
+/* Boceto 2: la web entera es el cuaderno (un lienzo de papel a pantalla completa, sin tapa ni mesa).
+   Renglones azules, margen rojo, raya central casi invisible; cintas de marcapáginas colgando arriba;
+   las páginas se pasan de lado en el ordenador y de abajo arriba en el móvil.
    Tinta: marrón oscuro para lo pasado a limpio; azul de bolígrafo para lo tuyo y los dibujos. */
 :root{--mesa:#d9cbb5;--papel:#fbf6ea;--renglon:rgba(90,130,190,.18);--margen:rgba(200,80,80,.35);--tinta:#2f2622;--boli:#2c4a8a;--gris:#857566;
 --cuero:#6e2633;--letra:"Literata",Georgia,serif;--mano:"Kalam","Comic Sans MS",cursive;--titulo:"Caveat",cursive;--L:30px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--mesa) radial-gradient(ellipse at 30% 20%,#e6dac6,transparent 60%);color:var(--tinta);font:16px/var(--L) var(--letra);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--papel);color:var(--tinta);font:16px/var(--L) var(--letra);overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-#escena{position:fixed;inset:0;display:grid;place-items:center;padding:18px 56px 18px 18px;perspective:2400px}
-#libro{position:relative;width:min(1180px,100%);height:min(800px,100%);transform-style:preserve-3d}
+#escena{position:fixed;inset:0;perspective:2600px}
+#libro{position:absolute;inset:0;transform-style:preserve-3d}
 /* el papel */
-.hoja{position:absolute;inset:0;background:var(--papel);border-radius:6px 10px 10px 6px;box-shadow:0 1px 0 #e4d9c4,0 2px 0 #f3ecde,0 3px 0 #e4d9c4,0 4px 0 #f3ecde,0 30px 60px -20px rgba(60,35,15,.45);overflow:hidden}
+.hoja{position:absolute;inset:0;background:var(--papel);overflow:hidden}
+.volteo{box-shadow:0 0 40px rgba(60,35,15,.25)}
 .hoja::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(80,55,30,.06) 42%,rgba(80,55,30,.13) 50%,rgba(80,55,30,.06) 58%,transparent)}
 .contenido{position:absolute;inset:0;overflow:auto;padding:var(--L) 0 calc(var(--L)*3);scrollbar-width:thin;
   background-image:linear-gradient(90deg,transparent 64px,var(--margen) 64px,var(--margen) 65px,transparent 65px),repeating-linear-gradient(transparent 0 calc(var(--L) - 1px),var(--renglon) calc(var(--L) - 1px) var(--L));
   background-attachment:local;background-position:0 0,0 calc(var(--L)*2)}
-.dos{display:grid;grid-template-columns:1fr 1fr;column-gap:90px;padding:0 54px 0 86px;position:relative}
+.dos{display:grid;grid-template-columns:1fr 1fr;column-gap:110px;padding:0 64px 0 96px;position:relative}
 .una{padding:0 54px 0 86px;max-width:760px}
 /* texto alineado a los renglones */
 h1,h2,h3,h4,p,ul,ol{margin:0}
@@ -82,25 +84,29 @@ textarea.campo{min-height:calc(var(--L)*3)}
 .pin::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(236,214,150,.72);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .pin .quitar{position:absolute;right:4px;bottom:2px;border:0;background:none;font:16px var(--mano);color:var(--gris);cursor:pointer;padding:2px 4px}
 .pin.arrastrando{cursor:grabbing;box-shadow:0 18px 30px -10px rgba(40,25,10,.5);z-index:3}
-.clip{position:absolute;top:8px;right:14px;z-index:2;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;opacity:.75;transform:rotate(12deg)}
+.clip{position:absolute;top:6px;right:16px;z-index:2;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;opacity:.75;transform:rotate(12deg)}
 .clip:hover{opacity:1}
-@media (max-width:760px){.clip{top:4px;right:70px}}
-/* pestañas */
-#pestanas{position:absolute;top:70px;right:-40px;display:flex;flex-direction:column;gap:6px;z-index:2;transform:translateZ(1px)}
-.pest{width:44px;min-height:112px;border:0;border-radius:0 10px 10px 0;color:#fff;cursor:pointer;writing-mode:vertical-rl;font:700 19px/1 var(--titulo);letter-spacing:.02em;padding:10px 0 10px 4px;box-shadow:2px 3px 6px -3px rgba(40,25,10,.4);opacity:.86;transition:transform .15s}
-.pest:hover,.pest[aria-current=true]{opacity:1;transform:translateX(5px)}
+/* cintas de marcapáginas: cuelgan del borde de arriba, separadas; la de la sección en la que estás, más larga */
+#pestanas{position:absolute;top:0;right:72px;display:flex;gap:10px;align-items:flex-start;z-index:6;transform:translateZ(1px)}
+.pest{border:0;color:#fff;cursor:pointer;font:700 19px/1 var(--titulo);letter-spacing:.02em;padding:12px 13px 20px;min-height:50px;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);transform:translateY(-10px);transition:transform .18s,padding .18s;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);filter:drop-shadow(0 2px 2px rgba(40,25,10,.3))}
+.pest:hover{transform:translateY(-4px)}
+.pest[aria-current=true]{transform:none;padding-bottom:32px}
+.pest .larga{display:none}
+@media (min-width:1500px){.pest .larga{display:inline}.pest .corta{display:none}}
 /* botones de pasar página */
 .pasar{position:absolute;bottom:4px;z-index:2;border:0;background:none;font:700 24px var(--titulo);color:var(--gris);cursor:pointer;padding:6px 14px;min-height:44px}
 .pasar:hover{color:var(--cuero)}
 #ant{left:50px}#sig{right:50px}
 .pasar:disabled{visibility:hidden}
-/* portada */
-.portada{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:var(--cuero) radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.10),transparent 60%);
-  box-shadow:inset 0 0 0 10px rgba(0,0,0,.08),inset 0 0 50px rgba(0,0,0,.35),0 30px 60px -20px rgba(60,35,15,.55);display:grid;place-items:center;cursor:pointer;overflow:hidden}
-.portada::after{content:"";position:absolute;top:0;bottom:0;right:110px;width:16px;background:#3d151d;box-shadow:inset 0 0 6px rgba(0,0,0,.4)}
-.portada .etq{background:#f4ead6;border-radius:6px;padding:22px 46px;text-align:center;box-shadow:inset 0 0 0 2px rgba(110,38,51,.18),0 4px 10px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
-.portada h1{font:700 64px/1 var(--titulo);color:var(--cuero)}
-.portada p{font:20px var(--mano);color:var(--gris);margin-top:8px}
+/* página de inicio */
+.hoyes{font:700 calc(var(--L)*1.6)/calc(var(--L)*2) var(--titulo);color:var(--boli);margin-left:-4px}
+.posit{position:relative;background:#f7e48a linear-gradient(#f9ea9c,#f3dc74);padding:14px 18px 18px;font:18px/26px var(--mano);color:#3a3320;box-shadow:0 10px 18px -10px rgba(60,40,10,.55);transform:rotate(-2deg);margin:var(--L) 0;max-width:330px}
+.posit::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(3deg);background:rgba(236,214,150,.7)}
+.posit .f{font:700 18px var(--titulo);color:#8a7a3c}
+.destino{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;min-height:var(--L)}
+.destino span{font:17px var(--mano);color:var(--gris);margin-right:8px}
 /* animaciones de pasar página */
 .volteo{z-index:4;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .volteo.h.adelante{clip-path:inset(0 0 0 50%);transform-origin:50% 50%;animation:vAde .62s cubic-bezier(.45,.05,.4,1) forwards}
@@ -111,33 +117,25 @@ textarea.campo{min-height:calc(var(--L)*3)}
 @keyframes vSube{0%{transform:rotateX(0);opacity:1}80%{opacity:1}100%{transform:rotateX(-115deg);opacity:0}}
 .baja{transform-origin:50% 0;animation:vBaja .5s cubic-bezier(.3,0,.3,1)}
 @keyframes vBaja{0%{transform:rotateX(-115deg);opacity:0}25%{opacity:1}100%{transform:rotateX(0)}}
-.abre{transform-origin:0 50%;animation:abre .7s ease-in forwards;z-index:5}
-@keyframes abre{to{transform:rotateY(-160deg);opacity:.2}}
-/* espiral y pestañas abajo: solo en el móvil */
-.espiral{display:none}
 @media (max-width:760px){
   :root{--L:28px}
   body{font-size:15.5px}
-  #escena{padding:calc(env(safe-area-inset-top) + 22px) 10px calc(env(safe-area-inset-bottom) + 64px);perspective:1400px}
-  #libro{height:100%}
-  .hoja{border-radius:4px 4px 10px 10px}
+  #escena{perspective:1400px}
   .hoja::after{display:none}
-  .contenido{padding-top:calc(var(--L)*1.5);background-image:linear-gradient(90deg,transparent 34px,var(--margen) 34px,var(--margen) 35px,transparent 35px),repeating-linear-gradient(transparent 0 calc(var(--L) - 1px),var(--renglon) calc(var(--L) - 1px) var(--L))}
+  .contenido{padding-top:calc(var(--L)*2 + env(safe-area-inset-top));padding-bottom:calc(var(--L)*3 + env(safe-area-inset-bottom));background-position:0 0,0 calc(var(--L)*2 + env(safe-area-inset-top));background-image:linear-gradient(90deg,transparent 34px,var(--margen) 34px,var(--margen) 35px,transparent 35px),repeating-linear-gradient(transparent 0 calc(var(--L) - 1px),var(--renglon) calc(var(--L) - 1px) var(--L))}
   .dos{grid-template-columns:1fr;padding:0 16px 0 46px}
   .una{padding:0 16px 0 46px}
-  .espiral{display:block;position:absolute;top:-12px;left:14px;right:14px;height:26px;z-index:3;transform:translateZ(2px);pointer-events:none;
-    background:radial-gradient(circle at 50% 70%,#6f6a64 0 4px,transparent 4.5px) 0 0/22px 26px repeat-x}
-  .espiral::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 7px,#9c958c 7px 9px,transparent 9px) 0 0/22px 18px repeat-x;border-radius:4px}
-  #pestanas{top:auto;right:0;left:0;bottom:calc(-58px - env(safe-area-inset-bottom));flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 4px}
-  #pestanas::-webkit-scrollbar{display:none}
-  .pest{writing-mode:horizontal-tb;min-height:46px;min-width:auto;width:auto;white-space:nowrap;border-radius:0 0 10px 10px;padding:6px 12px 4px;font-size:18px;flex:none}
-  .pest:hover,.pest[aria-current=true]{transform:translateY(4px)}
-  .pasar{bottom:0}#ant{left:6px}#sig{right:6px}
-  .num.d{right:auto;left:50%;transform:translateX(-50%);bottom:12px}
+  #pestanas{right:8px;left:8px;top:env(safe-area-inset-top);gap:5px}
+  #pestanas{gap:4px}
+  .pest{flex:auto;font-size:15px;letter-spacing:0;padding:9px 5px 16px;min-height:40px;white-space:nowrap}
+  .pest[aria-current=true]{padding-bottom:24px}
+  .clip{top:calc(env(safe-area-inset-top) + 50px);right:4px}
+  .tit,.hoyes{padding-right:84px}
+  .pasar{bottom:env(safe-area-inset-bottom)}#ant{left:6px}#sig{right:6px}
+  .num.d{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .num.d{right:auto;left:50%;transform:translateX(-50%)}
   .tit{font-size:calc(var(--L)*1.35)}
   .pin{width:150px}
-  .portada::after{right:40px}
-  .portada h1{font-size:48px}
 }
 </style>
 </head>
@@ -145,7 +143,6 @@ textarea.campo{min-height:calc(var(--L)*3)}
 <div id="escena">
   <div id="libro">
     <div class="hoja" id="pagina"></div>
-    <div class="espiral"></div>
     <nav id="pestanas" aria-label="Secciones"></nav>
     <button class="pasar" id="ant" aria-label="Página anterior">← atrás</button>
     <button class="pasar" id="sig" aria-label="Página siguiente">adelante →</button>

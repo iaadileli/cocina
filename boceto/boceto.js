@@ -56,23 +56,23 @@ const dibujo = (n, css) => `<div class="dibujo" style="${css}"><svg viewBox="0 0
 const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 function dibujosDe(clave) {
   const ns = Object.keys(DIB), h = hash(clave), a = ns[h % ns.length], r = (h % 17) - 8;
-  return movil() ? dibujo(a, `right:14px;top:30px;width:52px;height:52px;transform:rotate(${r}deg)`)
-    : dibujo(a, `right:60px;top:18px;width:78px;height:78px;transform:rotate(${r}deg)`) + ((h >> 3) % 2 ? dibujo(ns[(h >> 5) % ns.length], `left:calc(50% - 150px);bottom:34px;width:86px;height:86px;transform:rotate(${-r}deg)`) : "");
+  return movil() ? dibujo(a, `right:50px;top:calc(env(safe-area-inset-top) + 56px);width:46px;height:46px;transform:rotate(${r}deg)`)
+    : dibujo(a, `left:6px;top:150px;width:52px;height:52px;transform:rotate(${r}deg)`) + dibujo(ns[(h >> 5) % ns.length], `left:5px;bottom:110px;width:54px;height:54px;transform:rotate(${-r}deg)`);
 }
 
 // ── Secciones y páginas ──
 const SEC = [
-  { id: "recetas", nombre: "Mis recetas", color: "#a8424f" },
-  { id: "aprender", nombre: "Aprender a cocinar", color: "#c0861c" },
-  { id: "quiero", nombre: "Quiero preparar", color: "#5d8657" },
-  { id: "notas", nombre: "Mis notas", color: "#6a5a86" },
-  { id: "utensilios", nombre: "Utensilios y técnica", color: "#3d6d8d" }
+  { id: "recetas", nombre: "Mis recetas", corto: "Recetas", color: "#a8424f" },
+  { id: "aprender", nombre: "Aprender a cocinar", corto: "Aprender", color: "#c0861c" },
+  { id: "quiero", nombre: "Quiero preparar", corto: "Quiero", color: "#5d8657" },
+  { id: "notas", nombre: "Mis notas", corto: "Notas", color: "#6a5a86" },
+  { id: "utensilios", nombre: "Utensilios y técnica", corto: "Utensilios", color: "#3d6d8d" }
 ];
 const RECETAS = BASE.filter(b => b.id.startsWith("b-r-") || (b.id.startsWith("b-t-") && /#receta\b/.test(b.texto))).sort((a, b) => tituloDe(a.texto).localeCompare(tituloDe(b.texto), "es"));
 const UTENS = BASE.filter(b => b.id.startsWith("b-e-")).sort((a, b) => tituloDe(a.texto).localeCompare(tituloDe(b.texto), "es"));
 let P = [];
 function construir() {
-  P = [{ k: "portada" }, { k: "indice" }];
+  P = [{ k: "inicio" }];
   P.push({ k: "recetas", sec: "recetas" }, ...RECETAS.map(b => ({ k: "r:" + b.id, sec: "recetas", b })));
   P.push({ k: "aprender", sec: "aprender" }, ...E.aprender.map(a => ({ k: "a:" + a.id, sec: "aprender", a })));
   P.push({ k: "quiero", sec: "quiero" }, { k: "notas", sec: "notas" });
@@ -85,9 +85,17 @@ const mitades = a => { const m = Math.ceil(a.length / 2); return [a.slice(0, m),
 function vista(p) {
   const S = SEC.find(s => s.id === p.sec);
   const titulo = (t, sub) => `<h1 class="tit">${t}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}`;
-  if (p.k === "indice") {
-    return `<div class="dos"><div>${titulo("Índice", "de mi cuaderno de cocina")}<ul class="lista">${SEC.map(s => enlace(s.id, `<span style="color:${s.color}">●</span> ${s.nombre}`)).join("")}</ul></div>
-      <div style="margin-top:calc(var(--L)*3)"><p class="mano">Pasa las páginas con las flechas de abajo, las teclas ← → o tocando las pestañas de colores.</p><p class="mano" style="margin-top:var(--L)">📎 arriba a la derecha de cada página: pega una foto y muévela donde quieras.</p></div></div>`;
+  if (p.k === "inicio") {
+    // La primera hoja: hoy, apuntar algo al vuelo y mandarlo a su sitio; a la derecha, lo último y el índice.
+    const ult = E.notas[E.notas.length - 1], pend = E.quiero.filter(q => !q.hecho).slice(0, 4);
+    const ints = E.aprender.flatMap(a => a.intentos.map(t => ({ a, t }))).slice(-2).reverse();
+    return `<div class="dos"><div><h1 class="hoyes">Hoy, ${hoy()}</h1>
+      <form data-f="rapida" style="margin-top:var(--L)"><textarea class="campo" name="t" placeholder="¿Qué has cocinado? ¿Qué se te ha ocurrido? ¿Qué quieres probar?" style="min-height:calc(var(--L)*4)" required></textarea>
+        <div class="destino"><span>guardar en →</span><button class="boton" name="a" value="nota">Notas</button><button class="boton" name="a" value="quiero">Quiero preparar</button><button class="boton" name="a" value="aprender">Aprender</button></div></form>
+      ${ult ? `<div class="posit"><div class="f">${esc(ult.fecha)}</div>${esc(ult.t).replace(/\n/g, "<br>")}</div>` : ""}
+      ${ints.length ? `<p class="sub" style="margin-top:var(--L)">Últimos intentos</p><ul class="lista">${ints.map(({ a, t }) => enlace("a:" + a.id, `${esc(a.titulo)} <span class="mano">· ${esc(t.fecha)} ${"★".repeat(t.nota || 0)}</span>`)).join("")}</ul>` : ""}</div>
+      <div style="margin-top:calc(var(--L)*${movil() ? 1 : 3})"><p class="sub">En este cuaderno</p><ul class="lista">${SEC.map(s => enlace(s.id, `<span style="color:${s.color}">●</span> ${s.nombre}`)).join("")}</ul>
+      ${pend.length ? `<p class="sub" style="margin-top:var(--L)">Pendiente de probar</p><ul class="lista">${pend.map(q => `<li class="mano">☐ ${esc(q.t)}</li>`).join("")}</ul>` : ""}</div></div>`;
   }
   if (p.k === "recetas" || p.k === "utensilios") {
     const lista = p.k === "recetas" ? RECETAS : UTENS, pre = p.k === "recetas" ? "r:" : "u:";
@@ -143,13 +151,12 @@ function vista(p) {
 let cur = 0, anim = false;
 function pintar() {
   const p = P[cur], h = $("#pagina");
-  if (p.k === "portada") h.innerHTML = `<div class="portada" data-abrir><div class="etq"><h1>Cuaderno de cocina</h1><p>recetas · intentos · notas</p></div></div>`;
-  else h.innerHTML = `<div class="contenido">${vista(p)}<div class="pins"></div></div>${dibujosDe(p.k)}
+  h.innerHTML = `<div class="contenido">${vista(p)}<div class="pins"></div></div>${dibujosDe(p.k)}
     <button type="button" class="clip" data-clip aria-label="Pegar una foto en esta página">📎</button>
     <div class="pie"></div><span class="num d">${cur}</span>`;
   pintarPins();
   $("#ant").disabled = cur === 0; $("#sig").disabled = cur === P.length - 1;
-  $("#pestanas").innerHTML = SEC.map(s => `<button type="button" class="pest" style="background:${s.color}" data-ir="${s.id}" ${p.sec === s.id ? 'aria-current="true"' : ""}>${s.nombre}</button>`).join("");
+  $("#pestanas").innerHTML = [{ id: "inicio", nombre: "Hoy", corto: "Hoy", color: "#7d6b58" }, ...SEC].map(s => `<button type="button" class="pest" style="background-color:${s.color}" data-ir="${s.id}" title="${s.nombre}" ${(p.sec || p.k) === s.id ? 'aria-current="true"' : ""}><span class="larga">${s.nombre}</span><span class="corta">${s.corto}</span></button>`).join("");
   history.replaceState(null, "", "#" + encodeURIComponent(p.k));
 }
 function ir(n) {
@@ -158,10 +165,8 @@ function ir(n) {
   const dir = n > cur ? 1 : -1, viejo = $("#pagina"), libro = $("#libro");
   const clon = viejo.cloneNode(true); clon.removeAttribute("id");
   const st = viejo.querySelector(".contenido")?.scrollTop || 0;
-  const desdePortada = P[cur].k === "portada";
   cur = n; pintar();
   anim = true; const fin = () => { anim = false; };
-  if (desdePortada) { clon.classList.add("abre"); libro.appendChild(clon); clon.addEventListener("animationend", () => { clon.remove(); fin(); }); return; }
   if (movil() && dir < 0) { viejo.classList.remove("baja"); void viejo.offsetWidth; viejo.classList.add("baja"); viejo.addEventListener("animationend", () => { viejo.classList.remove("baja"); fin(); }, { once: true }); return; }
   clon.classList.add("volteo", movil() ? "v" : "h", dir > 0 ? "adelante" : "atras");
   libro.appendChild(clon); const c = clon.querySelector(".contenido"); if (c) c.scrollTop = st;
@@ -214,7 +219,6 @@ document.addEventListener("pointerup", () => {
 // ── Clics y formularios ──
 document.addEventListener("click", e => {
   const t = e.target;
-  if (t.closest("[data-abrir]")) return ir(1);
   const i = t.closest("[data-ir]"); if (i) return ir(pos(i.dataset.ir));
   if (t.closest("#sig")) return ir(cur + 1);
   if (t.closest("#ant")) return ir(cur - 1);
@@ -230,6 +234,14 @@ document.addEventListener("submit", e => {
   const v = (f.elements.t?.value || "").trim();
   if (tipo === "aprender" && v) { const id = uid(); E.aprender.push({ id, titulo: v, base: "", intentos: [] }); guardar(); construir(); cur = pos("aprender"); pintar(); return; }
   if (tipo === "quiero" && v) { E.quiero.push({ id: uid(), t: v, hecho: false }); guardar(); pintar(); f.ownerDocument.querySelector('[data-f="quiero"] input')?.focus(); return; }
+  if (tipo === "rapida" && v) {
+    const a = e.submitter?.value || "nota";
+    if (a === "nota") E.notas.push({ id: uid(), t: v, fecha: hoy() });
+    if (a === "quiero") E.quiero.push({ id: uid(), t: v, hecho: false });
+    if (a === "aprender") E.aprender.push({ id: uid(), titulo: v, base: "", intentos: [] });
+    guardar(); construir(); f.reset(); pintar(); alertaSuave(a === "nota" ? "Guardado en Notas" : a === "quiero" ? "Guardado en Quiero preparar" : "Guardado en Aprender");
+    return;
+  }
   if (tipo === "nota" && v) { E.notas.push({ id: uid(), t: v, fecha: hoy() }); guardar(); pintar(); return; }
   if (tipo === "intento") {
     const a = E.aprender.find(x => x.id === f.dataset.id), texto = f.elements.texto.value.trim(), aj = [...f.querySelectorAll('[data-aj][aria-pressed="true"]')].map(x => x.dataset.aj);
@@ -258,5 +270,5 @@ document.addEventListener("touchend", e => {
 addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(pintar, 150); });
 
 construir();
-const k0 = decodeURIComponent(location.hash.slice(1)); cur = Math.max(0, pos(k0));
+const k0 = decodeURIComponent(location.hash.slice(1)); cur = Math.max(0, pos(k0));   // #portada o #indice de antes → inicio
 pintar();
