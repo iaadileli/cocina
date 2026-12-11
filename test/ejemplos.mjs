@@ -24,9 +24,9 @@ for (const e of cuales) for (const [nom, vp] of [["pc", { width: 1366, height: 8
     const z1 = await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).s);
     if (!(z1 / z0 > 1.05 && z1 / z0 < 1.3)) { console.log(`  ✗ ${e} ${nom} zoom de rueda brusco: ${z0} → ${z1}`); fallos++; }
     // iconos
-    await p.click('[data-h="iconos"]'); await p.fill(".pnl-ic input", "palillos"); await p.click('.pnl-ic [data-ic="m-palillos"]');
+    if (await p.locator('[data-h="iconos"]').count()) await p.click('[data-h="iconos"]'); await p.fill(".pnl-ic input", "palillos"); await p.click('.pnl-ic [data-ic="m-palillos"]');
     if (!(await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).items.some(t => t.t === "ic" && t.n === "m-palillos")))) { console.log(`  ✗ ${e} ${nom} icono no pegado`); fallos++; }
-    if (await p.isVisible(".pnl-ic")) await p.click(".pnl-ic .x");
+    if (await p.isVisible(".pnl-ic .x")) await p.click(".pnl-ic .x");
     await p.screenshot({ path: `${out}/${e}-${nom}-lienzo-icono.png` });
     // perderse: arrastrar muy lejos → flechas → tocar una → vuelve a verse algo
     await p.click('[data-h="mover"]'); for (let i = 0; i < 3; i++) { await p.mouse.move(bb.x + bb.width * .85, bb.y + bb.height * .5); await p.mouse.down(); await p.mouse.move(bb.x + 10, bb.y + bb.height * .5, { steps: 4 }); await p.mouse.up(); }

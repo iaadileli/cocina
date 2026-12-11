@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* N · la base es el índice suizo (L): retícula de 12 columnas, solo tipografía, reglas negras. Encima, los colores de B
-   repartidos por secciones (amarillo Notas, rojo Recetas, verde Aprender, azul Quiero) en detalles pequeños: el cuadrado
-   del menú, las letras del índice, los números de los pasos, la franja de las tarjetillas. Notas es la portada: el lienzo. */
+/* N · la base es el índice suizo (L): retícula de 12 columnas, solo tipografía, reglas negras. Cada sección tiene UN color
+   (amarillo Notas, rojo Recetas, verde Aprender, azul Quiero, negro Utensilios) y en cada página solo se ve el suyo.
+   Notas es la portada: columna con lienzos, herramientas e iconos, y el lienzo en el centro. */
 :root{--amarillo:#f2b705;--rojo:#e2412d;--verde:#0e5a3c;--azul:#2340a8;--tinta:#111;--gris:#8c8c8c;--fondo:#f2f2ef;--linea:#d6d6d2;--acento:var(--rojo);
   --l-papel:#f7f7f4;--l-punto:#c9c9c3;--l-letra:"Inter Tight",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -27,25 +27,29 @@ header{flex:none;position:sticky;top:0;z-index:20;background:var(--fondo);border
 header .m{grid-column:1/3;font-weight:800;font-size:16px;letter-spacing:-.01em}
 header nav{grid-column:3/10;display:flex;gap:22px;flex-wrap:wrap}
 header nav a{font-weight:600;display:inline-flex;align-items:center;gap:7px;padding-bottom:2px;border-bottom:3px solid transparent}
-header nav a i{width:10px;height:10px;background:var(--c);flex:none}
-header nav a[aria-current=true]{border-bottom-color:var(--c)}
+header nav a i{width:10px;height:10px;background:var(--acento);flex:none}
+header nav a[aria-current=true]{border-bottom-color:var(--acento)}
 header input{grid-column:10/13;border:0;border-bottom:2px solid var(--tinta);background:transparent;padding:2px 0;outline:0;font-weight:500}
 /* NOTAS: columna de lienzos + lienzo */
-.notas{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}
-.col-n{border-right:2px solid var(--tinta);overflow:auto;padding:18px 20px 30px;display:flex;flex-direction:column;gap:22px}
+.notas{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr)}
+.col-n{border-right:2px solid var(--tinta);overflow:hidden;padding:18px 20px 0;display:flex;flex-direction:column;gap:18px}
+.col-n .lzs{flex:none;max-height:30%;overflow:auto}
+.col-n .bloq-ic{flex:1;min-height:0;display:flex;flex-direction:column;border-top:2px solid var(--tinta);padding-top:10px}
+.col-n .bloq-ic .pnl-ic{flex:1}
+.col-n .bloq-ic .pnl-ic .cats{flex-wrap:nowrap}
 .col-n h1{margin:0;font-size:56px;line-height:.85;font-weight:800;letter-spacing:-.04em;display:flex;align-items:flex-start;gap:10px}
-.col-n h1 i{width:16px;height:16px;background:var(--amarillo);margin-top:6px}
+.col-n h1 i{width:16px;height:16px;background:var(--acento);margin-top:6px}
 .k{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin:0 0 6px}
 .lz{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
 .lz a{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:baseline;padding:8px 0 8px 10px;border-bottom:1px solid var(--linea);font-weight:700;font-size:19px;letter-spacing:-.01em}
 .lz a b{font-size:13px;color:var(--gris);font-weight:600}
-.lz a[aria-current=true]{box-shadow:inset 5px 0 0 var(--amarillo)}
+.lz a[aria-current=true]{box-shadow:inset 5px 0 0 var(--acento)}
 .lz a:hover{color:#000;background:#fff}
 .nuevo{border:2px solid var(--tinta);background:none;padding:9px 12px;font-weight:700;cursor:pointer;text-align:left}
-.nuevo:hover{background:var(--amarillo)}
+.nuevo:hover{background:var(--acento)}
 .lienzo{position:relative;min-height:0}
 /* tarjetillas: borde negro y franja de color arriba */
-.tj{display:block;background:#fff;border:2px solid var(--tinta);border-top:8px solid var(--c,var(--tinta));padding:10px 12px 12px}
+.tj{--c:var(--acento);display:block;background:#fff;border:2px solid var(--tinta);border-top:8px solid var(--c);padding:10px 12px 12px}
 .tj:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--tinta)}
 .tj small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--c)}
 .tj b{display:block;font-size:18px;line-height:1.1;letter-spacing:-.01em;margin-top:3px}
@@ -87,20 +91,19 @@ header input{grid-column:10/13;border:0;border-bottom:2px solid var(--tinta);bac
 .rec .pas li>div{grid-column:2/9}
 .rec .pas li strong{display:block;font-size:20px;letter-spacing:-.01em}
 .rec .pas li p{margin:4px 0 0}.rec .pas li p::first-letter{text-transform:uppercase}
-.claves{grid-column:4/11;margin-top:10px;--c:var(--amarillo)}
+.claves{grid-column:4/11;margin-top:10px}
 .claves ul{margin:6px 0 0;padding-left:1.1em}.claves li{margin:4px 0}
 /* APRENDER y QUIERO */
 .sec{padding-top:30px;padding-bottom:90px}
-.sec>h1{grid-column:1/-1;font-weight:800;font-size:clamp(48px,8vw,130px);line-height:.85;letter-spacing:-.045em;margin:0 0 6px}
+.sec>h1{grid-column:1/-1;font-weight:800;font-size:clamp(48px,8vw,130px);line-height:1;letter-spacing:-.045em;margin:0 0 10px}
 .sec>h1 i{display:inline-block;width:.22em;height:.22em;background:var(--acento);vertical-align:.55em;margin-right:.12em}
 .sec>.sub{grid-column:1/-1;color:var(--gris);margin:0 0 26px;font-size:14px;border-bottom:2px solid var(--tinta);padding-bottom:14px}
 .ap{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;border-top:2px solid var(--tinta);padding:12px 0 26px}
 .ap h2{grid-column:1/5;margin:0;font-size:32px;line-height:1;letter-spacing:-.02em}
 .ap h2 small{display:block;font-size:14px;font-weight:500;color:var(--gris);letter-spacing:0;margin-top:6px}
 .ap .ints{grid-column:5/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.ap .tj{--c:var(--verde)}
 .qu{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.qu .tj{--c:var(--azul);min-height:130px;display:flex;flex-direction:column}
+.qu .tj{min-height:130px;display:flex;flex-direction:column}
 .qu .tj b{font-size:26px}
 .qu .tj.hecho{--c:#9a9a96;opacity:.6}.qu .tj.hecho b{text-decoration:line-through}
 .pie{color:var(--gris);font-size:12px}
@@ -110,8 +113,10 @@ header input{grid-column:10/13;border:0;border-bottom:2px solid var(--tinta);bac
   .col-n{border-right:0;border-bottom:2px solid var(--tinta);padding:8px 12px;gap:0;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden}
   .col-n h1,.col-n .k,.col-n .tjs{display:none}
   .lz{display:flex;border:0;gap:6px}.lz a{display:block;white-space:nowrap;border:2px solid var(--tinta);padding:5px 10px;font-size:14px}.lz a b{display:none}
-  .lz a[aria-current=true]{background:var(--amarillo);box-shadow:none;padding-left:10px}
+  .lz a[aria-current=true]{background:var(--acento);box-shadow:none;padding-left:10px}
   .nuevo{white-space:nowrap;padding:5px 10px;font-size:14px;margin-left:6px}
+  .col-n .lzs{display:flex;align-items:center;max-height:none;overflow:visible}.col-n .lzs .nuevo{margin:0 0 0 6px!important}
+  body[data-s=notas] header input{display:none}
   .indice{grid-column:1/-1}.ficha{display:none}.bloque{grid-template-columns:52px 1fr}
   .rec h1,.rec .intro,.rec .ing,.rec .pas,.rec .cab .meta,.claves{grid-column:1/-1}
   .rec .pas li>b{grid-column:1/3}.rec .pas li>div{grid-column:3/-1}
@@ -124,11 +129,11 @@ header input{grid-column:10/13;border:0;border-bottom:2px solid var(--tinta);bac
 .lienzo .pane .nombre{border-radius:0;font-weight:800}
 .lienzo .pane+.pane{border-left:2px solid var(--tinta)}
 .lienzo .pnl-ic{border-radius:0;box-shadow:none;width:min(860px,calc(100% - 20px));max-height:min(520px,64%)}
-.lienzo .pnl-ic input,.lienzo .pnl-ic .cats button{border-radius:0}
-.lienzo .pnl-ic .cats button[aria-pressed=true]{background:var(--amarillo);color:var(--tinta);border-color:var(--tinta)}
+body .pnl-ic input,body .pnl-ic .cats button{border-radius:0;border-width:1.5px}
+body .pnl-ic .cats button[aria-pressed=true]{background:var(--acento);color:var(--tinta);border-color:var(--tinta)}
 .lienzo .pnl-ic .rej h4{border-top:2px solid var(--tinta);padding-top:6px;text-transform:uppercase;font-size:12px;letter-spacing:.07em}
 .lienzo .flecha{border-radius:0}
-.lienzo .vacio-l{border-radius:0;box-shadow:4px 4px 0 var(--amarillo)}
+.lienzo .vacio-l{border-radius:0;box-shadow:4px 4px 0 var(--acento)}
 </style>
 </head>
 <body>
@@ -138,25 +143,24 @@ header input{grid-column:10/13;border:0;border-bottom:2px solid var(--tinta);bac
 import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "../datos.js";
 import { lienzos, nuevoLienzo, montarNotas } from "../lienzo.js";
 const $ = s => document.querySelector(s);
-const SEC = [["notas", "Notas", "var(--amarillo)"], ["recetas", "Recetas", "var(--rojo)"], ["aprender", "Aprender", "var(--verde)"], ["quiero", "Quiero", "var(--azul)"], ["utensilios", "Utensilios", "var(--tinta)"]];
+const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"], ["quiero", "Quiero"], ["utensilios", "Utensilios"]];
 const todas = [...recetas.map(r => ({ ...r, s: "recetas" })), ...utensilios.map(u => ({ ...u, s: "utensilios" }))];
 const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
 function cab(s) {
-  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n, c]) => `<a href="#/${k}" style="--c:${c}" ${s === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}">`;
+  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${s === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}">`;
 }
 const n2 = i => String(i + 1).padStart(2, "0");
 // ── Notas: la portada ──
 function pintarNotas(id) {
-  const ls = lienzos(), act = id && ls.some(l => l.id === id) ? id : ls[0].id, a = aprender[0], ult = a.intentos.at(-1), pend = quiero.filter(x => !x.hecho);
+  const ls = lienzos(), act = id && ls.some(l => l.id === id) ? id : ls[0].id;
   if (!notas) {
-    $("#main").innerHTML = `<section class="notas"><aside class="col-n"><h1><i></i>Notas</h1><div><p class="k">Lienzos</p><ul class="lz" id="lz"></ul></div><button class="nuevo" id="nuevo">+ Lienzo nuevo</button>
-      <div><p class="k">De un vistazo · muestra</p><div class="tjs">
-        <a class="tj" style="--c:var(--verde)" href="#/aprender"><small>Aprendiendo</small><b>${esc(a.titulo)}</b><span>Intento ${a.intentos.length} · ${ult.fecha}</span><div class="barra-n">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= ult.nota ? "si" : ""}"></i>`).join("")}</div></a>
-        <a class="tj" style="--c:var(--azul)" href="#/quiero"><small>Quiero probar</small><b>${pend.length} platos</b><span>${pend.slice(0, 3).map(x => esc(x.t)).join(" · ")}…</span></a>
-        <a class="tj" style="--c:var(--rojo)" href="#/recetas"><small>Recetas</small><b>${recetas.length} recetas</b><span>${utensilios.length} utensilios</span></a>
-      </div></div></aside><div class="lienzo" id="lienzo"></div></section>`;
-    notas = montarNotas($("#lienzo"), [act, ls.find(l => l.id !== act)?.id], () => lista(notas.activo()));
+    const ancho = matchMedia("(min-width:821px)").matches;
+    $("#main").innerHTML = `<section class="notas"><aside class="col-n"><h1><i></i>Notas</h1><div class="lzs"><p class="k">Lienzos</p><ul class="lz" id="lz"></ul><button class="nuevo" id="nuevo" style="margin-top:10px">+ Lienzo nuevo</button></div>
+      ${ancho ? `<div><p class="k">Herramientas · atajos V L T E</p><div id="barra-l"></div></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
+      </aside><div class="lienzo" id="lienzo"></div></section>`;
+    notas = montarNotas($("#lienzo"), [act, ls.find(l => l.id !== act)?.id], () => lista(notas.activo()),
+      { colores: ["#111111", "#f2b705", "#8c8c8c"], ...(ancho ? { barra: $("#barra-l"), iconos: $("#iconos-l") } : {}) });
   } else if (notas.activo() !== act) notas.abrir(act);
   lista(act);
 }
@@ -179,7 +183,7 @@ function ficha(x) {
 }
 function receta(x) {
   $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/${x.s}">← ${x.s === "recetas" ? "Recetas" : "Utensilios"}</a><br>${esc(x.pais || "")}${x.sale ? "<br>" + esc(x.sale) : ""}
-      ${x.s === "recetas" ? `<a class="tj" href="#/notas" style="--c:var(--amarillo)"><small>Notas</small><b>Apuntar algo</b><span>Abre tu lienzo</span></a>` : ""}</div><h1>${esc(x.titulo)}</h1>${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}</div>
+      ${x.s === "recetas" ? `<a class="tj" href="#/notas"><small>Notas</small><b>Apuntar algo</b><span>Abre tu lienzo</span></a>` : ""}</div><h1>${esc(x.titulo)}</h1>${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}</div>
     ${x.ing.length ? `<div class="ing"><h3>Ingredientes</h3><ul>${x.ing.map(i => `<li><b>${esc(i.cant)}</b><span>${inl(i.txt)}</span></li>`).join("")}</ul></div>` : ""}
     <div class="pas">${x.pasos.length ? `<h3>Elaboración</h3><ol>${x.pasos.map((p, i) => `<li><b>${n2(i)}</b><div>${p.t ? `<strong>${inl(p.t)}${p.min ? " — " + esc(p.min) : ""}</strong>` : ""}<p>${inl(p.txt)}</p></div></li>`).join("")}</ol>` : ""}
     ${x.uso.length ? `<h3>Uso</h3><ol>${x.uso.map((u, i) => `<li><b>${n2(i)}</b><div><p>${inl(u)}</p></div></li>`).join("")}</ol>` : ""}</div>

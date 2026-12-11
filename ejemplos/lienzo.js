@@ -81,6 +81,22 @@ const CSS = `
 .herr .lcol[aria-pressed=true]{border-color:#fff;background:var(--c)}
 .herr .tl{display:none}
 @media (min-width:900px){.herr .tl{display:inline}}
+.herr.lateral{position:static;transform:none;flex-wrap:wrap;background:none;color:inherit;padding:0;box-shadow:none;border-radius:0;gap:4px}
+.herr.lateral button{height:38px;min-width:38px;border:1.5px solid currentColor;border-radius:0;padding:0 9px;font-size:13px}
+.herr.lateral button:hover{background:rgba(0,0,0,.06)}
+.herr.lateral button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.herr.lateral .tl{display:inline}
+.herr.lateral .sep{display:none}
+.herr.lateral .lcol{width:26px;height:26px;min-width:0;border-radius:0;border:1.5px solid #111;margin:0}
+.herr.lateral .lcol[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
+.pnl-ic.dentro{position:static;transform:none;width:auto;max-height:none;flex:1;min-height:0;border:0;box-shadow:none;border-radius:0;background:none}
+.pnl-ic.dentro .cab{padding:0 0 8px;border:0}.pnl-ic.dentro .cats{padding:0 0 8px}.pnl-ic.dentro .rej{padding:4px 0;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}
+.pnl-ic.dentro .rej button{cursor:grab;touch-action:none}
+.fantasma{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%);opacity:.85}
+.pane[data-modo=mover] .it{cursor:move}
+.pane[data-modo=mover] .it:hover{outline:1.5px dashed rgba(0,0,0,.35);outline-offset:4px}
+.pane.espacio,.pane.espacio *{cursor:grab!important}
+.pane.soltar{box-shadow:inset 0 0 0 3px #111}
 .transc{position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);z-index:5;background:#fff;border:1.5px solid #1c1a17;border-radius:12px;padding:10px 14px;max-width:min(520px,calc(100% - 24px));font:15px/1.4 system-ui;box-shadow:4px 4px 0 #1c1a17}
 .transc b{color:#e2412d}
 @media (max-width:760px){.herr button{min-width:40px;padding:0 6px}.herr .sep{margin:0 1px}.nts .panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.nts.uno .panes{grid-template-rows:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--l-linea,#e2ddd3)}}
@@ -112,12 +128,13 @@ const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-
 const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) {} };
 
 // ── Montar ──
-export function montarNotas(cont, ids, alCambiar = () => {}) {
+export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   if (!document.getElementById("css-lienzo")) { const s = document.createElement("style"); s.id = "css-lienzo"; s.textContent = CSS; document.head.appendChild(s); }
   const movil = matchMedia("(max-width:760px)").matches;
   cont.innerHTML = `<div class="nts ${movil ? "uno" : ""}"><div class="panes"></div><div class="herr" role="toolbar" aria-label="Herramientas"></div></div><input type="file" accept="image/*" hidden>`;
   const raiz = cont.firstElementChild, fileIn = cont.querySelector("input[type=file]");
-  let modo = "mover", color = COLORES[0], activo = 0, grab = null;
+  const PALETA = op.colores || COLORES, tinte = c => PALETA.includes(c) ? c : PALETA[0];
+  let modo = "mover", color = PALETA[0], activo = 0, grab = null, espacio = false;
   let panes = [];
 
   function crearPane(i, id) {
@@ -130,7 +147,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     el.querySelector(".nombre").addEventListener("pointerdown", e => e.stopPropagation());
     el.querySelector(".zoom").addEventListener("pointerdown", e => e.stopPropagation());
     el.querySelector(".zoom").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; const r = el.getBoundingClientRect();
-      if (b.dataset.z === "encajar") encajar(P); else zoomEn(P, r.width / 2, r.height / 2, b.dataset.z === "mas" ? 1.5 : 1 / 1.5); });
+      if (b.dataset.z === "encajar") encajar(P); else zoomSuave(P, r.width / 2, r.height / 2, b.dataset.z === "mas" ? 1.5 : 1 / 1.5); });
     el.querySelector(".zoom span").addEventListener("click", () => { const r = el.getBoundingClientRect(); zoomEn(P, r.width / 2, r.height / 2, 1 / P.st.s); });
     el.querySelector(".flechas").addEventListener("pointerdown", e => e.stopPropagation());
     el.querySelector(".flechas").addEventListener("click", e => { const f = e.target.closest("[data-lir]"); if (f) irA(P, P.cajas.find(c => c.id === f.dataset.lir)); else if (e.target.closest(".vacio-l")) encajar(P); });
@@ -168,8 +185,11 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
       const cx = (l + r) / 2 - W / 2, cy = (t + b) / 2 - H / 2, ang = Math.atan2(cy, cx), sec = Math.round(ang / (Math.PI / 6));
       (fuera[sec] ||= []).push({ c, d: Math.hypot(cx, cy), ang });
     }
-    let html = Object.values(fuera).map(g => { g.sort((a, b) => a.d - b.d); const a = g.reduce((m, q) => m + q.ang, 0) / g.length, dx = Math.cos(a), dy = Math.sin(a);
-      const k = Math.min((W / 2 - 70) / Math.abs(dx || 1e-9), (H / 2 - 70) / Math.abs(dy || 1e-9)), px = W / 2 + dx * k, py = H / 2 + dy * k, c = g[0].c;
+    // cada grupo, en el borde según su dirección; si dos quedan muy cerca, se unen en una sola flecha
+    const sitio = g => { const a = Math.atan2(g.reduce((m, q) => m + Math.sin(q.ang), 0), g.reduce((m, q) => m + Math.cos(q.ang), 0)), dx = Math.cos(a), dy = Math.sin(a), k = Math.min((W / 2 - 70) / Math.abs(dx || 1e-9), (H / 2 - 70) / Math.abs(dy || 1e-9)); return { g, a, px: W / 2 + dx * k, py: H / 2 + dy * k }; };
+    let marcas = Object.values(fuera).map(sitio);
+    for (let i = 0; i < marcas.length; i++) for (let j = i + 1; j < marcas.length; j++) if (Math.hypot(marcas[i].px - marcas[j].px, marcas[i].py - marcas[j].py) < 110) { marcas[i] = sitio([...marcas[i].g, ...marcas[j].g]); marcas.splice(j, 1); j = i; }
+    let html = marcas.map(({ g, a, px, py }) => { g.sort((a, b) => a.d - b.d); const c = g[0].c;
       const tipos = [...new Set(g.map(q => NOMT[q.c.t]))];
       return `<button class="flecha" data-lir="${c.id}" style="left:${px}px;top:${py}px" title="Ir a ${g.length > 1 ? g.length + " cosas" : "este " + NOMT[c.t]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${a}rad)"><path d="${I.flecha}"/></svg>${g.length > 1 ? g.length : NOMT[c.t]}${g.length > 1 && tipos.length === 1 ? " " + tipos[0] + "s" : ""}</button>`; }).join("");
     if (!visibles && P.cajas.length) html += `<button class="vacio-l">Aquí no hay nada · ver todo lo tuyo</button>`;
@@ -178,7 +198,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
   }
   // llevarte volando hasta una cosa (si se vería diminuta, acerca un poco)
   function irA(P, c) {
-    if (!c) return; const W = P.el.clientWidth, H = P.el.clientHeight, s0 = P.st.s, x0 = P.st.x, y0 = P.st.y;
+    if (!c) return; parar(P); const W = P.el.clientWidth, H = P.el.clientHeight, s0 = P.st.s, x0 = P.st.x, y0 = P.st.y;
     let s1 = s0; const tam = Math.max(c.w, c.h) * s0; if (tam < 60 || tam > Math.min(W, H) * .9) s1 = Math.min(ZMAX, Math.max(ZMIN, Math.min(W, H) * .45 / Math.max(c.w, c.h)));
     const x1 = W / 2 - (c.x + c.w / 2) * s1, y1 = H / 2 - (c.y + c.h / 2) * s1, t0 = performance.now();
     const paso = t => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3), ls = Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e;
@@ -204,14 +224,14 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
   const urls = {};
   function pintarItems(P) {
     const tr = P.st.items.filter(t => t.t === "tr"), otros = P.st.items.filter(t => t.t !== "tr");
-    P.svg.innerHTML = tr.map(t => `<g data-id="${t.id}"><path class="hit" d="${t.d}" stroke-width="18" vector-effect="non-scaling-stroke"/><path class="tr" d="${t.d}" stroke="${t.c}" stroke-width="${t.w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
+    P.svg.innerHTML = tr.map(t => `<g data-id="${t.id}"><path class="hit" d="${t.d}" stroke-width="18" vector-effect="non-scaling-stroke"/><path class="tr" d="${t.d}" stroke="${tinte(t.c)}" stroke-width="${t.w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
     P.mundo.querySelectorAll(".it").forEach(n => n.remove());
     P.mundo.insertAdjacentHTML("beforeend", otros.map(t => {
       const st = `left:${t.x}px;top:${t.y}px;transform:scale(${t.k})`;
-      if (t.t === "tx") return `<div class="it tx" data-id="${t.id}" style="${st};color:${t.c}">${esc(t.txt)}</div>`;
+      if (t.t === "tx") return `<div class="it tx" data-id="${t.id}" style="${st};color:${tinte(t.c)}">${esc(t.txt)}</div>`;
       if (t.t === "au") return `<div class="it au" data-id="${t.id}" style="${st}"><button data-play="${t.id}" aria-label="Escuchar">${ico("play")}</button><div><b>Audio · ${Math.floor(t.dur / 60)}:${String(Math.round(t.dur % 60)).padStart(2, "0")}</b>${t.txt ? `<p>${esc(t.txt)}</p>` : `<p class="sin">Sin transcripción en este navegador</p>`}</div></div>`;
       if (t.t === "ft") return `<div class="it ft" data-id="${t.id}" style="${st}"><img alt=""></div>`;
-      if (t.t === "ic") return `<div class="it ic" data-id="${t.id}" style="${st};color:${t.c}">${svgIcono(t.n, 72)}</div>`;
+      if (t.t === "ic") return `<div class="it ic" data-id="${t.id}" style="${st};color:${tinte(t.c)}">${svgIcono(t.n, 72)}</div>`;
       return "";
     }).join(""));
     otros.filter(t => t.t === "ft").forEach(async t => { urls[t.id] ??= await medios.leer(t.id).then(b => b && URL.createObjectURL(b)).catch(() => null); const n = P.mundo.querySelector(`[data-id="${t.id}"]`), im = n?.querySelector("img"); if (!im) return;
@@ -221,6 +241,15 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
   const guardar = P => { guardarL(P.id, P.st); };
   const antes = P => { P.hist.push(JSON.stringify(P.st.items)); if (P.hist.length > 60) P.hist.shift(); };
   const aMundo = (P, cx, cy) => { const r = P.el.getBoundingClientRect(); return { x: (cx - r.left - P.st.x) / P.st.s, y: (cy - r.top - P.st.y) / P.st.s, px: cx - r.left, py: cy - r.top }; };
+  // zoom suave: se fija un objetivo y la vista se acerca a él poco a poco, siempre hacia el punto indicado (el puntero)
+  function zoomSuave(P, px, py, f) {
+    parar(P); P.z ??= { s: P.st.s }; P.z.s = Math.min(ZMAX, Math.max(ZMIN, P.z.s * f)); P.z.px = px; P.z.py = py;
+    if (P.z.raf) return;
+    const paso = () => { const z = P.z, s0 = P.st.s, s1 = s0 + (z.s - s0) * .28, fin = Math.abs(Math.log(z.s / s0)) < .004;
+      zoomEn(P, z.px, z.py, (fin ? z.s : s1) / s0); if (fin) { P.z = null; guardar(P); return; } z.raf = requestAnimationFrame(paso); };
+    P.z.raf = requestAnimationFrame(paso);
+  }
+  function parar(P) { if (P.inercia) { cancelAnimationFrame(P.inercia); P.inercia = 0; } }
   function zoomEn(P, px, py, f) { const s = Math.min(ZMAX, Math.max(ZMIN, P.st.s * f)), wx = (px - P.st.x) / P.st.s, wy = (py - P.st.y) / P.st.s; P.st.s = s; P.st.x = px - wx * s; P.st.y = py - wy * s; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); }
   function encajar(P) {
     const r = P.el.getBoundingClientRect(), cajas = P.cajas || [];
@@ -229,6 +258,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     const s = Math.min(3, Math.max(ZMIN, Math.min((r.width - 80) / w0.w, (r.height - 150) / w0.h)));
     P.st.s = s; P.st.x = (r.width - w0.w * s) / 2 - w0.x * s; P.st.y = 56 + (r.height - 150 - w0.h * s) / 2 - w0.y * s; vista(P); guardar(P);
   }
+  function nuevoTexto(P, w, txt = "") { antes(P); const t = { id: uid(), t: "tx", x: w.x, y: w.y - 14 / P.st.s, k: 1 / P.st.s, c: color, txt }; P.st.items.push(t); if (txt) P.sel = t.id; pintarItems(P); guardar(P); if (!txt) setTimeout(() => editar(P, P.mundo.querySelector(`[data-id="${t.id}"]`)), 0); }
   function editar(P, n) {
     n.contentEditable = "true"; n.focus(); const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(n); rg.collapse(false); sel.removeAllRanges(); sel.addRange(rg);
     n.addEventListener("blur", () => { n.contentEditable = "false"; const it = P.st.items.find(t => t.id === n.dataset.id); if (!it) return; const v = n.innerText.replace(/\n$/, "");
@@ -240,25 +270,27 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     el.addEventListener("pointerdown", e => {
       if (e.target.closest("[contenteditable=true],[data-play]")) return;
       if (activo !== P.i) { activo = P.i; marcarActivo(); }
+      parar(P); if (P.z?.raf) { cancelAnimationFrame(P.z.raf); P.z = null; }
       el.setPointerCapture(e.pointerId); dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (dedos.size === 2) { // pellizco: zoom y desplazamiento con dos dedos, en cualquier herramienta
         if (gesto?.tipo === "trazo") { P.st.items.pop(); P.hist.pop(); pintarItems(P); }
         const [a, b] = [...dedos.values()]; gesto = { tipo: "pellizco", d0: Math.hypot(a.x - b.x, a.y - b.y), m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s0: P.st.s, x0: P.st.x, y0: P.st.y }; return;
       }
       const w = aMundo(P, e.clientX, e.clientY), it = e.target.closest(".it"), g = e.target.closest("g[data-id]");
+      if (espacio || e.button === 1) { gesto = { tipo: "pan", cx: e.clientX, cy: e.clientY, x0: P.st.x, y0: P.st.y, v: [] }; return; }
       if (modo === "lapiz") { antes(P); const t = { id: uid(), t: "tr", d: `M${w.x.toFixed(2)} ${w.y.toFixed(2)}`, w: 3 / P.st.s, c: color }; P.st.items.push(t); pintarItems(P); gesto = { tipo: "trazo", t, ult: w, path: P.svg.querySelector(`g[data-id="${t.id}"] path.tr`), hit: P.svg.querySelector(`g[data-id="${t.id}"] path.hit`) }; return; }
       if (modo === "borrar") { antes(P); gesto = { tipo: "goma" }; goma(P, e.clientX, e.clientY); return; }
-      if (modo === "texto") { e.preventDefault(); if (it?.classList.contains("tx")) return editar(P, it); antes(P); const t = { id: uid(), t: "tx", x: w.x, y: w.y - 14 / P.st.s, k: 1 / P.st.s, c: color, txt: "" }; P.st.items.push(t); pintarItems(P); setTimeout(() => editar(P, P.mundo.querySelector(`[data-id="${t.id}"]`)), 0); return; }
+      if (modo === "texto") { e.preventDefault(); if (it?.classList.contains("tx")) return editar(P, it); nuevoTexto(P, w); return; }
       if (it) { const t = P.st.items.find(x => x.id === it.dataset.id); P.sel = t.id; asa(P); antes(P); gesto = { tipo: "item", t, n: it, x0: t.x, y0: t.y, cx: e.clientX, cy: e.clientY, movido: false }; return; }
       if (P.sel) { P.sel = null; asa(P); }
-      gesto = { tipo: "pan", cx: e.clientX, cy: e.clientY, x0: P.st.x, y0: P.st.y }; el.style.cursor = "grabbing";
+      gesto = { tipo: "pan", cx: e.clientX, cy: e.clientY, x0: P.st.x, y0: P.st.y, v: [] }; el.style.cursor = "grabbing";
     });
     el.addEventListener("pointermove", e => {
       if (!dedos.has(e.pointerId)) return; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (!gesto) return;
       if (gesto.tipo === "pellizco" && dedos.size >= 2) { const [a, b] = [...dedos.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, r = el.getBoundingClientRect();
         const s = Math.min(ZMAX, Math.max(ZMIN, gesto.s0 * d / gesto.d0)), wx = (gesto.m0.x - r.left - gesto.x0) / gesto.s0, wy = (gesto.m0.y - r.top - gesto.y0) / gesto.s0;
         P.st.s = s; P.st.x = m.x - r.left - wx * s; P.st.y = m.y - r.top - wy * s; vista(P); return; }
-      if (gesto.tipo === "pan") { P.st.x = gesto.x0 + e.clientX - gesto.cx; P.st.y = gesto.y0 + e.clientY - gesto.cy; vista(P); return; }
+      if (gesto.tipo === "pan") { P.st.x = gesto.x0 + e.clientX - gesto.cx; P.st.y = gesto.y0 + e.clientY - gesto.cy; vista(P); gesto.v.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (gesto.v.length > 6) gesto.v.shift(); return; }
       if (gesto.tipo === "item") { gesto.movido = true; gesto.t.x = gesto.x0 + (e.clientX - gesto.cx) / P.st.s; gesto.t.y = gesto.y0 + (e.clientY - gesto.cy) / P.st.s; gesto.n.style.left = gesto.t.x + "px"; gesto.n.style.top = gesto.t.y + "px"; const c = P.cajas?.find(x => x.id === gesto.t.id); if (c) { c.x = gesto.t.x; c.y = gesto.t.y; } asa(P); return; }
       if (gesto.tipo === "trazo") { const w = aMundo(P, e.clientX, e.clientY), u = gesto.ult; if (Math.hypot(w.x - u.x, w.y - u.y) * P.st.s < 1.5) return;
         gesto.t.d += ` Q${u.x.toFixed(2)} ${u.y.toFixed(2)} ${((u.x + w.x) / 2).toFixed(2)} ${((u.y + w.y) / 2).toFixed(2)}`; gesto.ult = w; gesto.path.setAttribute("d", gesto.t.d); gesto.hit.setAttribute("d", gesto.t.d); return; }
@@ -271,25 +303,32 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
       if (gesto.tipo === "trazo" && !/Q/.test(gesto.t.d)) { gesto.t.d += ` L${(+gesto.ult.x + .01).toFixed(2)} ${gesto.ult.y.toFixed(2)}`; pintarItems(P); }
       if (gesto.tipo === "item" && !gesto.movido) P.hist.pop();
       if (gesto.tipo === "goma" && !gesto.borro) P.hist.pop();
-      const tipo = gesto.tipo; gesto = null; guardar(P); if (tipo !== "pan") medir(P);
+      const tipo = gesto.tipo, v = gesto.v; gesto = null; guardar(P); if (tipo !== "pan") medir(P);
+      if (tipo === "pan" && v?.length > 1) { // el lienzo sigue deslizándose un poco y frena solo
+        const a = v[0], b = v.at(-1), dt = Math.max(16, b.t - a.t); let vx = (b.x - a.x) / dt * 16, vy = (b.y - a.y) / dt * 16;
+        if (performance.now() - b.t < 80 && Math.hypot(vx, vy) > 2) { const paso = () => { vx *= .92; vy *= .92; P.st.x += vx; P.st.y += vy; vista(P); if (Math.hypot(vx, vy) > .4) P.inercia = requestAnimationFrame(paso); else { P.inercia = 0; guardar(P); } }; P.inercia = requestAnimationFrame(paso); } }
     };
     el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
-    el.addEventListener("dblclick", e => { const it = e.target.closest(".it.tx"); if (it && modo === "mover") return editar(P, it); if (!it && !e.target.closest(".zoom,.nombre")) { const r = el.getBoundingClientRect(); zoomEn(P, e.clientX - r.left, e.clientY - r.top, 2); } });
+    el.addEventListener("dblclick", e => { const it = e.target.closest(".it.tx"); if (it) return editar(P, it);
+      if (e.target.closest(".it,.zoom,.nombre,.flechas,.asa,.quita") || modo !== "mover") return; nuevoTexto(P, aMundo(P, e.clientX, e.clientY)); });
     el.addEventListener("wheel", e => { e.preventDefault(); const r = el.getBoundingClientRect();
-      const raton = e.deltaMode === 1 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
-      if (e.ctrlKey || e.metaKey || raton) { const d = Math.max(-50, Math.min(50, e.deltaMode === 1 ? e.deltaY * 25 : e.deltaY)); zoomEn(P, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (raton ? .003 : .008))); } else { P.st.x -= e.deltaX; P.st.y -= e.deltaY; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); } }, { passive: false });
+      if (!e.shiftKey) { const d = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 25 : e.deltaY)); zoomSuave(P, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey ? .012 : .0018))); } else { P.st.x -= e.deltaX || e.deltaY; P.st.y -= e.deltaX ? e.deltaY : 0; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); } }, { passive: false });
+    el.addEventListener("dragover", e => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); el.classList.add("soltar"); } });
+    el.addEventListener("dragleave", () => el.classList.remove("soltar"));
+    el.addEventListener("drop", e => { el.classList.remove("soltar"); const f = [...e.dataTransfer.files].find(f => f.type.startsWith("image/")); if (!f) return; e.preventDefault(); activo = P.i; marcarActivo(); ponerFoto(P, f, aMundo(P, e.clientX, e.clientY)); });
     function goma(P, cx, cy) { for (const n of document.elementsFromPoint(cx, cy)) { const d = n.closest?.("[data-id]"); if (d && P.el.contains(d)) { P.st.items = P.st.items.filter(t => t.id !== d.dataset.id); d.remove(); gesto.borro = true; } } }
   }
   function marcarActivo() { panes.forEach(p => p.el.classList.toggle("activo", p.i === activo)); }
 
   // ── Barra de herramientas (flota: el zoom no le afecta) ──
-  const herr = raiz.querySelector(".herr");
+  let herr = raiz.querySelector(".herr");
+  if (op.barra) { herr.remove(); herr = op.barra; herr.classList.add("herr", "lateral"); herr.setAttribute("role", "toolbar"); }
   let rec = null;
   function barra() {
     const b = (k, t, extra = "") => `<button data-h="${k}" aria-label="${t}" title="${t}" ${extra}>${ico(k)}<span class="tl">${t}</span></button>`;
     herr.innerHTML = ["mover", "lapiz", "texto", "borrar"].map(k => b(k, { mover: "Mover", lapiz: "Lápiz", texto: "Texto", borrar: "Goma" }[k], `aria-pressed="${modo === k}"`)).join("")
-      + (modo === "lapiz" || modo === "texto" ? COLORES.map(c => `<button class="lcol" data-col="${c}" style="--c:${c};background:${c}" aria-label="Color" aria-pressed="${c === color}"></button>`).join("") : "")
-      + `<span class="sep"></span>` + (rec ? `<button data-h="audio" class="rec">${ico("pausa")}<span>Parar ${Math.floor(rec.seg / 60)}:${String(rec.seg % 60).padStart(2, "0")}</span></button>` : b("audio", "Audio")) + b("foto", "Foto") + `<button data-h="iconos" aria-label="Iconos" title="Iconos" aria-pressed="${!!raiz.querySelector(".pnl-ic")}">${svgIcono("l-carrot", 20)}<span class="tl">Iconos</span></button>`
+      + (modo === "lapiz" || modo === "texto" || op.barra ? PALETA.map(c => `<button class="lcol" data-col="${c}" style="--c:${c};background:${c}" aria-label="Color" aria-pressed="${c === color}"></button>`).join("") : "")
+      + `<span class="sep"></span>` + (rec ? `<button data-h="audio" class="rec">${ico("pausa")}<span>Parar ${Math.floor(rec.seg / 60)}:${String(rec.seg % 60).padStart(2, "0")}</span></button>` : b("audio", "Audio")) + b("foto", "Foto") + (op.iconos ? "" : `<button data-h="iconos" aria-label="Iconos" title="Iconos" aria-pressed="${!!raiz.querySelector(".pnl-ic")}">${svgIcono("l-carrot", 20)}<span class="tl">Iconos</span></button>`)
       + `<span class="sep"></span>` + b("deshacer", "Deshacer") + b(raiz.classList.contains("uno") ? "dos" : "uno", raiz.classList.contains("uno") ? "Dos lienzos" : "Un lienzo");
     panes.forEach(p => p.el.dataset.modo = modo);
   }
@@ -300,27 +339,34 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     if (h === "deshacer") { const v = P.hist.pop(); if (v) { P.st.items = JSON.parse(v); pintarItems(P); guardar(P); } return; }
     if (h === "uno" || h === "dos") { raiz.classList.toggle("uno", h === "uno"); if (h === "uno") activo = 0; marcarActivo(); barra(); return; }
     if (h === "foto") return fileIn.click();
-    if (h === "iconos") { const pn = raiz.querySelector(".pnl-ic"); pn ? pn.remove() : panelIconos(); return barra(); }
-    if (h === "audio") return rec ? parar() : grabar();
+    if (h === "iconos") { if (op.iconos) return op.iconos.querySelector("input")?.focus(); const pn = raiz.querySelector(".pnl-ic"); pn ? pn.remove() : panelIconos(); return barra(); }
+    if (h === "audio") return rec ? pararGrab() : grabar();
   });
-  fileIn.addEventListener("change", async () => { const f = fileIn.files?.[0]; fileIn.value = ""; if (!f) return; const P = panes[activo];
-    try { const r = await medios.reducirFoto(f, 1400), id = "lf-" + uid(); await medios.guardar(id, r.blob); const c = centro(P), alto = 260 * r.h / r.w; antes(P); P.st.items.push({ id, t: "ft", x: c.x - 130 / P.st.s, y: c.y - (alto / 2) / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P); }
-    catch (err) { aviso("No he podido abrir esa foto. Prueba con otra o haz una captura de ella."); } });
+  fileIn.addEventListener("change", async () => { const f = fileIn.files?.[0]; fileIn.value = ""; if (f) ponerFoto(panes[activo], f); });
+  async function ponerFoto(P, f, c = centro(P)) {
+    try { const r = await medios.reducirFoto(f, 1400), id = "lf-" + uid(); await medios.guardar(id, r.blob); const alto = 260 * r.h / r.w; antes(P); P.st.items.push({ id, t: "ft", x: c.x - 130 / P.st.s, y: c.y - (alto / 2) / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P); }
+    catch (err) { aviso("No he podido abrir esa foto. Prueba con otra o haz una captura de ella."); } }
+  function ponerIcono(P, n, c = centro(P)) { const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: color, x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P); }
   // panel de iconos: buscar por nombre o por categoría; tocar uno lo pega en el centro de lo que ves
   function panelIconos() {
-    const pn = document.createElement("div"); pn.className = "pnl-ic"; let cat = "";
-    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono"><button class="x" aria-label="Cerrar">✕</button></div><div class="cats"></div><div class="rej"></div>`;
+    const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";
+    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">✕</button>`}</div><div class="cats"></div><div class="rej"></div>`;
     const pinta = () => { const q = pn.querySelector("input").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       pn.querySelector(".cats").innerHTML = [["", "Todos"], ...CATEGORIAS.map(([c]) => [c, c])].map(([v, n]) => `<button data-cat="${esc(v)}" aria-pressed="${v === cat}">${esc(n)}</button>`).join("");
       pn.querySelector(".rej").innerHTML = CATEGORIAS.filter(([c]) => !cat || c === cat).map(([c, xs]) => { const v = xs.filter(([id, n]) => !q || n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q)); return v.length ? `<h4>${esc(c)}</h4>` + v.map(([id, n]) => `<button data-ic="${id}" title="${esc(n)}" style="color:${color}">${svgIcono(id, 32)}<span>${esc(n)}</span></button>`).join("") : ""; }).join("") || `<p style="grid-column:1/-1;padding:12px">Ninguno con ese nombre.</p>`; };
     pn.addEventListener("input", pinta);
     pn.addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; return pinta(); }
       if (e.target.closest(".x")) { pn.remove(); return barra(); }
-      const b = e.target.closest("[data-ic]"); if (!b) return; const P = panes[activo], m = centro(P), id = uid(); antes(P);
-      P.st.items.push({ id, t: "ic", n: b.dataset.ic, c: color, x: m.x - 36 / P.st.s, y: m.y - 36 / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P);
-      if (matchMedia("(max-width:760px)").matches) { pn.remove(); barra(); } });
-    pn.addEventListener("pointerdown", e => e.stopPropagation());
-    raiz.appendChild(pn); pinta();
+      const b = e.target.closest("[data-ic]"); if (!b || arrastre?.soltado) return; ponerIcono(panes[activo], b.dataset.ic);
+      if (!op.iconos && matchMedia("(max-width:760px)").matches) { pn.remove(); barra(); } });
+    // arrastrar un icono hasta el lienzo: se suelta justo donde lo dejas
+    let arrastre = null;
+    pn.addEventListener("pointerdown", e => { e.stopPropagation(); const b = e.target.closest("[data-ic]"); if (!b || e.pointerType === "touch" && !op.iconos) return; arrastre = { n: b.dataset.ic, x0: e.clientX, y0: e.clientY, g: null, soltado: false }; });
+    addEventListener("pointermove", e => { if (!arrastre) return; if (!arrastre.g && Math.hypot(e.clientX - arrastre.x0, e.clientY - arrastre.y0) > 6) { arrastre.g = document.createElement("div"); arrastre.g.className = "fantasma"; arrastre.g.style.color = color; arrastre.g.innerHTML = svgIcono(arrastre.n, 56); document.body.appendChild(arrastre.g); }
+      if (arrastre.g) { arrastre.g.style.left = e.clientX + "px"; arrastre.g.style.top = e.clientY + "px"; } });
+    addEventListener("pointerup", e => { if (!arrastre) return; const a = arrastre; if (a.g) { a.g.remove(); a.soltado = true; const P = panes.find(p => { const r = p.el.getBoundingClientRect(); return p.el.offsetParent && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
+        if (P) { activo = P.i; marcarActivo(); ponerIcono(P, a.n, aMundo(P, e.clientX, e.clientY)); } setTimeout(() => arrastre = null, 0); } else arrastre = null; });
+    (op.iconos || raiz).appendChild(pn); pinta();
   }
   const centro = P => { const r = P.el.getBoundingClientRect(); return aMundo(P, r.left + r.width / 2, r.top + r.height / 2); };
 
@@ -329,7 +375,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { aviso("No puedo usar el micrófono: revisa el permiso."); return; }
     const mr = new MediaRecorder(st), trozos = []; mr.ondataavailable = e => e.data.size && trozos.push(e.data);
     rec = { mr, st, trozos, t0: Date.now(), seg: 0, txt: "", prov: "" }; mr.start();
-    rec.tick = setInterval(() => { rec.seg = Math.round((Date.now() - rec.t0) / 1000); barra(); if (rec.seg >= 600) parar(); }, 1000);
+    rec.tick = setInterval(() => { rec.seg = Math.round((Date.now() - rec.t0) / 1000); barra(); if (rec.seg >= 600) pararGrab(); }, 1000);
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) try { const r = new SR(); r.lang = "es-ES"; r.continuous = true; r.interimResults = true;
       r.onresult = ev => { let fin = "", prov = ""; for (const x of ev.results) (x.isFinal ? (fin += x[0].transcript + " ") : (prov += x[0].transcript)); rec && (rec.txt = fin.trim(), rec.prov = prov, burbuja()); };
@@ -337,7 +383,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     burbuja(); barra();
   }
   function burbuja() { let b = raiz.querySelector(".transc"); if (!rec) return b?.remove(); if (!b) { b = document.createElement("div"); b.className = "transc"; raiz.appendChild(b); } b.innerHTML = `<b>● Grabando</b> ${esc(rec.txt)} <span style="color:#8a857c">${esc(rec.prov)}</span>`; }
-  async function parar() {
+  async function pararGrab() {
     const r = rec; rec = null; clearInterval(r.tick); const sr = r.sr; r.sr = null; try { sr?.stop(); } catch (e) {}
     await new Promise(ok => { r.mr.onstop = ok; r.mr.stop(); }); r.st.getTracks().forEach(t => t.stop());
     const blob = new Blob(r.trozos, { type: r.mr.mimeType || "audio/webm" }), id = "la-" + uid(), P = panes[activo], c = centro(P);
@@ -351,9 +397,24 @@ export function montarNotas(cont, ids, alCambiar = () => {}) {
     const a = new Audio(URL.createObjectURL(blob)); sonando = { a, b, id: b.dataset.play }; b.innerHTML = ico("pausa"); a.play(); a.onended = () => { b.innerHTML = ico("play"); sonando = null; }; });
   function aviso(t) { const n = document.createElement("div"); n.className = "transc"; n.textContent = t; raiz.appendChild(n); setTimeout(() => n.remove(), 2600); }
 
+  // teclado: V mover · L lápiz · T texto · E goma · ⌘Z deshacer · Supr quitar lo seleccionado · espacio + arrastrar mueve el lienzo
+  const escribiendo = e => e.target.closest?.("input,textarea,[contenteditable=true],[contenteditable=plaintext-only]");
+  const tecla = e => { if (!raiz.isConnected) return; if (escribiendo(e)) return; const P = panes[activo];
+    if (e.code === "Space") { if (!espacio) { espacio = true; panes.forEach(p => p.el.classList.add("espacio")); } e.preventDefault(); return; }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") { e.preventDefault(); herr.querySelector('[data-h="deshacer"]')?.click(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const m = { v: "mover", l: "lapiz", p: "lapiz", t: "texto", e: "borrar" }[e.key.toLowerCase()]; if (m) { modo = m; barra(); return; }
+    if ((e.key === "Backspace" || e.key === "Delete") && P.sel) { e.preventDefault(); P.el.querySelector(".quita").click(); return; }
+    if (e.key === "Escape") { P.sel = null; asa(P); modo = "mover"; barra(); return; }
+    if (e.key === "+" || e.key === "-") { zoomSuave(P, P.el.clientWidth / 2, P.el.clientHeight / 2, e.key === "+" ? 1.5 : 1 / 1.5); }
+  };
+  const suelta = e => { if (e.code === "Space" && espacio) { espacio = false; panes.forEach(p => p.el.classList.remove("espacio")); } };
+  const pega = e => { if (!raiz.isConnected || escribiendo(e)) return; const P = panes[activo], f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith("image/"));
+    if (f) { e.preventDefault(); return ponerFoto(P, f); } const t = e.clipboardData?.getData("text/plain"); if (t?.trim()) { e.preventDefault(); nuevoTexto(P, centro(P), t.trim()); } };
+  addEventListener("keydown", tecla); addEventListener("keyup", suelta); addEventListener("paste", pega);
   panes = [0, 1].map(i => crearPane(i, ids[i] || lienzos()[i]?.id || lienzos()[0].id));
-  marcarActivo(); barra();
+  marcarActivo(); barra(); if (op.iconos) panelIconos();
   const ro = new ResizeObserver(() => panes.forEach(p => { vista(p); medir(p); })); ro.observe(raiz);
   document.fonts?.ready.then(() => panes.forEach(medir));
-  return { abrir: (id, i = activo) => abrir(i, id), activo: () => panes[activo].id, abiertos: () => panes.map(p => p.id), destruir: () => { ro.disconnect(); if (rec) parar(); } };
+  return { abrir: (id, i = activo) => abrir(i, id), activo: () => panes[activo].id, abiertos: () => panes.map(p => p.id), destruir: () => { ro.disconnect(); if (rec) pararGrab(); removeEventListener("keydown", tecla); removeEventListener("keyup", suelta); removeEventListener("paste", pega); if (op.barra) op.barra.innerHTML = ""; if (op.iconos) op.iconos.innerHTML = ""; } };
 }
