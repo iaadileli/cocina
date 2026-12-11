@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo D · Raíl de colores</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* D · menú → submenú → página, en tres columnas como C pero más ligeras y con el aspecto de B.
+   Raíl estrecho de cuadrados de color (menú) | lista con cabecera de color pequeña (submenú) | página. En Notas, la página es el lienzo. */
+html,body{height:100%}
+body{overflow:hidden}
+#app{display:grid;grid-template-columns:88px 300px minmax(0,1fr);height:100%}
+#app.sinsub{grid-template-columns:88px minmax(0,1fr)}
+#app.sinsub #sub{display:none}
+#rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-right:2px solid var(--tinta)}
+#rail .m{font-size:22px;margin-bottom:12px;text-decoration:none}
+#rail a.s{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:11.5px;font-weight:700;padding:4px 0;width:76px;border-radius:12px}
+#rail a.s i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--k);color:var(--s,#fff);transition:transform .15s}
+#rail a.s:hover i{transform:scale(1.06)}
+#rail a.s[aria-current=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tinta)}
+#sub{border-right:1px solid var(--linea);overflow:auto;display:flex;flex-direction:column}
+#sub .cab{position:sticky;top:0;z-index:1;background:var(--k);color:var(--s,#fff);padding:14px 16px 12px}
+#sub .cab h2{margin:0;font-size:30px}
+#sub .cab input{width:100%;margin-top:10px;height:36px;border:0;border-radius:99px;padding:0 14px;font-size:14px;background:rgba(255,255,255,.92);color:#111;outline:0}
+#sub .g{display:flex;align-items:center;gap:8px;font-size:19px;padding:16px 16px 6px}
+#sub .g::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--gc)}
+#sub a.i{display:block;padding:9px 16px;text-decoration:none;border-top:1px solid var(--linea);font-size:15px;line-height:1.35}
+#sub a.i small{display:block;color:var(--suave);font-size:12px}
+#sub a.i:hover{background:#f6f4ef}
+#sub a.i[aria-current=true]{background:var(--tinta);color:#fff}
+#sub a.i[aria-current=true] small{color:#bbb}
+#sub .nuevo{margin:12px 16px;height:40px;border:2px dashed var(--tinta);border-radius:12px;background:none;font-weight:700;cursor:pointer}
+#main{overflow:auto;position:relative}
+#main.lienzo{overflow:hidden}
+.volver{display:none}
+@media (max-width:760px){
+  body{overflow:auto}
+  #app,#app.sinsub{display:block;height:auto;padding-bottom:76px}
+  #rail{position:fixed;left:0;right:0;bottom:0;z-index:20;flex-direction:row;justify-content:space-around;gap:0;padding:6px 2px max(6px,env(safe-area-inset-bottom));background:#fff;border:0;border-top:2px solid var(--tinta)}
+  #rail .m{display:none}
+  #rail a.s{width:auto;flex:1;font-size:10.5px}
+  #rail a.s i{width:36px;height:36px;border-radius:10px}
+  #sub,#main{border:0;overflow:visible}
+  body[data-v=sub] #main,body[data-v=main] #sub{display:none}
+  #main.lienzo{position:fixed;inset:0 0 76px 0;z-index:5}
+  .volver{display:inline-flex;align-items:center;gap:6px;margin:12px 18px 0;font-weight:700;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="app"><nav id="rail"></nav><aside id="sub"></aside><main id="main"></main></div>
+<script type="module">
+import { SECS, COL, SOBRE, NOMBRE, ico, esc, ruta, submenu, pagina, curvas, buscar, estilos, lienzos, nuevoLienzo, montarNotas } from "../contenido.js";
+estilos();
+const $ = s => document.querySelector(s);
+let notas = null, q = "";
+function pintar() {
+  const { s, id } = ruta(), sub = submenu(s, id), movil = innerWidth <= 760;
+  $("#rail").innerHTML = `<a class="m gordo" href="#/">Cocina</a>` + SECS.map(([k, n]) => `<a class="s" href="#/${k}" style="--k:${COL[k]};--s:${SOBRE[k] || "#fff"}" ${k === s ? 'aria-current="true"' : ""}><i>${ico(k, 22)}</i>${n}</a>`).join("");
+  $("#app").classList.toggle("sinsub", !sub);
+  if (sub) {
+    const res = q ? buscar(q) : null;
+    $("#sub").innerHTML = `<div class="cab" style="--k:${COL[s]};--s:${SOBRE[s] || "#fff"}"><h2 class="gordo">${NOMBRE[s]}</h2>${s !== "notas" ? `<input type="search" id="q" placeholder="Buscar en todo el cuaderno" value="${esc(q)}">` : ""}</div>`
+      + (res ? `<p class="g gordo" style="--gc:#111">${res.length} resultados</p>` + res.map(({ s: k, x }) => `<a class="i" href="#/${k}/${x.id}">${esc(x.titulo)}<small>${NOMBRE[k]}</small></a>`).join("")
+      : sub.map(g => (g.g ? `<p class="g gordo" style="--gc:${g.color || "#111"}">${g.g}</p>` : "") + g.items.map(i => `<a class="i" href="${i.href}" ${i.act ? 'aria-current="true"' : ""}>${esc(i.t)}${i.x ? `<small>${esc(i.x)}</small>` : ""}</a>`).join("")).join(""))
+      + (s === "notas" ? `<button class="nuevo" id="nuevo">+ Lienzo nuevo</button>` : "");
+  }
+  document.body.dataset.v = !sub || id ? "main" : "sub";
+  if (s === "notas") {
+    $("#main").className = "lienzo";
+    if (!notas) { $("#main").innerHTML = ""; notas = montarNotas($("#main"), [id || lienzos()[0].id, lienzos()[1]?.id], () => {}); }
+    else if (id && !notas.abiertos().includes(id)) notas.abrir(id);
+  } else {
+    notas?.destruir(); notas = null; $("#main").className = "";
+    $("#main").innerHTML = (movil && sub ? `<a class="volver" href="#/${s}">${ico("atras", 18)}${NOMBRE[s]}</a>` : "") + pagina(s, id); $("#main").scrollTop = 0; curvas($("#main"));
+  }
+  if (movil) scrollTo(0, 0);
+}
+addEventListener("hashchange", () => { q = ""; pintar(); });
+addEventListener("resize", () => curvas($("#main")));
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; const p = e.target.selectionStart; pintar(); const n = $("#q"); n.focus(); n.setSelectionRange(p, p); } });
+document.addEventListener("click", e => { if (e.target.id === "nuevo") { const id = nuevoLienzo(); location.hash = "#/notas/" + id; } });
+pintar();
+</script>
+</body>
+</html>

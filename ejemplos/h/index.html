@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo H · Columnas en cascada</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* H · columnas en cascada: sección → grupo → página, cada una a la derecha de la anterior, siempre a la vista.
+   El camino elegido se marca con el color de la sección; la página ocupa lo que queda. En el móvil, una columna cada vez. */
+html,body{height:100%}
+body{overflow:hidden}
+#cols{display:flex;height:100%}
+.col{flex:none;width:210px;border-right:2px solid var(--tinta);overflow:auto;background:#fff;display:flex;flex-direction:column}
+.col.c1{width:200px;background:var(--tinta);color:#fff;border-right:0}
+.col.c3{width:250px}
+.col h2{margin:0;padding:16px 16px 10px;font-size:26px;position:sticky;top:0;background:inherit;z-index:1}
+.c1 h2{font-size:30px}
+.col a{display:flex;align-items:center;gap:10px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;border-top:1px solid var(--linea)}
+.c1 a{border-top:1px solid #2a2a2a;font:900 24px/1.1 Archivo;font-variation-settings:"wdth" 62;padding:12px 16px}
+.c1 a i{width:14px;height:14px;border-radius:3px;background:var(--k);flex:none}
+.col a span{margin-left:auto;font-size:12px;color:var(--suave);font-weight:600}
+.col a::after{content:"›";margin-left:10px;opacity:.35;font-weight:400}
+.col a:not(:has(span))::after{margin-left:auto}
+.col a.volver::after{content:none}
+.col a.hoja::after{content:""}
+.col a:hover{background:#f6f4ef}.c1 a:hover{background:#222}
+.col a[aria-current=true]{background:var(--k);color:var(--s,#fff)}
+.col a[aria-current=true] span{color:inherit;opacity:.8}
+.c1 a[aria-current=true]{background:var(--k);color:var(--s,#fff)}
+.col .nuevo{margin:12px 16px;height:38px;border:2px dashed var(--tinta);background:none;font-weight:800;cursor:pointer}
+.col input{margin:0 16px 10px;height:34px;border:0;border-radius:99px;padding:0 12px;font-size:14px;outline:0;background:#222;color:#fff}
+#pag{flex:1;min-width:0;overflow:auto;position:relative}
+#pag.lienzo{overflow:hidden}
+.volver{display:none}
+@media (max-width:1100px){.col{width:180px}.col.c1{width:170px}.col.c3{width:210px}}
+@media (max-width:760px){
+  body{overflow:auto}
+  #cols{display:block;height:auto}
+  .col,.col.c1,.col.c3{width:auto;border:0;min-height:100vh}
+  #cols>*{display:none}
+  #cols>.visible{display:flex}#pag.visible{display:block}
+  #pag.lienzo.visible{position:fixed;inset:0}
+  .volver{display:flex;align-items:center;gap:6px;padding:12px 16px;font-weight:800;text-decoration:none;border-bottom:2px solid var(--tinta);background:#fff;position:sticky;top:0;z-index:3}
+  #pag.lienzo .volver{position:absolute;top:auto;bottom:80px;left:12px;border:2px solid var(--tinta);border-radius:99px;z-index:9;padding:8px 14px}
+}
+</style>
+</head>
+<body>
+<div id="cols"><nav class="col c1"></nav><nav class="col c2"></nav><nav class="col c3"></nav><main id="pag"></main></div>
+<script type="module">
+import { SECS, COL, SOBRE, NOMBRE, esc, ico, ruta, submenu, pagina, curvas, buscar, estilos, lienzos, nuevoLienzo, montarNotas } from "../contenido.js";
+estilos();
+const $ = s => document.querySelector(s);
+let notas = null, gsel = {}, q = "";
+function pintar() {
+  const { s, id } = ruta(), sub = submenu(s, id), movil = innerWidth <= 760;
+  document.body.style.setProperty("--k", COL[s]); document.body.style.setProperty("--s", SOBRE[s] || "#fff");
+  const res = q ? buscar(q) : null;
+  $(".c1").innerHTML = `<h2 class="gordo">Cocina</h2><input id="q" type="search" placeholder="Buscar" value="${esc(q)}">` + SECS.map(([k, n]) => `<a href="#/${k}" style="--k:${COL[k]};--s:${SOBRE[k] || "#fff"}" ${k === s && !res ? 'aria-current="true"' : ""} class="${submenu(k, "") ? "" : "hoja"}"><i></i>${NOMBRE[k]}</a>`).join("");
+  // columna 2: grupos (o la lista directa si la sección no tiene grupos)
+  const conGrupos = sub && sub.length > 1, g = sub?.find(x => x.items.some(i => i.act))?.g ?? gsel[s] ?? sub?.[0]?.g;
+  const c2 = $(".c2"), c3 = $(".c3"); c2.style.display = c3.style.display = "";
+  if (res) { c2.innerHTML = `<h2 class="gordo">${res.length} resultados</h2>` + res.map(({ s: k, x }) => `<a class="hoja" href="#/${k}/${x.id}">${esc(x.titulo)}</a>`).join(""); c3.style.display = "none"; }
+  else if (!sub) { c2.style.display = c3.style.display = "none"; }
+  else if (conGrupos) { c2.innerHTML = `<h2 class="gordo">${NOMBRE[s]}</h2>` + sub.map(x => `<a href="#/${s}" data-g="${esc(x.g)}" ${x.g === g ? 'aria-current="true"' : ""}>${esc(x.g)}<span>${x.items.length}</span></a>`).join("");
+    const gg = sub.find(x => x.g === g); c3.innerHTML = `<h2 class="gordo">${esc(g)}</h2>` + gg.items.map(i => `<a class="hoja" href="${i.href}" ${i.act ? 'aria-current="true"' : ""}>${esc(i.t)}</a>`).join(""); }
+  else { c2.innerHTML = `<h2 class="gordo">${NOMBRE[s]}</h2>` + sub[0].items.map(i => `<a class="hoja" href="${i.href}" ${i.act ? 'aria-current="true"' : ""}>${esc(i.t)}${i.x ? `<span>${esc(i.x)}</span>` : ""}</a>`).join("") + (s === "notas" ? `<button class="nuevo" id="nuevo">+ Lienzo nuevo</button>` : ""); c3.style.display = "none"; }
+  // en el móvil, una columna cada vez
+  document.querySelectorAll("#cols>*").forEach(n => n.classList.remove("visible"));
+  const nivel = res ? ".c2" : !sub ? "#pag" : id ? "#pag" : conGrupos ? (gsel[s] !== undefined ? ".c3" : ".c2") : ".c2";
+  (movil ? $(nivel) : null)?.classList.add("visible");
+  if (movil && location.hash.length <= 2) { $(".c1").classList.add("visible"); $("#pag").classList.remove("visible"); }
+  const atras = movil ? `<a class="volver" href="${!sub ? "#/" : "#/" + s}">${ico("atras", 18)}${!sub ? "Cocina" : conGrupos && id ? esc(g) : NOMBRE[s]}</a>` : "";
+  if (movil) { if (nivel === ".c2" && !res) c2.insertAdjacentHTML("afterbegin", `<a class="volver" href="#/" data-raiz>${ico("atras", 18)}Cocina</a>`); if (nivel === ".c3") c3.insertAdjacentHTML("afterbegin", `<a class="volver" href="#/${s}" data-g2>${ico("atras", 18)}${NOMBRE[s]}</a>`); }
+  if (s === "notas" && !res) {
+    $("#pag").className = "lienzo" + ((movil && nivel === "#pag") || !movil ? " visible" : "");
+    if (!notas) { $("#pag").innerHTML = ""; notas = montarNotas($("#pag"), [id || lienzos()[0].id, lienzos()[1]?.id]); } else if (id && !notas.abiertos().includes(id)) notas.abrir(id);
+    if (movil && id && !$("#pag .volver")) $("#pag").insertAdjacentHTML("beforeend", `<a class="volver" href="#/notas">${ico("atras", 18)}Lienzos</a>`);
+    return;
+  }
+  notas?.destruir(); notas = null; $("#pag").className = movil && nivel === "#pag" ? "visible" : "";
+  $("#pag").innerHTML = atras + pagina(s, id); $("#pag").scrollTop = 0; curvas($("#pag"));
+  if (movil) { if (location.hash.length <= 2) { $(".c1").classList.add("visible"); $("#pag").classList.remove("visible"); } scrollTo(0, 0); }
+}
+addEventListener("hashchange", () => { q = ""; pintar(); });
+addEventListener("resize", () => curvas($("#pag")));
+document.addEventListener("click", e => {
+  const gg = e.target.closest("[data-g]"); if (gg) { e.preventDefault(); gsel[ruta().s] = gg.dataset.g; if (ruta().id) location.hash = "#/" + ruta().s; else pintar(); }
+  if (e.target.closest("[data-g2]")) { e.preventDefault(); delete gsel[ruta().s]; pintar(); }
+  if (e.target.closest("[data-raiz]")) { e.preventDefault(); history.pushState(null, "", "#"); pintar(); }
+  if (e.target.id === "nuevo") location.hash = "#/notas/" + nuevoLienzo();
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; const p = e.target.selectionStart; pintar(); const n = $("#q"); n.focus(); n.setSelectionRange(p, p); } });
+pintar();
+</script>
+</body>
+</html>

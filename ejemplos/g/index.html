@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo G · Todo es lienzo</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* G · el cuaderno entero es un lienzo de puntos infinito. Cada sección es una zona (menú), dentro sus grupos y fichas (submenú),
+   y al tocar una ficha la página sale en un panel lateral. El menú de arriba te lleva volando a cada zona. Notas abre el lienzo de dibujar. */
+html,body{height:100%;overflow:hidden}
+#mapa{position:fixed;inset:0;background:#fbfaf7;background-image:radial-gradient(#cfc9bf 1.15px,transparent 1.35px);touch-action:none;cursor:grab;overflow:hidden}
+#mundo{position:absolute;left:0;top:0;transform-origin:0 0}
+#mundo.vuela{transition:transform .65s cubic-bezier(.3,.1,.2,1)}
+.zona{position:absolute;padding:28px 30px 34px;background:#fff;border:2.5px solid var(--tinta);box-shadow:10px 10px 0 var(--k)}
+.zona>h2{margin:0 0 18px;font-size:96px;color:var(--k);line-height:.9}
+.zona>h2 a{text-decoration:none}
+.grupos{display:flex;gap:34px;align-items:flex-start}
+.grupo h3{margin:0 0 10px;font-size:34px;display:flex;gap:10px;align-items:center}
+.grupo h3 i{width:18px;height:18px;border-radius:4px;background:var(--gc)}
+.cartas{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--filas),auto);gap:8px 10px}
+.carta{display:block;width:230px;min-height:62px;padding:9px 12px;border:2px solid var(--tinta);border-left:8px solid var(--gc);text-decoration:none;background:#fff;font-weight:700;font-size:15px;line-height:1.25}
+.carta small{display:block;font-weight:600;font-size:12px;color:var(--suave);margin-top:3px}
+.carta:hover{background:#fff7d6}
+.carta.apagada{opacity:.15}
+.carta[aria-current=true]{background:var(--tinta);color:#fff}
+.hoyz textarea{width:460px;min-height:120px;border:2px solid var(--tinta);padding:12px;font-size:18px;resize:none;outline:0;box-shadow:5px 5px 0 var(--tinta)}
+.mini{width:240px;height:150px;border:2px solid var(--tinta);background:#fbfaf7 radial-gradient(#cfc9bf 1.2px,transparent 1.4px) 0 0/16px 16px;padding:10px 12px;font-weight:800;font-size:18px;display:block;text-decoration:none}
+/* lo que flota (no le afecta el zoom) */
+#arriba{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;z-index:10;display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
+#arriba>*{pointer-events:auto}
+#arriba .marca{font-size:26px;background:#fff;border:2px solid var(--tinta);padding:4px 12px;text-decoration:none;margin-right:6px}
+#arriba button{height:38px;padding:0 13px;border:2px solid var(--tinta);background:var(--k);color:var(--s,#fff);font-weight:800;font-size:14px;cursor:pointer;border-radius:99px}
+#arriba input{height:38px;width:180px;border:2px solid var(--tinta);border-radius:99px;padding:0 14px;font-size:15px;outline:0;margin-left:auto}
+#zoom{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10;display:flex;background:#fff;border:2px solid var(--tinta)}
+#zoom button{width:44px;height:44px;border:0;background:none;font:800 20px Archivo;cursor:pointer}
+#hoja{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:#fff;border-left:2.5px solid var(--tinta);z-index:20;overflow:auto;transform:translateX(102%);transition:transform .35s cubic-bezier(.3,.1,.2,1);box-shadow:-20px 0 40px -20px rgba(0,0,0,.35)}
+#hoja.on{transform:none}
+#hoja .cerrar{position:sticky;top:0;float:right;z-index:3;margin:10px;height:38px;padding:0 14px;border:2px solid var(--tinta);background:#fff;border-radius:99px;font-weight:800;cursor:pointer}
+#notas{position:fixed;inset:0;z-index:30;background:#fbfaf7;display:none}
+#notas.on{display:block}
+#notas .salir{position:absolute;left:12px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px);z-index:8;height:36px;padding:0 14px;border:2px solid var(--tinta);background:#fff;border-radius:99px;font-weight:800;cursor:pointer}
+@media (max-width:760px){#arriba input{width:100%;order:9;margin:0}#arriba button{height:34px;padding:0 10px;font-size:13px}#hoja{top:12vh;width:100%;border-left:0;border-top:2.5px solid var(--tinta);transform:translateY(102%)}#hoja.on{transform:none}}
+</style>
+</head>
+<body>
+<div id="mapa"><div id="mundo"></div></div>
+<div id="arriba"></div>
+<div id="zoom"><button data-z=".5" aria-label="Alejar">−</button><button data-z="todo" aria-label="Ver todo" style="font-size:14px;width:auto;padding:0 12px">Todo</button><button data-z="2" aria-label="Acercar">+</button></div>
+<aside id="hoja" aria-label="Página"></aside>
+<div id="notas"></div>
+<script type="module">
+import { SECS, COL, SOBRE, NOMBRE, esc, ruta, submenu, pagina, curvas, buscar, estilos, hoyTxt, quiero, lienzos, montarNotas } from "../contenido.js";
+estilos();
+const $ = s => document.querySelector(s), mapa = $("#mapa"), mundo = $("#mundo");
+const C = { x: 0, y: 0, s: .3 }; let notas = null;
+// ── el mapa: una zona por sección, con sus grupos y fichas ──
+function zonas() {
+  const z = (k, dentro, extra = "") => `<section class="zona ${extra}" data-zona="${k}" style="--k:${COL[k] === "#f2b705" && k !== "inicio" ? "#c99700" : COL[k]}"><h2 class="gordo"><a href="#/${k}">${NOMBRE[k]}</a></h2>${dentro}</section>`;
+  const grupos = k => `<div class="grupos">${submenu(k, "").map(g => `<div class="grupo">${g.g ? `<h3 class="gordo"><i style="--gc:${g.color || "#111"}"></i>${esc(g.g)}</h3>` : ""}<div class="cartas" style="--filas:${Math.min(12, g.items.length)}">${g.items.map(i => `<a class="carta" href="${i.href}" style="--gc:${g.color || COL[k]}" data-t="${esc(i.t.toLowerCase())}">${esc(i.t)}${i.x ? `<small>${esc(i.x)}</small>` : ""}</a>`).join("")}</div></div>`).join("")}</div>`;
+  mundo.innerHTML = z("inicio", `<div class="hoyz"><textarea placeholder="¿Qué has cocinado hoy? Apúntalo aquí."></textarea></div>`).replace(">Hoy<", `>Hoy, ${hoyTxt()}<`)
+    + z("aprender", grupos("aprender")) + z("quiero", `<div class="cartas" style="--filas:6">${quiero.map(x => `<span class="carta" style="--gc:${COL.quiero};${x.hecho ? "text-decoration:line-through;opacity:.5" : ""}">${esc(x.t)}</span>`).join("")}</div>`)
+    + z("notas", `<div class="grupos">${lienzos().map(l => `<a class="mini" href="#/notas/${l.id}">${esc(l.nombre)}</a>`).join("")}</div>`)
+    + z("recetas", grupos("recetas")) + z("utensilios", grupos("utensilios"));
+  // colocar: arriba Hoy · Aprender · Quiero · Notas; debajo Recetas; debajo Utensilios
+  const fila = (ks, y) => { let x = 0, h = 0; for (const k of ks) { const n = mundo.querySelector(`[data-zona="${k}"]`); n.style.left = x + "px"; n.style.top = y + "px"; x += n.offsetWidth + 140; h = Math.max(h, n.offsetHeight); } return y + h + 160; };
+  fila(["utensilios"], fila(["recetas"], fila(["inicio", "aprender", "quiero", "notas"], 0)));
+}
+// ── cámara ──
+function vista(vuela) { mundo.classList.toggle("vuela", !!vuela); mundo.style.transform = `translate(${C.x}px,${C.y}px) scale(${C.s})`; let g = 24 * C.s; while (g < 14) g *= 4; while (g > 90) g /= 4; mapa.style.backgroundSize = `${g}px ${g}px`; mapa.style.backgroundPosition = `${C.x % g}px ${C.y % g}px`; if (vuela) setTimeout(() => mundo.classList.remove("vuela"), 700); }
+function encuadrar(n, vuela = true, margen = 60) { const W = innerWidth - ($("#hoja").classList.contains("on") && innerWidth > 760 ? $("#hoja").offsetWidth : 0), H = innerHeight - (innerWidth <= 760 && $("#hoja").classList.contains("on") ? innerHeight * .88 : 0);
+  const b = n ? { x: n.offsetLeft, y: n.offsetTop, w: n.offsetWidth, h: n.offsetHeight } : { x: 0, y: 0, w: mundo.scrollWidth, h: mundo.scrollHeight };
+  if (n && !n.classList.contains("zona")) { let p = n.offsetParent; while (p && p !== mundo) { b.x += p.offsetLeft; b.y += p.offsetTop; p = p.offsetParent; } }
+  const top = 86; if (H - top - margen < 120) return; C.s = Math.max(.03, Math.min(1.6, (W - margen * 2) / b.w, (H - top - margen) / b.h)); C.x = (W - b.w * C.s) / 2 - b.x * C.s; C.y = top + (H - top - b.h * C.s) / 2 - b.y * C.s; vista(vuela); }
+function zoomEn(px, py, f) { const s = Math.min(4, Math.max(.03, C.s * f)), wx = (px - C.x) / C.s, wy = (py - C.y) / C.s; C.s = s; C.x = px - wx * s; C.y = py - wy * s; vista(); }
+const dedos = new Map(); let g = null;
+mapa.addEventListener("pointerdown", e => { if (e.target.closest("textarea")) return; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); mapa.setPointerCapture(e.pointerId);
+  if (dedos.size === 2) { const [a, b] = [...dedos.values()]; g = { t: "p", d0: Math.hypot(a.x - b.x, a.y - b.y), m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s0: C.s, x0: C.x, y0: C.y }; }
+  else g = { t: "m", cx: e.clientX, cy: e.clientY, x0: C.x, y0: C.y, mov: 0, a: e.target.closest("a") }; });
+mapa.addEventListener("pointermove", e => { if (!dedos.has(e.pointerId) || !g) return; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (g.t === "p" && dedos.size >= 2) { const [a, b] = [...dedos.values()], s = Math.min(4, Math.max(.03, g.s0 * Math.hypot(a.x - b.x, a.y - b.y) / g.d0)), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, wx = (g.m0.x - g.x0) / g.s0, wy = (g.m0.y - g.y0) / g.s0; C.s = s; C.x = m.x - wx * s; C.y = m.y - wy * s; vista(); }
+  else if (g.t === "m") { g.mov = Math.max(g.mov, Math.hypot(e.clientX - g.cx, e.clientY - g.cy)); C.x = g.x0 + e.clientX - g.cx; C.y = g.y0 + e.clientY - g.cy; vista(); } });
+const fin = e => { dedos.delete(e.pointerId); if (g?.t === "m" && g.mov < 6 && g.a) location.hash = g.a.getAttribute("href"); if (!dedos.size) g = null; };
+mapa.addEventListener("pointerup", fin); mapa.addEventListener("pointercancel", fin);
+mapa.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); });
+mapa.addEventListener("wheel", e => { e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomEn(e.clientX, e.clientY, Math.exp(-e.deltaY * .012)); else { C.x -= e.deltaX; C.y -= e.deltaY; vista(); } }, { passive: false });
+$("#zoom").addEventListener("click", e => { const z = e.target.closest("[data-z]")?.dataset.z; if (!z) return; z === "todo" ? encuadrar(null) : zoomEn(innerWidth / 2, innerHeight / 2, +z); });
+// ── menú flotante, hoja lateral y notas ──
+function arriba(s) { $("#arriba").innerHTML = `<a class="marca gordo" href="#/">Cocina</a>` + SECS.map(([k, n]) => `<button data-ir="${k}" style="--k:${COL[k]};--s:${SOBRE[k] || "#fff"}">${n}</button>`).join("") + `<input id="q" type="search" placeholder="Buscar en el mapa">`; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) { location.hash = "#/" + b.dataset.ir; } if (e.target.closest(".cerrar")) location.hash = "#/" + ruta().s; if (e.target.closest(".salir")) location.hash = "#/notas"; });
+document.addEventListener("input", e => { if (e.target.id !== "q") return; const q = e.target.value.trim().toLowerCase(); const cs = [...mundo.querySelectorAll(".carta[data-t]")]; cs.forEach(c => c.classList.toggle("apagada", !!q && !c.dataset.t.includes(q))); const p = q && cs.find(c => c.dataset.t.includes(q)); if (p) encuadrar(p.closest(".grupo") || p, true, 80); });
+function pintar(primera) {
+  const { s, id } = ruta(), h = $("#hoja");
+  mundo.querySelectorAll(".carta[aria-current]").forEach(c => c.removeAttribute("aria-current"));
+  if (s === "notas" && id) { $("#notas").classList.add("on"); if (!notas) { $("#notas").innerHTML = `<div style="position:absolute;inset:0"></div><button class="salir">← Volver al mapa</button>`; notas = montarNotas($("#notas").firstElementChild, [id, lienzos().find(l => l.id !== id)?.id]); } else if (!notas.abiertos().includes(id)) notas.abrir(id); return; }
+  $("#notas").classList.remove("on"); notas?.destruir(); notas = null;
+  const conHoja = id || s === "quiero" && false;
+  if (conHoja) { h.innerHTML = `<button class="cerrar">Cerrar ✕</button>` + pagina(s, id); h.classList.add("on"); h.scrollTop = 0; curvas(h); const c = mundo.querySelector(`.carta[href="#/${s}/${CSS.escape(id)}"]`); c?.setAttribute("aria-current", "true"); setTimeout(() => encuadrar(c?.closest(".grupo") || c, !primera, 50), primera ? 0 : 50); }
+  else { h.classList.remove("on"); const z = mundo.querySelector(`[data-zona="${s}"]`); (location.hash.length > 2 ? encuadrar(z, !primera) : encuadrar(null, !primera)); }
+}
+arriba(); zonas(); pintar(true);
+addEventListener("hashchange", () => pintar(false));
+addEventListener("resize", () => vista());
+</script>
+</body>
+</html>
