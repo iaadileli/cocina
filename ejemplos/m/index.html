@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo M · Tarjetero</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+/* M · un tarjetero giratorio de escritorio: las fichas giran en 3D al pasar la rueda, arrastrar o usar las flechas.
+   Cada ficha lleva su pestaña con la inicial; la ficha de delante se abre en grande, como una ficha de cartulina rayada. */
+:root{--mesa:#d9cdb8;--ficha:#fffdf5;--raya:#b9d3e6;--roja:#d8443a;--tinta:#22201c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,#efe6d4,var(--mesa) 70%);color:var(--tinta);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+button,input{font:inherit;color:inherit}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:16px max(3vw,14px)}
+header h1{font:800 22px "DM Sans";margin:0 14px 0 0;letter-spacing:-.02em}
+header a{color:inherit;text-decoration:none;font-weight:700;font-size:13px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.5)}
+header a[aria-current=true]{background:var(--tinta);color:#fff}
+header input{margin-left:auto;border:0;border-radius:99px;padding:8px 14px;width:200px;background:rgba(255,255,255,.7);outline:0}
+.escena{position:relative;perspective:900px;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none}
+.rueda{position:relative;width:min(460px,86vw);height:min(290px,54vw);margin-top:90px}
+.eje{position:absolute;left:-30px;right:-30px;top:60%;height:12px;border-radius:6px;background:linear-gradient(180deg,#888,#333);z-index:0;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.fi{position:absolute;inset:0;background:var(--ficha);border-radius:6px;padding:26px 24px 18px;transform-origin:50% 100%;cursor:pointer;
+  background-image:linear-gradient(var(--roja),var(--roja)),repeating-linear-gradient(transparent 0 25px,var(--raya) 25px 26px);background-size:100% 2px,100% 100%;background-position:0 58px,0 33px;background-repeat:no-repeat,repeat;
+  box-shadow:0 1px 0 rgba(0,0,0,.08),0 12px 24px -12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.fi .pes{position:absolute;top:-22px;height:24px;width:54px;background:var(--ficha);border-radius:6px 6px 0 0;font:700 13px/24px "DM Sans";text-align:center;box-shadow:0 -2px 3px rgba(0,0,0,.06)}
+.fi h2{font:800 clamp(20px,3.2vw,28px)/1.05 "DM Sans";margin:0 0 16px;letter-spacing:-.02em;height:2.1em;overflow:hidden}
+.fi p{font:16px/26px "Courier Prime",monospace;margin:0;height:130px;overflow:hidden}
+.fi small{position:absolute;right:18px;bottom:10px;font:700 12px "DM Sans";color:#9a917f}
+.ayuda{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#6d6353}
+.flechas{display:flex;justify-content:center;align-items:center;gap:14px;padding:0 0 max(18px,env(safe-area-inset-bottom))}
+.flechas button{width:48px;height:48px;border-radius:50%;border:0;background:var(--tinta);color:#fff;font-size:20px;cursor:pointer}
+.flechas .abrir{width:auto;padding:0 22px;border-radius:99px;font-weight:800;font-size:15px;background:var(--roja)}
+.flechas output{min-width:76px;text-align:center;font-weight:700;font-size:13px}
+.letras{position:absolute;right:max(2vw,8px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1px;font:700 11px "DM Sans"}
+.letras button{border:0;background:none;padding:1px 6px;cursor:pointer;color:#7b715f;border-radius:4px}
+.letras button.ya{background:var(--tinta);color:#fff}
+/* ficha abierta */
+.grande{position:fixed;inset:0;z-index:30;background:rgba(40,32,20,.45);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 12px 60px}
+.grande article{width:min(720px,100%);background:var(--ficha);border-radius:8px;padding:30px clamp(18px,4vw,44px) 40px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:sube .3s cubic-bezier(.2,.8,.2,1);
+  background-image:linear-gradient(var(--roja),var(--roja)),repeating-linear-gradient(transparent 0 27px,var(--raya) 27px 28px);background-size:100% 2px,100% 100%;background-position:0 var(--rl,120px),0 var(--rl,120px);background-repeat:no-repeat,repeat}
+@keyframes sube{from{transform:translateY(40px) rotateX(20deg);opacity:0}}
+.grande h1{font:800 clamp(30px,5vw,46px)/1 "DM Sans";letter-spacing:-.03em;margin:0 0 10px}
+.grande .cerrar{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--tinta);color:#fff;cursor:pointer;font-weight:800}
+.grande .c{font:17px/28px "Courier Prime",monospace}
+.grande .c h3{font:800 13px/28px "DM Sans";text-transform:uppercase;letter-spacing:.1em;color:var(--roja);margin:28px 0 0}
+.grande .c ul,.grande .c ol{margin:0;padding-left:1.3em}
+.grande .c p{margin:0}
+.grande .c ol p::first-letter{text-transform:uppercase}
+@media (max-width:640px){header input{width:100%;margin:0}.fi p{height:104px}.letras{display:none}}
+</style>
+</head>
+<body>
+<header id="cab"></header>
+<div class="escena" id="escena"><div class="rueda" id="rueda"><div class="eje"></div></div><div class="letras" id="letras"></div><p class="ayuda">Rueda, arrastra o usa ← → · Intro abre la ficha</p></div>
+<div class="flechas"><button data-m="-1" aria-label="Anterior">↑</button><output id="cont"></output><button class="abrir" id="abrir">Abrir ficha</button><button data-m="1" aria-label="Siguiente">↓</button></div>
+<div class="grande" id="grande" hidden></div>
+<script type="module">
+import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "../datos.js";
+const $ = s => document.querySelector(s);
+const MAZOS = {
+  recetas: recetas.map(r => ({ id: r.id, t: r.titulo, sub: r.pais, txt: r.ing.map(i => i.txt.split(/[,(]/)[0]).join(" · "), x: r })),
+  utensilios: utensilios.map(u => ({ id: u.id, t: u.titulo, sub: "Utensilio", txt: u.uso.join(" "), x: u })),
+  aprender: aprender.map(a => ({ id: a.id, t: a.titulo, sub: a.intentos.length + " intentos (muestra)", txt: a.meta + ". " + a.intentos.map(i => i.fecha + ": " + i.texto).join(" "), a })),
+  quiero: quiero.map(q => ({ id: sinTilde(q.t).replace(/\W+/g, "-"), t: q.t, sub: q.hecho ? "Hecho ✓" : "Por probar (muestra)", txt: q.hecho ? "Ya lo hiciste." : "Aún sin hacer." }))
+};
+let mazo = "recetas", cur = 0, q = "";
+const lista = () => MAZOS[mazo].filter(c => !q || sinTilde(c.t).includes(sinTilde(q)));
+function cab() { $("#cab").innerHTML = `<h1>Tarjetero</h1>${[["recetas", "Recetas"], ["utensilios", "Utensilios"], ["aprender", "Aprender"], ["quiero", "Quiero"]].map(([k, n]) => `<a href="#/${k}" ${k === mazo ? 'aria-current="true"' : ""}>${n} · ${MAZOS[k].length}</a>`).join("")}<input id="q" type="search" placeholder="Buscar ficha…" value="${esc(q)}">`; }
+function montar() {
+  const xs = lista(), r = $("#rueda"); r.querySelectorAll(".fi").forEach(n => n.remove());
+  // solo pinto las fichas cercanas a la de delante: el resto no se vería
+  cur = Math.max(0, Math.min(cur, xs.length - 1));
+  for (let i = Math.max(0, cur - 8); i < Math.min(xs.length, cur + 9); i++) {
+    const c = xs[i], l = sinTilde(c.t)[0].toUpperCase(), n = document.createElement("div");
+    n.className = "fi"; n.dataset.i = i;
+    n.innerHTML = `<span class="pes" style="left:${18 + ("ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(l) % 7) * 56}px">${l}</span><h2>${esc(c.t)}</h2><p>${esc(c.txt)}</p><small>${esc(c.sub || "")}</small>`;
+    r.appendChild(n);
+  }
+  girar(); letras();
+}
+function girar() {
+  $("#rueda").querySelectorAll(".fi").forEach(n => { const d = n.dataset.i - cur;
+    n.style.transform = d < 0 ? "translateY(40px) rotateX(-80deg)" : `translateY(${-d * 17}px) scale(${1 - d * .04})`; n.style.opacity = d < 0 || d > 6 ? 0 : 1; n.style.filter = d > 0 ? `brightness(${1 - d * .035})` : ""; n.style.zIndex = 100 - Math.abs(d); n.style.pointerEvents = d === 0 ? "auto" : "none"; });
+  const xs = lista(); $("#cont").textContent = xs.length ? `${cur + 1} / ${xs.length}` : "Ninguna";
+  $("#abrir").disabled = !xs.length || mazo === "quiero";
+}
+function letras() { const xs = lista(), vistas = {}; xs.forEach((c, i) => { const l = sinTilde(c.t)[0].toUpperCase(); vistas[l] ??= i; });
+  const ya = xs[cur] && sinTilde(xs[cur].t)[0].toUpperCase();
+  $("#letras").innerHTML = Object.entries(vistas).map(([l, i]) => `<button data-i="${i}" class="${l === ya ? "ya" : ""}">${l}</button>`).join(""); }
+function mover(d) { const n = lista().length; const c = Math.max(0, Math.min(n - 1, cur + d)); if (c === cur) return; cur = c; montar(); }
+function abrir(c) {
+  if (!c || mazo === "quiero") return; const g = $("#grande"); g.hidden = false;
+  if (c.a) { g.innerHTML = `<article><button class="cerrar" aria-label="Cerrar">✕</button><h1>${esc(c.t)}</h1><div class="c"><p>${esc(c.a.meta)}</p>${c.a.intentos.map((t, i) => `<h3>Intento ${i + 1} · ${t.fecha} · ${t.nota}/5</h3><p>${esc(t.texto)}</p>`).join("") || "<p>Sin intentos.</p>"}</div></article>`; return; }
+  const x = c.x;
+  g.innerHTML = `<article><button class="cerrar" aria-label="Cerrar">✕</button><h1>${esc(x.titulo)}</h1><div class="c"><p>${esc([x.pais, x.sale].filter(Boolean).join(" · "))}</p>${x.intro.map(p => `<p>${inl(p)}</p>`).join("")}
+    ${x.ing.length ? `<h3>Ingredientes</h3><ul>${x.ing.map(i => `<li>${i.cant ? `<b>${esc(i.cant)}</b> ` : ""}${inl(i.txt)}</li>`).join("")}</ul>` : ""}
+    ${x.pasos.length ? `<h3>Pasos</h3><ol>${x.pasos.map(p => `<li>${p.t ? `<b>${inl(p.t)}.</b> ` : ""}<p style="display:inline">${inl(p.txt)}</p></li>`).join("")}</ol>` : ""}
+    ${x.uso.length ? `<h3>Uso</h3><ul>${x.uso.map(u => `<li>${inl(u)}</li>`).join("")}</ul>` : ""}${x.claves.length ? `<h3>Claves</h3><ul>${x.claves.map(u => `<li>${inl(u)}</li>`).join("")}</ul>` : ""}</div></article>`;
+  g.scrollTop = 0;
+}
+function cerrar() { $("#grande").hidden = true; $("#grande").innerHTML = ""; if (location.hash.split("/").length > 2) history.replaceState(null, "", "#/" + mazo); }
+function ruta() {
+  const [s, id] = decodeURIComponent(location.hash.slice(2)).split("/"); const m = MAZOS[s] ? s : "recetas";
+  if (m !== mazo) { mazo = m; cur = 0; q = ""; }
+  cab(); const xs = lista(), i = id ? xs.findIndex(c => c.id === id) : -1; if (i >= 0) cur = i; montar();
+  if (i >= 0) abrir(xs[i]); else { $("#grande").hidden = true; $("#grande").innerHTML = ""; }
+}
+// rueda del ratón: un paso por gesto (acumulando para el trackpad)
+let acum = 0, ult = 0;
+$("#escena").addEventListener("wheel", e => { e.preventDefault(); const now = performance.now(); if (now - ult > 260) acum = 0; acum += e.deltaY; if (Math.abs(acum) >= 40) { mover(Math.sign(acum)); acum = 0; ult = now; } }, { passive: false });
+let arr = null;
+$("#escena").addEventListener("pointerdown", e => { if (e.target.closest(".letras")) return; arr = { y: e.clientY, c: cur, movio: false }; $("#escena").setPointerCapture(e.pointerId); });
+$("#escena").addEventListener("pointermove", e => { if (!arr) return; const d = Math.round((arr.y - e.clientY) / 40); if (d) arr.movio = true; const c = Math.max(0, Math.min(lista().length - 1, arr.c + d)); if (c !== cur) { cur = c; montar(); } });
+$("#escena").addEventListener("pointerup", e => { if (arr && !arr.movio) { const f = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList?.contains("fi")); if (f && +f.dataset.i === cur) $("#abrir").click(); } arr = null; });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-m]"); if (b) return mover(+b.dataset.m);
+  const l = e.target.closest(".letras [data-i]"); if (l) { cur = +l.dataset.i; return montar(); }
+  if (e.target.id === "abrir") { const c = lista()[cur]; if (c) location.hash = `#/${mazo}/${c.id}`; return; }
+  if (e.target.closest(".cerrar") || e.target.id === "grande") cerrar();
+});
+addEventListener("keydown", e => {
+  if (e.target.id === "q") { if (e.key === "Enter") e.target.blur(); return; }
+  if (!$("#grande").hidden) { if (e.key === "Escape") cerrar(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") mover(1); if (e.key === "ArrowUp" || e.key === "ArrowLeft") mover(-1); if (e.key === "Enter") $("#abrir").click();
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; cur = 0; montar(); } });
+addEventListener("hashchange", ruta);
+ruta();
+</script>
+</body>
+</html>

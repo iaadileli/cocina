@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo I · Fanzine riso</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* I · un fanzine impreso en risografía: dos tintas (rosa fluorescente y azul) que se montan una sobre otra y se multiplican,
+   tramas de puntos, registro un pelín movido. Portada con un cuenco en trama; índice como sumario numerado; cada receta, un pliego. */
+:root{--papel:#f7f4ee;--rosa:#ff48b0;--azul:#0078bf;--tinta:#1d1a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.6 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.dos{position:relative;display:inline-block}
+.dos .r,.dos .a{display:block}
+.dos .a{position:absolute;left:0;top:0;color:var(--azul);mix-blend-mode:multiply;transform:translate(4px,3px)}
+.dos .r{color:var(--rosa);mix-blend-mode:multiply}
+.uni{font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.9}
+nav.top{position:sticky;top:0;z-index:10;display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:12px max(4vw,16px);background:var(--papel);border-bottom:3px solid var(--azul)}
+nav.top a{text-decoration:none;font-weight:600;text-transform:none}
+nav.top a[aria-current=true]{background:var(--rosa);color:var(--papel);padding:0 6px}
+nav.top .n{font-family:Unbounded;font-weight:900;font-size:20px;margin-right:auto;color:var(--azul)}
+nav.top input{border:2px solid var(--azul);background:transparent;padding:4px 10px;width:170px;outline:0}
+main{padding:0 max(4vw,16px) 80px}
+/* portada */
+.portada{display:grid;grid-template-columns:1.1fr 1fr;gap:3vw;align-items:center;min-height:calc(100svh - 60px);padding:3vw 0}
+.portada h1{font-size:clamp(48px,7.4vw,130px);margin:0}
+.portada .lema{font-size:17px;max-width:38ch;margin:24px 0 0}
+.portada svg{width:100%;height:auto;display:block}
+.sumario{columns:2 340px;column-gap:48px;margin-top:20px;padding-top:24px;border-top:3px solid var(--rosa)}
+.sumario a{display:grid;grid-template-columns:3.2em 1fr;gap:10px;text-decoration:none;padding:6px 0;break-inside:avoid;border-bottom:1px dashed rgba(0,120,191,.45)}
+.sumario a b{font-family:Unbounded;color:var(--rosa);font-size:18px;line-height:1.2}
+.sumario a:hover span{background:var(--azul);color:var(--papel)}
+.sec-t{font-size:clamp(40px,6vw,88px);margin:56px 0 10px}
+/* pliego de receta */
+.pliego{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4vw;padding-top:4vw}
+.pliego h1{font-size:clamp(40px,6.4vw,104px);margin:0 0 18px;overflow-wrap:anywhere}
+.ficha{border:3px solid var(--azul);padding:16px 18px;position:sticky;top:76px;align-self:start;background:var(--papel)}
+.ficha h2{font-family:Unbounded;font-weight:800;font-size:18px;margin:0 0 10px;color:var(--azul)}
+.ficha ul{list-style:none;margin:0;padding:0}
+.ficha li{padding:5px 0;border-bottom:1px dashed rgba(0,120,191,.4);font-size:14px}
+.ficha li b{color:var(--rosa)}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:72px 1fr;gap:8px;margin-bottom:26px;font-size:16px}
+.pasos li::before{content:counter(p,decimal-leading-zero);font:900 44px/1 Unbounded;color:var(--rosa);mix-blend-mode:multiply;text-shadow:3px 3px 0 rgba(0,120,191,.85)}
+.pasos b{display:block;font-weight:600;color:var(--azul)}.pasos li>div::first-letter{text-transform:uppercase}
+.intro{font-size:17px;max-width:56ch;margin:0 0 30px}
+.trama{height:120px;margin:10px 0 30px;background:radial-gradient(circle,var(--rosa) 38%,transparent 40%) 0 0/9px 9px;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent)}
+.pie{margin-top:50px;font-size:12px;opacity:.7}
+@media (max-width:760px){.portada{grid-template-columns:1fr;min-height:auto}.pliego{grid-template-columns:1fr}.pliego>div:first-child{order:2}.ficha{position:static;margin-bottom:24px}.pasos li{grid-template-columns:54px 1fr}.pasos li::before{font-size:32px}nav.top input{width:100%}}
+</style>
+</head>
+<body>
+<nav class="top" id="nav"></nav>
+<main id="main"></main>
+<script type="module">
+import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "../datos.js";
+const $ = s => document.querySelector(s);
+const dos = (t, cls = "") => `<span class="dos ${cls}"><span class="r">${t}</span><span class="a" aria-hidden="true">${t}</span></span>`;
+const todas = [...recetas.map(r => ({ ...r, k: "r" })), ...utensilios.map(u => ({ ...u, k: "u" }))];
+// el cuenco de la portada, en trama de puntos: círculos que crecen hacia la sombra, una tinta por capa
+function cuenco() {
+  let rosa = "", azul = "";
+  for (let y = 0; y < 300; y += 9) for (let x = 0; x < 420; x += 9) {
+    const dx = (x - 210) / 190, dy = (y - 150) / 120, dentro = y > 140 && dx * dx + ((y - 140) / 150) ** 2 < 1, sopa = y > 110 && y < 150 && Math.abs(dx) < .95 - (150 - y) / 200;
+    if (dentro) { const r = 1 + 3.4 * ((y - 140) / 150 + Math.abs(dx) * .5); azul += `<circle cx="${x}" cy="${y}" r="${Math.min(4.4, r).toFixed(1)}"/>`; }
+    if (sopa || (y < 110 && ((x - 150) ** 2 / 900 + (y - 60) ** 2 / 2500 < 1 || (x - 260) ** 2 / 700 + (y - 70) ** 2 / 1900 < 1) && (x + y) % 18 === 0)) rosa += `<circle cx="${x + 4}" cy="${y + 3}" r="${sopa ? 3.6 : 2.6}"/>`;
+  }
+  return `<svg viewBox="0 0 430 310" aria-hidden="true"><g fill="var(--rosa)" style="mix-blend-mode:multiply">${rosa}</g><g fill="var(--azul)" style="mix-blend-mode:multiply">${azul}</g></svg>`;
+}
+function pintar() {
+  const h = decodeURIComponent(location.hash.slice(2)), q = sinTilde($("#q")?.value || "");
+  $("#nav").innerHTML = `<a class="n" href="#/">Cocina Nº&nbsp;1</a>${[["recetas", "Recetas"], ["aprender", "Aprender"], ["quiero", "Quiero"], ["utensilios", "Utensilios"]].map(([k, n]) => `<a href="#/${k}" ${h.startsWith(k) ? 'aria-current="true"' : ""}>${n}</a>`).join("")}<input id="q" type="search" placeholder="buscar…" value="${esc($("#q")?.value || "")}">`;
+  const [s, id] = h.split("/");
+  if ((s === "recetas" || s === "utensilios") && id) { const r = todas.find(x => x.id === id); if (r) return pliego(r); }
+  if (s === "aprender") return $("#main").innerHTML = `<h2 class="sec-t uni">${dos("Aprender")}</h2>${aprender.map(a => `<div style="margin:30px 0;padding-top:16px;border-top:3px solid var(--rosa)"><h3 class="uni" style="font-size:34px;margin:0 0 10px">${esc(a.titulo)}</h3><p>${esc(a.meta)}</p>${a.intentos.map((t, i) => `<p><b style="color:var(--rosa)">Intento ${String(i + 1).padStart(2, "0")}</b> · ${t.fecha} · ${"●".repeat(t.nota)}${"○".repeat(5 - t.nota)}<br>${esc(t.texto)}</p>`).join("") || "<p><i>sin empezar</i></p>"}</div>`).join("")}`;
+  if (s === "quiero") return $("#main").innerHTML = `<h2 class="sec-t uni">${dos("Por estrenar")}</h2><ol style="font:800 clamp(26px,4vw,54px)/1.25 Unbounded;padding-left:1.4em">${quiero.map(x => `<li style="${x.hecho ? "text-decoration:line-through;opacity:.4" : ""}">${esc(x.t)}</li>`).join("")}</ol>`;
+  const lista = todas.filter(x => (s === "utensilios" ? x.k === "u" : s === "recetas" ? x.k === "r" : true) && (!q || sinTilde(x.titulo).includes(q)));
+  $("#main").innerHTML = (s ? `<h2 class="sec-t uni">${dos(s === "utensilios" ? "Utensilios" : "Recetas")}</h2>` : `<section class="portada"><div><h1 class="uni">${dos("Cuaderno<br>de cocina")}</h1><p class="lema">Recetas probadas, intentos a medias y platos por estrenar. Impreso a dos tintas en una sola cocina.</p></div>${cuenco()}</section><h2 class="sec-t uni" style="margin-top:10px">${dos("Sumario")}</h2>`)
+    + `<div class="sumario">${lista.map((x, i) => `<a href="#/${x.k === "r" ? "recetas" : "utensilios"}/${x.id}"><b>${String(i + 1).padStart(3, "0")}</b><span>${esc(x.titulo)}${x.pais ? ` · <i>${x.pais}</i>` : ""}</span></a>`).join("")}</div><p class="pie">Ejemplo de diseño con tus recetas reales; intentos y lista de platos son de muestra.</p>`;
+}
+function pliego(r) {
+  $("#main").innerHTML = `<article class="pliego"><div><aside class="ficha"><h2>${r.ing.length ? "Lo que hace falta" : "Ficha"}</h2><ul>${(r.ing.length ? r.ing.map(i => `<li>${i.cant ? `<b>${esc(i.cant)}</b> ` : ""}${inl(i.txt)}</li>`) : r.uso.map(u => `<li>${inl(u)}</li>`)).join("")}</ul>${r.sale ? `<p style="margin:12px 0 0">Para ${esc(r.sale)}</p>` : ""}</aside></div>
+    <div><h1 class="uni">${dos(esc(r.titulo))}</h1>${r.sub ? `<p>${inl(r.sub)}</p>` : ""}<div class="trama"></div>${r.intro.map(p => `<p class="intro">${inl(p)}</p>`).join("")}
+    <ol class="pasos">${r.pasos.map(p => `<li><div>${p.t ? `<b>${inl(p.t)}${p.min ? ` · ${esc(p.min)}` : ""}</b>` : ""}${inl(p.txt)}</div></li>`).join("")}</ol>
+    ${r.claves.length ? `<div style="border:3px solid var(--rosa);padding:14px 18px"><b class="uni" style="font-size:18px;color:var(--rosa)">Claves</b><ul>${r.claves.map(c => `<li>${inl(c)}</li>`).join("")}</ul></div>` : ""}</div></article>`;
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", () => { if ($("#q")) $("#q").value = ""; pintar(); scrollTo(0, 0); });
+document.addEventListener("input", e => { if (e.target.id === "q") { const p = e.target.selectionStart; if (location.hash.length > 2 && !/^#\/(recetas|utensilios)$/.test(location.hash)) history.replaceState(null, "", "#/recetas"); pintar(); const n = $("#q"); n.focus(); n.setSelectionRange(p, p); } });
+pintar();
+</script>
+</body>
+</html>

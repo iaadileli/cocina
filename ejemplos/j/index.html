@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo J · Comandas en el pase</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Anton&display=swap" rel="stylesheet">
+<style>
+/* J · la cocina de un restaurante: las recetas son comandas de papel térmico colgadas de las barras del pase, sobre acero.
+   Abrir una comanda la pone delante, con casillas de mise en place y temporizadores en los pasos que llevan minutos. */
+:root{--acero:#2a2d31;--papel:#fbfaf6;--tinta:#1b1b1b;--rojo:#e8412c;--amb:#ffb400}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;color:var(--tinta);font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),linear-gradient(180deg,#3a3e43,#202326 60%,#1a1c1f)}
+button,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px max(3vw,14px);background:#111;color:#eee;border-bottom:3px solid var(--amb)}
+header .marca{font:400 26px/1 Anton,sans-serif;letter-spacing:.04em;margin-right:14px;color:var(--amb)}
+header a{color:#ccc;text-decoration:none;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.08em;padding:7px 11px;border-radius:4px}
+header a[aria-current=true]{background:var(--amb);color:#111}
+header .reloj{margin-left:auto;font:400 22px Anton;color:#7cf27c;letter-spacing:.06em;text-shadow:0 0 8px rgba(124,242,124,.6)}
+.partidas{display:flex;gap:6px;flex-wrap:wrap;padding:14px max(3vw,14px) 0}
+.partidas button{border:1px solid #555;background:#1a1c1f;color:#ccc;border-radius:3px;padding:5px 10px;font-size:12px;cursor:pointer;text-transform:uppercase;letter-spacing:.05em}
+.partidas button[aria-pressed=true]{background:#eee;color:#111;border-color:#eee}
+.barra{position:relative;margin:34px max(3vw,14px) 0;padding-top:16px}
+.barra::before{content:"";position:absolute;left:-10px;right:-10px;top:0;height:12px;border-radius:6px;background:linear-gradient(180deg,#e9ecef,#9aa0a6 55%,#6b7075);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.barra h2{position:absolute;top:-26px;left:0;margin:0;color:#9aa0a6;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.fila{display:flex;gap:14px;overflow-x:auto;padding:0 4px 30px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.comanda{flex:none;width:200px;scroll-snap-align:start;background:var(--papel);padding:14px 14px 22px;cursor:pointer;text-align:left;border:0;position:relative;
+  transform-origin:50% -10px;transform:rotate(var(--g,0deg));box-shadow:0 10px 16px -8px rgba(0,0,0,.6);transition:transform .2s;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/10px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/10px 100%}
+.comanda:hover{transform:rotate(0) translateY(4px)}
+.comanda .n{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px dashed #999;padding-bottom:6px;margin-bottom:8px}
+.comanda h3{font:400 21px/1.08 Anton,sans-serif;text-transform:uppercase;margin:0 0 8px;letter-spacing:.01em}
+.comanda ul{list-style:none;margin:0;padding:0;font-size:11px;color:#444}
+.comanda .sello{position:absolute;right:10px;bottom:16px;border:2px solid var(--rojo);color:var(--rojo);font:800 11px/1 "JetBrains Mono";padding:4px 6px;transform:rotate(-9deg);text-transform:uppercase}
+.comanda.hecha{opacity:.55}
+/* comanda abierta */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.72);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 12px 60px}
+.abierta{width:min(620px,100%);background:var(--papel);padding:26px 26px 40px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.6);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.abierta h1{font:400 clamp(34px,6vw,54px)/1 Anton,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.abierta .cerrar{position:absolute;right:14px;top:12px;border:2px solid var(--tinta);background:none;width:38px;height:38px;cursor:pointer;font-weight:800}
+.abierta hr{border:0;border-top:2px dashed #888;margin:18px 0}
+.abierta h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px}
+.mise label{display:flex;gap:10px;padding:5px 0;cursor:pointer;align-items:baseline}
+.mise input{accent-color:var(--tinta);width:18px;height:18px;flex:none;transform:translateY(3px)}
+.mise input:checked+span{text-decoration:line-through;opacity:.45}
+.paso{display:grid;grid-template-columns:34px 1fr;gap:8px;margin-bottom:14px}
+.paso>b{font:400 24px/1 Anton}
+.paso p{margin:0}.paso p::first-letter{text-transform:uppercase}
+.paso .t{font-weight:800}
+.tempo{margin-top:6px;border:2px solid var(--tinta);background:none;padding:3px 10px;cursor:pointer;font-weight:800}
+.tempo.va{background:var(--tinta);color:var(--amb)}
+.tempo.fin{background:var(--rojo);color:#fff;border-color:var(--rojo);animation:lat .6s infinite alternate}
+@keyframes lat{to{opacity:.5}}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:16px}
+.vacio{color:#9aa0a6;padding:40px max(3vw,14px)}
+.pie{color:#777;font-size:11px;padding:20px max(3vw,14px) 40px}
+@media (max-width:640px){.comanda{width:168px}.comanda h3{font-size:18px}header .reloj{display:none}.abierta{padding:22px 16px 36px}}
+</style>
+</head>
+<body>
+<header id="cab"></header>
+<main id="main"></main>
+<div id="velo" class="velo" hidden></div>
+<script type="module">
+import { recetas, utensilios, aprender, quiero, esc, inl } from "../datos.js";
+const $ = s => document.querySelector(s);
+const PART = { "arroces": "Arroces", "caldos-y-sopas": "Caldos y sopas", "carnes": "Carnes", "pescados-y-mariscos": "Pescado", "verduras": "Verduras", "legumbres-y-tofu": "Legumbres y tofu", "huevos": "Huevos", "pastas": "Pastas", "salsas": "Salsas", "bases": "Bases", "fermentos": "Fermentos", "conservas-y-curados": "Conservas", "bebidas": "Bebidas" };
+const giro = id => ((id.length * 37 + id.charCodeAt(0) * 13) % 7 - 3) * .8 + "deg";
+const minutos = p => +(p.min.match(/\d+/)?.[0] || (p.t + " " + p.txt).match(/(\d+)\s*(?:min|minutos)\b/)?.[1] || 0);
+let partida = "";
+const comanda = (x, i, href, extra = "") => `<button class="comanda ${extra}" style="--g:${giro(x.id || x.t)}" data-ir="${href}"><div class="n"><span>#${String(i + 1).padStart(3, "0")}</span><span>${x.pais ? esc(x.pais).toUpperCase() : "MESA 1"}</span></div><h3>${esc(x.titulo || x.t)}</h3>${x.ing ? `<ul>${x.ing.slice(0, 4).map(g => `<li>· ${esc(g.cant)} ${esc(g.txt).slice(0, 30)}</li>`).join("")}${x.ing.length > 4 ? `<li>+ ${x.ing.length - 4} más</li>` : ""}</ul>` : ""}${x.hecho ? `<span class="sello">Servido</span>` : ""}</button>`;
+function cab(s) { $("#cab").innerHTML = `<span class="marca">EL PASE</span>${[["recetas", "Recetas"], ["aprender", "Aprender"], ["quiero", "En espera"], ["utensilios", "Utensilios"]].map(([k, n]) => `<a href="#/${k}" ${s === k ? 'aria-current="true"' : ""}>${n}</a>`).join("")}<span class="reloj" id="reloj"></span>`; }
+function pintar() {
+  const [s0, id] = decodeURIComponent(location.hash.slice(2)).split("/"), s = ["recetas", "aprender", "quiero", "utensilios"].includes(s0) ? s0 : "recetas"; cab(s);
+  let html = "";
+  if (s === "recetas") {
+    const grupos = {}; recetas.forEach(r => (grupos[r.tipo || "otros"] ||= []).push(r));
+    html = `<div class="partidas">${[["", "Todas"], ...Object.keys(grupos).map(k => [k, PART[k] || "Otras"])].map(([k, n]) => `<button data-p="${k}" aria-pressed="${k === partida}">${n}</button>`).join("")}</div>`
+      + Object.entries(grupos).filter(([k]) => !partida || k === partida).map(([k, xs]) => `<section class="barra"><h2>${PART[k] || "Otras"} · ${xs.length}</h2><div class="fila">${xs.map((r, i) => comanda(r, i, "#/recetas/" + r.id)).join("")}</div></section>`).join("");
+  }
+  if (s === "utensilios") html = `<section class="barra"><h2>Utensilios · ${utensilios.length}</h2><div class="fila" style="flex-wrap:wrap">${utensilios.map((u, i) => comanda(u, i, "#/utensilios/" + u.id)).join("")}</div></section>`;
+  if (s === "quiero") html = `<section class="barra"><h2>Platos en espera · de muestra</h2><div class="fila">${quiero.map((q, i) => comanda(q, i, "", q.hecho ? "hecha" : "")).join("")}</div></section>`;
+  if (s === "aprender") html = aprender.map(a => `<section class="barra"><h2>${esc(a.titulo)} · ${esc(a.meta)}</h2><div class="fila">${a.intentos.map((t, i) => `<button class="comanda" style="--g:${giro(a.id + i)}"><div class="n"><span>INTENTO ${i + 1}</span><span>${t.fecha}</span></div><h3>${"★".repeat(t.nota)}${"☆".repeat(5 - t.nota)}</h3><ul><li>${esc(t.texto)}</li></ul>${t.nota >= 4 ? `<span class="sello">Casi</span>` : ""}</button>`).join("") || `<p class="vacio">Sin intentos todavía.</p>`}</div></section>`).join("") + `<p class="pie">Intentos de muestra.</p>`;
+  $("#main").innerHTML = html + `<p class="pie">Ejemplo de diseño con tus recetas reales.</p>`;
+  const x = id && (s === "recetas" ? recetas : s === "utensilios" ? utensilios : []).find(r => r.id === id);
+  x ? abrir(x, s) : cerrarVelo();
+}
+function abrir(r, s) {
+  const v = $("#velo"); v.hidden = false; document.body.style.overflow = "hidden";
+  v.innerHTML = `<article class="abierta" role="dialog" aria-label="${esc(r.titulo)}"><button class="cerrar" aria-label="Cerrar">✕</button><div style="display:flex;justify-content:space-between;font-size:12px;padding-right:48px"><span>COMANDA · ${new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}</span><span>${esc(r.pais || "")}</span></div>
+    <h1>${esc(r.titulo)}</h1>${r.sub ? `<p>${inl(r.sub)}</p>` : ""}${r.sale ? `<div class="total"><span>RACIONES</span><span>${esc(r.sale)}</span></div>` : ""}<hr>
+    ${r.ing.length ? `<h2>Mise en place</h2><div class="mise">${r.ing.map(i => `<label><input type="checkbox"><span>${i.cant ? `<b>${esc(i.cant)}</b> ` : ""}${inl(i.txt)}</span></label>`).join("")}</div><hr>` : ""}
+    ${r.pasos.length ? `<h2>Marcha</h2>${r.pasos.map((p, i) => { const m = minutos(p); return `<div class="paso"><b>${i + 1}</b><div>${p.t ? `<p class="t">${inl(p.t)}</p>` : ""}<p>${inl(p.txt)}</p>${m ? `<button class="tempo" data-m="${m}">⏱ ${m}:00</button>` : ""}</div></div>`; }).join("")}` : ""}
+    ${r.uso.length ? `<h2>Uso</h2>${r.uso.map(u => `<p>· ${inl(u)}</p>`).join("")}` : ""}
+    ${r.claves.length ? `<hr><h2>Ojo</h2>${r.claves.map(c => `<p>! ${inl(c)}</p>`).join("")}` : ""}<hr><p style="text-align:center;font-weight:800">*** ¡OÍDO! ***</p></article>`;
+  v.scrollTop = 0;
+}
+function cerrarVelo() { const v = $("#velo"); v.hidden = true; v.innerHTML = ""; document.body.style.overflow = ""; Object.values(tempos).forEach(clearInterval); }
+const tempos = {};
+document.addEventListener("click", e => {
+  const ir = e.target.closest("[data-ir]"); if (ir?.dataset.ir) { location.hash = ir.dataset.ir; return; }
+  const p = e.target.closest("[data-p]"); if (p) { partida = p.dataset.p; return pintar(); }
+  if (e.target.closest(".cerrar") || e.target.id === "velo") { location.hash = "#/" + (location.hash.split("/")[1] || "recetas"); return; }
+  const t = e.target.closest(".tempo"); if (t) { const k = [...document.querySelectorAll(".tempo")].indexOf(t);
+    if (tempos[k]) { clearInterval(tempos[k]); delete tempos[k]; t.classList.remove("va", "fin"); t.textContent = `⏱ ${t.dataset.m}:00`; return; }
+    const fin = Date.now() + t.dataset.m * 60000; t.classList.add("va");
+    tempos[k] = setInterval(() => { const q = Math.max(0, Math.round((fin - Date.now()) / 1000)); t.textContent = `⏱ ${Math.floor(q / 60)}:${String(q % 60).padStart(2, "0")}`; if (!q) { clearInterval(tempos[k]); t.classList.replace("va", "fin"); t.textContent = "¡Tiempo!"; } }, 250); }
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#velo").hidden) $(".cerrar")?.click(); });
+addEventListener("hashchange", pintar);
+setInterval(() => { const r = $("#reloj"); if (r) r.textContent = new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }, 1000);
+pintar();
+</script>
+</body>
+</html>

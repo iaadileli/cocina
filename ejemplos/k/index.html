@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo K · Atlas</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* K · un atlas: la puerta de entrada es el mapa del mundo. Cada país se tiñe según cuántas recetas tienes de él;
+   los que quieres probar llevan un alfiler. Tocar un país abre su cuaderno al lado; la receta se lee en una hoja grande. */
+:root{--mar:#dfe8ea;--tierra:#f4efe4;--borde:#c9c1ae;--tinta:#18242b;--acento:#c4472d;--verde:#2f6b55}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{color:var(--tinta);font:15px/1.55 Inter,system-ui,sans-serif;background:var(--mar);overflow:hidden}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100svh}
+.mapa{position:relative;overflow:hidden}
+#svg{width:100%;height:100%;display:block;cursor:grab}
+#svg:active{cursor:grabbing}
+.pais{fill:var(--tierra);stroke:var(--borde);stroke-width:.5;vector-effect:non-scaling-stroke;transition:fill .2s}
+.pais.con{cursor:pointer}
+.pais.con:hover{filter:brightness(.93)}
+.pais.sel{stroke:var(--tinta);stroke-width:2}
+.alfiler{cursor:pointer}
+.titulo{position:absolute;left:24px;top:18px;pointer-events:none}
+.titulo h1{font:900 clamp(34px,4.6vw,64px)/.95 Fraunces,serif;margin:0;letter-spacing:-.02em}
+.titulo p{margin:6px 0 0;font-size:13px;color:#4c5a60}
+.leyenda{position:absolute;left:24px;bottom:20px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-radius:12px;padding:10px 14px;font-size:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.leyenda i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.ctrl{position:absolute;right:16px;bottom:20px;display:flex;flex-direction:column;gap:6px}
+.ctrl button{width:40px;height:40px;border-radius:10px;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:18px;font-weight:700;cursor:pointer}
+.lado{background:#fffdf8;border-left:1px solid var(--borde);overflow:auto;display:flex;flex-direction:column}
+.lado .cab{padding:22px 24px 12px;border-bottom:1px solid #eee7d8;position:sticky;top:0;background:#fffdf8;z-index:2}
+.lado h2{font:900 34px/1 Fraunces,serif;margin:0}
+.lado .cab p{margin:6px 0 0;color:#5c676b;font-size:13px}
+.lado nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.lado nav a{font-size:12px;font-weight:700;text-decoration:none;padding:5px 10px;border-radius:99px;border:1px solid var(--borde)}
+.lado nav a[aria-current=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.lista{list-style:none;margin:0;padding:8px 12px 30px}
+.lista a{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;text-decoration:none}
+.lista a:hover{background:#f3ede0}
+.lista small{color:#7a8487;white-space:nowrap}
+.paises{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 20px 30px}
+.paises button{text-align:left;border:1px solid #eee7d8;background:#fff;border-radius:12px;padding:12px;cursor:pointer}
+.paises b{display:block;font:700 18px Fraunces,serif}
+.paises span{font-size:12px;color:#6b7578}
+/* hoja de receta */
+.hoja{position:fixed;inset:0;z-index:30;background:rgba(24,36,43,.45);display:flex;justify-content:flex-end}
+.hoja article{width:min(760px,100%);height:100%;overflow:auto;background:#fffdf8;padding:28px clamp(18px,4vw,48px) 60px;box-shadow:-20px 0 40px rgba(0,0,0,.2);animation:entra .25s ease-out}
+@keyframes entra{from{transform:translateX(40px);opacity:0}}
+.hoja h1{font:900 clamp(34px,5vw,58px)/1 Fraunces,serif;margin:10px 0 8px;letter-spacing:-.02em}
+.hoja .volver{border:0;background:#f0eadc;border-radius:99px;padding:7px 14px;font-weight:700;cursor:pointer}
+.hoja .dos{display:grid;grid-template-columns:240px 1fr;gap:34px;margin-top:22px}
+.hoja h3{font:700 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin:0 0 10px}
+.hoja ul.ing{list-style:none;margin:0;padding:0}
+.hoja ul.ing li{padding:6px 0;border-bottom:1px solid #eee7d8;font-size:14px}
+.hoja ol{margin:0;padding-left:1.2em}
+.hoja ol li{margin-bottom:14px}.hoja ol li::marker{font:700 16px Fraunces;color:var(--acento)}
+.hoja ol p::first-letter{text-transform:uppercase}
+@media (max-width:820px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;grid-template-rows:56svh auto;height:auto}
+  .lado{border-left:0;border-top:1px solid var(--borde);overflow:visible}
+  .titulo h1{font-size:32px}.leyenda{left:10px;right:70px;bottom:10px;gap:8px}
+  .hoja .dos{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="mapa" id="mapa"><svg id="svg" role="img" aria-label="Mapa del mundo con tus recetas"></svg>
+    <div class="titulo"><h1>Atlas<br>de cocina</h1><p>Arrastra para mover · rueda o pellizco para acercar</p></div>
+    <div class="leyenda" id="leyenda"></div>
+    <div class="ctrl"><button data-z="1.5" aria-label="Acercar">+</button><button data-z="0.667" aria-label="Alejar">−</button><button data-z="0" aria-label="Ver todo">⤢</button></div>
+  </div>
+  <aside class="lado" id="lado"></aside>
+</div>
+<div id="hoja" class="hoja" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script type="module">
+import { recetas, utensilios, aprender, quiero, esc, inl } from "../datos.js";
+const $ = s => document.querySelector(s);
+// países ISO numéricos de tus recetas, y de los platos que quieres probar
+const ISO = { "Tailandia": 764, "Japón": 392, "España": 724, "Italia": 380, "Bélgica": 56, "Perú": 604, "China": 156, "Grecia": 300, "Reino Unido": 826, "México": 484 };
+const DESEO = { "Cochinita pibil": "México", "Mole poblano": "México", "Tacos al pastor": "México", "Ramen tonkotsu": "Japón", "Khao soi": "Tailandia", "Agedashi tofu": "Japón" };
+const porPais = {}; recetas.forEach(r => r.pais && (porPais[r.pais] ||= []).push(r));
+const max = Math.max(...Object.values(porPais).map(x => x.length));
+const tinte = d3.scaleSequential([0, max], t => d3.interpolateRgb("#f1dcc6", "#b4371f")(Math.pow(t, .6)));
+const svg = d3.select("#svg"), g = svg.append("g");
+let proy, camino, zoom, paisSel = "";
+const mundo = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(r => r.json()).catch(() => null);
+function dibujar() {
+  const { width: W, height: H } = $("#mapa").getBoundingClientRect();
+  if (!mundo) { $("#mapa").insertAdjacentHTML("beforeend", `<p style="position:absolute;inset:auto 24px 80px;color:#a33">No he podido cargar el mapa (¿sin conexión?). La lista de la derecha funciona igual.</p>`); return; }
+  const tierras = topojson.feature(mundo, mundo.objects.countries);
+  proy = d3.geoNaturalEarth1().fitExtent([[10, 90], [W - 10, H - 50]], { type: "Sphere" }); camino = d3.geoPath(proy);
+  g.selectAll("*").remove();
+  g.append("path").attr("d", camino({ type: "Sphere" })).attr("fill", "#cfdde0");
+  g.append("path").attr("d", camino(d3.geoGraticule10())).attr("fill", "none").attr("stroke", "#fff").attr("stroke-opacity", .5).attr("vector-effect", "non-scaling-stroke");
+  const nombre = Object.fromEntries(Object.entries(ISO).map(([n, i]) => [i, n]));
+  g.selectAll("path.pais").data(tierras.features).join("path").attr("d", camino)
+    .attr("class", d => "pais" + (porPais[nombre[+d.id]] ? " con" : "")).attr("data-p", d => nombre[+d.id] || "")
+    .style("fill", d => porPais[nombre[+d.id]] ? tinte(porPais[nombre[+d.id]].length) : null)
+    .on("click", (e, d) => { const n = nombre[+d.id]; if (porPais[n]) location.hash = "#/pais/" + n; });
+  const deseos = {}; quiero.filter(q => !q.hecho).forEach(q => (deseos[DESEO[q.t]] ||= []).push(q.t));
+  g.selectAll("g.alfiler").data(Object.entries(deseos)).join("g").attr("class", "alfiler").each(function ([n, xs]) {
+    const f = tierras.features.find(d => +d.id === ISO[n]); if (!f) return; const [x, y] = camino.centroid(f);
+    d3.select(this).attr("transform", `translate(${x},${y})`).html(`<title>Quieres probar: ${xs.join(", ")}</title><path d="M0 0 C-9 -12 -9 -26 0 -26 C9 -26 9 -12 0 0Z" fill="#2340a8" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cy="-17" r="3.5" fill="#fff"/>`);
+  }).on("click", (e, [n]) => { location.hash = "#/pais/" + n; });
+  zoom = d3.zoom().scaleExtent([1, 12]).translateExtent([[0, 0], [W, H]]).on("zoom", e => { g.attr("transform", e.transform); g.selectAll("g.alfiler").attr("transform", function () { const t = d3.select(this).attr("transform").match(/translate\(([^)]+)\)/)[0]; return `${t} scale(${1 / e.transform.k})`; }); });
+  svg.call(zoom); marcar();
+}
+function irPais(n) {
+  if (!zoom || !n || !ISO[n]) return; const f = topojson.feature(mundo, mundo.objects.countries).features.find(d => +d.id === ISO[n]); if (!f) return;
+  const { width: W, height: H } = $("#mapa").getBoundingClientRect(), [[x0, y0], [x1, y1]] = camino.bounds(f);
+  const k = Math.min(8, .5 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+  svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+}
+function marcar() { g.selectAll("path.pais").classed("sel", function () { return paisSel && this.dataset.p === paisSel; }); }
+$("#leyenda").innerHTML = `<span><i style="background:${tinte(1)}"></i>pocas recetas</span><span><i style="background:${tinte(max)}"></i>muchas</span><span><svg width="12" height="16" viewBox="-9 -27 18 28" style="vertical-align:-3px;margin-right:4px"><path d="M0 0 C-9 -12 -9 -26 0 -26 C9 -26 9 -12 0 0Z" fill="#2340a8"/></svg>quieres probar</span>`;
+document.querySelector(".ctrl").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b || !zoom) return; +b.dataset.z ? svg.transition().duration(300).call(zoom.scaleBy, +b.dataset.z) : svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity); });
+function lado(s, id) {
+  const nav = `<nav>${[["", "Países"], ["recetas", "Todas las recetas"], ["aprender", "Aprender"], ["quiero", "Quiero probar"], ["utensilios", "Utensilios"]].map(([k, n]) => `<a href="#/${k}" ${s === k || (!s && !k) || (s === "pais" && !k) ? 'aria-current="true"' : ""}>${n}</a>`).join("")}</nav>`;
+  const li = xs => `<ul class="lista">${xs.map(r => `<li><a href="#/receta/${r.id}"><span>${esc(r.titulo)}</span><small>${esc(r.pais || "")}</small></a></li>`).join("")}</ul>`;
+  let c;
+  if (s === "pais" && porPais[id]) c = `<div class="cab"><h2>${esc(id)}</h2><p>${porPais[id].length} recetas${quiero.some(q => DESEO[q.t] === id && !q.hecho) ? " · quieres probar: " + quiero.filter(q => DESEO[q.t] === id && !q.hecho).map(q => q.t).join(", ") : ""}</p>${nav}</div>${li(porPais[id])}`;
+  else if (s === "pais") c = `<div class="cab"><h2>${esc(id)}</h2><p>Aún sin recetas de aquí · quieres probar: ${quiero.filter(q => DESEO[q.t] === id).map(q => esc(q.t)).join(", ")}</p>${nav}</div>`;
+  else if (s === "recetas") c = `<div class="cab"><h2>Recetas</h2><p>${recetas.length} en total</p>${nav}</div>${li(recetas)}`;
+  else if (s === "utensilios") c = `<div class="cab"><h2>Utensilios</h2><p>${utensilios.length}</p>${nav}</div>${li(utensilios.map(u => ({ ...u, id: "u:" + u.id })))}`;
+  else if (s === "aprender") c = `<div class="cab"><h2>Aprender</h2><p>Intentos de muestra</p>${nav}</div><ul class="lista">${aprender.map(a => `<li style="padding:10px 12px"><b>${esc(a.titulo)}</b><br><small>${esc(a.meta)} · ${a.intentos.length} intentos ${a.intentos.map(t => "●".repeat(t.nota)).slice(-1)}</small></li>`).join("")}</ul>`;
+  else if (s === "quiero") c = `<div class="cab"><h2>Quiero probar</h2><p>Los alfileres azules del mapa · de muestra</p>${nav}</div><ul class="lista">${quiero.map(q => `<li><a href="#/pais/${DESEO[q.t]}" style="${q.hecho ? "text-decoration:line-through;opacity:.5" : ""}"><span>${esc(q.t)}</span><small>${DESEO[q.t]}</small></a></li>`).join("")}</ul>`;
+  else c = `<div class="cab"><h2>El mundo en tu cocina</h2><p>${recetas.length} recetas de ${Object.keys(porPais).length} países</p>${nav}</div><div class="paises">${Object.entries(porPais).sort((a, b) => b[1].length - a[1].length).map(([n, xs]) => `<button data-pais="${esc(n)}" style="border-left:6px solid ${tinte(xs.length)}"><b>${esc(n)}</b><span>${xs.length} receta${xs.length > 1 ? "s" : ""}</span></button>`).join("")}</div>`;
+  $("#lado").innerHTML = c;
+}
+function hoja(id) {
+  const u = id.startsWith("u:"), r = u ? utensilios.find(x => x.id === id.slice(2)) : recetas.find(x => x.id === id), h = $("#hoja");
+  if (!r) { h.hidden = true; return; }
+  h.hidden = false;
+  h.innerHTML = `<article><button class="volver">← Volver al mapa</button><h1>${esc(r.titulo)}</h1>${r.sub ? `<p>${inl(r.sub)}</p>` : ""}${r.intro.map(p => `<p>${inl(p)}</p>`).join("")}
+    <div class="dos">${r.ing.length ? `<div><h3>Ingredientes${r.sale ? " · " + esc(r.sale) : ""}</h3><ul class="ing">${r.ing.map(i => `<li>${i.cant ? `<b>${esc(i.cant)}</b> ` : ""}${inl(i.txt)}</li>`).join("")}</ul></div>` : ""}
+    <div>${r.pasos.length ? `<h3>Elaboración</h3><ol>${r.pasos.map(p => `<li>${p.t ? `<b>${inl(p.t)}</b>` : ""}<p style="margin:2px 0 0">${inl(p.txt)}</p></li>`).join("")}</ol>` : ""}${r.uso.length ? `<h3>Uso</h3><ul>${r.uso.map(x => `<li>${inl(x)}</li>`).join("")}</ul>` : ""}${r.claves.length ? `<h3>Claves</h3><ul>${r.claves.map(x => `<li>${inl(x)}</li>`).join("")}</ul>` : ""}</div></div></article>`;
+  h.querySelector("article").scrollTop = 0;
+}
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-pais]"); if (p) location.hash = "#/pais/" + p.dataset.pais;
+  if (e.target.closest(".volver") || e.target.id === "hoja") history.length > 1 ? history.back() : (location.hash = "#/");
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#hoja").hidden) $(".volver").click(); });
+// rutas: #/pais/X, #/receta/id, #/recetas, #/recetas/id (compatibles con los demás ejemplos), …
+function ruta() {
+  let [s, id] = decodeURIComponent(location.hash.slice(2)).split("/");
+  if ((s === "recetas" || s === "aprender") && id && recetas.some(r => r.id === id)) { const r = recetas.find(x => x.id === id); lado(r.pais ? "pais" : "recetas", r.pais); paisSel = r.pais || ""; marcar(); return hoja(id); }
+  if (s === "utensilios" && id) { lado("utensilios"); return hoja("u:" + id); }
+  if (s === "receta") { const r = id.startsWith("u:") ? null : recetas.find(x => x.id === id); if (!$("#lado").innerHTML) lado(r?.pais ? "pais" : "recetas", r?.pais); return hoja(id); }
+  $("#hoja").hidden = true; lado(s, id); paisSel = s === "pais" ? id : ""; marcar(); if (s === "pais") irPais(id);
+}
+addEventListener("hashchange", ruta);
+dibujar(); ruta();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(dibujar, 200); });
+</script>
+</body>
+</html>

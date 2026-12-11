@@ -7,7 +7,7 @@ if (!U) { srv = http.createServer((q, s) => { let f = path.join(root, decodeURI(
 const RUTAS = ["#/", "#/recetas", "#/recetas/arroz-glutinoso", "#/recetas/curry-verde-tailandes", "#/aprender/arroz-glutinoso", "#/quiero", "#/utensilios/usuba", "#/notas/cena"];
 const b = await chromium.launch({ channel: "chromium", args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
 for (const e of cuales) for (const [nom, vp] of [["pc", { width: 1366, height: 860 }], ["movil", { width: 390, height: 844 }]]) {
-  const p = await (await b.newContext({ viewport: vp, hasTouch: nom === "movil", isMobile: nom === "movil" })).newPage(), errs = []; p.on("pageerror", x => errs.push(x.message));
+  const p = await (await b.newContext({ viewport: vp, hasTouch: nom === "movil", isMobile: nom === "movil" })).newPage(), errs = []; p.on("pageerror", x => { errs.push(x.message); if (process.env.V) console.log("    ERROR:", x.message); });
   for (const [i, r] of RUTAS.entries()) { if (process.env.V) console.log("   ", e, nom, r); await p.goto(U + e + "/" + r); await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${e}-${nom}-${i}.png` });
     const ancho = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ancho > 0) { console.log(`  ✗ ${e} ${nom} ${r} desborda ${ancho}px`); fallos++; } }
   if ("defgh".includes(e)) { // el lienzo de Notas: dibujar, texto, zoom, audio
@@ -18,6 +18,22 @@ for (const e of cuales) for (const [nom, vp] of [["pc", { width: 1366, height: 8
     await p.click('[data-h="audio"]'); await p.waitForTimeout(1500); await p.click('[data-h="audio"]'); await p.waitForTimeout(500);
     const st = await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")));
     if (!(st.items.some(t => t.t === "tr" && /Q/.test(t.d)) && st.items.some(t => t.txt === "Nota de prueba") && st.items.some(t => t.t === "au"))) { console.log(`  ✗ ${e} ${nom} lienzo: trazo/texto/audio no guardados`, n0, st.items.length); fallos++; }
+    // zoom suave: un giro de rueda del ratón = un paso pequeño
+    const z0 = await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).s);
+    await p.mouse.move(bb.x + bb.width * .5, bb.y + bb.height * .5); await p.mouse.wheel(0, -100); await p.waitForTimeout(400);
+    const z1 = await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).s);
+    if (!(z1 / z0 > 1.05 && z1 / z0 < 1.3)) { console.log(`  ✗ ${e} ${nom} zoom de rueda brusco: ${z0} → ${z1}`); fallos++; }
+    // iconos
+    await p.click('[data-h="iconos"]'); await p.fill(".pnl-ic input", "palillos"); await p.click('.pnl-ic [data-ic="m-palillos"]');
+    if (!(await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).items.some(t => t.t === "ic" && t.n === "m-palillos")))) { console.log(`  ✗ ${e} ${nom} icono no pegado`); fallos++; }
+    if (await p.isVisible(".pnl-ic")) await p.click(".pnl-ic .x");
+    await p.screenshot({ path: `${out}/${e}-${nom}-lienzo-icono.png` });
+    // perderse: arrastrar muy lejos → flechas → tocar una → vuelve a verse algo
+    await p.click('[data-h="mover"]'); for (let i = 0; i < 3; i++) { await p.mouse.move(bb.x + bb.width * .85, bb.y + bb.height * .5); await p.mouse.down(); await p.mouse.move(bb.x + 10, bb.y + bb.height * .5, { steps: 4 }); await p.mouse.up(); }
+    await p.waitForTimeout(200); const nf = await p.locator(".pane >> nth=0 >> .flecha").count();
+    await p.screenshot({ path: `${out}/${e}-${nom}-lienzo-perdido.png` });
+    if (!nf) { console.log(`  ✗ ${e} ${nom} sin flechas al perderse`); fallos++; } else { await p.click(".pane >> nth=0 >> .flecha >> nth=0"); await p.waitForTimeout(700);
+      if (await p.locator(".pane >> nth=0 >> .vacio-l").count()) { console.log(`  ✗ ${e} ${nom} la flecha no lleva a nada`); fallos++; } }
     await p.click('.pane >> nth=0 >> [data-z="mas"]'); await p.click('.pane >> nth=0 >> [data-z="mas"]'); await p.screenshot({ path: `${out}/${e}-${nom}-lienzo-zoom.png` });
     await p.click('.pane >> nth=0 >> [data-z="encajar"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${e}-${nom}-lienzo.png` });
     await p.evaluate(() => { localStorage.removeItem("ejemplos-lienzo-cena"); });
