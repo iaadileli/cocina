@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplo C · App de notas</title>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, herramienta: una app de notas buena, rápida y tranquila
+   IDEA tres columnas como una app de notas (secciones | lista | hoja) y un modo cocina paso a paso para tener el móvil en la encimera
+   PICTURE la hoja abierta; en Aprender, la fila de intentos como puntos que suben
+   COLOUR blanco y gris cálido, tinta casi negra, un color por sección solo en iconos; modo oscuro igual de noche
+   TYPE Inter Tight (títulos) + Inter (texto)
+   LAYOUT PC: barra lateral 230px | lista 340px | hoja; móvil: una columna cada vez y barra de pestañas abajo */
+:root{color-scheme:light dark;--fondo:light-dark(#fff,#151515);--lado:light-dark(#f4f3f0,#1d1d1c);--tinta:light-dark(#1d1d1f,#ececea);--suave:light-dark(#76736d,#9b9892);--linea:light-dark(#e8e6e1,#2c2b29);--sel:light-dark(#eceae5,#2a2927);
+--recetas:#e5533c;--aprender:#e39b16;--quiero:#2f9a5a;--notas:#3f6fe0;--utensilios:#7a7f87;--inicio:#1d1d1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--fondo);color:var(--tinta);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:grid;grid-template-columns:230px 340px 1fr;height:100%}
+/* lateral */
+#lado{background:var(--lado);padding:18px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--linea)}
+.marca{font:700 17px "Inter Tight";padding:4px 10px 14px}
+#buscar{height:34px;border:1px solid var(--linea);background:var(--fondo);border-radius:8px;padding:0 10px;font-size:14px;margin:0 0 12px;outline:0}
+.sec{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-weight:500}
+.sec:hover{background:var(--sel)}
+.sec[aria-current=true]{background:var(--sel);font-weight:600}
+.sec .c{margin-left:auto;color:var(--suave);font-size:13px;font-variant-numeric:tabular-nums}
+.nueva{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border:0;border-radius:10px;background:var(--tinta);color:var(--fondo);font-weight:600;cursor:pointer}
+/* lista */
+#lista{border-right:1px solid var(--linea);overflow:auto;display:flex;flex-direction:column}
+.cab{position:sticky;top:0;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);padding:18px 18px 10px;z-index:1}
+.cab h2{font:700 24px/1.1 "Inter Tight";margin:0;letter-spacing:-.01em}
+.cab p{margin:2px 0 0;color:var(--suave);font-size:13px}
+.fila{display:block;padding:12px 18px;border-bottom:1px solid var(--linea)}
+.fila:hover{background:color-mix(in srgb,var(--sel) 50%,transparent)}
+.fila[aria-current=true]{background:var(--sel)}
+.fila b{display:block;font-weight:600}
+.fila span{display:block;color:var(--suave);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grupo{padding:14px 18px 4px;font-size:12px;font-weight:600;color:var(--suave)}
+/* hoja */
+#hoja{overflow:auto;padding:40px clamp(24px,5vw,72px) 80px}
+.hoja{max-width:760px}
+.h1{font:700 clamp(30px,3.4vw,42px)/1.08 "Inter Tight";letter-spacing:-.02em;margin:0}
+.sub{color:var(--suave);font-size:16px;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.chip{font-size:13px;font-weight:500;background:var(--sel);border-radius:99px;padding:3px 11px;white-space:nowrap}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.b{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:10px;border:1px solid var(--linea);background:var(--fondo);font-weight:600;font-size:14px;cursor:pointer}
+.b.prim{background:var(--recetas);border-color:var(--recetas);color:#fff}
+.intro{font-size:17px;margin:22px 0 0}
+.h3{font:700 19px "Inter Tight";margin:32px 0 10px}
+.ing{list-style:none;padding:0;margin:0}
+.ing li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.ing input{width:18px;height:18px;accent-color:var(--quiero);margin:2px 0 0;flex:none}
+.ing label{display:flex;gap:12px;cursor:pointer;flex:1}
+.ing .q{font-weight:600;min-width:4.4em;font-variant-numeric:tabular-nums}
+.ing small{display:block;color:var(--suave);font-size:13px}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.pasos{margin:0;padding:0;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 16px 40px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--sel);font-weight:700;font-size:13px;display:grid;place-items:center}
+.pasos b{font-weight:600}
+.claves{background:var(--lado);border-radius:12px;padding:14px 18px 14px 34px;margin:0}
+.claves li{margin:6px 0}
+/* aprender */
+.puntos{display:flex;align-items:flex-end;gap:10px;height:120px;margin:26px 0 8px;padding-bottom:22px;position:relative}
+.puntos div{flex:1;max-width:90px;background:color-mix(in srgb,var(--aprender) 22%,transparent);border-top:3px solid var(--aprender);border-radius:4px 4px 0 0;position:relative}
+.puntos div span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--suave)}
+.puntos div em{position:absolute;top:-22px;left:0;right:0;text-align:center;font-style:normal;font-weight:700;font-size:13px}
+.intento{padding:14px 0;border-bottom:1px solid var(--linea)}
+.intento .t{display:flex;gap:10px;align-items:baseline}
+.intento .t b{font:700 16px "Inter Tight"}
+.est{color:var(--aprender);letter-spacing:1px}
+.aj{font-size:12px;font-weight:600;border:1px solid var(--linea);border-radius:99px;padding:1px 9px;margin:6px 6px 0 0;display:inline-block}
+/* hoy */
+.cap{width:100%;min-height:120px;border:1px solid var(--linea);border-radius:12px;padding:14px 16px;font-size:17px;resize:vertical;background:var(--fondo);outline:0;margin-top:20px}
+.cap:focus{border-color:var(--tinta)}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea);cursor:pointer;font-size:16px}
+.chk input{width:18px;height:18px;accent-color:var(--quiero)}
+.chk input:checked+span{text-decoration:line-through;color:var(--suave)}
+.aviso{font-size:12px;color:var(--suave);margin-top:40px}
+/* modo cocina */
+#cocina{position:fixed;inset:0;background:#111;color:#f4f2ee;z-index:20;display:none;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:max(20px,env(safe-area-inset-top)) clamp(20px,6vw,90px) max(20px,env(safe-area-inset-bottom))}
+#cocina.on{display:grid}
+#cocina .arriba{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:#a9a59d}
+#cocina .paso{align-self:center;max-height:100%;overflow:auto;padding:16px 0;font:600 clamp(26px,4.2vw,50px)/1.25 "Inter Tight";letter-spacing:-.01em;max-width:28ch}
+#cocina .paso small{display:block;font:600 16px Inter;color:var(--aprender);margin-bottom:14px}
+#cocina .abajo{display:flex;gap:12px;justify-content:space-between}
+#cocina button{height:56px;padding:0 26px;border-radius:14px;border:0;background:#2a2927;color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+#cocina .sig{background:var(--recetas)}
+#cocina .barra-p{height:4px;background:#2a2927;border-radius:4px;margin-top:12px}
+#cocina .barra-p i{display:block;height:100%;background:var(--recetas);border-radius:4px;transition:width .3s}
+#tabs,.volver{display:none}
+@media (max-width:1050px){#app{grid-template-columns:200px 290px 1fr}}
+@media (max-width:760px){
+  body{overflow:auto}
+  #app{display:block;height:auto}
+  #lado{display:none}
+  #lista,#hoja{border:0;overflow:visible}
+  body[data-v=lista] #hoja,body[data-v=hoja] #lista{display:none}
+  #hoja{padding:22px 18px 110px}
+  #lista{padding-bottom:90px}
+  .volver{display:inline-flex;margin-bottom:12px}
+  .cab{padding-top:max(18px,env(safe-area-inset-top))}
+  #tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--lado) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--linea);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+  #tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--suave);padding:4px 0}
+  #tabs a[aria-current=true]{color:var(--tinta)}
+  #buscarM{display:block;width:calc(100% - 36px);margin:0 18px 8px;height:38px;border:1px solid var(--linea);border-radius:10px;padding:0 12px;background:var(--lado);outline:0;font-size:16px}
+}
+@media (min-width:761px){#buscarM{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><aside id="lado"></aside><section id="lista"></section><article id="hoja"></article></div>
+<nav id="tabs"></nav>
+<div id="cocina" role="dialog" aria-label="Modo cocina"></div>
+<script type="module">
+import { recetas, utensilios, receta, aprender, quiero, notas, esc, inl, sinTilde } from "../datos.js";
+const $ = s => document.querySelector(s);
+const P = { inicio: "M4 11l8-7 8 7v9H4z M10 20v-6h4v6", recetas: "M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z M6 3v18 M10 8h5 M10 12h5", aprender: "M12 3l9 5-9 5-9-5z M7 10.5V16c3 2.5 7 2.5 10 0v-5.5", quiero: "M5 12l4 4 10-10", notas: "M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5", utensilios: "M4 20L15 9 M14 4c3-1 6 2 5 5l-3 1-3-3z", mas: "M12 5v14 M5 12h14", atras: "M15 5l-7 7 7 7", fuego: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-2 1-4 3-6 0 2 1 3 2 3 0-3 0-5 1-8z", foto: "M3 7h4l2-3h6l2 3h4v13H3z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8" };
+const ico = (k, c) => `<svg class="i" viewBox="0 0 24 24" ${c ? `style="color:var(--${c})"` : ""}><path d="${P[k]}"/></svg>`;
+const SEC = [["inicio", "Hoy", 0], ["recetas", "Recetas", recetas.length], ["aprender", "Aprender", aprender.length], ["quiero", "Quiero preparar", quiero.filter(q => !q.hecho).length], ["notas", "Notas", notas.length], ["utensilios", "Utensilios", utensilios.length]];
+const est = n => "★".repeat(n) + `<span style="opacity:.25">${"★".repeat(5 - n)}</span>`;
+const ruta = () => { const [, s = "inicio", id = ""] = location.hash.split("/"); return { s: SEC.some(x => x[0] === s) ? s : "inicio", id: decodeURIComponent(id) }; };
+const hoy = new Date(), MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+let q = "";
+
+function lado(s) { return `<div class="marca">Cuaderno de cocina</div><input id="buscar" type="search" placeholder="Buscar" value="${esc(q)}">${SEC.map(([k, n, c]) => `<a class="sec" href="#/${k}" ${k === s ? 'aria-current="true"' : ""}>${ico(k, k === "inicio" ? "" : k)}${n}${c ? `<span class="c">${c}</span>` : ""}</a>`).join("")}<button class="nueva">${ico("mas")}Nueva nota</button>`; }
+const fila = (h, t, x, act) => `<a class="fila" href="${h}" ${act ? 'aria-current="true"' : ""}><b>${t}</b>${x ? `<span>${x}</span>` : ""}</a>`;
+function lista(s, id) {
+  const cab = (t, p) => `<div class="cab"><h2>${t}</h2>${p ? `<p>${p}</p>` : ""}</div><input id="buscarM" type="search" placeholder="Buscar en el cuaderno" value="${esc(q)}">`;
+  const qq = sinTilde(q);
+  if (qq) { const r = recetas.filter(x => sinTilde(x.titulo + " " + x.ing.map(i => i.txt).join(" ")).includes(qq)), u = utensilios.filter(x => sinTilde(x.titulo).includes(qq));
+    return cab("Buscar", `${r.length + u.length} resultados`) + r.map(x => fila(`#/recetas/${x.id}`, esc(x.titulo), x.pais)).join("") + u.map(x => fila(`#/utensilios/${x.id}`, esc(x.titulo), "Utensilio")).join(""); }
+  if (s === "inicio") return cab("Hoy", `${hoy.getDate()} de ${MES[hoy.getMonth()]}`) + `<div class="grupo">Aprendiendo</div>` + aprender.map(a => fila(`#/aprender/${a.id}`, esc(a.titulo), a.intentos.length ? `${a.intentos.length} intentos · último ${a.intentos.at(-1).fecha}` : "sin empezar")).join("") + `<div class="grupo">Notas recientes</div>` + notas.slice(0, 2).map(n => fila("#/notas", esc(n.t.slice(0, 40)) + "…", n.fecha)).join("");
+  if (s === "recetas") { const g = {}; recetas.forEach(r => (g[r.pais || "Otras"] ||= []).push(r)); return cab("Recetas", `${recetas.length} recetas`) + Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([p, rs]) => `<div class="grupo">${p}</div>` + rs.map(r => fila(`#/recetas/${r.id}`, esc(r.titulo), esc(r.intro[0] || ""), r.id === id)).join("")).join(""); }
+  if (s === "utensilios") return cab("Utensilios", `${utensilios.length} páginas`) + utensilios.map(u => fila(`#/utensilios/${u.id}`, esc(u.titulo), esc(u.intro[0] || ""), u.id === id)).join("");
+  if (s === "aprender") return cab("Aprender", "Intento a intento") + aprender.map(a => fila(`#/aprender/${a.id}`, esc(a.titulo), a.intentos.length ? `${a.intentos.length} intentos · ${"★".repeat(a.intentos.at(-1).nota)}` : "sin empezar", a.id === id)).join("");
+  if (s === "quiero") return cab("Quiero preparar", "Platos por estrenar") + `<div style="padding:0 18px">${quiero.map((x, i) => `<label class="chk"><input type="checkbox" data-q="${i}" ${x.hecho ? "checked" : ""}><span>${esc(x.t)}</span></label>`).join("")}</div>`;
+  if (s === "notas") return cab("Notas", `${notas.length} notas`) + notas.map(n => fila("#/notas", esc(n.t.slice(0, 44)) + "…", n.fecha)).join("");
+}
+
+function hoja(s, id) {
+  const vol = t => `<a class="b volver" href="#/${s}">${ico("atras")}${t}</a>`;
+  if (s === "recetas" || s === "utensilios") {
+    const r = s === "recetas" ? (receta(id) || recetas[0]) : (utensilios.find(u => u.id === id) || utensilios[0]);
+    return `<div class="hoja">${vol(s === "recetas" ? "Recetas" : "Utensilios")}<h1 class="h1">${esc(r.titulo)}</h1>${r.sub ? `<p class="sub">${inl(r.sub)}</p>` : ""}
+      <div class="chips">${r.pais ? `<span class="chip">${r.pais}</span>` : ""}${r.sale ? `<span class="chip">Para ${esc(r.sale)}</span>` : ""}${r.pasos.length ? `<span class="chip">${r.pasos.length} pasos</span>` : ""}${r.tipo ? `<span class="chip">${r.tipo.replace(/-/g, " ")}</span>` : ""}</div>
+      ${r.pasos.length ? `<div class="barra"><button class="b prim" data-cocina="${r.id}">${ico("fuego")}Modo cocina</button><button class="b">${ico("quiero")}Lo he hecho</button><button class="b">${ico("foto")}Foto</button></div>` : ""}
+      ${r.intro.map(p => `<p class="intro">${inl(p)}</p>`).join("")}
+      ${r.ing.length ? `<h3 class="h3">Ingredientes</h3><ul class="ing">${r.ing.map(i => `<li><label><input type="checkbox"><span style="display:flex;gap:12px"><span class="q">${esc(i.cant)}</span><span>${inl(i.txt)}${i.nota ? `<small>${inl(i.nota)}</small>` : ""}</span></span></label></li>`).join("")}</ul>` : ""}
+      ${r.pasos.length ? `<h3 class="h3">Pasos</h3><ol class="pasos">${r.pasos.map(p => `<li>${p.t ? `<b>${inl(p.t)}</b>${p.min ? ` · ${esc(p.min)}` : ""}. ${inl(p.txt.charAt(0).toUpperCase() + p.txt.slice(1))}` : inl(p.txt)}</li>`).join("")}</ol>` : ""}
+      ${r.claves.length || r.uso.length ? `<h3 class="h3">${r.claves.length ? "Claves" : "Uso y cuidado"}</h3><ul class="claves">${[...r.claves, ...r.uso].map(c => `<li>${inl(c)}</li>`).join("")}</ul>` : ""}</div>`;
+  }
+  if (s === "aprender") { const a = aprender.find(x => x.id === id) || aprender[0], r = a.receta && receta(a.receta);
+    return `<div class="hoja">${vol("Aprender")}<h1 class="h1">${esc(a.titulo)}</h1><p class="sub">${esc(a.meta)}</p>
+      ${a.intentos.length ? `<div class="puntos">${a.intentos.map((t, i) => `<div style="height:${t.nota * 20}%"><em>${t.nota}★</em><span>${t.fecha}</span></div>`).join("")}</div>` : ""}
+      <div class="barra"><button class="b prim" style="background:var(--aprender);border-color:var(--aprender)">${ico("mas")}Apuntar intento</button>${r ? `<a class="b" href="#/recetas/${r.id}">${ico("recetas")}Ver la receta</a>` : ""}</div>
+      ${[...a.intentos].reverse().map((t, i) => `<div class="intento"><div class="t"><b>Intento ${a.intentos.length - i}</b><span style="color:var(--suave)">${t.fecha}</span><span class="est">${est(t.nota)}</span></div><div>${t.aj.map(x => `<span class="aj">${esc(x)}</span>`).join("")}</div><p style="margin:6px 0 0">${esc(t.texto)}</p></div>`).join("") || `<p class="sub">Aún sin intentos. La receta para empezar te la preparo yo.</p>`}</div>`; }
+  if (s === "notas") return `<div class="hoja"><h1 class="h1">Notas</h1>${notas.map(n => `<div class="intento"><div class="t"><b>${n.fecha}</b></div><p style="margin:4px 0 0;font-size:16px">${esc(n.t)}</p></div>`).join("")}</div>`;
+  if (s === "quiero") return `<div class="hoja"><h1 class="h1">Quiero preparar</h1><p class="sub">Márcalos cuando los hagas; desde aquí pasan a Aprender si quieres dominarlos.</p></div>`;
+  return `<div class="hoja"><h1 class="h1">Hoy, ${hoy.getDate()} de ${MES[hoy.getMonth()]}</h1><textarea class="cap" placeholder="¿Qué has cocinado? ¿Qué se te ha ocurrido?"></textarea>
+    <div class="barra"><button class="b prim" style="background:var(--notas);border-color:var(--notas)">${ico("notas")}Guardar en Notas</button><button class="b">${ico("quiero", "quiero")}Quiero preparar</button><button class="b">${ico("aprender", "aprender")}Aprender</button></div>
+    <h3 class="h3">Por estrenar</h3>${quiero.filter(x => !x.hecho).slice(0, 4).map(x => `<label class="chk"><input type="checkbox"><span>${esc(x.t)}</span></label>`).join("")}
+    <p class="aviso">Ejemplo de diseño: las recetas y utensilios son los tuyos; intentos, notas y lista de platos son de muestra.</p></div>`;
+}
+
+let ck = null;
+function cocina() { const r = receta(ck.id), p = r.pasos[ck.n], N = r.pasos.length;
+  $("#cocina").innerHTML = `<div><div class="arriba"><span>${esc(r.titulo)}</span><button data-cerrar style="height:40px;padding:0 16px">Cerrar</button></div><div class="barra-p"><i style="width:${(ck.n + 1) / N * 100}%"></i></div></div>
+    <div class="paso"><small>Paso ${ck.n + 1} de ${N}${p.min ? ` · ${esc(p.min)}` : ""}</small>${p.t ? `${inl(p.t)}. ` : ""}${inl(p.t ? p.txt.charAt(0).toUpperCase() + p.txt.slice(1) : p.txt)}</div>
+    <div class="abajo"><button data-paso="-1" ${ck.n ? "" : "disabled style=opacity:.3"}>Anterior</button><button class="sig" data-paso="1">${ck.n === N - 1 ? "Terminado" : "Siguiente"}</button></div>`; }
+
+function pintar() {
+  const { s, id } = ruta();
+  $("#lado").innerHTML = lado(s); $("#lista").innerHTML = lista(s, id); $("#hoja").innerHTML = hoja(s, id);
+  $("#tabs").innerHTML = SEC.map(([k, n]) => `<a href="#/${k}" ${k === s ? 'aria-current="true"' : ""}>${ico(k)}${n === "Quiero preparar" ? "Quiero" : n === "Utensilios" ? "Útiles" : n}</a>`).join("");
+  document.body.dataset.v = q ? "lista" : (id || s === "inicio" || s === "notas") ? "hoja" : "lista";
+  $("#hoja").scrollTop = 0;
+}
+addEventListener("hashchange", () => { q = ""; pintar(); scrollTo(0, 0); });
+document.addEventListener("input", e => { if (e.target.id === "buscar" || e.target.id === "buscarM") { q = e.target.value; const id = e.target.id, pos = e.target.selectionStart; pintar(); const n = document.getElementById(id); n.focus(); n.setSelectionRange(pos, pos); } });
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cocina]"); if (c) { ck = { id: c.dataset.cocina, n: 0 }; cocina(); $("#cocina").classList.add("on"); return; }
+  if (e.target.closest("[data-cerrar]")) return $("#cocina").classList.remove("on");
+  const p = e.target.closest("[data-paso]"); if (p) { const N = receta(ck.id).pasos.length, n = ck.n + +p.dataset.paso; if (n >= N) return $("#cocina").classList.remove("on"); ck.n = Math.max(0, n); cocina(); }
+});
+document.addEventListener("change", e => { const x = e.target.closest("[data-q]"); if (x) quiero[+x.dataset.q].hecho = x.checked; });
+addEventListener("keydown", e => { if (!$("#cocina").classList.contains("on")) return; if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); $('[data-paso="1"]').click(); } if (e.key === "ArrowLeft") $('[data-paso="-1"]').click(); if (e.key === "Escape") $("#cocina").classList.remove("on"); });
+pintar();
+</script>
+</body>
+</html>

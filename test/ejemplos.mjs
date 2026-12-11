@@ -1,0 +1,16 @@
+// node test/ejemplos.mjs a,b,c [URL-base] → capturas de cada ejemplo (pc y móvil) en test/salida/ejemplos/
+import { chromium } from "playwright-core"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), out = path.join(root, "test/salida/ejemplos"); fs.mkdirSync(out, { recursive: true });
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png" };
+const cuales = (process.argv[2] || "a,b,c").split(","); let U = process.argv[3], srv, fallos = 0;
+if (!U) { srv = http.createServer((q, s) => { let f = path.join(root, decodeURI(q.url.split("?")[0]).replace(/^\/cocina\//, "/")); if (f.endsWith("/")) f += "index.html"; fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { "Content-Type": MIME[path.extname(f)] || "text/plain" }); s.end(d); }); }).listen(0); U = `http://localhost:${srv.address().port}/cocina/ejemplos/`; }
+const RUTAS = ["#/", "#/recetas", "#/recetas/arroz-glutinoso", "#/recetas/curry-verde-tailandes", "#/aprender/arroz-glutinoso", "#/quiero", "#/utensilios/usuba"];
+const b = await chromium.launch({ channel: "chromium" });
+for (const e of cuales) for (const [nom, vp] of [["pc", { width: 1366, height: 860 }], ["movil", { width: 390, height: 844 }]]) {
+  const p = await (await b.newContext({ viewport: vp, hasTouch: nom === "movil", isMobile: nom === "movil" })).newPage(), errs = []; p.on("pageerror", x => errs.push(x.message));
+  for (const [i, r] of RUTAS.entries()) { await p.goto(U + e + "/" + r); await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${e}-${nom}-${i}.png` });
+    const ancho = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ancho > 0) { console.log(`  ✗ ${e} ${nom} ${r} desborda ${ancho}px`); fallos++; } }
+  if (e === "c") { await p.goto(U + "c/#/recetas/curry-verde-tailandes"); await p.waitForTimeout(600); await p.click("[data-cocina]"); await p.click('[data-paso="1"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/c-${nom}-cocina.png` }); }
+  if (errs.length) { console.log(`  ✗ ${e} ${nom} errores: ${errs.join(" | ")}`); fallos++; }
+}
+await b.close(); srv?.close(); console.log(fallos ? fallos + " FALLOS" : "Todo bien");
