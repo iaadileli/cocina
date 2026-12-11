@@ -10,7 +10,7 @@ for (const e of cuales) for (const [nom, vp] of [["pc", { width: 1366, height: 8
   const p = await (await b.newContext({ viewport: vp, hasTouch: nom === "movil", isMobile: nom === "movil" })).newPage(), errs = []; p.on("pageerror", x => { errs.push(x.message); if (process.env.V) console.log("    ERROR:", x.message); });
   for (const [i, r] of RUTAS.entries()) { if (process.env.V) console.log("   ", e, nom, r); await p.goto(U + e + "/" + r); await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${e}-${nom}-${i}.png` });
     const ancho = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ancho > 0) { console.log(`  ✗ ${e} ${nom} ${r} desborda ${ancho}px`); fallos++; } }
-  if ("defgh".includes(e)) { // el lienzo de Notas: dibujar, texto, zoom, audio
+  if ("defghn".includes(e)) { // el lienzo de Notas: dibujar, texto, zoom, audio
     await p.goto(U + e + "/#/notas/cena"); await p.waitForTimeout(900); const pane = p.locator(".pane").first(), bb = await pane.boundingBox();
     await p.click('[data-h="lapiz"]'); await p.mouse.move(bb.x + bb.width * .3, bb.y + bb.height * .7); await p.mouse.down(); for (let i = 0; i < 12; i++) await p.mouse.move(bb.x + bb.width * (.3 + i * .02), bb.y + bb.height * (.7 - Math.sin(i / 2) * .05)); await p.mouse.up();
     await p.click('[data-h="texto"]'); await p.mouse.click(bb.x + bb.width * .55, bb.y + bb.height * .8); await p.waitForTimeout(200); await p.keyboard.type("Nota de prueba"); await p.click('[data-h="mover"]');

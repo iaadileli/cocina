@@ -56,9 +56,9 @@ const CSS = `
 .asa{position:absolute;z-index:3;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#2340a8;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:nwse-resize;touch-action:none;display:none}
 .quita{position:absolute;z-index:3;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#e2412d;color:#fff;border:3px solid #fff;font:800 15px/1 system-ui;cursor:pointer;display:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pnl-ic{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px);z-index:6;width:min(720px,calc(100% - 20px));max-height:min(440px,58%);display:flex;flex-direction:column;background:#fff;border:2px solid #1c1a17;border-radius:16px;box-shadow:6px 6px 0 #1c1a17;overflow:hidden}
-.pnl-ic .cab{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6e3dc}
+.pnl-ic .cab{flex:none;display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6e3dc}
 .pnl-ic input{flex:1;height:38px;border:1.5px solid #1c1a17;border-radius:99px;padding:0 14px;font:16px system-ui;outline:0}
-.pnl-ic .cats{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid #e6e3dc}
+.pnl-ic .cats{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid #e6e3dc}
 .pnl-ic .cats button{flex:none;border:1.5px solid #1c1a17;background:#fff;border-radius:99px;padding:4px 11px;font:700 12px system-ui;cursor:pointer}
 .pnl-ic .cats button[aria-pressed=true]{background:#1c1a17;color:#fff}
 .pnl-ic .rej{overflow:auto;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px}
