@@ -8,7 +8,7 @@ import { CATEGORIAS, svgIcono } from "./iconos.js";
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ZMIN = 0.05, ZMAX = 25, COLORES = ["#1c1a17", "#e2412d", "#2340a8", "#0e5a3c", "#f2b705"];
+const ZMIN = 0.05, ZMAX = 30, COLORES = ["#1c1a17", "#e2412d", "#2340a8", "#0e5a3c", "#f2b705"];
 const I = {
   mover: "M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3",
   lapiz: "M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3",
@@ -328,7 +328,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const b = (k, t, extra = "") => `<button data-h="${k}" aria-label="${t}" title="${t}" ${extra}>${ico(k)}<span class="tl">${t}</span></button>`;
     herr.innerHTML = ["mover", "lapiz", "texto", "borrar"].map(k => b(k, { mover: "Mover", lapiz: "Lápiz", texto: "Texto", borrar: "Goma" }[k], `aria-pressed="${modo === k}"`)).join("")
       + (modo === "lapiz" || modo === "texto" || op.barra ? PALETA.map(c => `<button class="lcol" data-col="${c}" style="--c:${c};background:${c}" aria-label="Color" aria-pressed="${c === color}"></button>`).join("") : "")
-      + `<span class="sep"></span>` + (rec ? `<button data-h="audio" class="rec">${ico("pausa")}<span>Parar ${Math.floor(rec.seg / 60)}:${String(rec.seg % 60).padStart(2, "0")}</span></button>` : b("audio", "Audio")) + b("foto", "Foto") + (op.iconos ? "" : `<button data-h="iconos" aria-label="Iconos" title="Iconos" aria-pressed="${!!raiz.querySelector(".pnl-ic")}">${svgIcono("l-carrot", 20)}<span class="tl">Iconos</span></button>`)
+      + `<span class="sep"></span>` + (rec ? `<button data-h="audio" class="rec">${ico("pausa")}<span>Parar ${Math.floor(rec.seg / 60)}:${String(rec.seg % 60).padStart(2, "0")}</span></button>` : b("audio", "Audio")) + b("foto", "Foto") + (op.iconos ? "" : `<button data-h="iconos" aria-label="Iconos" title="Iconos" aria-pressed="${!!raiz.querySelector(".pnl-ic")}">${svgIcono("m-zanahoria", 20)}<span class="tl">Iconos</span></button>`)
       + `<span class="sep"></span>` + b("deshacer", "Deshacer") + b(raiz.classList.contains("uno") ? "dos" : "uno", raiz.classList.contains("uno") ? "Dos lienzos" : "Un lienzo");
     panes.forEach(p => p.el.dataset.modo = modo);
   }
@@ -346,7 +346,11 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   async function ponerFoto(P, f, c = centro(P)) {
     try { const r = await medios.reducirFoto(f, 1400), id = "lf-" + uid(); await medios.guardar(id, r.blob); const alto = 260 * r.h / r.w; antes(P); P.st.items.push({ id, t: "ft", x: c.x - 130 / P.st.s, y: c.y - (alto / 2) / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P); }
     catch (err) { aviso("No he podido abrir esa foto. Prueba con otra o haz una captura de ella."); } }
-  function ponerIcono(P, n, c = centro(P)) { const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: color, x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P); }
+  // al pulsar varios iconos seguidos no se amontonan: cada uno busca el primer hueco libre en espiral alrededor del centro
+  function hueco(P, c) { const paso = 84 / P.st.s, ocupado = (x, y) => P.st.items.some(t => t.t !== "tr" && Math.abs(t.x - x) < paso * .8 && Math.abs(t.y - y) < paso * .8);
+    for (let r = 0; r < 8; r++) for (const i of [0, ...Array.from({ length: 2 * r }, (_, k) => (k % 2 ? -1 : 1) * Math.ceil((k + 1) / 2))]) for (const [dx, dy] of r ? [[r, i], [-r, i], [i, r], [i, -r]] : [[0, 0]]) { const x = c.x - 36 / P.st.s + dx * paso, y = c.y - 36 / P.st.s + dy * paso * .9; if (!ocupado(x, y)) return { x: x + 36 / P.st.s, y: y + 36 / P.st.s }; }
+    return c; }
+  function ponerIcono(P, n, c) { c ??= hueco(P, centro(P)); const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: color, x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); P.sel = id; pintarItems(P); guardar(P); }
   // panel de iconos: buscar por nombre o por categoría; tocar uno lo pega en el centro de lo que ves
   function panelIconos() {
     const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";
