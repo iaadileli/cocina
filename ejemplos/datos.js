@@ -64,7 +64,7 @@ const PROPUESTAS = [{
     { t: "Pelar", min: "", txt: "Nada más sacarla, ábrela y pélala en caliente, con guantes o un paño: la piel sale sola. Si la vas a guardar, enfríala sin abrir en agua con mitad de hielo, reponiendo hielo, al menos 2–3 horas, hasta que el centro esté frío (mejor con termómetro); luego a la nevera, a 3–4 °C. Para pelarla, templa la bolsa en agua caliente 20–30 minutos y pélala enseguida." },
     { t: "Cortar", min: "", txt: "Recorta la parte de la garganta si tiene grasa o cartílago y corta el resto en dados de 1 cm." },
     { t: "Dorar", min: "5–8 min por tanda", txt: "Hierro bien caliente con un poco de manteca y los dados en una sola capa, en 2–3 tandas, sin moverlos al principio, hasta que se doren por un par de caras. Sal al final si hace falta." },
-    { t: "Montar", min: "", txt: "Tortillas calentadas en el comal y guardadas en un tortillero o un paño. Tortilla (doble si es fina), lengua, cebolla y cilantro, salsa y lima al lado. Para cortar la grasa de la lengua, la salsa verde cruda, la de acidez más viva; la asada es más dulce, casi a caramelo; la macha, de frutos secos tostados, pica y lleva vinagre." }
+    { t: "Montar", min: "", txt: "Tortillas calentadas en el comal y guardadas en un tortillero o un paño. Tortilla (doble si es fina), lengua, cebolla y cilantro, salsa y lima al lado. La salsa verde cruda es la que corta la grasa de la lengua (y de la macha); la asada es más dulce, casi a caramelo; la macha, de frutos secos tostados, pica y lleva vinagre." }
   ],
   claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3–4 °C: el día de la cena solo pelar, cortar y dorar.", "Lo que hace el taco es el dorado: hierro muy caliente y sin amontonar.", "Si se enfría sin pelar en la bolsa, la piel cuesta más: templarla antes ayuda."]
 }, {
@@ -88,7 +88,7 @@ const PROPUESTAS = [{
   claves: ["Mejor el mismo día. Si la haces antes, echa el cilantro el día que la sirves: es lo primero que se estropea. Sin el cilantro aguanta hasta 3 días en la nevera: el libro lo dice para sus tres salsas verdes.", "Sin molcajete: todo menos el cilantro a la batidora, a golpes, y el cilantro después, removiendo.", "El libro no lo dice: en España los tomatillos frescos cuestan de encontrar; en lata vienen ya cocidos, así que no se asan igual."]
 }, {
   id: "salsa-verde-cruda", titulo: "Salsa verde cruda (de tomatillo)", sub: "", sale: "unos 250 ml", pais: "México", tipo: "salsas", tags: ["receta", "méxico", "salsas", "propuesta"], uso: [],
-  intro: ["Propuesta: es la «Raw Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Mismas proporciones que la asada, pero todo crudo: según Stupak, la acidez de manzana verde del tomatillo, el picor del chile sin tocar y el ajo por delante; la más atrevida de sus tres salsas verdes. Para los tacos de lengua es la que eliges tú: su acidez corta la grasa de la lengua y de la macha (eso no lo dice el libro)."],
+  intro: ["Propuesta: es la «Raw Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Mismas proporciones que la asada, pero todo crudo: la acidez de manzana verde del tomatillo, el picor del chile sin tocar y el ajo por delante. Es la que mejor va con la lengua: el tomatillo crudo conserva toda su acidez, que limpia la boca después de un bocado tan meloso y graso, y el chile, la cebolla y el cilantro crudos le dan el frescor que le falta. También equilibra la macha, que es aceite y frutos secos tostados. Por eso en las taquerías la lengua va con salsa verde cruda, cebolla, cilantro y lima."],
   ing: [
     { cant: "1 ×", txt: "diente de ajo", nota: "picado grueso" },
     { cant: "3 g", txt: "sal", nota: "1 cc de kosher Diamond Crystal, la del libro; de sal fina, ½ cc (cuenta nuestra)" },
@@ -108,7 +108,7 @@ const PROPUESTAS = [{
   claves: ["Mejor el mismo día. Sin el cilantro aguanta hasta 3 días en la nevera: échalo el día que la sirves.", "Sin molcajete: todo menos el cilantro a la batidora, a golpes, y el cilantro después, removiendo.", "El libro no lo dice: aquí el tomatillo va crudo, así que lo suyo es fresco. Los de lata vienen cocidos y no dan la textura ni el golpe de crudo.", "Es una salsa cruda (no lo dice el libro): lava bien los chiles y el cilantro, tenla tapada en la nevera y no más de 2 horas fuera."]
 }, {
   id: "salsa-macha", titulo: "Salsa macha", sub: "", sale: "unos 350 ml", pais: "México", tipo: "salsas", tags: ["receta", "méxico", "salsas", "propuesta"], uso: [],
-  intro: ["Propuesta: la salsa macha de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Ojo: no es la que te di en claude.ai, que aquí no tengo; si me la pegas, la cambio por la tuya. Es una versión triturada y con vinagre, que Stupak conoció en Veracruz, y aguanta un mes en la nevera gracias al vinagre."],
+  intro: ["Propuesta: la salsa macha de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Ojo: no es la tuya. La tuya es floral y herbal, con pepitas de calabaza, y salió de claude.ai; esta es una versión triturada y con vinagre, que Stupak conoció en Veracruz, y aguanta un mes en la nevera gracias al vinagre."],
   ing: [
     { cant: "12 ×", txt: "chiles de árbol secos", nota: "" },
     { cant: "120 ml", txt: "aceite vegetal", nota: "" },

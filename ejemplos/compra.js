@@ -105,7 +105,7 @@ export function factor(r, plato, comensales) {
 export function listaCompra(cena, buscar) {
   const por = new Map();
   for (const p of cena.platos) {
-    if (p.otro) continue; // lo trae otra persona: no se compra
+    if (p.otro || p.hecho) continue; // lo trae otra persona o ya lo tienes hecho: no se compra
     const r = buscar(p.id); if (!r) continue;
     const f = factor(r, p, cena.comensales);
     for (const i of r.ing) {
