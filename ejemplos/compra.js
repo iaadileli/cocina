@@ -90,9 +90,9 @@ export function fmt(c, f = 1, compra = false) {
 // ── Cenas ──
 // Cada plato de una cena lleva cuánto come cada comensal de ese plato: 1 (ración entera), ½ o ⅓.
 // Los que no van por raciones (salsas de bote, bases, fermentos) van por tandas.
-export const PARTES = [[1, "Ración entera"], [1 / 2, "Media"], [1 / 3, "Un tercio"]];
+export const PARTES = [[1, "Ración entera"], [1 / 2, "Media"], [1 / 3, "Un tercio"], [1 / 4, "Un cuarto"]];
 // Propuesta al añadir: un solo plato fuerte → entero; con más platos para compartir, se reparten.
-export function parteSugerida(platosPorRacion) { return platosPorRacion <= 1 ? 1 : platosPorRacion <= 3 ? 1 / 2 : 1 / 3; }
+export function parteSugerida(platosPorRacion) { return platosPorRacion <= 1 ? 1 : platosPorRacion <= 3 ? 1 / 2 : platosPorRacion === 4 ? 1 / 3 : 1 / 4; }
 
 // factor por el que se multiplica la receta en esta cena
 export function factor(r, plato, comensales) {
@@ -104,6 +104,7 @@ export function factor(r, plato, comensales) {
 export function listaCompra(cena, buscar) {
   const por = new Map();
   for (const p of cena.platos) {
+    if (p.otro) continue; // lo trae otra persona: no se compra
     const r = buscar(p.id); if (!r) continue;
     const f = factor(r, p, cena.comensales);
     for (const i of r.ing) {
