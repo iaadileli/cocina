@@ -1,7 +1,7 @@
 {
   "id": "/cocina/",
-  "name": "Cuaderno de cocina",
-  "short_name": "Cuaderno",
+  "name": "Cocina",
+  "short_name": "Cocina",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
