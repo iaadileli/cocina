@@ -173,6 +173,9 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
 .aporto button{border:2px solid var(--tinta);background:#fff;font-weight:700;font-size:13px;padding:4px 10px;cursor:pointer}.aporto button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
 .pl-b{display:flex;gap:6px;align-items:center;flex:none}.pl .ya{border:1px solid var(--tinta);background:#fff;font-size:12px;font-weight:700;padding:2px 8px;cursor:pointer}.pl .ya[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
 .pl.hecho .partes,.pl.hecho .partes ~ .calc{opacity:.45}
+.explica{grid-column:4/11;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:15px;line-height:1.45}.explica dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);font-weight:700;padding-top:3px}.explica dd{margin:0}
+.saber{display:grid;gap:10px;margin-top:14px}.saber details{padding:10px 12px}.saber details:hover{transform:none;box-shadow:none}.saber summary{cursor:pointer;list-style:none}.saber summary::-webkit-details-marker{display:none}.saber summary small::after{content:" +";color:var(--gris)}.saber details[open] summary small::after{content:" −"}
+.saber p{font-size:14px;line-height:1.5;margin:8px 0 0}.saber h4{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}.saber ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45;list-style:disc}.rec .ing .saber li{display:list-item;border:0;padding:0;margin:4px 0;font-size:14px}.saber .nota{color:var(--gris)}
 .reparto{font-size:13px;color:#555;margin:10px 0 0}
 .pista{margin:6px 0 0;font-size:13px;color:var(--acento);font-weight:600}
 .como-fue{display:grid;gap:8px;margin-top:14px}.como-fue label{display:grid;gap:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}
@@ -274,7 +277,9 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
   .fgr{display:flex;overflow-x:auto;scrollbar-width:none}.fz{flex:none}
   .ap .ver{grid-column:1/-1}.aviso .k,.av-l{grid-column:1/-1}.desp li{flex-wrap:wrap}.sv-t,.sv-r{grid-column:1/-1}.sv-r{position:static;margin-top:24px}.svf summary{grid-template-columns:1fr auto;}.svf .ti{grid-column:1/-1;font-size:14px}.svf .gr{font-size:24px}.cmp .cena,.cmp .lista{grid-column:1/-1}.cmp .lista{position:static;max-height:none;margin-top:26px}.art{grid-template-columns:22px 78px 1fr}.ap .ints{grid-row:auto;margin-top:14px}
   .qu{grid-template-columns:1fr 1fr;gap:10px}.qu .tj{min-height:0}.qu .tj b{font-size:19px}
-  header .m{grid-column:1/-1}header nav{grid-column:1/-1;gap:6px 14px;margin:6px 0}header input{grid-column:1/-1}
+  header{padding-top:8px;padding-bottom:6px}header .m{grid-column:1/5;grid-row:1}header input{grid-column:5/-1;grid-row:1;font-size:14px}
+  header nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;gap:14px;margin:8px -16px 0;padding:0 16px}header nav::-webkit-scrollbar{display:none}header nav a{flex:none}
+  .tgr{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sv-b input{font-size:18px}.rec .cab .meta .tj{display:none}
   .notas{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
   .col-n{border-right:0;border-bottom:2px solid var(--tinta);padding:8px 12px;gap:0;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden}
   .col-n h1,.col-n .k,.col-n .tjs{display:none}
@@ -284,7 +289,7 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
   .col-n .lzs{display:flex;align-items:center;max-height:none;overflow:visible}.col-n .lzs .nuevo{margin:0 0 0 6px!important}
   body[data-s=notas] header input{display:none}
   .indice{grid-column:1/-1}.ficha{display:none}.bloque{grid-template-columns:52px 1fr}
-  .rec h1,.rec .intro,.rec .ing,.rec .pas,.rec .cab .meta,.claves{grid-column:1/-1}
+  .rec h1,.rec .intro,.rec .explica,.rec .ing,.rec .pas,.rec .cab .meta,.claves{grid-column:1/-1}
   .rec .pas li>b{grid-column:1/3}.rec .pas li>div{grid-column:3/-1}
   .ap h2,.ap .ints{grid-column:1/-1}.ap .ints{margin-top:12px}
 }
@@ -322,6 +327,7 @@ const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
 function cab(s) {
   $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${(s === "utensilios" ? "cocina" : s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}">`;
+  const nav = $("#cab nav"), a = $("#cab nav a[aria-current]"); if (nav && a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
 }
 const n2 = i => String(i + 1).padStart(2, "0");
 // ── Notas: la portada ──
@@ -379,9 +385,15 @@ function ficha(x) {
     <div class="nums"><div><b>${x.ing.length || x.uso.length}</b>${x.ing.length ? "ingredientes" : "usos"}</div><div><b>${x.pasos.length}</b>pasos</div><div><b>${min || "—"}</b>${min ? "minutos" : "sin tiempo"}</div></div>
     ${x.intro[0] ? `<p>${inl(x.intro[0])}</p>` : ""}</div>`;
 }
+// bajo «Añadir a la cena»: historia del plato y la versión tradicional frente a esta
+function saberHTML(x) {
+  if (!x.historia && !x.tradicional) return "";
+  return `<div class="saber">${x.historia ? `<details class="tj" open><summary><small>Historia</small></summary><p>${inl(x.historia)}</p></details>` : ""}
+    ${x.tradicional?.texto ? `<details class="tj"><summary><small>La tradicional y esta</small></summary><p>${inl(x.tradicional.texto)}</p>${x.tradicional.diferencias?.length ? `<h4>En esta receta</h4><ul>${x.tradicional.diferencias.map(d => `<li>${inl(d)}</li>`).join("")}</ul>` : `<p class="nota">Esta receta sigue la versión tradicional.</p>`}</details>` : ""}</div>`;
+}
 function receta(x) {
   $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/${x.s}">← ${x.s === "recetas" ? "Recetas" : "Utensilios"}</a>${x.s === "utensilios" ? ` · <a href="#/cocina">Mi cocina</a>` : ""}<br>${esc(x.pais || "")}${x.sale ? "<br>" + esc(x.sale) : ""}
-      ${x.s === "recetas" ? `<a class="tj" href="#/notas"><small>Notas</small><b>Apuntar algo</b><span>Abre tu lienzo</span></a>` : ""}</div><h1>${esc(x.titulo)}</h1>${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}</div>
+      ${x.s === "recetas" ? `<a class="tj" href="#/notas"><small>Notas</small><b>Apuntar algo</b><span>Abre tu lienzo</span></a>` : ""}</div><h1>${esc(x.titulo)}</h1>${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}${x.explica ? `<dl class="explica"><dt>Qué es</dt><dd>${inl(x.explica.que)}</dd><dt>A qué sabe</dt><dd>${inl(x.explica.sabor)}</dd><dt>Con qué</dt><dd>${inl(x.explica.con)}</dd></dl>` : ""}</div>
     ${x.ing.length ? `<div class="ing" id="ing" data-id="${x.id}">${x.s === "recetas" ? ingHTML(x) : `<h3>Ingredientes</h3><ul>${x.ing.map(i => `<li><b>${esc(i.cant)}</b><span>${inl(i.txt)}</span></li>`).join("")}</ul>`}</div>` : ""}
     <div class="pas">${x.pasos.length ? `<h3>Elaboración</h3><ol>${x.pasos.map((p, i) => `<li><b>${n2(i)}</b><div>${p.t ? `<strong>${inl(p.t)}${p.min ? " — " + esc(p.min) : ""}</strong>` : ""}<p>${inl(p.txt)}</p></div></li>`).join("")}</ol>` : ""}
     ${x.uso.length ? `<h3>Uso</h3><ol>${x.uso.map((u, i) => `<li><b>${n2(i)}</b><div><p>${inl(u)}</p></div></li>`).join("")}</ol>` : ""}</div>
@@ -496,7 +508,7 @@ function ingHTML(x) {
     const c = C.leerCant(i.cant); if (c) return `<li><b>${esc(C.fmt(c, f))}</b><span>${inl(i.txt)}</span></li>`;
     const y = C.leerIng(i); return y.cant ? `<li><b>${esc(C.fmt(y.cant, f))}</b><span>${inl(i.txt.replace(/^[\d½¼¾.,–\s-]+(?:kg|g|ml|l)?\s*(?:cucharadas?|cucharaditas?)?\s*(?:\([^)]*\))?\s*(?:de\s+)?/i, ""))}</span></li>` : `<li><b></b><span>${inl(i.txt)}</span></li>`; };
   return `<h3>Ingredientes</h3>${cab}${f !== 1 ? `<p class="aviso-e">Recalculado ×${nd(f)}. Lo que no lleva cantidad, a ojo.</p>` : ""}<ul>${x.ing.map(fila).join("")}</ul>
-    ${paraCena(x) ? `<button class="tj a-cmp" data-acompra><small>Compra</small><b>Añadir a «${esc(cenaSel()?.nombre || "una cena")}»</b><span>Se suma a su lista de la compra</span></button><p class="a-ok" id="a-cmp-ok"></p>` : ""}`;
+    ${paraCena(x) ? `<button class="tj a-cmp" data-acompra><small>Compra</small><b>Añadir a «${esc(cenaSel()?.nombre || "una cena")}»</b><span>Se suma a su lista de la compra</span></button><p class="a-ok" id="a-cmp-ok"></p>` : ""}${saberHTML(x)}`;
 }
 function compraClic(e) {
   const t = e.target, d = k => t.closest(`[data-${k}]`)?.dataset;
@@ -558,7 +570,7 @@ function vacio(id) {
   const pasa = x => (!gV || x.grupo === gV) && (!qV || sinTilde(x.nombre + " " + x.grupo).includes(sinTilde(qV)));
   const grupos = [...new Set(SV.entradas.map(x => x.grupo))];
   $("#main").innerHTML = `<div class="ret sec sv"><h1><i></i>Sous vide</h1><p class="sub">Temperaturas y tiempos al vacío, y cómo acabar cada cosa. ${SV.entradas.length} entradas con sus fuentes, revisadas dos veces. Cuando las fuentes no coinciden, salen todas. Busca lo que vas a cocinar.</p>
-    <div class="sv-b"><input data-qv placeholder="¿Qué vas a cocinar? Lengua, presa, huevo, pulpo…" value="${esc(qV)}" aria-label="Buscar en la tabla">
+    <div class="sv-b"><input data-qv placeholder="Lengua, presa, huevo, pulpo…" value="${esc(qV)}" aria-label="Buscar en la tabla">
       <div class="sv-g"><button data-gv="" aria-pressed="${!gV}">Todo</button>${grupos.map(g => `<button data-gv="${esc(g)}" aria-pressed="${gV === g}">${esc(g)}</button>`).join("")}</div></div>
     <div class="sv-t" id="sv-t">${svFilas(pasa, id)}</div>
     <aside class="sv-r"><h3>Reglas que no se saltan</h3>${SV.reglas.map((r, i) => `<details class="tj regla"><summary><small>${n2(i)}</small><b>${esc(r.titulo || "")}</b></summary><span>${inl(r.texto || "")}</span></details>`).join("")}</aside></div>`;
@@ -578,8 +590,7 @@ function svFilas(pasa, abierto) {
 // ── Mi cocina: lo tuyo (fermentos en marcha, despensa, utensilios). Se guarda en este navegador. ──
 const KK = "n-cocina";
 const coc = (() => { try { const o = JSON.parse(localStorage.getItem(KK)); if (o?.fermentos) return o; } catch (e) {}
-  const ej = F.nuevo(F.PLANTILLAS.find(p => p.id === "shio-koji"), new Date(Date.now() - 3.2 * 864e5)); ej.nombre = "Shio koji (ejemplo)"; ej.hechos = ["0@0", "0@1"];
-  return { fermentos: [ej], despensa: [], ocultos: {} }; })();
+  return { fermentos: [], despensa: [], ocultos: {} }; })();
 const guardarK = () => { try { localStorage.setItem(KK, JSON.stringify(coc)); } catch (e) {} };
 const fechaC = ms => new Date(ms).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) + " " + new Date(ms).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
 // Aviso arriba en cada página: lo que toca hoy de los fermentos en marcha
