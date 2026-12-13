@@ -1,0 +1,122 @@
+// Lista de la compra: escalar recetas por comensales y sumar los ingredientes de varios platos («cenas»).
+// Funciones puras (sin DOM), para poder probarlas aparte.
+import { sinTilde } from "./datos.js";
+
+// ── Raciones de la receta ──
+// «4 raciones», «2», «2–3», «9 raciones · para 9 personas…» → número de raciones. Lo demás («un bote», «250 g de carne») es una tanda.
+export function racionesBase(r) {
+  const m = String(r.sale || "").match(/^(\d+)(?:\s*[–-]\s*(\d+))?(?:\s+raci[oó]n(?:es)?)?\s*(?:·|$)/i);
+  return m ? (m[2] ? (+m[1] + +m[2]) / 2 : +m[1]) : 0;
+}
+export const porRaciones = r => racionesBase(r) > 0;
+
+// ── Cantidades ──
+const NUM = "\\d+(?:[.,]\\d+)?|½|¼|¾";
+const MEDIDA = "cucharadas?|cucharaditas?|manojos?|puñados?|tazas?|latas?|ramas?|ramitas?|pizcas?|vasos?";
+const MED = { cucharada: "cs", cucharadita: "cc", manojo: "manojo", puñado: "puñado", punado: "puñado", taza: "taza", lata: "lata", rama: "rama", ramita: "rama", pizca: "pizca", vaso: "vaso" };
+const UNI = "kg|g|ml|l|cs|cc|×|manojo|puñado|taza|lata|rama|pizca|vaso";
+const aNum = t => ({ "½": .5, "¼": .25, "¾": .75 }[t] ?? parseFloat(String(t).replace(",", ".")));
+// «70 g», «330–360 g», «2 ×», «1,5 kg» → {a, b, u}; null si no es una cantidad
+export function leerCant(c) {
+  const m = String(c || "").trim().match(new RegExp(`^(${NUM})(?:\\s*[–-]\\s*(${NUM}))?\\s*(${UNI})?$`, "i"));
+  if (!m) return null;
+  let a = aNum(m[1]), b = m[2] ? aNum(m[2]) : a, u = (m[3] || "×").toLowerCase();
+  if (u === "kg") { a *= 1000; b *= 1000; u = "g"; } else if (u === "l") { a *= 1000; b *= 1000; u = "ml"; }
+  return { a, b, u };
+}
+// Un ingrediente de la receta → {cant: {a,b,u} | null, nombre, resto}
+// Mira primero la columna de cantidad; si no hay, el número del principio del texto («2 dientes de ajo», «27–29 g café molido»).
+// número (y medida) al principio de un texto: «2 dientes de ajo» → {cant, resto}
+function delante(txt) {
+  const m = txt.match(new RegExp(`^(${NUM})(?:\\s*[–-]\\s*(${NUM}))?\\s*(kg|g|ml|l|${MEDIDA})?\\s+(?:de\\s+)?(?=\\S)`, "i"));
+  if (!m) return null;
+  const u = m[3] ? (MED[sinTilde(m[3]).replace(/e?s$/, "")] || m[3]) : "×";
+  let cant = leerCant(m[1] + (m[2] ? "–" + m[2] : "") + " " + u); txt = txt.slice(m[0].length);
+  // «1 cucharada (unos 8 g) de khao khua»: si dice el peso, mejor el peso
+  const g = txt.match(new RegExp(`^\\((?:unos |unas |aprox\\.? |≈ ?)?(${NUM})(?:\\s*[–-]\\s*(${NUM}))?\\s*(g|ml)\\)\\s*(?:de\\s+)?`, "i"));
+  if (g) { cant = leerCant(g[1] + (g[2] ? "–" + g[2] : "") + " " + g[3]); txt = txt.slice(g[0].length); }
+  return cant && { cant, txt };
+}
+export function leerIng(i) {
+  let cant = leerCant(i.cant), txt = String(i.txt || "").replace(/\*+/g, "");
+  if (!cant) { const d = delante(txt); if (d) ({ cant, txt } = d); }
+  const opcional = /^opcional\b|\(opcional\)/i.test(txt);
+  txt = txt.replace(/^opcional:\s*/i, "");
+  // «Sal: una pizca» → nombre «Sal», resto «una pizca»
+  const dos = txt.match(/^([^:]{2,60}):\s*(.+)$/);
+  // «Para servir: jaew, arroz…», «Majado: 3 dientes de ajo…»: son varias cosas en una línea; van enteras, sin sumar
+  if (dos && /^(para|majado|marinada|ali[ñn]o|aderezo|guarnici)/i.test(dos[1])) return { cant, nombre: txt, resto: "", opcional, entera: true };
+  let nombre = (dos ? dos[1] : txt).trim().replace(/^de\s+/i, ""); nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+  let resto = dos ? dos[2].trim() : "";
+  // «Albahaca…: 1 manojo grande» → la cantidad va detrás
+  if (!cant && resto) { const d = delante(resto); if (d) { cant = d.cant; resto = d.txt; } }
+  return { cant, nombre, resto, opcional };
+}
+
+// Clave para sumar el mismo ingrediente de recetas distintas: sin tildes, sin lo que va tras coma o paréntesis,
+// y sin la forma de cortarlo. Prudente a propósito: mejor dos líneas parecidas que juntar cosas distintas.
+const CORTE = /\b(picad[oa]s?|en (?:rodajas|laminas|tiras|dados|juliana|cuartos|trozos)(?: finas?| grandes?| pequenos?)?|machacad[oa]s?|rallad[oa]s?|fresc[oa]s?|recien \w+|enter[oa]s?|limpi[oa]s?|pelad[oa]s?|troceado?s?|desgranad[oa]s?|escurrid[oa]s?|bien|muy)\b/g;
+export function clave(nombre) {
+  return sinTilde(nombre).replace(/^de /, "").replace(/\(.*?\)/g, " ").split(/[,;—]| o | u /)[0].replace(CORTE, " ").replace(/\s+/g, " ").trim().replace(/s$/, "");
+}
+
+// ── Pasillos, para ir ordenada por la tienda ──
+const PASILLOS = [
+  ["Asiático", /\b(salsa de pescado|soja|shoyu|tamari|miso|mirin|sake|dashi|kombu|katsuobushi|bonito seco|nori|wakame|kapi|pla ra|tamarindo|azucar de palma|leche de coco|pasta de curry|salsa de ostras|maggi|tao jiao|nam prik|koji|arroz glutinoso|arroz jazmin|fideos?|soba|udon|tofu|sesamo|gochugaru|sichuan|shaoxing|ponzu|yuzu|wasabi|panko|harina de arroz|thua nao|khao khua|prik pon|chile seco|chiles secos|pla ra|gamba seca)/],
+  ["Verdura, fruta y hierbas", /\b(cebolla|cebolleta|chalota|ajo|puerro|tomate|tomatillo|pimiento|chile|guindilla|berenjena|calabac|pepino|zanahoria|patata|boniato|col|repollo|lechuga|espinaca|acelga|judia|brote|seta|shiitake|enoki|lima|limon|naranja|mango|papaya|pina|platano|manzana|pera|aguacate|cilantro|culantro|albahaca|menta|perejil|eneldo|hierba limon|galanga|jengibre|curcuma fresca|hoja de lima|kaffir|cebollino|rabano|daikon|nabo|apio|maiz|ñame|nagaimo|remolacha|alcachofa|esparrago|guisante)/],
+  ["Carne", /\b(cerdo|panceta|presa|secreto|costilla|lomo|ternera|vacuno|buey|vaca|babilla|lengua|pollo|contramuslo|muslo|pechuga|alita|molleja|pato|magret|cordero|picanton|picada|chorizo|morcilla|jamon|tocino|manteca)/],
+  ["Pescado y marisco", /\b(pescado|bonito|atun|rodaballo|anchoa|bocarte|caballa|salmon|bacalao|merluza|lubina|dorada|gamba|langostino|almeja|berberecho|galera|mejillon|calamar|sepia|pulpo|cangrejo|vieira|navaja|ventresca)/],
+  ["Huevos y lácteos", /\b(huevo|yema|clara|leche(?! de coco)|nata|mantequilla|yogur|queso|requeson)/],
+];
+export function pasillo(k) { for (const [n, re] of PASILLOS) if (re.test(k)) return n; return "Despensa"; }
+
+// ── Formato ──
+const redondo = (x, u) => u === "×" ? (x >= 3 ? Math.round(x) : Math.round(x * 2) / 2) : x >= 100 ? Math.round(x / 5) * 5 : x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
+const num = x => String(x).replace(".", ",").replace(/^0,5$/, "½").replace(/,5$/, "½");
+export function fmt(c, f = 1, compra = false) {
+  if (!c) return "";
+  let a = c.a * f, b = c.b * f, u = c.u;
+  if (compra && !["g", "ml", "cs", "cc"].includes(u)) { a = Math.ceil(a - 1e-9); b = Math.ceil(b - 1e-9); }
+  if ((u === "g" || u === "ml") && b >= 1000) { const U = u === "g" ? "kg" : "l", r = x => Math.round(x / 10) / 100; return (a === b ? num(r(a)) : num(r(a)) + "–" + num(r(b))) + " " + U; }
+  a = redondo(a, u); b = redondo(b, u);
+  const n = a === b ? num(a) : num(a) + "–" + num(b);
+  if (u === "×") return n + " ×";
+  if (u === "cs") return n + (b > 1 ? " cucharadas" : " cucharada");
+  if (u === "cc") return n + (b > 1 ? " cucharaditas" : " cucharadita");
+  if (u === "g" || u === "ml") return n + " " + u;
+  return n + " " + u + (b > 1 ? (/[aeiou]$/.test(u) ? "s" : "es") : "");
+}
+
+// ── Cenas ──
+// Cada plato de una cena lleva cuánto come cada comensal de ese plato: 1 (ración entera), ½ o ⅓.
+// Los que no van por raciones (salsas de bote, bases, fermentos) van por tandas.
+export const PARTES = [[1, "Ración entera"], [1 / 2, "Media"], [1 / 3, "Un tercio"]];
+// Propuesta al añadir: un solo plato fuerte → entero; con más platos para compartir, se reparten.
+export function parteSugerida(platosPorRacion) { return platosPorRacion <= 1 ? 1 : platosPorRacion <= 3 ? 1 / 2 : 1 / 3; }
+
+// factor por el que se multiplica la receta en esta cena
+export function factor(r, plato, comensales) {
+  const base = racionesBase(r);
+  return base ? comensales * (plato.parte ?? 1) / base : (plato.tandas ?? 1);
+}
+
+// Suma los ingredientes de todos los platos → {lineas: [{clave, nombre, pasillo, cant, de:[títulos]}], sueltos: [...]}
+export function listaCompra(cena, buscar) {
+  const por = new Map();
+  for (const p of cena.platos) {
+    const r = buscar(p.id); if (!r) continue;
+    const f = factor(r, p, cena.comensales);
+    for (const i of r.ing) {
+      const x = leerIng(i), k = x.entera ? sinTilde(x.nombre) : clave(x.nombre);
+      if (!k || /^agua\b(?! de coco)/.test(k)) continue; // el agua del grifo no se compra
+      const o = por.get(k) || { clave: k, nombre: x.nombre.split(/[,(—]/)[0].trim(), pasillo: x.entera ? "Despensa" : pasillo(k), cants: {}, notas: [], de: [], opcional: true };
+      if (x.cant) { const c = o.cants[x.cant.u] ||= { a: 0, b: 0, u: x.cant.u }; c.a += x.cant.a * f; c.b += x.cant.b * f; }
+      else if (x.resto && !o.notas.includes(x.resto)) o.notas.push(x.resto);
+      if (!o.de.includes(r.titulo)) o.de.push(r.titulo);
+      o.opcional &&= x.opcional; por.set(k, o);
+    }
+  }
+  return [...por.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+}
+// «70 ml + 27 g»
+export const cantLinea = l => Object.values(l.cants).map(c => fmt(c, 1, true)).join(" + ");

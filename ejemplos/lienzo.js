@@ -1,5 +1,5 @@
 // Lienzo infinito de puntos para Notas (común a los ejemplos D–H).
-// Dos lienzos independientes, cada uno con su zoom (de 5 % a 2500 %, a pasos suaves) y su desplazamiento.
+// Dos lienzos independientes, cada uno con su zoom (de 5 % a 5000 %, a pasos suaves) y su desplazamiento.
 // Flechas en los bordes señalan lo que queda fuera de la vista; tocar una te lleva hasta ello.
 // Herramientas: mover, lápiz (con colores), texto, audio (con transcripción si el navegador la da), foto, borrar, deshacer.
 // Todo se guarda en este navegador (localStorage + IndexedDB para audios y fotos).
@@ -8,7 +8,7 @@ import { CATEGORIAS, svgIcono } from "./iconos.js";
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ZMIN = 0.05, ZMAX = 30, COLORES = ["#1c1a17", "#e2412d", "#2340a8", "#0e5a3c", "#f2b705"];
+const ZMIN = 0.05, ZMAX = 50, COLORES = ["#1c1a17", "#e2412d", "#2340a8", "#0e5a3c", "#f2b705"];
 const I = {
   mover: "M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3",
   lapiz: "M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3",
@@ -122,7 +122,16 @@ const SEMILLAS = {
     { id: "i4", t: "tx", x: 220, y: 210, k: .9, c: "#e2412d", txt: "¿El tare de yakitori\ncomo base de un ramen?" }
   ] }
 };
-export function lienzos() { try { const l = JSON.parse(localStorage.getItem(LK)); if (Array.isArray(l) && l.length) return l; } catch (e) {} const l = [{ id: "cena", nombre: "Cena mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; }
+export function lienzos() { try { const l = JSON.parse(localStorage.getItem(LK)); if (Array.isArray(l) && l.length) return l; } catch (e) {}
+  // si se han borrado todos no vuelven los de muestra: queda uno en blanco
+  if (localStorage.getItem(LK + "-tocados")) { const l = [{ id: uid(), nombre: "Lienzo nuevo" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; } const l = [{ id: "cena", nombre: "Cena mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; }
+// Borra un lienzo con todo lo suyo (trazos, textos, y las fotos y audios guardados aparte). Devuelve el que queda a mano.
+export function borrarLienzo(id) {
+  try { const st = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); st?.items?.filter(t => t.t === "ft" || t.t === "au").forEach(t => medios.borrar(t.id)); } catch (e) {}
+  localStorage.removeItem("ejemplos-lienzo-" + id); localStorage.setItem(LK + "-tocados", "1");
+  const l = lienzos().filter(x => x.id !== id); localStorage.setItem(LK, JSON.stringify(l));
+  return lienzos()[0].id;
+}
 export function nuevoLienzo(nombre = "Lienzo nuevo") { const l = lienzos(), id = uid(); l.unshift({ id, nombre }); localStorage.setItem(LK, JSON.stringify(l)); return id; }
 const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) return s; } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };
 const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) {} };
