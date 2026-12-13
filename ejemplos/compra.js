@@ -57,7 +57,8 @@ export function leerIng(i) {
 // y sin la forma de cortarlo. Prudente a propósito: mejor dos líneas parecidas que juntar cosas distintas.
 const CORTE = /\b(picad[oa]s?|en (?:rodajas|laminas|tiras|dados|juliana|cuartos|trozos)(?: finas?| grandes?| pequenos?)?|machacad[oa]s?|rallad[oa]s?|fresc[oa]s?|recien \w+|enter[oa]s?|limpi[oa]s?|pelad[oa]s?|troceado?s?|desgranad[oa]s?|escurrid[oa]s?|bien|muy)\b/g;
 export function clave(nombre) {
-  return sinTilde(nombre).replace(/^de /, "").replace(/\(.*?\)/g, " ").split(/[,;—]| o | u /)[0].replace(CORTE, " ").replace(/\s+/g, " ").trim().replace(/s$/, "");
+  return sinTilde(nombre).replace(/^de /, "").replace(/\(.*?\)/g, " ").split(/[,;—]| o | u /)[0].replace(CORTE, " ").replace(/\s+/g, " ").trim().replace(/s$/, "")
+    .replace(/^(\S{3,}?)s(?= |$)/, "$1"); // también la primera palabra: «dientes de ajo» = «diente de ajo»
 }
 
 // ── Pasillos, para ir ordenada por la tienda ──

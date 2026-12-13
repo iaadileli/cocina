@@ -43,6 +43,71 @@ const PROPUESTAS = [{
     { t: "Guardar", min: "", txt: "Apiladas en un paño o tortillero: terminan de hacerse con su propio vapor." }
   ],
   claves: ["Si no infla, casi siempre es la masa seca (bordes agrietados) o el comal poco caliente.", "No le des la primera vuelta antes de que se despegue sola: se rompe.", "Una tortilla que se quema por fuera y queda cruda dentro pide bajar un poco el fuego."]
+}, {
+  id: "tacos-lengua", titulo: "Tacos de lengua (sous vide y plancha)", sub: "", sale: "4–5 raciones", pais: "México", tipo: "carnes", tags: ["receta", "méxico", "carnes", "propuesta"], uso: [],
+  intro: ["Propuesta mía, sin probar todavía en tu cocina. Temperatura y tiempos de Amazing Food Made Easy (70 °C), limpieza abreviada de Rocook y alternativa de Anova, como en la ficha de lengua de Sous vide; el montaje es el de taquería: lengua en dados dorada, cebolla, cilantro, lima y salsa. Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, 4 tacos por persona para 4–5. Para más gente, otra lengua."],
+  ing: [
+    { cant: "1 ×", txt: "lengua de ternera, de 1–1,3 kg", nota: "" },
+    { cant: "12 g", txt: "sal", nota: "en la bolsa, alrededor del 1 % del peso de la lengua" },
+    { cant: "2 ×", txt: "dientes de ajo", nota: "opcional, en la bolsa" },
+    { cant: "2 ×", txt: "hojas de laurel", nota: "opcional, en la bolsa" },
+    { cant: "30 g", txt: "manteca de cerdo o aceite", nota: "para dorar, por tandas" },
+    { cant: "18 ×", txt: "tortillas de maíz", nota: "hechas en casa (receta Tortillas de maíz) o compradas; el doble si son finas y las usas dobles" },
+    { cant: "1 ×", txt: "cebolla blanca", nota: "picada muy fina" },
+    { cant: "1 manojo", txt: "cilantro", nota: "picado" },
+    { cant: "3 ×", txt: "limas", nota: "en cuartos" }
+  ],
+  pasos: [
+    { t: "Limpiar", min: "3 h", txt: "Lava bien la lengua y déjala desangrar 3 horas en agua con hielo, en la nevera. Sécala. Es la versión corta de la limpieza de Rocook, que además la blanquea 3 veces y la tiene 2 h en salmuera fría; aquí la sal va en la bolsa." },
+    { t: "Envasar", min: "", txt: "Sálala por todas partes y métela en la bolsa con el ajo y el laurel. Saca el aire y cierra." },
+    { t: "Baño", min: "24–40 h", txt: "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. La receta de Anova para tacos usa 76,7 °C, 24–48 h. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida." },
+    { t: "Pelar", min: "", txt: "Nada más sacarla, ábrela y pélala en caliente, con guantes o un paño: la piel sale sola. Si la vas a guardar, enfríala sin abrir en agua con mitad de hielo, reponiendo hielo, al menos 2–3 horas, hasta que el centro esté frío (mejor con termómetro); luego a la nevera, a 3–4 °C. Para pelarla, templa la bolsa en agua caliente 20–30 minutos y pélala enseguida." },
+    { t: "Cortar", min: "", txt: "Recorta la parte de la garganta si tiene grasa o cartílago y corta el resto en dados de 1 cm." },
+    { t: "Dorar", min: "5–8 min por tanda", txt: "Hierro bien caliente con un poco de manteca y los dados en una sola capa, en 2–3 tandas, sin moverlos al principio, hasta que se doren por un par de caras. Sal al final si hace falta." },
+    { t: "Montar", min: "", txt: "Tortillas calentadas en el comal y guardadas en un tortillero o un paño. Tortilla (doble si es fina), lengua, cebolla y cilantro, salsa verde asada o salsa macha y lima al lado." }
+  ],
+  claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3–4 °C: el día de la cena solo pelar, cortar y dorar.", "Lo que hace el taco es el dorado: hierro muy caliente y sin amontonar.", "Si se enfría sin pelar en la bolsa, la piel cuesta más: templarla antes ayuda."]
+}, {
+  id: "salsa-verde-asada", titulo: "Salsa verde asada (de tomatillo)", sub: "", sale: "unos 250 ml", pais: "México", tipo: "salsas", tags: ["receta", "méxico", "salsas", "propuesta"], uso: [],
+  intro: ["Propuesta: es la «Roasted Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Él la prefiere a la cruda y a la hervida: asar los tomatillos los vuelve dulces, casi a caramelo."],
+  ing: [
+    { cant: "140 g", txt: "tomatillos", nota: "3–4 medianos, sin la cáscara de papel, lavados y secos" },
+    { cant: "1 ×", txt: "diente de ajo", nota: "con piel" },
+    { cant: "½ ×", txt: "cebolla blanca", nota: "en rodajas de unos 6 mm" },
+    { cant: "2 ×", txt: "chiles serranos", nota: "" },
+    { cant: "3 g", txt: "sal", nota: "1 cc de kosher Diamond Crystal, la del libro; de sal fina, ½ cc. Y más al gusto" },
+    { cant: "1 cc", txt: "miel", nota: "" },
+    { cant: "10 rama", txt: "cilantro", nota: "unas 40 hojas, picadas gruesas" }
+  ],
+  pasos: [
+    { t: "Tomatillos", min: "14 min", txt: "Precalienta el gratinador del horno. Los tomatillos en una bandeja, debajo, hasta que se ennegrezcan a manchas: unos 7 minutos; dales la vuelta y otros 7. Deja que se enfríen." },
+    { t: "Ajo, cebolla y chiles", min: "6 min", txt: "Hierro a fuego medio, 5 minutos para que se caliente. Asa el ajo, la cebolla y los chiles, girándolos de vez en cuando, hasta que se ablanden un poco y tengan manchas negras. Enfría, pela el ajo y quita el rabo a los chiles." },
+    { t: "Molcajete", min: "", txt: "Machaca el ajo con la sal hasta hacer pasta. Añade la cebolla y los chiles picados gruesos y sigue hasta que quede basta; luego los tomatillos en dados, hasta que quede pulposa. (El libro no dice cuándo van los chiles: este orden es nuestro.)" },
+    { t: "Terminar", min: "", txt: "Ajusta de sal, añade la miel y mezcla con una cuchara. Por último, el cilantro picado, removiendo; si la vas a guardar, todavía no (mira las claves)." }
+  ],
+  claves: ["Mejor el mismo día. Si la haces antes, echa el cilantro el día que la sirves: es lo primero que se estropea. Para esta el libro no da plazo; para la versión de batidora dice hasta 3 días en la nevera.", "Sin molcajete: todo menos el cilantro a la batidora, a golpes, y el cilantro después, removiendo.", "El libro no lo dice: en España los tomatillos frescos cuestan de encontrar; en lata vienen ya cocidos, así que no se asan igual."]
+}, {
+  id: "salsa-macha", titulo: "Salsa macha", sub: "", sale: "unos 350 ml", pais: "México", tipo: "salsas", tags: ["receta", "méxico", "salsas", "propuesta"], uso: [],
+  intro: ["Propuesta: la salsa macha de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Ojo: no es la que te di en claude.ai, que aquí no tengo; si me la pegas, la cambio por la tuya. Es una versión triturada y con vinagre, que Stupak conoció en Veracruz, y aguanta un mes en la nevera gracias al vinagre."],
+  ing: [
+    { cant: "12 ×", txt: "chiles de árbol secos", nota: "" },
+    { cant: "120 ml", txt: "aceite vegetal", nota: "" },
+    { cant: "70 g", txt: "cacahuetes crudos, pelados y sin sal", nota: "" },
+    { cant: "18 g", txt: "sésamo pelado", nota: "2 cucharadas" },
+    { cant: "3 ×", txt: "dientes de ajo", nota: "pelados" },
+    { cant: "1 ×", txt: "chipotle en adobo", nota: "de lata" },
+    { cant: "240 ml", txt: "vinagre de sidra", nota: "" },
+    { cant: "9 g", txt: "sal", nota: "1 cs de kosher Diamond Crystal, la que usa el libro; de sal fina, unos 9 g pesados (½ cs)" },
+    { cant: "1 cs", txt: "miel", nota: "unos 20 g" }
+  ],
+  pasos: [
+    { t: "Chiles", min: "", txt: "Quita el rabo a los chiles de árbol y hazlos rodar entre los dedos para sacar las semillas. Tira las semillas." },
+    { t: "Freír", min: "5 min", txt: "En un cazo que no sea de aluminio, a fuego medio: aceite, cacahuetes, sésamo y ajo. Remueve hasta que los cacahuetes y el sésamo estén dorados y el ajo empiece a tostarse." },
+    { t: "Infusionar", min: "10 min", txt: "Fuera del fuego, añade los chiles de árbol y el chipotle y deja reposar 10 minutos." },
+    { t: "Triturar", min: "", txt: "Todo a la batidora con el vinagre, la sal y la miel, a máxima potencia hasta que quede completamente fino. Pásala por un colador de malla media." },
+    { t: "Guardar", min: "", txt: "Deja que se enfríe y a la nevera, en un tarro: aguanta hasta un mes." }
+  ],
+  claves: ["Stupak dice que sabe como un cruce entre el aceite de chile de Sichuan y una salsa picante de vinagre.", "Con chile piquín y almendras también sale, según él: hay muchísimas versiones.", "No le quites vinagre: es lo que la deja guardar un mes. Una macha solo de aceite con ajo no se guarda igual."]
 }];
 export const recetas = [...BASE.filter(b => b.id.startsWith("b-r-") || (b.id.startsWith("b-t-") && /#receta\b/.test(b.texto))).map(trocear), ...PROPUESTAS].sort(porTitulo);
 export const utensilios = BASE.filter(b => b.id.startsWith("b-e-")).map(trocear).sort(porTitulo);

@@ -169,6 +169,8 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
 .pl.otro{background:transparent;border:2px dashed var(--gris);padding:8px 12px}.pl.otro small{display:block;font-size:12px;color:var(--gris);font-weight:500}
 .otro-n{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.otro-n small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}
 .otro-n input{font:inherit;border:1px dashed var(--tinta);background:#fff;padding:5px 8px;flex:1;min-width:120px}.otro-n input[data-oquien]{flex:none;width:110px}.otro-n button{border:2px solid var(--tinta);background:#fff;font-weight:700;padding:4px 10px;cursor:pointer}
+.aporto{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:12px}.aporto small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-right:6px}
+.aporto button{border:2px solid var(--tinta);background:#fff;font-weight:700;font-size:13px;padding:4px 10px;cursor:pointer}.aporto button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
 .reparto{font-size:13px;color:#555;margin:10px 0 0}
 .pista{margin:6px 0 0;font-size:13px;color:var(--acento);font-weight:600}
 .como-fue{display:grid;gap:8px;margin-top:14px}.como-fue label{display:grid;gap:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}
@@ -406,17 +408,27 @@ const guardarC = () => { try { localStorage.setItem(CK, JSON.stringify(cmp)); } 
 const cenaSel = () => cmp.cenas.find(c => c.id === cmp.sel) || cmp.cenas[0];
 const rec = id => recetas.find(r => r.id === id);
 const nd = x => String(Math.round(x * 100) / 100).replace(".", ",");
-const fr = v => ({ 1: "1", 0.5: "½", 0.25: "¼" }[Math.round(v * 100) / 100] ?? (Math.abs(v - 1 / 3) < .01 ? "⅓" : nd(v)));
+const fr = v => ({ 1: "1", 0.5: "½", 0.25: "¼", 0.13: "⅛" }[Math.round(v * 100) / 100] ?? (Math.abs(v - 1 / 3) < .01 ? "⅓" : Math.abs(v - 1 / 6) < .01 ? "⅙" : Math.abs(v - 1 / 12) < .01 ? "1/12" : nd(v)));
+// qué parte de la cena haces tú: toda, la mitad, un cuarto o «llevo un plato» (un plato entre varios: ⅓ de ración por persona)
+const APORTO = [[1, "Toda la cena"], [1 / 2, "La mitad"], [1 / 4, "Un cuarto"], ["plato", "Llevo un plato"]];
+const aporteF = c => c.aporto === "plato" ? 1 / 3 : (c.aporto ?? 1);
 const PAS = ["Verdura, fruta y hierbas", "Carne", "Pescado y marisco", "Huevos y lácteos", "Asiático", "Despensa"];
 function nuevaCena(nombre = "Cena nueva") { const c = { id: Date.now().toString(36), nombre, comensales: 4, tengo: [], platos: [] }; cmp.cenas.unshift(c); cmp.sel = c.id; guardarC(); return c; }
 // platos que cuentan para repartir: los tuyos por raciones (salvo salsas) y los que traen otros
 const esFuerte = p => p.otro || (C.porRaciones(rec(p.id) || {}) && rec(p.id)?.tipo !== "salsas");
 // al cambiar cuántos platos hay, recoloca la parte de los que no has tocado a mano
-function repartir(c) { const n = c.platos.filter(esFuerte).length; c.platos.forEach(p => { if (!p.otro && p.parte != null && !p.aMano && rec(p.id)?.tipo !== "salsas") p.parte = C.parteSugerida(n); }); }
+function repartir(c) { const n = c.platos.filter(esFuerte).length, F = aporteF(c);
+  c.platos.forEach(p => { if (p.otro || p.parte == null || p.aMano) return; p.parte = rec(p.id)?.tipo === "salsas" ? F : F * C.parteSugerida(n); }); }
 function anadirPlato(c, id) {
   const r = rec(id); if (!r || c.platos.some(p => p.id === id)) return false;
   c.platos.push(C.porRaciones(r) ? { id, parte: 1 } : { id, tandas: 1 });
   repartir(c); guardarC(); return true;
+}
+function repartoTxt(c) {
+  const n = c.platos.filter(esFuerte).length, F = aporteF(c), cada = F * C.parteSugerida(n || 1);
+  const que = c.aporto === "plato" ? "Llevas un plato a una cena con más platos: cuento ⅓ de ración por persona" : F === 1 ? "Haces toda la cena" : `Haces ${F === 0.5 ? "la mitad" : "un cuarto"} de la cena`;
+  const sal = c.platos.some(p => p.parte != null && rec(p.id)?.tipo === "salsas") ? ` Las salsas, ${F === 1 ? "una ración" : fr(F) + " de ración"} por persona.` : "";
+  return `${que}${n > 1 ? ` con ${n} platos tuyos: ${fr(cada)} de cada uno por persona` : n === 1 && c.aporto !== "plato" ? `: ${F === 1 ? "una ración entera" : fr(cada) + " de ración"} por persona` : ""}.${sal} Cámbialo en cada plato si quieres.`;
 }
 function anadirOtro(c, nombre, quien) { nombre = nombre.trim(); if (!nombre) return; c.platos.push({ otro: nombre, quien: quien.trim() }); repartir(c); guardarC(); }
 // si al redibujar un campo pierde el foco y lanza «change», ese segundo dibujo espera a que acabe el primero
@@ -433,6 +445,7 @@ function compra0() {
     <section class="cena">
       <input class="cn-nom" data-cnom value="${esc(c.nombre)}" aria-label="Nombre de la cena">
       <div class="fecha-c"><label>Fecha <input type="date" data-cfecha value="${esc(c.fecha || "")}"></label><button class="hecha" data-checha aria-pressed="${!!c.hecha}">${c.hecha ? "✓ Hecha" : "¿Ya la hicisteis?"}</button></div>
+      <div class="aporto"><small>Qué haces tú</small>${APORTO.map(([v, n]) => `<button data-aporto="${v}" aria-pressed="${(c.aporto ?? 1) === v || String(c.aporto ?? 1) === String(v)}">${n}</button>`).join("")}</div>
       <div class="pers grande"><small>Comensales</small><button data-pers="-1" aria-label="Uno menos">−</button><b>${c.comensales}</b><button data-pers="1" aria-label="Uno más">+</button></div>
       <ol class="platos">${c.platos.map((p, i) => { if (p.otro) return `<li class="pl otro"><div class="pl-c"><span><b>${esc(p.otro)}</b><small>${p.quien ? "lo trae " + esc(p.quien) : "lo trae otra persona"} · no entra en tu lista</small></span><button class="x" data-quitar="${i}" aria-label="Quitar ${esc(p.otro)}">×</button></div></li>`;
         const r = rec(p.id); if (!r) return ""; const base = C.racionesBase(r), f = C.factor(r, p, c.comensales);
@@ -443,8 +456,7 @@ function compra0() {
           <p class="calc">No va por comensales: cada tanda da ${esc(r.sale || "lo que dice la receta")}.</p>`}
         ${c.hecha ? `<div class="memo"><span><small>¿Qué tal?</small>${[["muy-bien", "Muy bien"], ["bien", "Bien"], ["regular", "Regular"]].map(([k, n]) => `<button data-cval="${i}:${k}" aria-pressed="${p.val === k}">${n}</button>`).join("")}</span><span><small>Sobró</small>${[["nada", "Nada"], ["algo", "Algo"], ["mucho", "Mucho"]].map(([k, n]) => `<button data-csob="${i}:${k}" aria-pressed="${p.sobro === k}">${n}</button>`).join("")}</span></div>` : ""}</li>`; }).join("") || `<li class="vacia">Todavía no hay platos. Añade el primero aquí debajo o desde cualquier receta.</li>`}</ol>
       <div class="anadir"><input data-anadir list="dl-rec" placeholder="Añadir un plato: escribe y elige…" aria-label="Añadir un plato"><datalist id="dl-rec">${recetas.map(r => `<option value="${esc(r.titulo)}">`).join("")}</datalist></div>
-      <div class="otro-n"><small>Lo trae otro</small><input data-onom placeholder="Plato (ceviche, postre…)" aria-label="Plato que trae otra persona"><input data-oquien placeholder="Quién" aria-label="Quién lo trae"><button data-otro>Añadir</button></div>
-      ${c.platos.length > 1 ? `<p class="reparto">${c.platos.filter(esFuerte).length} platos para repartir: te propongo ${fr(C.parteSugerida(c.platos.filter(esFuerte).length))} de cada uno por persona; cámbialo en cada plato si quieres.</p>` : ""}
+      ${c.platos.some(p => p.parte != null) ? `<p class="reparto">${repartoTxt(c)}</p>` : ""}
       ${c.hecha ? `<div class="como-fue"><label>Quién vino <input data-cinv value="${esc(c.invitados || "")}" placeholder="Luis, Ana…"></label><label>Cómo fue <textarea data-cnota rows="3" placeholder="Lo que quieras recordar para la próxima">${esc(c.nota || "")}</textarea></label></div>` : ""}
       <button class="borrar-c" data-cborrar>Borrar esta cena</button>
     </section>
@@ -468,7 +480,7 @@ function pista(c, p) {
   return `<p class="pista">El ${fechaCorta(x.fecha)} (${x.comensales} pers., ${fr(q.parte ?? 1)} cada uno): ${[q.val && VAL[q.val], q.sobro && (q.sobro === "nada" ? "no sobró nada" : "sobró " + q.sobro)].filter(Boolean).join(", ")}${q.sobro === "mucho" ? ". Quizá menos esta vez." : q.sobro === "nada" && q.val === "muy-bien" ? ". Quizá un poco más." : "."}</p>`;
 }
 function textoCompra() { const c = cenaSel(), L = C.listaCompra(c, rec), t = new Set(tengoDe(c, L));
-  return `${c.nombre} · ${c.comensales} comensales${c.platos.some(p => p.otro) ? " (solo lo que hago yo)" : ""}\n` + PAS.map(g => { const xs = L.filter(l => l.pasillo === g && !t.has(l.clave)); return xs.length ? `\n${g}\n` + xs.map(l => `- ${C.cantLinea(l) ? C.cantLinea(l) + " " : ""}${l.nombre}`).join("\n") : ""; }).join("\n").replace(/\n{3,}/g, "\n\n"); }
+  return `${c.nombre} · ${c.comensales} comensales${(c.aporto ?? 1) !== 1 || c.platos.some(p => p.otro) ? " (solo lo que hago yo)" : ""}\n` + PAS.map(g => { const xs = L.filter(l => l.pasillo === g && !t.has(l.clave)); return xs.length ? `\n${g}\n` + xs.map(l => `- ${C.cantLinea(l) ? C.cantLinea(l) + " " : ""}${l.nombre}`).join("\n") : ""; }).join("\n").replace(/\n{3,}/g, "\n\n"); }
 // en la receta: cuántos sois, y los ingredientes recalculados
 const escala = {};
 function ingHTML(x) {
@@ -492,6 +504,7 @@ function compraClic(e) {
   if ((v = d("dquitar"))) { coc.despensa = coc.despensa.filter(x => x.k !== v.dquitar); guardarK(); miCocina(); return true; }
   if ((v = d("cval"))) { const [i, x] = v.cval.split(":"), p = cenaSel().platos[i]; p.val = p.val === x ? "" : x; guardarC(); compra(); return true; }
   if ((v = d("csob"))) { const [i, x] = v.csob.split(":"), p = cenaSel().platos[i]; p.sobro = p.sobro === x ? "" : x; guardarC(); compra(); return true; }
+  if ((v = d("aporto"))) { const c = cenaSel(); c.aporto = v.aporto === "plato" ? "plato" : +v.aporto; c.platos.forEach(p => delete p.aMano); repartir(c); guardarC(); compra(); return true; }
   if (d("otro")) { anadirOtro(cenaSel(), $("[data-onom]").value, $("[data-oquien]").value); compra(); $("[data-onom]").focus(); return true; }
   if (d("checha")) { const c = cenaSel(); c.hecha = !c.hecha; if (c.hecha && !c.fecha) c.fecha = new Date().toISOString().slice(0, 10); guardarC(); compra(); return true; }
   if ((v = d("nivel"))) { fNivel = v.nivel; tecnica(); return true; }
