@@ -11,14 +11,14 @@
 /* N · la base es el índice suizo (L): retícula de 12 columnas, solo tipografía, reglas negras. Cada sección tiene UN color
    (amarillo Notas, rojo Recetas, verde Aprender —que incluye lo que antes era Quiero—, negro Utensilios) y en cada página solo se ve el suyo.
    Notas es la portada: columna con lienzos, herramientas e iconos, y el lienzo en el centro. */
-:root{--amarillo:#f2b705;--rojo:#e2412d;--verde:#0e5a3c;--azul:#2340a8;--turquesa:#0a7f86;--violeta:#6a3db0;--tinta:#111;--gris:#8c8c8c;--fondo:#f2f2ef;--linea:#d6d6d2;--acento:var(--rojo);
+:root{--amarillo:#f2b705;--rojo:#e2412d;--verde:#0e5a3c;--azul:#2340a8;--turquesa:#0a7f86;--violeta:#6a3db0;--naranja:#d9731a;--tinta:#111;--gris:#8c8c8c;--fondo:#f2f2ef;--linea:#d6d6d2;--acento:var(--rojo);
   --l-papel:#f7f7f4;--l-punto:#c9c9c3;--l-letra:"Inter Tight",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--fondo);color:var(--tinta);font:16px/1.45 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
 body[data-s=notas]{height:100svh;overflow:hidden;display:flex;flex-direction:column}
-body[data-s=notas]{--acento:var(--amarillo)}body[data-s=recetas]{--acento:var(--rojo)}body[data-s=aprender]{--acento:var(--verde)}body[data-s=utensilios]{--acento:var(--tinta)}body[data-s=tecnica]{--acento:var(--azul)}body[data-s=vacio]{--acento:var(--turquesa)}body[data-s=compra]{--acento:var(--violeta)}
+body[data-s=notas]{--acento:var(--amarillo)}body[data-s=recetas]{--acento:var(--rojo)}body[data-s=aprender]{--acento:var(--verde)}body[data-s=utensilios]{--acento:var(--tinta)}body[data-s=tecnica]{--acento:var(--azul)}body[data-s=vacio]{--acento:var(--turquesa)}body[data-s=compra]{--acento:var(--violeta)}body[data-s=calc]{--acento:var(--naranja)}body[data-s=cocina]{--acento:var(--tinta)}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 .ret{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:0 max(2.4vw,14px)}
@@ -122,6 +122,64 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
 .sv-r{grid-column:9/-1;align-self:start;position:sticky;top:54px;display:grid;gap:8px}
 .sv-r h3{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 .sv-r .tj span{color:var(--tinta);font-size:14px;margin-top:6px}.regla summary{cursor:pointer;list-style:none}.regla summary::-webkit-details-marker{display:none}.regla b{font-size:15px}.regla:hover{transform:none;box-shadow:none}
+
+/* AVISO de fermentos */
+.aviso{flex:none;background:var(--tinta);color:#fff}
+.aviso .ret{align-items:baseline;padding-top:8px;padding-bottom:8px}
+.aviso .k{grid-column:1/3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--amarillo)}
+.av-l{grid-column:3/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.av{display:inline-flex;gap:8px;align-items:baseline;font-size:14px}.av a:hover{text-decoration:underline}
+.av button{border:1px solid #fff;background:none;color:#fff;font-size:12px;font-weight:700;padding:1px 8px;cursor:pointer}.av button:hover{background:#fff;color:var(--tinta)}
+.aviso .mas{font-size:13px;color:var(--amarillo)}
+/* MI COCINA */
+.mc section{grid-column:1/-1;border-top:2px solid var(--tinta);padding:10px 0 26px}
+.mc h2{margin:0 0 12px;font-size:28px;letter-spacing:-.02em}.mc h2 small{font-size:14px;color:var(--gris);margin-left:4px}
+.fers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fer{--c:var(--amarillo)}.fer.fin{--c:var(--linea);opacity:.7}
+.fer:hover{transform:none;box-shadow:none}
+.fer-c{display:flex;justify-content:space-between;gap:8px}.fer-c b{font-size:20px}
+.fer .x{border:0;background:none;font-size:22px;color:var(--gris);cursor:pointer;padding:0 4px;line-height:1}.fer .x:hover{color:var(--rojo)}
+.barra-p{height:6px;background:var(--linea);margin:10px 0}.barra-p i{display:block;height:100%;background:var(--tinta)}
+.tq{list-style:none;margin:0;padding:0}.tq li{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:7px 0;border-top:1px solid var(--linea);font-size:14px;font-weight:600}
+.tq small{display:block;font-weight:500;color:var(--gris);font-size:12px}
+.tq button,.fer-p button{border:2px solid var(--tinta);background:#fff;font-weight:700;font-size:13px;padding:3px 10px;cursor:pointer;flex:none}.tq button:hover{background:var(--amarillo)}
+.fer .nada{color:var(--gris);font-size:14px;margin:4px 0}
+.fer .px{font-size:13px;color:#555;margin:8px 0 0}
+.fer-p{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;font-weight:700}.fer-p a:hover{text-decoration:underline}
+.empezar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.empezar .k,.cenas .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-right:6px}
+.empezar button{border:2px dashed var(--tinta);background:none;padding:5px 10px;font-weight:700;cursor:pointer}.empezar button:hover{border-style:solid;background:#fff}
+.empezar .cuando{font-size:13px;color:var(--gris);margin-left:6px}.empezar input{font:inherit;border:1px solid var(--linea);background:#fff;padding:2px 4px}
+.hechos{margin-top:16px}.hechos summary{cursor:pointer;font-weight:700}
+.desp{list-style:none;margin:0;padding:0;max-width:760px}.desp li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linea);font-weight:600}
+.dst{display:flex;gap:4px;align-items:center}.dst button{border:1px solid var(--tinta);background:#fff;font-size:12px;font-weight:700;padding:2px 8px;cursor:pointer}
+.dst button[aria-pressed=true]{background:var(--tinta);color:#fff}.dst .x{border:0;background:none;font-size:20px;color:var(--gris)}
+.mc h4{margin:14px 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.mc-d .anadir{max-width:760px}
+.mc-u .tj{max-width:360px}
+/* CENAS: memoria */
+.cenas button small{font-weight:500}
+.cenas.pasadas button{background:transparent;border-style:dotted}
+.fecha-c{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--gris)}
+.fecha-c input{font:inherit;border:1px solid var(--linea);background:#fff;padding:3px 6px;color:var(--tinta)}
+.hecha{border:2px solid var(--tinta);background:#fff;font-weight:700;padding:4px 10px;cursor:pointer;color:var(--tinta)}.hecha[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
+.memo{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--linea)}
+.memo span{display:flex;gap:4px;align-items:center}.memo small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-right:2px}
+.memo button{border:1px solid var(--tinta);background:#fff;font-size:12px;font-weight:700;padding:2px 8px;cursor:pointer}.memo button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
+.pista{margin:6px 0 0;font-size:13px;color:var(--acento);font-weight:600}
+.como-fue{display:grid;gap:8px;margin-top:14px}.como-fue label{display:grid;gap:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.como-fue input,.como-fue textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:var(--tinta);border:2px solid var(--tinta);background:#fff;padding:6px 8px}
+/* CALCULADORAS */
+.cgr{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.cl:hover{transform:none;box-shadow:none}
+.cl>b{font-size:20px;margin-bottom:8px}
+.cl label{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:600}
+.cl input,.cl select{font:inherit;border:0;border-bottom:2px solid var(--tinta);background:transparent;padding:2px 2px;width:110px;font-weight:700;outline:0}
+.cl input[list]{width:100%}.cl select{width:auto;max-width:100%}
+.cl input:focus,.cl select:focus{border-bottom-color:var(--acento)}
+.res{margin-top:12px;font-size:15px}.res>b{font-size:30px;letter-spacing:-.02em;color:var(--acento);display:block;line-height:1.1}.res span{display:block;font-size:13px;color:#555;margin-top:2px}
+.res ul{list-style:none;margin:6px 0 0;padding:0;font-size:13px}.res li{padding:2px 0;border-top:1px solid var(--linea)}.res li{display:flex;gap:8px}.res li b{flex:none;min-width:84px}
+.cl .nota{font-size:12px;color:var(--gris);margin:10px 0 0}.cl .nota a{text-decoration:underline}
 /* COMPRA */
 .cmp .cenas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
 .cmp .cenas .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-right:6px}
@@ -206,7 +264,7 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
 @media (max-width:820px){
   .filtros{grid-column:1/-1;position:static;max-height:none;margin-top:14px}.indice{grid-row:3}
   .fgr{display:flex;overflow-x:auto;scrollbar-width:none}.fz{flex:none}
-  .ap .ver{grid-column:1/-1}.sv-t,.sv-r{grid-column:1/-1}.sv-r{position:static;margin-top:24px}.svf summary{grid-template-columns:1fr auto;}.svf .ti{grid-column:1/-1;font-size:14px}.svf .gr{font-size:24px}.cmp .cena,.cmp .lista{grid-column:1/-1}.cmp .lista{position:static;max-height:none;margin-top:26px}.art{grid-template-columns:22px 78px 1fr}.ap .ints{grid-row:auto;margin-top:14px}
+  .ap .ver{grid-column:1/-1}.aviso .k,.av-l{grid-column:1/-1}.desp li{flex-wrap:wrap}.sv-t,.sv-r{grid-column:1/-1}.sv-r{position:static;margin-top:24px}.svf summary{grid-template-columns:1fr auto;}.svf .ti{grid-column:1/-1;font-size:14px}.svf .gr{font-size:24px}.cmp .cena,.cmp .lista{grid-column:1/-1}.cmp .lista{position:static;max-height:none;margin-top:26px}.art{grid-template-columns:22px 78px 1fr}.ap .ints{grid-row:auto;margin-top:14px}
   .qu{grid-template-columns:1fr 1fr;gap:10px}.qu .tj{min-height:0}.qu .tj b{font-size:19px}
   header .m{grid-column:1/-1}header nav{grid-column:1/-1;gap:6px 14px;margin:6px 0}header input{grid-column:1/-1}
   .notas{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -238,6 +296,7 @@ body .pnl-ic .cats button[aria-pressed=true]{background:var(--acento);color:var(
 </head>
 <body>
 <header class="ret" id="cab"></header>
+<div id="aviso" class="aviso" hidden></div>
 <main id="main" style="display:contents"></main>
 <script type="module">
 import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "../datos.js";
@@ -245,13 +304,16 @@ import { lienzos, nuevoLienzo, borrarLienzo, montarNotas } from "../lienzo.js";
 import * as C from "../compra.js";
 import { TEC } from "../tecnicas.js";
 import { SV } from "../sousvide.js";
+import * as F from "../fermentos.js";
+import { BALDWIN } from "../baldwin.js";
 const $ = s => document.querySelector(s);
-const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"], ["tecnica", "Técnica"], ["vacio", "Sous vide"], ["utensilios", "Utensilios"], ["compra", "Compra"]];
+const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"], ["tecnica", "Técnica"], ["vacio", "Sous vide"], ["calc", "Calculadoras"], ["compra", "Cenas"], ["cocina", "Mi cocina"]];
+const RUTAS = [...SEC.map(([k]) => k), "utensilios"]; // Utensilios cuelga de Mi cocina
 const todas = [...recetas.map(r => ({ ...r, s: "recetas" })), ...utensilios.map(u => ({ ...u, s: "utensilios" }))];
 const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
 function cab(s) {
-  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${s === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}">`;
+  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${(s === "utensilios" ? "cocina" : s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}">`;
 }
 const n2 = i => String(i + 1).padStart(2, "0");
 // ── Notas: la portada ──
@@ -310,7 +372,7 @@ function ficha(x) {
     ${x.intro[0] ? `<p>${inl(x.intro[0])}</p>` : ""}</div>`;
 }
 function receta(x) {
-  $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/${x.s}">← ${x.s === "recetas" ? "Recetas" : "Utensilios"}</a><br>${esc(x.pais || "")}${x.sale ? "<br>" + esc(x.sale) : ""}
+  $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/${x.s}">← ${x.s === "recetas" ? "Recetas" : "Utensilios"}</a>${x.s === "utensilios" ? ` · <a href="#/cocina">Mi cocina</a>` : ""}<br>${esc(x.pais || "")}${x.sale ? "<br>" + esc(x.sale) : ""}
       ${x.s === "recetas" ? `<a class="tj" href="#/notas"><small>Notas</small><b>Apuntar algo</b><span>Abre tu lienzo</span></a>` : ""}</div><h1>${esc(x.titulo)}</h1>${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}</div>
     ${x.ing.length ? `<div class="ing" id="ing" data-id="${x.id}">${x.s === "recetas" ? ingHTML(x) : `<h3>Ingredientes</h3><ul>${x.ing.map(i => `<li><b>${esc(i.cant)}</b><span>${inl(i.txt)}</span></li>`).join("")}</ul>`}</div>` : ""}
     <div class="pas">${x.pasos.length ? `<h3>Elaboración</h3><ol>${x.pasos.map((p, i) => `<li><b>${n2(i)}</b><div>${p.t ? `<strong>${inl(p.t)}${p.min ? " — " + esc(p.min) : ""}</strong>` : ""}<p>${inl(p.txt)}</p></div></li>`).join("")}</ol>` : ""}
@@ -350,22 +412,26 @@ function anadirPlato(c, id) {
   guardarC(); return true;
 }
 function compra() {
-  const c = cenaSel(), L = C.listaCompra(c, rec), tengo = new Set(c.tengo);
-  const linea = l => { const ok = tengo.has(l.clave), nota = l.notas.filter(n => n.length < 45).join("; ");
+  const c = cenaSel(), L = C.listaCompra(c, rec), tengo = new Set(tengoDe(c, L));
+  const linea = l => { const ok = tengo.has(l.clave), dsp = enDespensa(l.clave), nota = [dsp?.e === "hay" ? "en tu despensa" : dsp?.e === "poco" ? "queda poco en la despensa" : "", ...l.notas.filter(n => n.length < 45)].filter(Boolean).join("; ");
     return `<label class="art ${ok ? "ok" : ""}"><input type="checkbox" data-tengo="${esc(l.clave)}" ${ok ? "checked" : ""}><b>${esc(C.cantLinea(l)) || "—"}</b><span>${esc(l.nombre)}${l.opcional ? ` <em>opcional</em>` : ""}${nota ? ` <i>${esc(nota)}</i>` : ""}<small>${l.de.map(t => esc(t.split(/ [(:]/)[0])).join(" · ")}</small></span></label>`; };
-  $("#main").innerHTML = `<div class="ret sec cmp"><h1><i></i>Compra</h1>
-    <p class="sub">Junta los platos de una cena, di cuántos vais a ser y cuánto come cada uno de cada plato: la lista se calcula sola y suma lo que se repite. Lo que ya tengas, márcalo y baja al final.</p>
-    <div class="cenas"><span class="k">Cenas</span>${cmp.cenas.map(x => `<button data-csel="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.nombre)}</button>`).join("")}<button class="nueva" data-cnueva>+ Cena nueva</button></div>
+  $("#main").innerHTML = `<div class="ret sec cmp"><h1><i></i>Cenas</h1>
+    <p class="sub">Junta los platos de una cena, di cuántos vais a ser y cuánto come cada uno de cada plato: la lista de la compra se calcula sola, suma lo que se repite y descuenta tu despensa. Después, apunta cómo fue: la próxima vez te lo recuerda.</p>
+    <div class="cenas"><span class="k">Próximas</span>${cmp.cenas.filter(x => !x.hecha).map(chipCena(c)).join("")}<button class="nueva" data-cnueva>+ Cena nueva</button></div>
+    ${cmp.cenas.some(x => x.hecha) ? `<div class="cenas pasadas"><span class="k">Ya hechas</span>${cmp.cenas.filter(x => x.hecha).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).map(chipCena(c)).join("")}</div>` : ""}
     <section class="cena">
       <input class="cn-nom" data-cnom value="${esc(c.nombre)}" aria-label="Nombre de la cena">
+      <div class="fecha-c"><label>Fecha <input type="date" data-cfecha value="${esc(c.fecha || "")}"></label><button class="hecha" data-checha aria-pressed="${!!c.hecha}">${c.hecha ? "✓ Hecha" : "¿Ya la hicisteis?"}</button></div>
       <div class="pers grande"><small>Comensales</small><button data-pers="-1" aria-label="Uno menos">−</button><b>${c.comensales}</b><button data-pers="1" aria-label="Uno más">+</button></div>
       <ol class="platos">${c.platos.map((p, i) => { const r = rec(p.id); if (!r) return ""; const base = C.racionesBase(r), f = C.factor(r, p, c.comensales);
         return `<li class="pl"><div class="pl-c"><a href="#/recetas/${r.id}">${esc(r.titulo)}</a><button class="x" data-quitar="${i}" aria-label="Quitar ${esc(r.titulo)}">×</button></div>
         ${base ? `<div class="partes"><small>Cada uno come</small>${C.PARTES.map(([v, n]) => `<button data-parte="${i}:${v}" aria-pressed="${Math.abs((p.parte ?? 1) - v) < .01}">${n}</button>`).join("")}</div>
-          <p class="calc">${c.comensales} × ${fr(p.parte ?? 1)} = <b>${nd(c.comensales * (p.parte ?? 1))} raciones</b> · la receta da ${nd(base)} → <b>×${nd(f)}</b></p>`
+          <p class="calc">${c.comensales} × ${fr(p.parte ?? 1)} = <b>${nd(c.comensales * (p.parte ?? 1))} raciones</b> · la receta da ${nd(base)} → <b>×${nd(f)}</b></p>${pista(c, p)}`
         : `<div class="partes"><small>Tandas</small><button data-tandas="${i}:-1">−</button><b class="nt">${p.tandas ?? 1}</b><button data-tandas="${i}:1">+</button></div>
-          <p class="calc">No va por comensales: cada tanda da ${esc(r.sale || "lo que dice la receta")}.</p>`}</li>`; }).join("") || `<li class="vacia">Todavía no hay platos. Añade el primero aquí debajo o desde cualquier receta.</li>`}</ol>
+          <p class="calc">No va por comensales: cada tanda da ${esc(r.sale || "lo que dice la receta")}.</p>`}
+        ${c.hecha ? `<div class="memo"><span><small>¿Qué tal?</small>${[["muy-bien", "Muy bien"], ["bien", "Bien"], ["regular", "Regular"]].map(([k, n]) => `<button data-cval="${i}:${k}" aria-pressed="${p.val === k}">${n}</button>`).join("")}</span><span><small>Sobró</small>${[["nada", "Nada"], ["algo", "Algo"], ["mucho", "Mucho"]].map(([k, n]) => `<button data-csob="${i}:${k}" aria-pressed="${p.sobro === k}">${n}</button>`).join("")}</span></div>` : ""}</li>`; }).join("") || `<li class="vacia">Todavía no hay platos. Añade el primero aquí debajo o desde cualquier receta.</li>`}</ol>
       <div class="anadir"><input data-anadir list="dl-rec" placeholder="Añadir un plato: escribe y elige…" aria-label="Añadir un plato"><datalist id="dl-rec">${recetas.map(r => `<option value="${esc(r.titulo)}">`).join("")}</datalist></div>
+      ${c.hecha ? `<div class="como-fue"><label>Quién vino <input data-cinv value="${esc(c.invitados || "")}" placeholder="Luis, Ana…"></label><label>Cómo fue <textarea data-cnota rows="3" placeholder="Lo que quieras recordar para la próxima">${esc(c.nota || "")}</textarea></label></div>` : ""}
       <button class="borrar-c" data-cborrar>Borrar esta cena</button>
     </section>
     <section class="lista"><div class="cab-l"><b>Lista de la compra</b><span>${L.filter(l => !tengo.has(l.clave)).length} por comprar</span><button data-copiar>Copiar</button></div>
@@ -375,7 +441,19 @@ function compra() {
       <p class="pie">Sumo solo lo que se llama igual; si dos recetas nombran lo mismo de forma distinta («arroz jazmín» y «arroz jazmín tailandés») salen en dos líneas. Las piezas (×) se redondean hacia arriba.</p>
     </section></div>`;
 }
-function textoCompra() { const c = cenaSel(), L = C.listaCompra(c, rec), t = new Set(c.tengo);
+// lo que ya tienes: lo marcado a mano + lo que hay en la despensa (salvo que lo desmarques)
+function tengoDe(c, L) { return L.map(l => l.clave).filter(k => (c.tengo || []).includes(k) || (enDespensa(k)?.e === "hay" && !(c.comprar || []).includes(k))); }
+const fechaCorta = f => f ? new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : "";
+const chipCena = c => x => `<button data-csel="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.nombre)}${x.fecha ? `<small> · ${fechaCorta(x.fecha)}</small>` : ""}</button>`;
+// lo que pasó con este plato en cenas anteriores
+function pista(c, p) {
+  const prev = cmp.cenas.filter(x => x.hecha && x.id !== c.id && (x.fecha || "") <= (c.fecha || "9999")).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""))
+    .map(x => ({ x, q: x.platos.find(q => q.id === p.id) })).find(o => o.q && (o.q.sobro || o.q.val));
+  if (!prev) return "";
+  const { x, q } = prev, VAL = { "muy-bien": "gustó mucho", bien: "gustó", regular: "regular" };
+  return `<p class="pista">El ${fechaCorta(x.fecha)} (${x.comensales} pers., ${fr(q.parte ?? 1)} cada uno): ${[q.val && VAL[q.val], q.sobro && (q.sobro === "nada" ? "no sobró nada" : "sobró " + q.sobro)].filter(Boolean).join(", ")}${q.sobro === "mucho" ? ". Quizá menos esta vez." : q.sobro === "nada" && q.val === "muy-bien" ? ". Quizá un poco más." : "."}</p>`;
+}
+function textoCompra() { const c = cenaSel(), L = C.listaCompra(c, rec), t = new Set(tengoDe(c, L));
   return `${c.nombre} · ${c.comensales} comensales\n` + PAS.map(g => { const xs = L.filter(l => l.pasillo === g && !t.has(l.clave)); return xs.length ? `\n${g}\n` + xs.map(l => `- ${C.cantLinea(l) ? C.cantLinea(l) + " " : ""}${l.nombre}`).join("\n") : ""; }).join("\n").replace(/\n{3,}/g, "\n\n"); }
 // en la receta: cuántos sois, y los ingredientes recalculados
 const escala = {};
@@ -392,6 +470,15 @@ function ingHTML(x) {
 function compraClic(e) {
   const t = e.target, d = k => t.closest(`[data-${k}]`)?.dataset;
   let v;
+  if ((v = d("hecho"))) { const [fid, k] = v.hecho.split("|"), f = coc.fermentos.find(x => x.id === fid); if (f && !f.hechos.includes(k)) f.hechos.push(k); guardarK(); aviso(); if (document.body.dataset.s === "cocina") miCocina(); return true; }
+  if ((v = d("fnuevo"))) { const ini = $("#f-inicio")?.value ? new Date($("#f-inicio").value) : new Date(); coc.fermentos.unshift(F.nuevo(F.PLANTILLAS.find(p => p.id === v.fnuevo), ini)); guardarK(); miCocina(); aviso(); return true; }
+  if ((v = d("fterminar"))) { const f = coc.fermentos.find(x => x.id === v.fterminar); f.terminado = new Date().toISOString(); guardarK(); miCocina(); aviso(); return true; }
+  if ((v = d("fquitar"))) { coc.fermentos = coc.fermentos.filter(x => x.id !== v.fquitar); guardarK(); miCocina(); aviso(); return true; }
+  if ((v = d("dest"))) { const [k, e] = v.dest.split("|"); enDespensa(k).e = e; guardarK(); miCocina(); return true; }
+  if ((v = d("dquitar"))) { coc.despensa = coc.despensa.filter(x => x.k !== v.dquitar); guardarK(); miCocina(); return true; }
+  if ((v = d("cval"))) { const [i, x] = v.cval.split(":"), p = cenaSel().platos[i]; p.val = p.val === x ? "" : x; guardarC(); compra(); return true; }
+  if ((v = d("csob"))) { const [i, x] = v.csob.split(":"), p = cenaSel().platos[i]; p.sobro = p.sobro === x ? "" : x; guardarC(); compra(); return true; }
+  if (d("checha")) { const c = cenaSel(); c.hecha = !c.hecha; if (c.hecha && !c.fecha) c.fecha = new Date().toISOString().slice(0, 10); guardarC(); compra(); return true; }
   if ((v = d("nivel"))) { fNivel = v.nivel; tecnica(); return true; }
   if ((v = d("gv"))) { gV = v.gv; vacio(); $("[data-qv]").focus(); return true; }
   if ((v = d("csel"))) { cmp.sel = v.csel; guardarC(); compra(); return true; }
@@ -453,17 +540,118 @@ function svFilas(pasa, abierto) {
         ${x.fuentes?.length ? `<p class="fu">Fuentes: ${x.fuentes.map(f => { const m = String(f).match(/^(.*?):?\s*(https?:\/\/\S+)$/); return m ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || new URL(m[2]).hostname)}</a>` : esc(f); }).join(" · ")}</p>` : ""}</div></details>`; }).join("")
     : `<p class="pie">No está en la tabla. Dímelo y la busco con fuentes.</p>`;
 }
+
+// ── Mi cocina: lo tuyo (fermentos en marcha, despensa, utensilios). Se guarda en este navegador. ──
+const KK = "n-cocina";
+const coc = (() => { try { const o = JSON.parse(localStorage.getItem(KK)); if (o?.fermentos) return o; } catch (e) {}
+  const ej = F.nuevo(F.PLANTILLAS.find(p => p.id === "shio-koji"), new Date(Date.now() - 3.2 * 864e5)); ej.nombre = "Shio koji (ejemplo)"; ej.hechos = ["0@0", "0@1"];
+  return { fermentos: [ej], despensa: [], ocultos: {} }; })();
+const guardarK = () => { try { localStorage.setItem(KK, JSON.stringify(coc)); } catch (e) {} };
+const fechaC = ms => new Date(ms).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) + " " + new Date(ms).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+// Aviso arriba en cada página: lo que toca hoy de los fermentos en marcha
+function aviso() {
+  const el = $("#aviso"); if (!el) return;
+  const xs = coc.fermentos.flatMap(f => F.toca(f).map(o => ({ f, o })));
+  if (!xs.length || document.body.dataset.s === "cocina") { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<div class="ret"><b class="k">Hoy toca</b><div class="av-l">${xs.slice(0, 3).map(({ f, o }) => `<span class="av"><a href="#/cocina"><b>${esc(f.nombre)}</b> · ${esc(o.t)}</a><button data-hecho="${f.id}|${o.clave}" aria-label="Hecho">Hecho</button></span>`).join("")}${xs.length > 3 ? `<a class="mas" href="#/cocina">y ${xs.length - 3} más →</a>` : ""}</div></div>`;
+}
+function fermentoHTML(f) {
+  const tq = F.toca(f), px = F.proximo(f), r = f.receta && rec(f.receta), pr = F.progreso(f);
+  return `<article class="fer tj ${f.terminado ? "fin" : ""}"><div class="fer-c"><div><small>${f.terminado ? "Terminado" : "En marcha desde " + esc(fechaC(Date.parse(f.inicio)))}</small><b>${esc(f.nombre)}</b></div><button class="x" data-fquitar="${f.id}" aria-label="Quitar ${esc(f.nombre)}">×</button></div>
+    <div class="barra-p"><i style="width:${Math.round(pr * 100)}%"></i></div>
+    ${tq.length ? `<ul class="tq">${tq.map(o => `<li><span>${esc(o.t)}<small>${o.repite ? "hoy" : F.cuandoTxt(o.cuando)}</small></span><button data-hecho="${f.id}|${o.clave}">Hecho</button></li>`).join("")}</ul>` : f.terminado ? "" : `<p class="nada">Hoy no toca nada.</p>`}
+    ${px ? `<p class="px">Lo siguiente, ${esc(F.cuandoTxt(px.cuando))}: ${esc(px.t)}</p>` : ""}
+    <div class="fer-p">${r ? `<a href="#/recetas/${r.id}">Ver la receta →</a>` : ""}${f.terminado ? "" : `<button data-fterminar="${f.id}">Ya está: terminar</button>`}</div></article>`;
+}
+function miCocina() {
+  const des = coc.despensa, grupos = ["hay", "poco", "no"], NOM = { hay: "Hay", poco: "Queda poco", no: "Se acabó" };
+  const vivos = coc.fermentos.filter(f => !f.terminado), hechos = coc.fermentos.filter(f => f.terminado);
+  $("#main").innerHTML = `<div class="ret sec mc"><h1><i></i>Mi cocina</h1><p class="sub">Lo que es tuyo: lo que tienes fermentando, lo que hay en la despensa y tus utensilios. Cada persona que use la web tiene su propia «Mi cocina».</p>
+    <section class="mc-f"><h2>Fermentos y curados en marcha <small>${vivos.length}</small></h2>
+      <div class="fers">${vivos.map(fermentoHTML).join("") || `<p class="pie">Nada en marcha. Empieza uno aquí debajo.</p>`}</div>
+      <div class="empezar"><span class="k">Empezar</span>${F.PLANTILLAS.map(p => `<button data-fnuevo="${p.id}">${esc(p.nombre)}</button>`).join("")}<label class="cuando">desde <input type="datetime-local" id="f-inicio" value="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16)}"></label></div>
+      <p class="pie">Los pasos y los tiempos salen de tus recetas. Al entrar en la web, arriba te sale lo que toca hoy.</p>
+      ${hechos.length ? `<details class="hechos"><summary>Terminados (${hechos.length})</summary><div class="fers">${hechos.map(fermentoHTML).join("")}</div></details>` : ""}</section>
+    <section class="mc-d"><h2>Despensa <small>${des.filter(d => d.e !== "no").length}</small></h2>
+      <div class="anadir"><input data-desp list="dl-ing" placeholder="Añadir: sal de Añana, kapi, harina de maíz…" aria-label="Añadir a la despensa"><datalist id="dl-ing">${ingNombres().map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>
+      ${des.length ? grupos.map(g => { const xs = des.filter(d => d.e === g); return xs.length ? `<h4>${NOM[g]}</h4><ul class="desp">${xs.map(d => `<li><span>${esc(d.n)}</span><span class="dst">${grupos.map(e => `<button data-dest="${esc(d.k)}|${e}" aria-pressed="${d.e === e}">${NOM[e]}</button>`).join("")}<button class="x" data-dquitar="${esc(d.k)}" aria-label="Quitar">×</button></span></li>`).join("")}</ul>` : ""; }).join("")
+        : `<p class="pie">Vacía. Lo que pongas como «Hay» sale ya marcado como «lo tengo» en la lista de la compra de tus cenas.</p>`}</section>
+    <section class="mc-u"><a class="tj" href="#/utensilios"><small>Utensilios</small><b>Tus ${utensilios.length} utensilios</b><span>Cuchillos, piedras, morteros, hierro, brasa…</span></a></section></div>`;
+}
+let _ing; function ingNombres() { if (_ing) return _ing; const m = new Map(); recetas.forEach(r => r.ing.forEach(i => { const x = C.leerIng(i); if (x.entera) return; const k = C.clave(x.nombre); if (k && !m.has(k) && x.nombre.length < 40) m.set(k, x.nombre.split(/[,(—]/)[0].trim()); })); return _ing = [...m.values()].sort((a, b) => a.localeCompare(b, "es")); }
+function anadirDesp(nombre) { nombre = nombre.trim(); if (!nombre) return; const k = C.clave(nombre); if (!k || coc.despensa.some(d => d.k === k)) return; coc.despensa.push({ k, n: nombre.charAt(0).toUpperCase() + nombre.slice(1), e: "hay" }); coc.despensa.sort((a, b) => a.n.localeCompare(b.n, "es")); guardarK(); miCocina(); $("[data-desp]")?.focus(); }
+const enDespensa = k => coc.despensa.find(d => d.k === k);
+
+// ── Calculadoras ──
+function calculadoras() {
+  $("#main").innerHTML = `<div class="ret sec calcs"><h1><i></i>Calculadoras</h1><p class="sub">Cuentas de cocina hechas por ti. Cambia un número y se recalcula.</p>
+    <div class="cgr">
+      <section class="tj cl" id="c-escalar"><small>Escalar una receta</small><b>Por el ingrediente que tienes</b>
+        <label>Receta <input data-cx="rec" list="dl-rec2" placeholder="Misozuke, shio koji, anchoas…"><datalist id="dl-rec2">${recetas.map(r => `<option value="${esc(r.titulo)}">`).join("")}</datalist></label>
+        <label>Ingrediente <select data-cx="ing"></select></label><label>Tengo <input data-cx="tengo" type="number" min="0" step="any"> <span class="u" id="cx-u"></span></label><div class="res" id="cx-r"></div></section>
+      <section class="tj cl" id="c-salmuera"><small>Salmuera</small><b>Sal para un % de salmuera</b>
+        <label>Agua <input data-cs="agua" type="number" value="1000" step="any"> g</label><label>Salmuera al <input data-cs="pct" type="number" value="5" step="any"> %</label>
+        <div class="res" id="cs-r"></div><p class="nota">El % es sobre el total (sal + agua). Ojo: hay recetas que lo cuentan sobre el agua («50 g por litro»); entonces usa sus gramos tal cual. Hacia el 26 % ya no admite más sal: es salmuera saturada.</p></section>
+      <section class="tj cl" id="c-equil"><small>Salmuera de equilibrio</small><b>Que no pueda pasarse de sal</b>
+        <label>Alimento <input data-ce="ali" type="number" value="500" step="any"> g</label><label>Agua <input data-ce="agua" type="number" value="500" step="any"> g</label><label>Sal al <input data-ce="pct" type="number" value="2" step="any"> %</label>
+        <div class="res" id="ce-r"></div><p class="nota">La sal se reparte entre alimento y agua: al final todo queda a ese %. Útil para encurtir y fermentar.</p></section>
+      <section class="tj cl" id="c-seco"><small>Sal en seco</small><b>Un % del peso</b>
+        <label>Peso <input data-cd="peso" type="number" value="1000" step="any"> g</label><label>Sal al <input data-cd="pct" type="number" value="2" step="any"> %</label>
+        <div class="res" id="cd-r"></div><p class="nota">Para lactofermentar en seco, salar con antelación, nuka o koji: el % que diga tu receta. Es para sal común: nunca para sal de cura.</p></section>
+      <section class="tj cl" id="c-cura"><small>Sal de cura</small><b>Cuánto nitrito llevas</b>
+        <label>Carne <input data-cn="carne" type="number" value="2000" step="any"> g</label><label>Agua de la salmuera <input data-cn="agua" type="number" value="0" step="any"> g</label><label>Sal de cura <input data-cn="cura" type="number" value="5" step="any"> g</label><label>Nitrito según la etiqueta <input data-cn="pct" type="number" value="6.25" step="any"> %</label>
+        <div class="res" id="cn-r"></div><p class="nota">La n.º 1 (Prague Powder) lleva un 6,25 % de nitrito sódico; la sal nitrificada europea, un 0,4–0,9 %: no se cambian una por otra en la misma cantidad. Mira la etiqueta; la sal rosa del Himalaya no lleva nitrito. La referencia de la UE (Reglamento 2023/2108, para la industria) son 80 mg/kg añadidos <b>como ion nitrito</b>. Con agua, la cifra es lo que habría por kilo si todo se igualara, no lo que acaba en la carne (la salmuera se tira). Esto solo hace la cuenta: la dosis, la de una receta fiable. Mira <a href="#/tecnica/curado-nitrito">Curar con nitrito</a>.</p></section>
+      <section class="tj cl" id="c-past"><small>Sous vide</small><b>Tiempo para pasteurizar</b>
+        <label>Qué <select data-cp="tipo"><option value="carne">Carne (vacuno, cerdo, cordero)</option><option value="aves">Aves</option><option value="pescado-magro">Pescado magro</option><option value="pescado-graso">Pescado graso</option></select></label>
+        <label>Grosor <input data-cp="mm" type="number" value="25" step="5" min="5" max="70"> mm</label><label>Baño a <select data-cp="t"></select> °C</label>
+        <div class="res" id="cp-r"></div><p class="nota">Tablas de Baldwin para matar <i>Listeria</i> (y <i>Salmonella</i> y <i>E. coli</i> en carne y aves), desde nevera (5 °C), nunca desde congelado; bolsa sumergida y sin solapar; grosor = la parte más gruesa. Pescado: solo de aleta, no marisco. Si la carne va en adobo ácido, el tiempo puede tener que doblarse. Pasteurizar no esteriliza: si no se come ya, enfría en agua con hielo y guarda por debajo de 3 °C un máximo de 3–4 semanas. Ver <a href="#/vacio">Sous vide</a>.</p></section>
+      <section class="tj cl" id="c-temp"><small>Temperatura</small><b>°C y °F</b>
+        <label><input data-ct="c" type="number" value="63" step="any"> °C</label><label><input data-ct="f" type="number" step="any"> °F</label></section>
+    </div></div>`;
+  calcTodo();
+}
+const num1 = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toLocaleString("es-ES");
+const v = sel => parseFloat(($(sel)?.value || "").replace(",", ".")) || 0;
+function calcTodo(origen) {
+  const sa = v('[data-cs="agua"]'), sp = v('[data-cs="pct"]');
+  if ($("#cs-r")) $("#cs-r").innerHTML = sp > 26.4 ? `<span>Pasa del 26 %: el agua no disuelve tanta sal. La salmuera saturada son unos ${num1(sa * 0.36, 0)} g de sal.</span>` : sp > 0 ? `<b>${num1(sa * sp / (100 - sp))} g</b> de sal` : "";
+  const ea = v('[data-ce="ali"]'), ew = v('[data-ce="agua"]'), ep = v('[data-ce="pct"]');
+  if ($("#ce-r")) $("#ce-r").innerHTML = `<b>${num1((ea + ew) * ep / 100)} g</b> de sal`;
+  const dp = v('[data-cd="peso"]'), dc = v('[data-cd="pct"]');
+  if ($("#cd-r")) $("#cd-r").innerHTML = `<b>${num1(dp * dc / 100)} g</b> de sal`;
+  const nc = v('[data-cn="carne"]'), nw = v('[data-cn="agua"]'), ng = v('[data-cn="cura"]'), np = v('[data-cn="pct"]'), tot = (nc + nw) / 1000, mg = ng * np * 10;
+  if ($("#cn-r")) $("#cn-r").innerHTML = tot && np ? `<b>${num1(mg / tot * 46 / 69, 0)} mg/kg</b> como ion nitrito (lo que compara la UE)<span>${num1(mg / tot, 0)} mg/kg como nitrito sódico · ${num1(mg, 0)} mg de nitrito sódico en total</span>` : "";
+  // pasteurizar
+  const tp = $('[data-cp="tipo"]'); if (tp) { const T = BALDWIN[tp.value], ts = $('[data-cp="t"]');
+    if (origen !== "t") { const prev = +ts.value; ts.innerHTML = T.temps.map(t => `<option value="${t}" ${t === (T.temps.includes(prev) ? prev : T.temps.includes(60) ? 60 : T.temps[0]) ? "selected" : ""}>${t}</option>`).join(""); }
+    const g = v('[data-cp="mm"]'), mm = Math.ceil(g / 5) * 5, i = T.temps.indexOf(+ts.value), x = g > 0 && g <= 70 && T.filas[Math.max(5, mm)]?.[i];
+    $("#cp-r").innerHTML = x ? `<b>${esc(x)}</b> en total<span>Para ${Math.max(5, mm)} mm${Math.max(5, mm) !== g ? " (redondeado hacia arriba)" : ""} a ${ts.value} °C.</span>` : `<span>${g > 70 ? "Fuera de la tabla: llega hasta 70 mm. Más grueso, no hay tiempo fiable aquí." : "Escribe el grosor en mm."}</span>`; }
+  // °C ↔ °F
+  if (origen === "f") $('[data-ct="c"]').value = num1((v('[data-ct="f"]') - 32) * 5 / 9).replace(",", ".");
+  else if ($('[data-ct="f"]')) $('[data-ct="f"]').value = num1(v('[data-ct="c"]') * 9 / 5 + 32).replace(",", ".");
+  // escalar por ingrediente
+  const r = recetas.find(r => r.titulo === $('[data-cx="rec"]')?.value), si = $('[data-cx="ing"]');
+  if (!si) return;
+  if (origen === "rec") si.innerHTML = r ? r.ing.map((i, k) => ({ i, k, c: C.leerIng(i) })).filter(x => x.c.cant).map(x => `<option value="${x.k}">${esc(x.c.nombre.split(/[,(—]/)[0])} — ${esc(C.fmt(x.c.cant))}</option>`).join("") : "";
+  const ing = r && r.ing[+si.value], c = ing && C.leerIng(ing).cant; $("#cx-u").textContent = c ? (c.u === "×" ? "piezas" : c.u === "cs" ? "cucharadas" : c.u === "cc" ? "cucharaditas" : c.u) : "";
+  const t = v('[data-cx="tengo"]'), f = c && t ? t / ((c.a + c.b) / 2) : 0;
+  $("#cx-r").innerHTML = f ? `<b>×${num1(f, 2)}</b><ul>${r.ing.map(i => { const y = C.leerIng(i); return `<li><b>${y.cant ? esc(C.fmt(y.cant, f)) : "—"}</b> ${esc(y.nombre)}</li>`; }).join("")}</ul>` : r ? `<span>Elige el ingrediente y di cuánto tienes.</span>` : "";
+}
 function ruta() {
   let [s0, id] = decodeURIComponent(location.hash.slice(2)).split("/");
   if (s0 === "quiero") s0 = "aprender"; // Quiero se unió a Aprender: los enlaces viejos siguen funcionando
-  const s = SEC.some(([k]) => k === s0) ? s0 : "notas";
-  document.body.dataset.s = s; cab(s);
+  if (s0 === "cenas") s0 = "compra";
+  const s = RUTAS.includes(s0) ? s0 : "notas";
+  document.body.dataset.s = s; cab(s); aviso();
   if (s !== "notas" && notas) { notas.destruir(); notas = null; }
   if (s === "notas") return pintarNotas(id);
   const x = id && todas.find(t => t.s === s && t.id === id);
   if (x) return receta(x);
   if (s === "aprender") return seccion(s);
   if (s === "compra") return compra();
+  if (s === "cocina") return miCocina();
+  if (s === "calc") return calculadoras();
   if (s === "tecnica") return tecnica(id);
   if (s === "vacio") return vacio(id);
   indice(s);
@@ -482,10 +670,18 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target;
-  if (t.dataset.tengo != null) { const c = cenaSel(), k = t.dataset.tengo; c.tengo = t.checked ? [...new Set([...c.tengo, k])] : c.tengo.filter(x => x !== k); guardarC(); compra(); }
+  if (t.dataset.tengo != null) { const c = cenaSel(), k = t.dataset.tengo; c.comprar ||= [];
+    if (t.checked) { c.tengo = [...new Set([...c.tengo, k])]; c.comprar = c.comprar.filter(x => x !== k); } else { c.tengo = c.tengo.filter(x => x !== k); if (enDespensa(k)?.e === "hay") c.comprar.push(k); }
+    guardarC(); compra(); }
+  if (t.dataset.cfecha != null) { cenaSel().fecha = t.value; guardarC(); compra(); }
+  if (t.dataset.cinv != null) { cenaSel().invitados = t.value; guardarC(); }
+  if (t.dataset.cnota != null) { cenaSel().nota = t.value; guardarC(); }
   if (t.dataset.cnom != null) { cenaSel().nombre = t.value.trim() || "Cena"; guardarC(); compra(); }
 });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.desp != null) { anadirDesp(e.target.value); } });
 document.addEventListener("input", e => { const t = e.target;
+  if (t.dataset.desp != null && e.inputType === "insertReplacementText" || (t.dataset.desp != null && ingNombres().includes(t.value))) { anadirDesp(t.value); return; }
+  if (t.closest(".calcs") && t.matches("input,select")) { const o = t.dataset.cx || (t.dataset.ct) || (t.dataset.cp === "t" ? "t" : ""); calcTodo(o); return; }
   if (t.dataset.qt != null) { qT = t.value; const p = x => (!fNivel || x.nivel === fNivel) && (!qT || sinTilde([x.nombre, x.otros, x.que].join(" ")).includes(sinTilde(qT))); $("#tec-l").innerHTML = tecLista(p); return; }
   if (t.dataset.qv != null) { qV = t.value; $("#sv-t").innerHTML = svFilas(x => (!gV || x.grupo === gV) && (!qV || sinTilde(x.nombre + " " + x.grupo).includes(sinTilde(qV)))); return; }
   if (t.dataset.anadir != null) { const r = recetas.find(r => r.titulo === t.value); if (r) { anadirPlato(cenaSel(), r.id); compra(); $("[data-anadir]").focus(); } return; }
