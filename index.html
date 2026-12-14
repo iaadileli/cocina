@@ -27,11 +27,20 @@ button,input{font:inherit;color:inherit}
 /* cabecera */
 header{flex:none;position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:2px solid var(--tinta);padding-top:13px;padding-bottom:11px;align-items:baseline}
 header .m{grid-column:1/3;font-weight:800;font-size:16px;letter-spacing:-.01em}
-header nav{grid-column:3/11;display:flex;gap:6px 20px;flex-wrap:wrap}
+header nav{grid-column:3/10;display:flex;gap:6px 20px;flex-wrap:wrap}
+#nube{grid-column:12/13;justify-self:end;position:relative;align-self:center}
+.nube-b{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);font-weight:600;font-size:13px;line-height:1;font-family:inherit;padding:5px 8px;cursor:pointer;position:relative}
+.nube-b:hover{background:#fff}
+.nube-b:is(.ok,.va,.mal) span{display:none}
+.nube-b:is(.ok,.va,.mal)::after{content:"";position:absolute;right:-4px;top:-4px;width:9px;height:9px;border-radius:50%;border:2px solid var(--fondo);background:#2f9e44}
+.nube-b.va::after{background:#f2b705}.nube-b.mal::after{background:#e2412d}
+.nube-m{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(300px,calc(100vw - 24px));background:#fff;border:2px solid var(--tinta);padding:12px 14px;font-size:14px;line-height:1.4}
+.nube-m p{margin:0 0 8px}.nube-m .aviso{color:#c92a1a;font-weight:600}
+.nube-m button{border:1.5px solid var(--tinta);background:none;padding:6px 10px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}
 header nav a{font-weight:600;display:inline-flex;align-items:center;gap:7px;padding-bottom:2px;border-bottom:3px solid transparent}
 header nav a i{width:10px;height:10px;background:var(--acento);flex:none}
 header nav a[aria-current=true]{border-bottom-color:var(--acento)}
-header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);background:transparent;padding:2px 0;outline:0;font-weight:500}
+header input{grid-column:10/12;border:0;border-bottom:2px solid var(--tinta);background:transparent;padding:2px 0;outline:0;font-weight:500}
 /* NOTAS: columna de lienzos + lienzo */
 .notas{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr)}
 .col-n{border-right:2px solid var(--tinta);overflow:hidden;padding:18px 20px 0;display:flex;flex-direction:column;gap:18px}
@@ -278,7 +287,7 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
   .fgr{display:flex;overflow-x:auto;scrollbar-width:none}.fz{flex:none}
   .ap .ver{grid-column:1/-1}.aviso .k,.av-l{grid-column:1/-1}.desp li{flex-wrap:wrap}.sv-t,.sv-r{grid-column:1/-1}.sv-r{position:static;margin-top:24px}.svf summary{grid-template-columns:1fr auto;}.svf .ti{grid-column:1/-1;font-size:14px}.svf .gr{font-size:24px}.cmp .cena,.cmp .lista{grid-column:1/-1}.cmp .lista{position:static;max-height:none;margin-top:26px}.art{grid-template-columns:22px 78px 1fr}.ap .ints{grid-row:auto;margin-top:14px}
   .qu{grid-template-columns:1fr 1fr;gap:10px}.qu .tj{min-height:0}.qu .tj b{font-size:19px}
-  header{padding-top:8px;padding-bottom:6px}header .m{grid-column:1/5;grid-row:1}header input{grid-column:5/-1;grid-row:1;font-size:14px}
+  header{padding-top:8px;padding-bottom:6px}header .m{grid-column:1/5;grid-row:1}header input{grid-column:5/10;grid-row:1;font-size:14px;min-width:0}#nube{grid-column:10/13;grid-row:1}
   header nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;gap:14px;margin:8px -16px 0;padding:0 16px}header nav::-webkit-scrollbar{display:none}header nav a{flex:none}
   .tgr{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sv-b input{font-size:18px}.rec .cab .meta .tj{display:none}
   .notas{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -311,6 +320,7 @@ body .pnl-ic input,body .pnl-ic .cats select{border-radius:0;border-width:1.5px}
 <header class="ret" id="cab"></header>
 <div id="aviso" class="aviso" hidden></div>
 <main id="main" style="display:contents"></main>
+<script type="module" src="ejemplos/nube.js"></script>
 <script type="module">
 import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "./ejemplos/datos.js";
 import { lienzos, nuevoLienzo, borrarLienzo, montarNotas } from "./ejemplos/lienzo.js";
@@ -326,7 +336,7 @@ const todas = [...recetas.map(r => ({ ...r, s: "recetas" })), ...utensilios.map(
 const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
 function cab(s) {
-  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${(s === "utensilios" ? "cocina" : s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}">`;
+  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${(s === "utensilios" ? "cocina" : s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><input id="q" type="search" placeholder="Buscar recetas" aria-label="Buscar recetas" value="${esc(q)}"><div id="nube"></div>`; window.nubeN?.pintar();
   const nav = $("#cab nav"), a = $("#cab nav a[aria-current]"); if (nav && a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
 }
 const n2 = i => String(i + 1).padStart(2, "0");
@@ -415,10 +425,11 @@ function seccion(s) {
 
 // ── Compra: cenas (varios platos + comensales) → lista de la compra ──
 const CK = "n-compra";
-const cmp = (() => { try { const o = JSON.parse(localStorage.getItem(CK)); if (o?.cenas?.length) return o; } catch (e) {}
+const leerCmp = () => { try { const o = JSON.parse(localStorage.getItem(CK)); if (o?.cenas?.length) return o; } catch (e) {}
   return { sel: "ej", cenas: [{ id: "ej", nombre: "Cena tailandesa (ejemplo)", comensales: 4, tengo: [],
-    platos: [{ id: "curry-verde-tailandes", parte: 1 / 2 }, { id: "som-tum", parte: 1 / 2 }, { id: "arroz-jazmin", parte: 1 }, { id: "jaew", parte: 1 }] }] }; })();
-const guardarC = () => { try { localStorage.setItem(CK, JSON.stringify(cmp)); } catch (e) {} };
+    platos: [{ id: "curry-verde-tailandes", parte: 1 / 2 }, { id: "som-tum", parte: 1 / 2 }, { id: "arroz-jazmin", parte: 1 }, { id: "jaew", parte: 1 }] }] }; };
+const cmp = leerCmp();
+const guardarC = () => { try { localStorage.setItem(CK, JSON.stringify(cmp)); window.nubeN?.marcar(CK); } catch (e) {} };
 const cenaSel = () => cmp.cenas.find(c => c.id === cmp.sel) || cmp.cenas[0];
 const rec = id => recetas.find(r => r.id === id);
 const nd = x => String(Math.round(x * 100) / 100).replace(".", ",");
@@ -589,9 +600,10 @@ function svFilas(pasa, abierto) {
 
 // ── Mi cocina: lo tuyo (fermentos en marcha, despensa, utensilios). Se guarda en este navegador. ──
 const KK = "n-cocina";
-const coc = (() => { try { const o = JSON.parse(localStorage.getItem(KK)); if (o?.fermentos) return o; } catch (e) {}
-  return { fermentos: [], despensa: [], ocultos: {} }; })();
-const guardarK = () => { try { localStorage.setItem(KK, JSON.stringify(coc)); } catch (e) {} };
+const leerCoc = () => { try { const o = JSON.parse(localStorage.getItem(KK)); if (o?.fermentos) return o; } catch (e) {}
+  return { fermentos: [], despensa: [], ocultos: {} }; };
+const coc = leerCoc();
+const guardarK = () => { try { localStorage.setItem(KK, JSON.stringify(coc)); window.nubeN?.marcar(KK); } catch (e) {} };
 const fechaC = ms => new Date(ms).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) + " " + new Date(ms).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
 // Aviso arriba en cada página: lo que toca hoy de los fermentos en marcha
 function aviso() {
@@ -732,6 +744,12 @@ document.addEventListener("input", e => { const t = e.target;
   if (t.dataset.anadir != null) { const r = recetas.find(r => r.titulo === t.value); if (r) { anadirPlato(cenaSel(), r.id); compra(); $("[data-anadir]").focus(); } return; }
   if (t.id !== "q") return; q = e.target.value; const [s] = location.hash.slice(2).split("/");
   if (s !== "recetas" && s !== "utensilios") { history.replaceState(null, "", "#/recetas"); ruta(); const n = $("#q"); n.focus(); n.setSelectionRange(q.length, q.length); } else indice(s); });
+// llega de tu cuenta algo cambiado en otro dispositivo: se recarga lo de aquí y se repinta (si estás escribiendo, espera a que acabes)
+let tNube = 0;
+function deLaNube() { const a = document.activeElement; if (a && a.id !== "q" && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { clearTimeout(tNube); tNube = setTimeout(deLaNube, 1500); return; }
+  for (const [o, n] of [[cmp, leerCmp()], [coc, leerCoc()]]) { for (const k of Object.keys(o)) delete o[k]; Object.assign(o, n); }
+  if (notas) { notas.destruir(); notas = null; } ruta(); }
+addEventListener("nube-cambio", deLaNube);
 addEventListener("hashchange", () => { if (!/^#\/(recetas|utensilios)$/.test(location.hash)) q = ""; ruta(); scrollTo(0, 0); });
 ruta();
 </script>

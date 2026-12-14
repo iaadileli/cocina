@@ -133,14 +133,16 @@ export function lienzos() { try { const l = JSON.parse(localStorage.getItem(LK))
   if (localStorage.getItem(LK + "-tocados")) { const l = [{ id: uid(), nombre: "Lienzo nuevo" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; } const l = [{ id: "cena", nombre: "Cena mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; }
 // Borra un lienzo con todo lo suyo (trazos, textos, y las fotos y audios guardados aparte). Devuelve el que queda a mano.
 export function borrarLienzo(id) {
-  try { const st = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); st?.items?.filter(t => t.t === "ft" || t.t === "au").forEach(t => medios.borrar(t.id)); } catch (e) {}
-  localStorage.removeItem("ejemplos-lienzo-" + id); localStorage.setItem(LK + "-tocados", "1");
+  try { const st = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); st?.items?.filter(t => t.t === "ft" || t.t === "au").forEach(t => { medios.borrar(t.id); window.nubeN?.borrarMedio(t.id); }); } catch (e) {}
+  localStorage.removeItem("ejemplos-lienzo-" + id); window.nubeN?.marcar("ejemplos-lienzo-" + id, true); localStorage.setItem(LK + "-tocados", "1");
   const l = lienzos().filter(x => x.id !== id); localStorage.setItem(LK, JSON.stringify(l));
   return lienzos()[0].id;
 }
 export function nuevoLienzo(nombre = "Lienzo nuevo") { const l = lienzos(), id = uid(); l.unshift({ id, nombre }); localStorage.setItem(LK, JSON.stringify(l)); return id; }
+// foto o audio: de este navegador o, si no está, de tu cuenta (nube.js)
+const leerM = id => medios.leer(id).then(b => b || window.nubeN?.bajar(id) || null);
 const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) return s; } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };
-const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) {} };
+const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); window.nubeN?.marcar("ejemplos-lienzo-" + id); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) {} };
 
 // ── Montar ──
 export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
@@ -259,7 +261,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (t.t === "ic") return `<div class="it ic" data-id="${t.id}" style="${st};color:${tinte(t.c)}">${svgIcono(t.n, 72)}</div>`;
       return "";
     }).join(""));
-    otros.filter(t => t.t === "ft").forEach(async t => { urls[t.id] ??= await medios.leer(t.id).then(b => b && URL.createObjectURL(b)).catch(() => null); const n = P.mundo.querySelector(`[data-id="${t.id}"]`), im = n?.querySelector("img"); if (!im) return;
+    otros.filter(t => t.t === "ft").forEach(async t => { urls[t.id] ??= await leerM(t.id).then(b => b && URL.createObjectURL(b)).catch(() => null); const n = P.mundo.querySelector(`[data-id="${t.id}"]`), im = n?.querySelector("img"); if (!im) return;
       if (urls[t.id]) { im.onload = () => medir(P); im.src = urls[t.id]; } else { n.classList.add("mal"); n.textContent = "Esta foto no está en este navegador"; medir(P); } });
     medir(P);
   }
@@ -464,7 +466,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   let sonando = null;
   raiz.addEventListener("click", async e => { const b = e.target.closest("[data-play]"); if (!b) return;
     if (sonando) { sonando.a.pause(); sonando.b.innerHTML = ico("play"); if (sonando.id === b.dataset.play) { sonando = null; return; } }
-    const blob = await medios.leer(b.dataset.play).catch(() => null); if (!blob) return aviso("Este audio no está en este navegador.");
+    const blob = await leerM(b.dataset.play).catch(() => null); if (!blob) return aviso("Este audio no está en este dispositivo (ni en tu cuenta).");
     const a = new Audio(URL.createObjectURL(blob)); sonando = { a, b, id: b.dataset.play }; b.innerHTML = ico("pausa"); a.play(); a.onended = () => { b.innerHTML = ico("play"); sonando = null; }; });
   function aviso(t) { const n = document.createElement("div"); n.className = "transc"; n.textContent = t; raiz.appendChild(n); setTimeout(() => n.remove(), 2600); }
 
