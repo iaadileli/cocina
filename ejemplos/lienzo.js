@@ -10,6 +10,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ZMIN = 0.05, ZMAX = 50, COLORES = ["#1c1a17", "#e2412d", "#2340a8", "#0e5a3c", "#f2b705"];
 const I = {
+  selec: "M5 3l13 7.5-5.5 1.5 3.5 6.5-2.5 1.3-3.5-6.5L6 17.5z",
   mover: "M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3",
   lapiz: "M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3",
   texto: "M5 6V4h14v2M12 4v16M9 20h6",
@@ -49,6 +50,11 @@ const CSS = `
 .it.ft.mal{width:260px;height:120px;display:grid;place-items:center;font-size:14px;color:#8a857c}
 .it.ic{width:72px;height:72px}.it.ic svg{display:block;width:100%;height:100%}
 .it.sel{outline:2px solid #2340a8;outline-offset:3px}
+.it.gsel{background:rgba(35,64,168,.1);box-shadow:0 0 0 4px rgba(35,64,168,.1)}
+.mundo g.gsel .hit{stroke:rgba(35,64,168,.16)}
+.marco{position:absolute;z-index:2;border:1.5px dashed #2340a8;pointer-events:none;display:none}
+.zona{position:absolute;z-index:3;border:1px solid #2340a8;background:rgba(35,64,168,.08);pointer-events:none;display:none}
+.pane[data-modo=selec] .it,.pane[data-modo=selec] g[data-id]{cursor:default}
 .flechas{position:absolute;inset:0;pointer-events:none;z-index:2}
 .flecha{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 8px;border-radius:99px;border:0;background:#1c1a17;color:#fff;font:700 12px system-ui;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);white-space:nowrap}
 .flecha svg{flex:none}
@@ -98,7 +104,8 @@ const CSS = `
 .pane.soltar{box-shadow:inset 0 0 0 3px #111}
 .transc{position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);z-index:5;background:#fff;border:1.5px solid #1c1a17;border-radius:12px;padding:10px 14px;max-width:min(520px,calc(100% - 24px));font:15px/1.4 system-ui;box-shadow:4px 4px 0 #1c1a17}
 .transc b{color:#e2412d}
-@media (max-width:760px){.herr button{min-width:40px;padding:0 6px}.herr .sep{margin:0 1px}.nts .panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.nts.uno .panes{grid-template-rows:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--l-linea,#e2ddd3)}}
+@media (max-width:760px){.herr{gap:0}.herr button{min-width:34px;padding:0 3px}.herr .sep{margin:0 1px}.nts .panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.nts.uno .panes{grid-template-rows:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--l-linea,#e2ddd3)}}
+@media (max-width:380px){.herr button{min-width:31px;padding:0 2px}.herr .sep{margin:0}}
 `;
 
 // ── Lienzos guardados ──
@@ -147,9 +154,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
 
   function crearPane(i, id) {
     const el = document.createElement("div"); el.className = "pane"; el.tabIndex = 0; raiz.querySelector(".panes").appendChild(el);
-    const P = { i, id, el, st: leerL(id), hist: [] };
+    const P = { i, id, el, st: leerL(id), hist: [], grupo: new Set() };
     el.innerHTML = `<div class="mundo"><svg></svg></div><div class="nombre" contenteditable="plaintext-only" spellcheck="false"></div>
-      <div class="zoom"><button data-z="menos" aria-label="Alejar">${ico("menos")}</button><span></span><button data-z="mas" aria-label="Acercar">${ico("mas")}</button><button data-z="encajar" aria-label="Ver todo">${ico("encajar")}</button></div><div class="flechas"></div><div class="asa"></div><button class="quita" aria-label="Quitar">✕</button>`;
+      <div class="zoom"><button data-z="menos" aria-label="Alejar">${ico("menos")}</button><span></span><button data-z="mas" aria-label="Acercar">${ico("mas")}</button><button data-z="encajar" aria-label="Ver todo">${ico("encajar")}</button></div><div class="flechas"></div><div class="marco"></div><div class="zona"></div><div class="asa"></div><button class="quita" aria-label="Quitar">✕</button>`;
     P.mundo = el.querySelector(".mundo"); P.svg = el.querySelector("svg");
     el.querySelector(".nombre").addEventListener("input", e => { P.st.nombre = e.target.textContent.trim() || "Lienzo"; guardarL(P.id, P.st); alCambiar(); });
     el.querySelector(".nombre").addEventListener("pointerdown", e => e.stopPropagation());
@@ -160,16 +167,16 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     el.querySelector(".flechas").addEventListener("pointerdown", e => { if (e.isPrimary) e.stopPropagation(); }); // el segundo dedo sí llega al lienzo (pellizco)
     el.querySelector(".flechas").addEventListener("click", e => { const f = e.target.closest("[data-lir]"); if (f) irA(P, P.cajas.find(c => c.id === f.dataset.lir)); else if (e.target.closest(".vacio-l")) encajar(P); });
     el.querySelector(".quita").addEventListener("pointerdown", e => e.stopPropagation());
-    el.querySelector(".quita").addEventListener("click", () => { if (!P.sel) return; antes(P); P.st.items = P.st.items.filter(t => t.id !== P.sel); P.sel = null; pintarItems(P); guardar(P); });
+    el.querySelector(".quita").addEventListener("click", () => { const fuera = new Set([...P.grupo, P.sel].filter(Boolean)); if (!fuera.size) return; antes(P); P.st.items = P.st.items.filter(t => !fuera.has(t.id)); P.sel = null; P.grupo.clear(); pintarItems(P); guardar(P); });
     escalar(P);
     pintarItems(P); vista(P); escuchar(P);
     return P;
   }
-  function abrir(i, id) { const P = panes[i]; P.id = id; P.st = leerL(id); P.hist = []; P.sel = null; pintarItems(P); vista(P); }
+  function abrir(i, id) { const P = panes[i]; P.id = id; P.st = leerL(id); P.hist = []; P.sel = null; P.grupo.clear(); pintarItems(P); vista(P); }
 
   // vista: posición, zoom y rejilla de puntos (que se multiplica o se divide para no saturar)
   function vista(P) {
-    const { x, y, s } = P.st; P.mundo.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+    const { x, y, s } = P.st; P.mundo.style.transform = `translate(${x}px,${y}px) scale(${s})`; P.mundo.style.setProperty("--s", s);
     let g = 24 * s; while (g < 14) g *= 4; while (g > 90) g /= 4;
     P.el.style.backgroundSize = `${g}px ${g}px`; P.el.style.backgroundPosition = `${x % g}px ${y % g}px`;
     P.el.querySelector(".zoom span").textContent = (s >= 10 ? Math.round(s) * 100 : Math.round(s * 100)) + " %";
@@ -215,7 +222,17 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   }
   // seleccionar una cosa: tirador azul para agrandarla o achicarla y botón rojo para quitarla
   function asa(P) {
-    const a = P.el.querySelector(".asa"), q = P.el.querySelector(".quita"), c = P.sel && P.cajas?.find(x => x.id === P.sel);
+    const a = P.el.querySelector(".asa"), q = P.el.querySelector(".quita"), c = P.sel && P.cajas?.find(x => x.id === P.sel), m = P.el.querySelector(".marco");
+    // varias cosas seleccionadas (herramienta Seleccionar): recuadro discontinuo que las abarca y botón rojo para quitarlas todas
+    P.el.querySelectorAll(".gsel").forEach(n => n.classList.remove("gsel"));
+    P.grupo.forEach(id => P.el.querySelector(`.it[data-id="${id}"],g[data-id="${id}"]`)?.classList.add("gsel"));
+    const cs = [...P.grupo].map(id => P.cajas?.find(x => x.id === id)).filter(Boolean);
+    if (cs.length && !(cs.length === 1 && c && c.t !== "tr")) {
+      const { x, y, s } = P.st, l = Math.min(...cs.map(k => k.x)) * s + x - 6, t = Math.min(...cs.map(k => k.y)) * s + y - 6, r = Math.max(...cs.map(k => k.x + k.w)) * s + x + 6, b = Math.max(...cs.map(k => k.y + k.h)) * s + y + 6;
+      Object.assign(m.style, { display: "block", left: l + "px", top: t + "px", width: r - l + "px", height: b - t + "px" });
+      P.mundo.querySelectorAll(".it.sel").forEach(n => n.classList.remove("sel")); a.style.display = "none"; q.style.display = "block"; q.style.left = r + "px"; q.style.top = t + "px"; return;
+    }
+    m.style.display = "none";
     P.mundo.querySelectorAll(".it.sel").forEach(n => n.dataset.id !== P.sel && n.classList.remove("sel"));
     if (!c || c.t === "tr") { a.style.display = q.style.display = "none"; return; }
     P.mundo.querySelector(`.it[data-id="${P.sel}"]`)?.classList.add("sel");
@@ -235,7 +252,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     P.svg.innerHTML = tr.map(t => `<g data-id="${t.id}"><path class="hit" d="${t.d}" stroke-width="18" vector-effect="non-scaling-stroke"/><path class="tr" d="${t.d}" stroke="${tinte(t.c)}" stroke-width="${t.w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
     P.mundo.querySelectorAll(".it").forEach(n => n.remove());
     P.mundo.insertAdjacentHTML("beforeend", otros.map(t => {
-      const st = `left:${t.x}px;top:${t.y}px;transform:scale(${t.k})`;
+      const st = `left:${t.x}px;top:${t.y}px;transform:scale(${t.k});--k:${t.k}`;
       if (t.t === "tx") return `<div class="it tx" data-id="${t.id}" style="${st};color:${tinte(t.c)}">${esc(t.txt)}</div>`;
       if (t.t === "au") return `<div class="it au" data-id="${t.id}" style="${st}"><button data-play="${t.id}" aria-label="Escuchar">${ico("play")}</button><div><b>Audio · ${Math.floor(t.dur / 60)}:${String(Math.round(t.dur % 60)).padStart(2, "0")}</b>${t.txt ? `<p>${esc(t.txt)}</p>` : `<p class="sin">Sin transcripción en este navegador</p>`}</div></div>`;
       if (t.t === "ft") return `<div class="it ft" data-id="${t.id}" style="${st}"><img alt=""></div>`;
@@ -275,6 +292,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (!v.trim()) { P.st.items = P.st.items.filter(t => t !== it); n.remove(); } else it.txt = v; guardar(P); }, { once: true });
   }
 
+  const unaSola = P => { P.sel = P.grupo.size === 1 ? [...P.grupo][0] : null; };
+  const moverD = (d, dx, dy) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${(+a + dx).toFixed(2)} ${(+b + dy).toFixed(2)}`);
+  function ponerModo(m) { if (m !== "selec") panes.forEach(p => { if (p.grupo.size) { p.grupo.clear(); p.sel = null; asa(p); } }); modo = m; barra(); }
   function escuchar(P) {
     const el = P.el, dedos = new Map(), toque = { t: 0, id: null, x: 0, y: 0 }; let gesto = null;
     el.addEventListener("pointerdown", e => {
@@ -293,6 +313,17 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (modo === "lapiz") { antes(P); const t = { id: uid(), t: "tr", d: `M${w.x.toFixed(2)} ${w.y.toFixed(2)}`, w: 3 / P.st.s, c: color }; P.st.items.push(t); pintarItems(P); gesto = { tipo: "trazo", t, ult: w, path: P.svg.querySelector(`g[data-id="${t.id}"] path.tr`), hit: P.svg.querySelector(`g[data-id="${t.id}"] path.hit`) }; return; }
       if (modo === "borrar") { antes(P); gesto = { tipo: "goma" }; goma(P, e.clientX, e.clientY); return; }
       if (modo === "texto") { e.preventDefault(); if (it?.classList.contains("tx")) return editar(P, it); nuevoTexto(P, w); return; }
+      if (modo === "selec") { // flecha negra: tocar elige una cosa (con ⇧ suma o quita), arrastrar en vacío dibuja un recuadro y elige todo lo que toca
+        const id = it?.dataset.id || g?.dataset.id;
+        if (id) {
+          if (e.shiftKey) { P.grupo.has(id) ? P.grupo.delete(id) : P.grupo.add(id); unaSola(P); asa(P); return; }
+          if (!P.grupo.has(id)) P.grupo = new Set([id]); unaSola(P); asa(P); antes(P);
+          gesto = { tipo: "grupo", id, cx: e.clientX, cy: e.clientY, movido: false, o: P.st.items.filter(t => P.grupo.has(t.id)).map(t => ({ t, x0: t.x, y0: t.y, d0: t.d, c: P.cajas?.find(k => k.id === t.id), cx0: P.cajas?.find(k => k.id === t.id)?.x, cy0: P.cajas?.find(k => k.id === t.id)?.y })) }; return;
+        }
+        if (!e.shiftKey) { P.grupo.clear(); P.sel = null; } asa(P);
+        gesto = { tipo: "zona", cx: e.clientX, cy: e.clientY, base: new Set(P.grupo) }; return;
+      }
+      if (P.grupo.size) { P.grupo.clear(); asa(P); }
       if (it) { const t = P.st.items.find(x => x.id === it.dataset.id); P.sel = t.id; asa(P); antes(P); gesto = { tipo: "item", t, n: it, x0: t.x, y0: t.y, cx: e.clientX, cy: e.clientY, movido: false }; return; }
       if (P.sel) { P.sel = null; asa(P); }
       gesto = { tipo: "pan", cx: e.clientX, cy: e.clientY, x0: P.st.x, y0: P.st.y, v: [] }; el.style.cursor = "grabbing";
@@ -307,6 +338,13 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (gesto.tipo === "trazo") { const w = aMundo(P, e.clientX, e.clientY), u = gesto.ult; if (Math.hypot(w.x - u.x, w.y - u.y) * P.st.s < 1.5) return;
         gesto.t.d += ` Q${u.x.toFixed(2)} ${u.y.toFixed(2)} ${((u.x + w.x) / 2).toFixed(2)} ${((u.y + w.y) / 2).toFixed(2)}`; gesto.ult = w; gesto.path.setAttribute("d", gesto.t.d); gesto.hit.setAttribute("d", gesto.t.d); return; }
       if (gesto.tipo === "goma") goma(P, e.clientX, e.clientY);
+      if (gesto.tipo === "grupo") { const dx = (e.clientX - gesto.cx) / P.st.s, dy = (e.clientY - gesto.cy) / P.st.s; if (!gesto.movido && Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 3) return; gesto.movido = true; gesto.dx = dx; gesto.dy = dy;
+        for (const o of gesto.o) { if (o.t.t === "tr") P.svg.querySelector(`g[data-id="${o.t.id}"]`)?.setAttribute("transform", `translate(${dx} ${dy})`); else { o.t.x = o.x0 + dx; o.t.y = o.y0 + dy; const n = P.mundo.querySelector(`.it[data-id="${o.t.id}"]`); if (n) { n.style.left = o.t.x + "px"; n.style.top = o.t.y + "px"; } } if (o.c) { o.c.x = o.cx0 + dx; o.c.y = o.cy0 + dy; } }
+        asa(P); return; }
+      if (gesto.tipo === "zona") { const r = el.getBoundingClientRect(), z = el.querySelector(".zona"), l = Math.min(e.clientX, gesto.cx) - r.left, t = Math.min(e.clientY, gesto.cy) - r.top, w = Math.abs(e.clientX - gesto.cx), h = Math.abs(e.clientY - gesto.cy);
+        Object.assign(z.style, { display: "block", left: l + "px", top: t + "px", width: w + "px", height: h + "px" });
+        const a = aMundo(P, Math.min(e.clientX, gesto.cx), Math.min(e.clientY, gesto.cy)), b = aMundo(P, Math.max(e.clientX, gesto.cx), Math.max(e.clientY, gesto.cy));
+        P.grupo = new Set([...gesto.base, ...(P.cajas || []).filter(c => c.x < b.x && c.x + c.w > a.x && c.y < b.y && c.y + c.h > a.y).map(c => c.id)]); unaSola(P); asa(P); }
     });
     const fin = e => {
       dedos.delete(e.pointerId); el.style.cursor = "";
@@ -314,10 +352,12 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (gesto.tipo === "pellizco") { if (dedos.size < 2) { gesto = null; guardar(P); } return; }
       if (gesto.tipo === "trazo" && !/Q/.test(gesto.t.d)) { gesto.t.d += ` L${(+gesto.ult.x + .01).toFixed(2)} ${gesto.ult.y.toFixed(2)}`; pintarItems(P); }
       if (gesto.tipo === "item" && !gesto.movido) P.hist.pop();
+      if (gesto.tipo === "grupo") { if (!gesto.movido) P.hist.pop(); else { for (const o of gesto.o) if (o.t.t === "tr") o.t.d = moverD(o.d0, gesto.dx, gesto.dy); pintarItems(P); } }
+      if (gesto.tipo === "zona") el.querySelector(".zona").style.display = "none";
       if (gesto.tipo === "goma" && !gesto.borro) P.hist.pop();
       // doble toque (dedo, lápiz o ratón): sobre un texto lo abre para escribir; en vacío, con «mover», crea uno nuevo
-      const quieto = gesto.tipo === "item" ? !gesto.movido : gesto.tipo === "pan" ? Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 8 : false;
-      if (quieto && e.type === "pointerup") { const id = gesto.tipo === "item" ? gesto.t.id : null, ya = performance.now();
+      const quieto = gesto.tipo === "item" || gesto.tipo === "grupo" ? !gesto.movido : gesto.tipo === "pan" ? Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 8 : false;
+      if (quieto && e.type === "pointerup") { const id = gesto.tipo === "item" ? gesto.t.id : gesto.tipo === "grupo" ? gesto.id : null, ya = performance.now();
         if (ya - toque.t < 420 && toque.id === id && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 30) { toque.t = 0; gesto = null;
           if (id) { const n = P.mundo.querySelector(`.it.tx[data-id="${id}"]`); if (n) editar(P, n); } else if (modo === "mover") nuevoTexto(P, aMundo(P, e.clientX, e.clientY));
           guardar(P); return; }
@@ -351,7 +391,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   let rec = null;
   function barra() {
     const b = (k, t, extra = "") => `<button data-h="${k}" aria-label="${t}" title="${t}" ${extra}>${ico(k)}<span class="tl">${t}</span></button>`;
-    herr.innerHTML = ["mover", "lapiz", "texto", "borrar"].map(k => b(k, { mover: "Mover", lapiz: "Lápiz", texto: "Texto", borrar: "Goma" }[k], `aria-pressed="${modo === k}"`)).join("")
+    herr.innerHTML = ["mover", "selec", "lapiz", "texto", "borrar"].map(k => b(k, { mover: "Mover", selec: "Seleccionar", lapiz: "Lápiz", texto: "Texto", borrar: "Goma" }[k], `aria-pressed="${modo === k}"`)).join("")
       + (modo === "lapiz" || modo === "texto" || op.barra ? PALETA.map(c => `<button class="lcol" data-col="${c}" style="--c:${c};background:${c}" aria-label="Color" aria-pressed="${c === color}"></button>`).join("") : "")
       + `<span class="sep"></span>` + (rec ? `<button data-h="audio" class="rec">${ico("pausa")}<span>Parar ${Math.floor(rec.seg / 60)}:${String(rec.seg % 60).padStart(2, "0")}</span></button>` : b("audio", "Audio")) + b("foto", "Foto") + (op.iconos ? "" : `<button data-h="iconos" aria-label="Iconos" title="Iconos" aria-pressed="${!!raiz.querySelector(".pnl-ic")}">${svgIcono("m-zanahoria", 20)}<span class="tl">Iconos</span></button>`)
       + `<span class="sep"></span>` + b("deshacer", "Deshacer") + b(raiz.classList.contains("uno") ? "dos" : "uno", raiz.classList.contains("uno") ? "Dos lienzos" : "Un lienzo");
@@ -360,7 +400,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   herr.addEventListener("click", async e => {
     const c = e.target.closest("[data-col]"); if (c) { color = c.dataset.col; return barra(); }
     const h = e.target.closest("[data-h]")?.dataset.h; if (!h) return; const P = panes[activo];
-    if (["mover", "lapiz", "texto", "borrar"].includes(h)) { modo = h; return barra(); }
+    if (["mover", "selec", "lapiz", "texto", "borrar"].includes(h)) return ponerModo(h);
     if (h === "deshacer") { const v = P.hist.pop(); if (v) { P.st.items = JSON.parse(v); pintarItems(P); guardar(P); } return; }
     if (h === "uno" || h === "dos") { raiz.classList.toggle("uno", h === "uno"); if (h === "uno") activo = 0; marcarActivo(); barra(); return; }
     if (h === "foto") return fileIn.click();
@@ -428,15 +468,16 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const a = new Audio(URL.createObjectURL(blob)); sonando = { a, b, id: b.dataset.play }; b.innerHTML = ico("pausa"); a.play(); a.onended = () => { b.innerHTML = ico("play"); sonando = null; }; });
   function aviso(t) { const n = document.createElement("div"); n.className = "transc"; n.textContent = t; raiz.appendChild(n); setTimeout(() => n.remove(), 2600); }
 
-  // teclado: V mover · L lápiz · T texto · E goma · ⌘Z deshacer · Supr quitar lo seleccionado · espacio + arrastrar mueve el lienzo
+  // teclado: V mover · S seleccionar · ⌘A seleccionar todo · L lápiz · T texto · E goma · ⌘Z deshacer · Supr quitar lo seleccionado · espacio + arrastrar mueve el lienzo
   const escribiendo = e => e.target.closest?.("input,textarea,[contenteditable=true],[contenteditable=plaintext-only]");
   const tecla = e => { if (!raiz.isConnected) return; if (escribiendo(e)) return; const P = panes[activo];
     if (e.code === "Space") { if (!espacio) { espacio = true; panes.forEach(p => p.el.classList.add("espacio")); } e.preventDefault(); return; }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") { e.preventDefault(); herr.querySelector('[data-h="deshacer"]')?.click(); return; }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "a") { e.preventDefault(); ponerModo("selec"); P.grupo = new Set(P.st.items.map(t => t.id)); unaSola(P); asa(P); return; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const m = { v: "mover", l: "lapiz", p: "lapiz", t: "texto", e: "borrar" }[e.key.toLowerCase()]; if (m) { modo = m; barra(); return; }
-    if ((e.key === "Backspace" || e.key === "Delete") && P.sel) { e.preventDefault(); P.el.querySelector(".quita").click(); return; }
-    if (e.key === "Escape") { P.sel = null; asa(P); modo = "mover"; barra(); return; }
+    const m = { v: "mover", s: "selec", l: "lapiz", p: "lapiz", t: "texto", e: "borrar" }[e.key.toLowerCase()]; if (m) { ponerModo(m); return; }
+    if ((e.key === "Backspace" || e.key === "Delete") && (P.sel || P.grupo.size)) { e.preventDefault(); P.el.querySelector(".quita").click(); return; }
+    if (e.key === "Escape") { P.sel = null; P.grupo.clear(); asa(P); ponerModo("mover"); return; }
     if (e.key === "+" || e.key === "-") { zoomSuave(P, P.el.clientWidth / 2, P.el.clientHeight / 2, e.key === "+" ? 1.5 : 1 / 1.5); }
   };
   const suelta = e => { if (e.code === "Space" && espacio) { espacio = false; panes.forEach(p => p.el.classList.remove("espacio")); } };

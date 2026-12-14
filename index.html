@@ -296,7 +296,7 @@ header input{grid-column:11/13;border:0;border-bottom:2px solid var(--tinta);bac
 }
 /* el lienzo con aire suizo: esquinas rectas, reglas negras */
 .lienzo .herr{border-radius:0;box-shadow:none;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
-.lienzo .herr :is([data-h=deshacer],[data-h=uno],[data-h=dos],[data-h=mover],[data-h=borrar]) .tl{display:none}
+.lienzo .herr :is([data-h=deshacer],[data-h=uno],[data-h=dos],[data-h=mover],[data-h=selec],[data-h=borrar]) .tl{display:none}
 .lienzo .pane .zoom{border-radius:0;border:2px solid var(--tinta)}
 .lienzo .pane .nombre{border-radius:0;font-weight:800}
 .lienzo .pane+.pane{border-left:2px solid var(--tinta)}
@@ -336,7 +336,7 @@ function pintarNotas(id) {
   if (!notas) {
     const ancho = matchMedia("(min-width:821px)").matches;
     $("#main").innerHTML = `<section class="notas"><aside class="col-n"><h1><i></i>Notas</h1><div class="lzs"><p class="k">Lienzos</p><ul class="lz" id="lz"></ul><button class="nuevo" id="nuevo" style="margin-top:10px">+ Lienzo nuevo</button></div>
-      ${ancho ? `<div><p class="k">Herramientas · atajos V L T E</p><div id="barra-l"></div></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
+      ${ancho ? `<div><p class="k">Herramientas · atajos V S L T E</p><div id="barra-l"></div></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
       </aside><div class="lienzo" id="lienzo"></div></section>`;
     notas = montarNotas($("#lienzo"), [act, ls.find(l => l.id !== act)?.id], () => lista(notas.activo()),
       { colores: ["#111111", "#f2b705", "#8c8c8c"], ...(ancho ? { barra: $("#barra-l"), iconos: $("#iconos-l") } : {}) });
