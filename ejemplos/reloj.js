@@ -31,7 +31,7 @@ export function nuevoReloj(nombre, seg) {
 }
 function pintar() {
   if (!caja) return; const ya = Date.now();
-  caja.hidden = !rs.length;
+  caja.hidden = !rs.length; document.body.classList.toggle("con-relojes", !!rs.length);
   caja.innerHTML = rs.map(r => { const queda = r.pausa != null ? r.pausa : (r.fin - ya) / 1000, listo = queda <= 0;
     return `<div class="rlj ${listo ? "listo" : ""} ${r.pausa != null ? "pausa" : ""}" data-rid="${r.id}"><div class="rlj-t"><small>${esc(r.nombre)}</small><b>${listo ? "¡Listo!" : durTxt(queda)}</b></div>
       ${listo ? "" : `<button data-rmas="${r.id}" aria-label="Un minuto más" title="+1 min">+1</button><button data-rpausa="${r.id}" aria-label="${r.pausa != null ? "Seguir" : "Pausa"}">${r.pausa != null ? "▶" : "❚❚"}</button>`}<button data-rfuera="${r.id}" aria-label="Quitar">✕</button>
