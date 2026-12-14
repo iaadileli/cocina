@@ -19,8 +19,9 @@ const CFG = {
   appId: "1:1044395146243:web:9e6f7b45453c5b3402a236"
 };
 const META = "n-nube", LK = "ejemplos-lienzos", PL = "ejemplos-lienzo-", MAX = 950000;
-const aClave = d => d === "compra" ? "n-compra" : d === "cocina" ? "n-cocina" : d.startsWith("lz-") ? PL + d.slice(3) : null;
-const aDoc = k => k === "n-compra" ? "compra" : k === "n-cocina" ? "cocina" : k.startsWith(PL) ? "lz-" + k.slice(PL.length) : null;
+const DOCS = { compra: "n-compra", cocina: "n-cocina", aprender: "n-aprender", recetas: "n-mis-recetas" }, CLAVES = Object.fromEntries(Object.entries(DOCS).map(([d, k]) => [k, d]));
+const aClave = d => DOCS[d] || (d.startsWith("lz-") ? PL + d.slice(3) : null);
+const aDoc = k => CLAVES[k] || (k.startsWith(PL) ? "lz-" + k.slice(PL.length) : null);
 const jp = (s, d) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -60,7 +61,9 @@ function unir(d, loc, rem) {
     R.fermentos = [...(R.fermentos || []), ...(L.fermentos || []).filter(x => !f.has(x.id))];
     R.despensa = [...(R.despensa || []), ...(L.despensa || []).filter(x => !k.has(x.k))];
     R.ocultos = { ...(L.ocultos || {}), ...(R.ocultos || {}) };
-  } else {
+  } else if (d === "aprender") { const ids = new Set((R.platos || []).map(x => x.id)); R.platos = [...(R.platos || []), ...(L.platos || []).filter(x => !ids.has(x.id))]; }
+  else if (d === "recetas") { R.fav = [...new Set([...(R.fav || []), ...(L.fav || [])])]; R.notas = { ...(L.notas || {}), ...(R.notas || {}) }; }
+  else {
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); L.nombre = (L.nombre || "Lienzo") + " (copia)";
     localStorage.setItem(PL + id, JSON.stringify(L)); const l = jp(localStorage.getItem(LK), []); l.push({ id, nombre: L.nombre }); localStorage.setItem(LK, JSON.stringify(l));
     meta.ts["lz-" + id] = Date.now(); localStorage.setItem(aClave(d), rem); return "lz-" + id;

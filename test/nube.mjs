@@ -76,8 +76,14 @@ ok(!(await ls(I, "ejemplos-lienzos")).some(l => l.id === nuevo), "iPad: al borra
 
 console.log("6. Mi cocina (despensa) del iPad al Mac");
 await I.goto(URL0 + "#/cocina"); await I.waitForTimeout(500);
-await I.fill("[data-desp]", "Pimentón de la Vera"); await I.press("[data-desp]", "Enter"); await I.waitForTimeout(1800);
+await I.fill(`[data-pick="desp"] input`, "Pimentón de la Vera"); await I.press(`[data-pick="desp"] input`, "Enter"); await I.waitForTimeout(1800);
 ok((await ls(A, "n-cocina"))?.despensa?.some(d => /Pimentón/.test(d.n)), "Mac: el pimentón está en la despensa");
+
+console.log("6b. Favorita, nota de receta y Aprender del Mac al iPad");
+await A.goto(URL0 + "#/recetas/som-tum"); await A.waitForTimeout(400); await A.click("[data-fav]"); await A.fill("[data-mnota]", "Más lima"); await A.click("[data-aaprender]"); await A.waitForTimeout(1800);
+ok((await ls(I, "n-mis-recetas"))?.fav?.includes("som-tum") && (await ls(I, "n-mis-recetas"))?.notas?.["som-tum"] === "Más lima", "iPad: favorita y nota llegan");
+ok((await ls(I, "n-aprender"))?.platos?.some(x => x.receta === "som-tum"), "iPad: el plato de Aprender llega");
+await I.goto(URL0 + "#/aprender"); await I.waitForTimeout(400); ok(/Som tum/.test(await I.locator("main").innerText()), "iPad: se ve en Aprender sin recargar nada más");
 
 console.log("7. Sin bucles: quieto no se escribe nada");
 const e0 = escrituras; await espera(4000); ok(escrituras === e0, `escrituras en 4 s de calma: ${escrituras - e0}`);
