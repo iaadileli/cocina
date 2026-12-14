@@ -158,7 +158,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     el.querySelector(".zoom").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; const r = el.getBoundingClientRect();
       if (b.dataset.z === "encajar") encajar(P); else zoomSuave(P, r.width / 2, r.height / 2, b.dataset.z === "mas" ? 1.5 : 1 / 1.5); });
     el.querySelector(".zoom span").addEventListener("click", () => { const r = el.getBoundingClientRect(); zoomEn(P, r.width / 2, r.height / 2, 1 / P.st.s); });
-    el.querySelector(".flechas").addEventListener("pointerdown", e => e.stopPropagation());
+    el.querySelector(".flechas").addEventListener("pointerdown", e => { if (e.isPrimary) e.stopPropagation(); }); // el segundo dedo sí llega al lienzo (pellizco)
     el.querySelector(".flechas").addEventListener("click", e => { const f = e.target.closest("[data-lir]"); if (f) irA(P, P.cajas.find(c => c.id === f.dataset.lir)); else if (e.target.closest(".vacio-l")) encajar(P); });
     el.querySelector(".quita").addEventListener("pointerdown", e => e.stopPropagation());
     el.querySelector(".quita").addEventListener("click", () => { if (!P.sel) return; antes(P); P.st.items = P.st.items.filter(t => t.id !== P.sel); P.sel = null; pintarItems(P); guardar(P); });
@@ -270,20 +270,24 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   function nuevoTexto(P, w, txt = "") { antes(P); const t = { id: uid(), t: "tx", x: w.x, y: w.y - 14 / P.st.s, k: 1 / P.st.s, c: color, txt }; P.st.items.push(t); if (txt) P.sel = t.id; pintarItems(P); guardar(P); if (!txt) setTimeout(() => editar(P, P.mundo.querySelector(`[data-id="${t.id}"]`)), 0); }
   function editar(P, n) {
     n.contentEditable = "true"; n.focus(); const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(n); rg.collapse(false); sel.removeAllRanges(); sel.addRange(rg);
+    if (!n.dataset.oye) { n.dataset.oye = "1"; // se guarda mientras se escribe: sin botón y sin perder nada si el lienzo se repinta
+      n.addEventListener("input", () => { const it = P.st.items.find(t => t.id === n.dataset.id); if (!it) return; it.txt = n.innerText.replace(/\n$/, ""); clearTimeout(P.tt); P.tt = setTimeout(() => guardar(P), 250); }); }
     n.addEventListener("blur", () => { n.contentEditable = "false"; const it = P.st.items.find(t => t.id === n.dataset.id); if (!it) return; const v = n.innerText.replace(/\n$/, "");
       if (!v.trim()) { P.st.items = P.st.items.filter(t => t !== it); n.remove(); } else it.txt = v; guardar(P); }, { once: true });
   }
 
   function escuchar(P) {
-    const el = P.el, dedos = new Map(); let gesto = null;
+    const el = P.el, dedos = new Map(), toque = { t: 0, id: null, x: 0, y: 0 }; let gesto = null;
     el.addEventListener("pointerdown", e => {
       if (e.target.closest("[contenteditable=true],[data-play]")) return;
+      const ed = document.activeElement; if (ed?.isContentEditable && ed.classList.contains("it") && el.contains(ed)) ed.blur(); // tocar fuera cierra el texto (en el iPad no lo hace solo)
       if (activo !== P.i) { activo = P.i; marcarActivo(); }
       parar(P); if (P.z?.raf) { cancelAnimationFrame(P.z.raf); P.z = null; }
+      if (e.isPrimary) dedos.clear();
       el.setPointerCapture(e.pointerId); dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dedos.size === 2) { // pellizco: zoom y desplazamiento con dos dedos, en cualquier herramienta
+      if (dedos.size >= 2 && gesto?.tipo !== "pellizco") { // pellizco: zoom y desplazamiento con dos dedos, en cualquier herramienta
         if (gesto?.tipo === "trazo") { P.st.items.pop(); P.hist.pop(); pintarItems(P); }
-        const [a, b] = [...dedos.values()]; gesto = { tipo: "pellizco", d0: Math.hypot(a.x - b.x, a.y - b.y), m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s0: P.st.s, x0: P.st.x, y0: P.st.y }; return;
+        const [a, b] = [...dedos.values()].slice(-2); gesto = { tipo: "pellizco", d0: Math.hypot(a.x - b.x, a.y - b.y), m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, s0: P.st.s, x0: P.st.x, y0: P.st.y }; return;
       }
       const w = aMundo(P, e.clientX, e.clientY), it = e.target.closest(".it"), g = e.target.closest("g[data-id]");
       if (espacio || e.button === 1) { gesto = { tipo: "pan", cx: e.clientX, cy: e.clientY, x0: P.st.x, y0: P.st.y, v: [] }; return; }
@@ -296,7 +300,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     });
     el.addEventListener("pointermove", e => {
       if (!dedos.has(e.pointerId)) return; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (!gesto) return;
-      if (gesto.tipo === "pellizco" && dedos.size >= 2) { const [a, b] = [...dedos.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, r = el.getBoundingClientRect();
+      if (gesto.tipo === "pellizco" && dedos.size >= 2) { const [a, b] = [...dedos.values()].slice(-2), d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, r = el.getBoundingClientRect();
         const s = Math.min(ZMAX, Math.max(ZMIN, gesto.s0 * d / gesto.d0)), wx = (gesto.m0.x - r.left - gesto.x0) / gesto.s0, wy = (gesto.m0.y - r.top - gesto.y0) / gesto.s0;
         P.st.s = s; P.st.x = m.x - r.left - wx * s; P.st.y = m.y - r.top - wy * s; vista(P); return; }
       if (gesto.tipo === "pan") { P.st.x = gesto.x0 + e.clientX - gesto.cx; P.st.y = gesto.y0 + e.clientY - gesto.cy; vista(P); gesto.v.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (gesto.v.length > 6) gesto.v.shift(); return; }
@@ -312,16 +316,29 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (gesto.tipo === "trazo" && !/Q/.test(gesto.t.d)) { gesto.t.d += ` L${(+gesto.ult.x + .01).toFixed(2)} ${gesto.ult.y.toFixed(2)}`; pintarItems(P); }
       if (gesto.tipo === "item" && !gesto.movido) P.hist.pop();
       if (gesto.tipo === "goma" && !gesto.borro) P.hist.pop();
+      // doble toque (dedo, lápiz o ratón): sobre un texto lo abre para escribir; en vacío, con «mover», crea uno nuevo
+      const quieto = gesto.tipo === "item" ? !gesto.movido : gesto.tipo === "pan" ? Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 8 : false;
+      if (quieto && e.type === "pointerup") { const id = gesto.tipo === "item" ? gesto.t.id : null, ya = performance.now();
+        if (ya - toque.t < 420 && toque.id === id && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 30) { toque.t = 0; gesto = null;
+          if (id) { const n = P.mundo.querySelector(`.it.tx[data-id="${id}"]`); if (n) editar(P, n); } else if (modo === "mover") nuevoTexto(P, aMundo(P, e.clientX, e.clientY));
+          guardar(P); return; }
+        Object.assign(toque, { t: ya, id, x: e.clientX, y: e.clientY }); }
       const tipo = gesto.tipo, v = gesto.v; gesto = null; guardar(P); if (tipo !== "pan") medir(P);
       if (tipo === "pan" && v?.length > 1) { // el lienzo sigue deslizándose un poco y frena solo
         const a = v[0], b = v.at(-1), dt = Math.max(16, b.t - a.t); let vx = (b.x - a.x) / dt * 16, vy = (b.y - a.y) / dt * 16;
         if (performance.now() - b.t < 80 && Math.hypot(vx, vy) > 2) { const paso = () => { vx *= .92; vy *= .92; P.st.x += vx; P.st.y += vy; vista(P); if (Math.hypot(vx, vy) > .4) P.inercia = requestAnimationFrame(paso); else { P.inercia = 0; guardar(P); } }; P.inercia = requestAnimationFrame(paso); } }
     };
     el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
-    el.addEventListener("dblclick", e => { const it = e.target.closest(".it.tx"); if (it) return editar(P, it);
-      if (e.target.closest(".it,.zoom,.nombre,.flechas,.asa,.quita") || modo !== "mover") return; nuevoTexto(P, aMundo(P, e.clientX, e.clientY)); });
+    // Rueda o dos dedos en el trackpad: mueven el lienzo. Pellizco del trackpad (llega con Ctrl) o Ctrl/⌘ + rueda: zoom.
     el.addEventListener("wheel", e => { e.preventDefault(); const r = el.getBoundingClientRect();
-      if (!e.shiftKey) { const d = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 25 : e.deltaY)); zoomSuave(P, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey ? .012 : .0018))); } else { P.st.x -= e.deltaX || e.deltaY; P.st.y -= e.deltaX ? e.deltaY : 0; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); } }, { passive: false });
+      if (e.ctrlKey || e.metaKey) { const d = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 25 : e.deltaY)); zoomSuave(P, e.clientX - r.left, e.clientY - r.top, Math.exp(-d * (e.ctrlKey && !e.metaKey ? .012 : .004))); return; }
+      const k = e.deltaMode === 1 ? 25 : 1, dx = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * k, dy = (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * k;
+      parar(P); P.st.x -= dx; P.st.y -= dy; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); }, { passive: false });
+    // Safari (iPad con trackpad, Mac): el pellizco llega como «gesture»; en pantalla táctil ya lo hacen los dedos, así que ahí solo se evita el zoom de la página
+    let gs = null;
+    el.addEventListener("gesturestart", e => { e.preventDefault(); gs = dedos.size >= 2 ? null : { s0: P.st.s, f: 1 }; }, { passive: false });
+    el.addEventListener("gesturechange", e => { e.preventDefault(); if (!gs || dedos.size >= 2) return; const r = el.getBoundingClientRect(); zoomEn(P, e.clientX - r.left, e.clientY - r.top, e.scale / gs.f); gs.f = e.scale; }, { passive: false });
+    el.addEventListener("gestureend", e => { e.preventDefault(); if (gs) guardar(P); gs = null; }, { passive: false });
     el.addEventListener("dragover", e => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); el.classList.add("soltar"); } });
     el.addEventListener("dragleave", () => el.classList.remove("soltar"));
     el.addEventListener("drop", e => { el.classList.remove("soltar"); const f = [...e.dataTransfer.files].find(f => f.type.startsWith("image/")); if (!f) return; e.preventDefault(); activo = P.i; marcarActivo(); ponerFoto(P, f, aMundo(P, e.clientX, e.clientY)); });

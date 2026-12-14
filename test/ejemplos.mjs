@@ -20,7 +20,7 @@ for (const e of cuales) for (const [nom, vp] of [["pc", { width: 1366, height: 8
     if (!(st.items.some(t => t.t === "tr" && /Q/.test(t.d)) && st.items.some(t => t.txt === "Nota de prueba") && st.items.some(t => t.t === "au"))) { console.log(`  ✗ ${e} ${nom} lienzo: trazo/texto/audio no guardados`, n0, st.items.length); fallos++; }
     // zoom suave: un giro de rueda del ratón = un paso pequeño
     const z0 = await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).s);
-    await p.mouse.move(bb.x + bb.width * .5, bb.y + bb.height * .5); await p.mouse.wheel(0, -100); await p.waitForTimeout(400);
+    await p.mouse.move(bb.x + bb.width * .5, bb.y + bb.height * .5); await p.keyboard.down("Meta"); await p.mouse.wheel(0, -100); await p.keyboard.up("Meta"); await p.waitForTimeout(400);
     const z1 = await p.evaluate(() => JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")).s);
     if (!(z1 / z0 > 1.05 && z1 / z0 < 1.3)) { console.log(`  ✗ ${e} ${nom} zoom de rueda brusco: ${z0} → ${z1}`); fallos++; }
     // iconos
