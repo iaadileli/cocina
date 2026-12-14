@@ -58,9 +58,8 @@ const CSS = `
 .pnl-ic{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px);z-index:6;width:min(720px,calc(100% - 20px));max-height:min(440px,58%);display:flex;flex-direction:column;background:#fff;border:2px solid #1c1a17;border-radius:16px;box-shadow:6px 6px 0 #1c1a17;overflow:hidden}
 .pnl-ic .cab{flex:none;display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6e3dc}
 .pnl-ic input{flex:1;height:38px;border:1.5px solid #1c1a17;border-radius:99px;padding:0 14px;font:16px system-ui;outline:0}
-.pnl-ic .cats{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid #e6e3dc}
-.pnl-ic .cats button{flex:none;border:1.5px solid #1c1a17;background:#fff;border-radius:99px;padding:4px 11px;font:700 12px system-ui;cursor:pointer}
-.pnl-ic .cats button[aria-pressed=true]{background:#1c1a17;color:#fff}
+.pnl-ic .cats{flex:none;padding:8px 12px;border-bottom:1px solid #e6e3dc}
+.pnl-ic .cats select{width:100%;height:38px;border:1.5px solid #1c1a17;border-radius:99px;padding:0 36px 0 14px;font:700 15px system-ui;color:#1c1a17;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1a17' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
 .pnl-ic .rej{overflow:auto;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px}
 .pnl-ic .rej button{border:0;background:none;border-radius:10px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px system-ui;color:#33302b;cursor:pointer}
 .pnl-ic .rej button:hover{background:#f3f0ea}
@@ -381,11 +380,14 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   function panelIconos() {
     const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";
     pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">✕</button>`}</div><div class="cats"></div><div class="rej"></div>`;
+    // categorías en un desplegable: con 23 no caben en una fila y la fila no se podía recorrer con ratón
+    pn.querySelector(".cats").innerHTML = `<select aria-label="Categoría"><option value="">Todas las categorías (${CATEGORIAS.reduce((a, [, xs]) => a + xs.length, 0)})</option>${CATEGORIAS.map(([c, xs]) => `<option value="${esc(c)}">${esc(c)} (${xs.length})</option>`).join("")}</select>`;
     const pinta = () => { const q = pn.querySelector("input").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      pn.querySelector(".cats").innerHTML = [["", "Todos"], ...CATEGORIAS.map(([c]) => [c, c])].map(([v, n]) => `<button data-cat="${esc(v)}" aria-pressed="${v === cat}">${esc(n)}</button>`).join("");
+      cat = pn.querySelector(".cats select").value; pn.querySelector(".rej").scrollTop = 0;
       pn.querySelector(".rej").innerHTML = CATEGORIAS.filter(([c]) => !cat || c === cat).map(([c, xs]) => { const v = xs.filter(([id, n]) => !q || n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q)); return v.length ? `<h4>${esc(c)}</h4>` + v.map(([id, n]) => `<button data-ic="${id}" title="${esc(n)}" style="color:${color}">${svgIcono(id, 32)}<span>${esc(n)}</span></button>`).join("") : ""; }).join("") || `<p style="grid-column:1/-1;padding:12px">Ninguno con ese nombre.</p>`; };
     pn.addEventListener("input", pinta);
-    pn.addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; return pinta(); }
+    pn.addEventListener("change", pinta);
+    pn.addEventListener("click", e => {
       if (e.target.closest(".x")) { pn.remove(); return barra(); }
       const b = e.target.closest("[data-ic]"); if (!b || arrastre?.soltado) return; ponerIcono(panes[activo], b.dataset.ic);
       if (!op.iconos && matchMedia("(max-width:760px)").matches) { pn.remove(); barra(); } });
