@@ -385,8 +385,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const pinta = () => { const q = pn.querySelector("input").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       cat = pn.querySelector(".cats select").value; pn.querySelector(".rej").scrollTop = 0;
       pn.querySelector(".rej").innerHTML = CATEGORIAS.filter(([c]) => !cat || c === cat).map(([c, xs]) => { const v = xs.filter(([id, n]) => !q || n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q)); return v.length ? `<h4>${esc(c)}</h4>` + v.map(([id, n]) => `<button data-ic="${id}" title="${esc(n)}" style="color:${color}">${svgIcono(id, 32)}<span>${esc(n)}</span></button>`).join("") : ""; }).join("") || `<p style="grid-column:1/-1;padding:12px">Ninguno con ese nombre.</p>`; };
-    pn.addEventListener("input", pinta);
-    pn.addEventListener("change", pinta);
+    pn.addEventListener("input", pinta); // el desplegable también lanza «input»; «change» no, porque el buscador lo lanza al perder el foco y rehacía la rejilla en mitad del toque
     pn.addEventListener("click", e => {
       if (e.target.closest(".x")) { pn.remove(); return barra(); }
       const b = e.target.closest("[data-ic]"); if (!b || arrastre?.soltado) return; ponerIcono(panes[activo], b.dataset.ic);
