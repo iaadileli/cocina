@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "chromium" }); const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const err = []; p.on("pageerror", e => err.push(e.message));
+const U = (process.argv[2] || "http://localhost:8765/index.html") + "#/nueva-cena?n=Cena%20de%20palometa&c=6&f=2026-12-19&h=21:30&p=som-tum,tacos-lengua,no-existe";
+await p.goto(U); await p.waitForTimeout(900);
+const c = await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra")));
+const x = c.cenas.find(y => y.nombre === "Cena de palometa"); let f = 0; const ok = (v, m) => { console.log((v ? "  ✓ " : "  ✗ ") + m); if (!v) f++; };
+ok(x && x.platos.length === 2 && x.comensales === 6 && x.fecha === "2026-12-19" && x.hora === "21:30", "cena creada: " + JSON.stringify(x && { p: x.platos.map(q => q.id), c: x.comensales, f: x.fecha, h: x.hora }));
+ok(await p.evaluate(() => location.hash) === "#/compra", "queda en Cenas");
+ok(/no encuentro: no-existe/.test(await p.locator(".aviso-b").innerText().catch(() => "")), "avisa del plato que no existe");
+ok(/Lista de la compra/.test(await p.locator("main").innerText()), "se ve su lista de la compra");
+await p.goto("about:blank"); await p.goto(U); await p.waitForTimeout(700);
+ok((await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra")))).cenas.filter(y => y.nombre === "Cena de palometa").length === 1, "abrir el enlace otra vez no la duplica");
+ok(!err.length, "sin errores " + err.join(" | ")); console.log(f ? f + " FALLOS" : "Todo bien"); await b.close();

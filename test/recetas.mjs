@@ -1,0 +1,55 @@
+// Prueba de las recetas SOLO con Node (sin navegador): sirve también en un ordenador sin Chromium.
+// Uso: node test/recetas.mjs            → revisa todas las recetas y la sintaxis de la página
+//      node test/recetas.mjs "<enlace>"  → además comprueba que los platos de un enlace #/nueva-cena?… existen
+// Tiene que acabar en «Todo bien». Si no, NO se publica.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+const mem = new Map(); globalThis.document = { addEventListener() {}, visibilityState: "hidden", body: { classList: { contains: () => false } } }; globalThis.localStorage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k), key: () => null, length: 0 };
+const { recetas } = await import("../ejemplos/datos.js");
+const C = await import("../ejemplos/compra.js");
+const { tiempoDe } = await import("../ejemplos/reloj.js");
+let fallos = 0, avisos = 0; const mal = m => { console.log("  ✗ " + m); fallos++; }, ojo = m => { console.log("  ⚠ " + m); avisos++; };
+const TIPOS = ["salsas", "carnes", "bases", "bebidas", "verduras", "pescados-y-mariscos", "legumbres-y-tofu", "fermentos", "arroces", "huevos", "caldos-y-sopas", "pastas", "conservas-y-curados", ""];
+
+console.log(`Recetas: ${recetas.length}`);
+const ids = new Set();
+for (const r of recetas) {
+  const d = `«${r.id}»`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id)) mal(`${d}: el id solo puede llevar minúsculas sin tildes, números y guiones`);
+  if (ids.has(r.id)) mal(`${d}: id repetido`); ids.add(r.id);
+  if (!r.titulo?.trim()) mal(`${d}: sin título`);
+  if (!Array.isArray(r.intro)) mal(`${d}: intro tiene que ser una lista de párrafos`);
+  if (!TIPOS.includes(r.tipo ?? "")) mal(`${d}: tipo «${r.tipo}» no existe (usa uno de: ${TIPOS.filter(Boolean).join(", ")})`);
+  if (!Array.isArray(r.tags) || !r.tags.includes("receta")) mal(`${d}: tags tiene que incluir "receta"`);
+  if (!Array.isArray(r.ing) || !r.ing.length) mal(`${d}: sin ingredientes`);
+  else r.ing.forEach((i, k) => { if (typeof i.txt !== "string" || !i.txt.trim() || typeof i.cant !== "string" || (i.nota != null && typeof i.nota !== "string")) mal(`${d}: ingrediente ${k + 1} mal formado (necesita {cant, txt, nota} como textos)`); });
+  if (!Array.isArray(r.pasos) || !r.pasos.length) mal(`${d}: sin pasos`);
+  else r.pasos.forEach((p, k) => { if (typeof p.txt !== "string" || !p.txt.trim()) mal(`${d}: paso ${k + 1} sin texto`);
+    if (p.min && !tiempoDe(p.min)) ojo(`${d}: paso ${k + 1}: el tiempo «${p.min}» no se entiende (no sale botón de temporizador; si es un tiempo, escríbelo «10 min», «2–3 min», «1 h», «30 s»)`); });
+  for (const k of ["claves", "uso"]) if (r[k] != null && !Array.isArray(r[k])) mal(`${d}: ${k} tiene que ser una lista`);
+  try { const L = C.listaCompra({ comensales: 4, platos: [C.porRaciones(r) ? { id: r.id, parte: 1 } : { id: r.id, tandas: 1 }] }, id => recetas.find(x => x.id === id));
+    if (!Array.isArray(L)) mal(`${d}: la lista de la compra no sale`); } catch (e) { mal(`${d}: la lista de la compra falla: ${e.message}`); }
+}
+
+console.log("Nada personal en lo público");
+for (const f of ["ejemplos/datos.js", "ejemplos/limpias.js", "index.html"]) if (/\bAdil\b/.test(readFileSync(f, "utf8"))) mal(`${f} contiene un nombre propio que no debe salir en la web`);
+
+console.log("Sintaxis de la página y de los módulos");
+mkdirSync("test/salida", { recursive: true });
+const html = readFileSync("index.html", "utf8"), js = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
+if (!js) mal("index.html: no encuentro el script principal"); else { writeFileSync("test/salida/.pagina.mjs", js);
+  try { execFileSync(process.execPath, ["--check", "test/salida/.pagina.mjs"], { stdio: "pipe" }); } catch (e) { mal("index.html tiene un error de sintaxis: " + String(e.stderr).split("\n").slice(0, 5).join(" ")); } }
+for (const f of ["ejemplos/datos.js", "ejemplos/limpias.js", "ejemplos/compra.js", "ejemplos/sousvide.js", "ejemplos/tecnicas.js"])
+  try { execFileSync(process.execPath, ["--check", f], { stdio: "pipe" }); } catch (e) { mal(`${f}: error de sintaxis: ` + String(e.stderr).split("\n").slice(0, 5).join(" ")); }
+
+const enlace = process.argv[2];
+if (enlace) { console.log("Enlace de la cena");
+  const q = new URLSearchParams((enlace.split("#/nueva-cena?")[1] || ""));
+  if (!enlace.includes("#/nueva-cena?")) mal("el enlace tiene que llevar #/nueva-cena?…");
+  const ps = (q.get("p") || "").split(",").filter(Boolean); if (!ps.length) mal("el enlace no lleva platos (p=id1,id2)");
+  for (const id of ps) if (!ids.has(id)) mal(`el plato «${id}» del enlace no existe`);
+  if (q.get("f") && !/^\d{4}-\d\d-\d\d$/.test(q.get("f"))) mal("f (fecha) tiene que ser AAAA-MM-DD");
+  if (q.get("h") && !/^\d\d:\d\d$/.test(q.get("h"))) mal("h (hora) tiene que ser HH:MM");
+  if (!fallos) console.log("  enlace correcto: " + ps.join(", ")); }
+console.log(fallos ? fallos + " FALLOS" : "Todo bien");
+process.exit(fallos ? 1 : 0);

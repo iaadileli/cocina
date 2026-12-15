@@ -1136,6 +1136,16 @@ function calcTodo(origen) {
 // botón para poner un temporizador con el resultado (pasteurizar)
 const tmpBtn = (seg, nombre) => seg ? `<button class="tj ctmp" data-tmp="${seg}|${esc(nombre)}"><small>Temporizador</small><b>Empezar ${durTxt(seg)}</b></button>` : "";
 function ruta() {
+  // enlace que crea una cena ya montada: #/nueva-cena?n=Nombre&c=4&f=2026-12-19&h=21:30&p=receta-1,receta-2
+  // (lo usa quien prepara recetas desde fuera; abrirlo dos veces no la duplica)
+  const mN = location.hash.match(/^#\/nueva-cena\?(.*)$/);
+  if (mN) { const q = new URLSearchParams(mN[1]); let c = cmp.cenas.find(x => x.desde === mN[1]);
+    if (!c) { c = nuevaCena((q.get("n") || "Cena nueva").slice(0, 80)); c.desde = mN[1];
+      const n = parseInt(q.get("c"), 10); if (n > 0 && n < 100) c.comensales = n;
+      if (/^\d{4}-\d\d-\d\d$/.test(q.get("f") || "")) c.fecha = q.get("f"); if (/^\d\d:\d\d$/.test(q.get("h") || "")) c.hora = q.get("h");
+      const ids = (q.get("p") || "").split(",").map(x => x.trim()).filter(Boolean), malos = ids.filter(id => !anadirPlato(c, id));
+      guardarC(); setTimeout(() => avisoBreve(`Cena «${c.nombre}» creada con ${c.platos.length} platos${malos.length ? ` (no encuentro: ${malos.join(", ")})` : ""}`), 300); }
+    cmp.sel = c.id; guardarC(); history.replaceState(null, "", "#/compra"); }
   let [s0, id] = decodeURIComponent(location.hash.slice(2)).split("/");
   if (s0 === "quiero") s0 = "aprender"; // Quiero se unió a Aprender: los enlaces viejos siguen funcionando
   if (s0 === "cenas") s0 = "compra";
