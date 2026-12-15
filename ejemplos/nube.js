@@ -61,7 +61,9 @@ function unir(d, loc, rem) {
     R.fermentos = [...(R.fermentos || []), ...(L.fermentos || []).filter(x => !f.has(x.id))];
     R.despensa = [...(R.despensa || []), ...(L.despensa || []).filter(x => !k.has(x.k))];
     R.ocultos = { ...(L.ocultos || {}), ...(R.ocultos || {}) };
-  } else if (d === "aprender") { const ids = new Set((R.platos || []).map(x => x.id)); R.platos = [...(R.platos || []), ...(L.platos || []).filter(x => !ids.has(x.id))]; }
+  } else if (d === "aprender") { const ids = new Set((R.platos || []).map(x => x.id)); R.platos = [...(R.platos || []), ...(L.platos || []).filter(x => !ids.has(x.id))];
+    // pruebas de los itinerarios: se juntan las de los dos lados
+    const it = { ...(L.itin || {}) }; for (const [k, v] of Object.entries(R.itin || {})) { const l = it[k]; it[k] = !l ? v : { ya: v.ya || l.ya, p: [...v.p, ...l.p.filter(x => !v.p.some(y => y.f === x.f && y.texto === x.texto && y.nota === x.nota))].sort((a, b) => a.f.localeCompare(b.f)) }; } if (Object.keys(it).length) R.itin = it; }
   else if (d === "listas") Object.assign(R, { ...L, ...R });
   else if (d === "svfotos") { const b = new Set([...(R.borradas || []), ...(L.borradas || [])]), f = {};
     for (const o of [R.fotos || {}, L.fotos || {}]) for (const [e, xs] of Object.entries(o)) { const ya = new Set((f[e] ||= []).map(x => x.id)); f[e].push(...xs.filter(x => !ya.has(x.id))); }

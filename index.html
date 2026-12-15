@@ -427,6 +427,18 @@ body.cocinando #relojes{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px
 @media (max-width:820px){.ck-a{flex-wrap:wrap}.ck-a .ck-tit{flex:1 1 100%}.ck-der{margin-left:auto}.ck-a .ck-der>button{padding:8px 12px}}.ck-ayuda{margin:6px 0 0;color:#aaa;font-size:14px}
 .ret.lv>*{grid-column:1/-1}.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/span 7}.lv>.volver{font-weight:700;color:var(--acento);text-decoration:none;font-size:14px}.lv .art{grid-template-columns:28px 1fr;font-size:17px;padding:10px 0}.lv .art input{width:22px;height:22px}.lv .art b{display:none}.lv>.nueva{justify-self:start;width:auto}
 @media (max-width:820px){.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/-1}}
+.ap-tabs{grid-column:1/-1;display:flex;gap:0;margin:0 0 6px;border-bottom:2px solid var(--tinta);justify-self:start}.ap-tabs a{padding:10px 16px;font-weight:700;text-decoration:none;color:var(--tinta);border:2px solid var(--tinta);border-bottom:0;margin-right:-2px}.ap-tabs a[aria-current]{background:var(--tinta);color:#fff}
+.it>*{grid-column:1/-1}.it .volver{font-weight:700;color:var(--acento);text-decoration:none;font-size:14px}
+.it-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.it-tj{text-decoration:none;color:inherit}.it-tj b{font-size:28px}.it-c{font-size:13px;color:var(--gris)}.it-c b{font-size:13px;color:var(--tinta)}
+.it-barra{height:8px;background:var(--linea);margin:10px 0 6px}.it-barra i{display:block;height:100%;background:var(--acento)}
+.it-res{max-width:720px;font-size:14px;color:var(--gris);margin-bottom:10px}
+.it-e{max-width:820px;border-top:2px solid var(--tinta);padding-top:14px;margin-top:22px}.it-e h2{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font-size:26px}.it-e h2 span{color:var(--acento);font-variant-numeric:tabular-nums}.it-e h2 small{margin-left:auto;font-size:14px;color:var(--gris)}
+.it-obj{margin:0 0 4px}.it-txt{color:#444;margin:0 0 12px}
+.it-p{border:1px solid var(--linea);background:#fff;margin:8px 0}.it-p.sig{border:2px solid var(--acento)}.it-p summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;min-height:44px}.it-p summary::-webkit-details-marker{display:none}
+.it-p summary b{flex:1}.it-p summary small{color:var(--gris);font-size:13px;white-space:nowrap}.it-ok{width:22px;height:22px;border:2px solid var(--tinta);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}.it-p.ya .it-ok{background:var(--acento);border-color:var(--acento);color:#fff}.it-p.ya summary b{color:var(--gris)}
+.it-d{padding:0 14px 14px}.it-que{font-weight:600}.it-d h4{margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}.it-d ul{margin:0;padding-left:20px}.it-ln{display:flex;flex-wrap:wrap;gap:8px 18px}.it-ln a{font-weight:700;color:var(--tinta)}
+.it-dib{margin:14px 0;padding:12px;border:1px solid var(--linea);background:#fbfaf6}.it-dib figcaption{font-weight:800;margin-bottom:8px}.it-dib ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;counter-reset:pd}.it-dib li{counter-increment:pd;font-size:13px}.it-dib li svg{width:100%;height:auto;display:block}.it-dib li span::before{content:counter(pd) ". ";font-weight:800;color:var(--acento)}.it-dib small{display:block;margin-top:8px;color:var(--gris);font-size:12px}
+.it .ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}.it .fu{font-size:12px;color:var(--gris)}
 .lv .vivo{color:var(--verde,#1e8a4c);font-weight:700}.lv .vivo::before{content:"● "}
 .lv-acc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.lv-acc button,.lv-n button{border:2px solid var(--tinta);background:none;font-weight:700;padding:9px 14px;cursor:pointer;min-height:42px}.lv-acc .si{background:var(--tinta);color:#fff}
 .lv-n{display:flex;gap:8px;margin:0 0 18px;max-width:640px}.lv-n input{flex:1;border:2px solid var(--tinta);padding:10px 12px;font:inherit;background:#fff;min-width:0}
@@ -473,6 +485,10 @@ import { BALDWIN } from "./ejemplos/baldwin.js";
 import { montarRelojes, nuevoReloj, tiempoDe, RE_TIEMPOS, durTxt, despierta, CSS_RELOJ } from "./ejemplos/reloj.js";
 import { montarPaleta, CSS_PALETA } from "./ejemplos/paleta.js";
 import * as MED from "./medios.js";
+import { JAPON } from "./ejemplos/itinerario-japon.js";
+import { ARROCES } from "./ejemplos/itinerario-arroces.js";
+import { TAILANDIA } from "./ejemplos/itinerario-tailandia.js";
+import { DIBUJOS } from "./ejemplos/dibujos-sushi.js";
 const $ = s => document.querySelector(s);
 document.head.insertAdjacentHTML("beforeend", `<style>${CSS_RELOJ}${CSS_PALETA}</style>`);
 const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"], ["tecnica", "Técnica"], ["vacio", "Sous vide"], ["calc", "Calculadoras"], ["compra", "Cenas"], ["cocina", "Mi cocina"]];
@@ -658,7 +674,7 @@ function seccion() {
     <div class="ver">${conRec(a.receta) ? `<a class="tj" href="#/recetas/${a.receta}"><small>Receta</small><b>Ver la receta →</b></a>` : `<div class="tj no"><small>Receta</small><b>Aún no está en el cuaderno</b></div>`}
       <div class="ap-acc"><button data-apya="${a.id}">${a.ya ? "Volver a practicar" : "✓ Ya me sale"}</button><button data-apquitar="${a.id}">Quitar</button></div></div>
     <div class="ints">${a.intentos.map((t, i) => tarjetaInt(a, t, i)).join("")}${apForm === a.id ? formIntento(a) : a.ya ? "" : `<button class="tj ap-mas" data-apint="${a.id}"><small>Nuevo</small><b>+ Apuntar intento</b><span>Nota, qué cambiaste y cómo salió</span></button>`}</div></section>`;
-  $("#main").innerHTML = `<div class="ret sec"><h1><i></i>Aprender</h1><p class="sub">Lo que quieres cocinar mejor. Apunta cada intento con una nota del 1 al 5 y qué cambiaste: así ves cómo mejoras. ${apr.ejemplo ? "Ahora ves datos de ejemplo: bórralos o cámbialos cuando quieras." : ""}</p>
+  $("#main").innerHTML = `<div class="ret sec">${pestanasAp("platos")}<h1><i></i>Aprender</h1><p class="sub">Lo que quieres cocinar mejor. Apunta cada intento con una nota del 1 al 5 y qué cambiaste: así ves cómo mejoras. ${apr.ejemplo ? "Ahora ves datos de ejemplo: bórralos o cámbialos cuando quieras." : ""}</p>
     <div class="ap-add">${pickHTML("aprender")}</div>
     <h3 class="est">Practicando <small>${practicando.length}</small></h3>${practicando.map(plato).join("") || `<p class="pie">Cuando apuntes el primer intento de un plato, pasa aquí.</p>`}
     <h3 class="est">Por estrenar <small>${estrenar.length}</small></h3>
@@ -668,6 +684,51 @@ function seccion() {
     ${sale.length ? `<h3 class="est">Ya me sale <small>${sale.length}</small></h3>${sale.map(plato).join("")}` : ""}</div>`;
   if (apForm) $(".ap-form textarea")?.focus();
 }
+// ── Itinerarios: caminos largos de aprendizaje (Japón, arroces valencianos, Tailandia), con tus pruebas en casa ──
+const ITIN = [JAPON, ARROCES, TAILANDIA];
+const itDe = pid => (apr.itin ||= {})[pid] ||= { p: [], ya: false };
+const itVer = pid => apr.itin?.[pid] || { p: [], ya: false };
+let itForm = null;
+const pestanasAp = a => `<nav class="ap-tabs"><a href="#/aprender" ${a === "platos" ? 'aria-current="page"' : ""}>Mis platos</a><a href="#/aprender/itinerarios" ${a === "itin" ? 'aria-current="page"' : ""}>Itinerarios</a></nav>`;
+const cuentaIt = it => { const ps = it.etapas.flatMap(e => e.practicas); return { n: ps.length, ya: ps.filter(p => itVer(p.id).ya).length, pruebas: ps.reduce((s, p) => s + itVer(p.id).p.length, 0), sig: ps.find(p => !itVer(p.id).ya) }; };
+const barraIt = (ya, n) => `<div class="it-barra" role="img" aria-label="${ya} de ${n}"><i style="width:${n ? Math.round(ya / n * 100) : 0}%"></i></div>`;
+function itinerarios(id) {
+  const it = ITIN.find(x => x.id === id);
+  if (!it) {
+    $("#main").innerHTML = `<div class="ret sec it">${pestanasAp("itin")}<h1><i></i>Itinerarios</h1><p class="sub">Caminos largos para aprender poco a poco, practicando en casa: de lo básico y barato a lo fino. No se acaban nunca: apunta cada prueba y marca lo que ya te sale.</p>
+      <div class="it-lista">${ITIN.map(x => { const c = cuentaIt(x); return `<a class="tj it-tj" href="#/aprender/itinerarios/${x.id}"><small>${x.etapas.length} etapas · ${c.n} prácticas</small><b>${esc(x.nombre)}</b><span>${esc(x.lema)}</span>${barraIt(c.ya, c.n)}<span class="it-c">${c.ya} de ${c.n} ya te salen · ${c.pruebas} ${c.pruebas === 1 ? "prueba" : "pruebas"}${c.sig ? ` · Ahora: <b>${esc(c.sig.t)}</b>` : ""}</span></a>`; }).join("")}</div></div>`;
+    return;
+  }
+  const c = cuentaIt(it);
+  const prac = (p, et) => { const v = itVer(p.id), r = p.receta && rec(p.receta), ts = (p.tecnicas || []).map(t => TEC.tecnicas.find(y => y.id === t)).filter(Boolean), es = c.sig?.id === p.id;
+    return `<details class="it-p${v.ya ? " ya" : ""}${es ? " sig" : ""}" id="it-${p.id}" ${es || itForm === p.id ? "open" : ""}><summary><span class="it-ok">${v.ya ? "✓" : ""}</span><b>${esc(p.t)}</b><small>${es ? "Ahora · " : ""}${esc(p.coste || "")}${v.p.length ? ` · ${v.p.length} prueba${v.p.length > 1 ? "s" : ""}` : ""}</small></summary>
+      <div class="it-d"><p class="it-que">${inl(p.que || "")}</p>${p.como ? `<p>${inl(p.como)}</p>` : ""}
+        ${p.fijate?.length ? `<h4>En qué fijarte</h4><ul>${p.fijate.map(f => `<li>${inl(f)}</li>`).join("")}</ul>` : ""}
+        ${p.dibujo && DIBUJOS[p.dibujo] ? (d => `<figure class="it-dib"><figcaption>${esc(d.titulo)}</figcaption><ol>${d.pasos.map(x => `<li>${x.svg}<span>${esc(x.txt)}</span></li>`).join("")}</ol>${d.pie ? `<small>${esc(d.pie)}</small>` : ""}</figure>`)(DIBUJOS[p.dibujo]) : ""}
+        ${p.seguridad ? `<p class="nota"><b>Seguridad.</b> ${inl(p.seguridad)}</p>` : ""}
+        ${r || ts.length ? `<p class="it-ln">${r ? `<a href="#/recetas/${r.id}">Receta: ${esc(r.titulo)} →</a>` : ""}${ts.map(t => `<a href="#/tecnica/${t.id}">Técnica: ${esc(t.nombre)} →</a>`).join("")}</p>` : ""}
+        <div class="ints">${v.p.map((t, i) => `<div class="tj"><small>Prueba ${n2(i)} · ${fechaCorta(t.f)}<button class="ap-x" data-itborrar="${p.id}|${i}" aria-label="Borrar esta prueba">×</button></small><b>${t.nota} / 5</b><div class="barra-n">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= t.nota ? "si" : ""}"></i>`).join("")}</div>${t.texto ? `<span>${esc(t.texto)}</span>` : ""}</div>`).join("")}
+          ${itForm === p.id ? `<div class="tj ap-form"><small>Prueba ${n2(v.p.length)}</small><div class="ap-n"><span>¿Qué tal salió?</span>${[1, 2, 3, 4, 5].map(k => `<button data-apnota="${k}" aria-pressed="${k === apNota}">${k}</button>`).join("")}</div>
+            <label>Fecha <input type="date" data-itfecha value="${hoyISO()}"></label><textarea data-ittexto rows="3" placeholder="Qué pescado, qué hiciste, qué salió bien y qué harías distinto."></textarea>
+            <div class="ap-bs"><button class="si" data-itguardar="${p.id}">Guardar prueba</button><button data-itcancel>Cancelar</button></div></div>` : `<button class="tj ap-mas" data-itint="${p.id}"><small>Nueva</small><b>+ Apuntar prueba</b><span>Nota, qué hiciste y cómo salió</span></button>`}</div>
+        <div class="ap-acc"><button data-itya="${p.id}">${v.ya ? "Volver a practicar" : "✓ Ya me sale"}</button></div></div></details>`; };
+  $("#main").innerHTML = `<div class="ret sec it">${pestanasAp("itin")}<a class="volver" href="#/aprender/itinerarios">← Itinerarios</a><h1><i></i>${esc(it.nombre)}</h1><p class="sub">${inl(it.intro)}</p>
+    <div class="it-res">${barraIt(c.ya, c.n)}<span>${c.ya} de ${c.n} prácticas ya te salen · ${c.pruebas} ${c.pruebas === 1 ? "prueba apuntada" : "pruebas apuntadas"}</span></div>
+    ${it.etapas.map((e, i) => { const ya = e.practicas.filter(p => itVer(p.id).ya).length; return `<section class="it-e"><h2><span>${n2(i)}</span>${esc(e.titulo)}<small>${ya} / ${e.practicas.length}</small></h2>
+      <p class="it-obj"><b>Al acabar:</b> ${inl(e.objetivo || "")}</p>${e.txt ? `<p class="it-txt">${inl(e.txt)}</p>` : ""}
+      ${e.practicas.map(p => prac(p, e)).join("")}
+      ${e.fuentes?.length ? `<p class="fu">Fuentes: ${e.fuentes.map(f => { const m = String(f).match(/^(.*?):?\s*(https?:\/\/\S+)$/); return m ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || new URL(m[2]).hostname)}</a>` : esc(f); }).join(" · ")}</p>` : ""}</section>`; }).join("")}</div>`;
+  if (itForm) $(".it .ap-form textarea")?.focus();
+}
+function itClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; let v; const id = location.hash.split("/")[3];
+  if ((v = d("itint"))) { itForm = v.itint; apNota = 0; itinerarios(id); return true; }
+  if (d("itcancel")) { itForm = null; itinerarios(id); return true; }
+  if ((v = d("itguardar"))) { if (!apNota) { $(".ap-n span").textContent = "Elige una nota del 1 al 5:"; $(".ap-n").classList.add("falta"); return true; }
+    const x = itDe(v.itguardar); x.p.push({ f: $("[data-itfecha]").value || hoyISO(), nota: apNota, texto: $("[data-ittexto]").value.trim() }); x.p.sort((a, b) => a.f.localeCompare(b.f)); itForm = null; guardarA(); itinerarios(id); return true; }
+  if ((v = d("itborrar"))) { const [pid, i] = v.itborrar.split("|"); itDe(pid).p.splice(+i, 1); guardarA(); itinerarios(id); return true; }
+  if ((v = d("itya"))) { const x = itDe(v.itya); x.ya = !x.ya; guardarA(); itinerarios(id); document.getElementById("it-" + v.itya)?.scrollIntoView({ block: "nearest" }); return true; }
+  return false; }
+
 function aprenderClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; let v;
   if ((v = d("apint"))) { apForm = v.apint; apNota = 0; seccion(); return true; }
   if (d("apcancel")) { apForm = null; seccion(); return true; }
@@ -1160,6 +1221,7 @@ function ruta() {
   if (s === "notas") return pintarNotas(id);
   const x = id && todas.find(t => t.s === s && t.id === id);
   if (x) return receta(x);
+  if (s === "aprender" && id === "itinerarios") return itinerarios(decodeURIComponent(location.hash.slice(2)).split("/")[2]);
   if (s === "aprender") return seccion();
   if (s === "compra") return compra();
   if (s === "cocina") return miCocina();
@@ -1218,6 +1280,7 @@ function extrasClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset
   if (d("compartir")) { navigator.share({ title: cenaSel().nombre, text: textoCompra() }).catch(() => {}); return true; }
   if ((v = d("dsug"))) { anadirDesp(v.dsug); return true; }
   if ((v = d("cpre"))) { const [k, x] = v.cpre.split("="), i = $(`[data-c="${k}"]`); if (i) { i.value = x; calcTodo(k); } return true; }
+  if (itClic(e)) return true;
   return aprenderClic(e);
 }
 document.addEventListener("click", e => {
