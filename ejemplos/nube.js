@@ -19,7 +19,7 @@ const CFG = {
   appId: "1:1044395146243:web:9e6f7b45453c5b3402a236"
 };
 const META = "n-nube", LK = "ejemplos-lienzos", PL = "ejemplos-lienzo-", MAX = 950000;
-const DOCS = { compra: "n-compra", cocina: "n-cocina", aprender: "n-aprender", recetas: "n-mis-recetas" }, CLAVES = Object.fromEntries(Object.entries(DOCS).map(([d, k]) => [k, d]));
+const DOCS = { compra: "n-compra", cocina: "n-cocina", aprender: "n-aprender", recetas: "n-mis-recetas", listas: "n-listas", svfotos: "n-sv-fotos" }, CLAVES = Object.fromEntries(Object.entries(DOCS).map(([d, k]) => [k, d]));
 const aClave = d => DOCS[d] || (d.startsWith("lz-") ? PL + d.slice(3) : null);
 const aDoc = k => CLAVES[k] || (k.startsWith(PL) ? "lz-" + k.slice(PL.length) : null);
 const jp = (s, d) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
@@ -62,6 +62,10 @@ function unir(d, loc, rem) {
     R.despensa = [...(R.despensa || []), ...(L.despensa || []).filter(x => !k.has(x.k))];
     R.ocultos = { ...(L.ocultos || {}), ...(R.ocultos || {}) };
   } else if (d === "aprender") { const ids = new Set((R.platos || []).map(x => x.id)); R.platos = [...(R.platos || []), ...(L.platos || []).filter(x => !ids.has(x.id))]; }
+  else if (d === "listas") Object.assign(R, { ...L, ...R });
+  else if (d === "svfotos") { const b = new Set([...(R.borradas || []), ...(L.borradas || [])]), f = {};
+    for (const o of [R.fotos || {}, L.fotos || {}]) for (const [e, xs] of Object.entries(o)) { const ya = new Set((f[e] ||= []).map(x => x.id)); f[e].push(...xs.filter(x => !ya.has(x.id))); }
+    for (const e of Object.keys(f)) { f[e] = f[e].filter(x => !b.has(x.id)); if (!f[e].length) delete f[e]; } R.fotos = f; R.borradas = [...b]; }
   else if (d === "recetas") { R.fav = [...new Set([...(R.fav || []), ...(L.fav || [])])]; R.notas = { ...(L.notas || {}), ...(R.notas || {}) }; }
   else {
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); L.nombre = (L.nombre || "Lienzo") + " (copia)";
@@ -109,6 +113,12 @@ async function subirMedios() {
   if (!user || !B) return; if (subiendo) { otraVez = true; return; } subiendo = true;
   try {
     const hechos = new Set(meta.subidos);
+    // las fotos del punto de sous vide
+    for (const xs of Object.values(jp(localStorage.getItem(DOCS.svfotos), {}).fotos || {})) for (const t of xs) { if (hechos.has(t.id)) continue;
+      const blob = await medios.leer(t.id).catch(() => null); if (!blob) continue;
+      const u8 = new Uint8Array(await blob.arrayBuffer()), n = medios.partes(u8.length);
+      for (let j = 0; j < n; j++) await B.ponerTrozo(user.uid, { id: `${t.id}_${j}`, medio: t.id, k: j, n, mime: blob.type, datos: u8.subarray(j * medios.PARTE, (j + 1) * medios.PARTE) });
+      hechos.add(t.id); meta.subidos = [...hechos]; guardarMeta(); }
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ""; if (!k.startsWith(PL)) continue;
       for (const t of jp(localStorage.getItem(k), {}).items || []) { if ((t.t !== "ft" && t.t !== "au") || hechos.has(t.id)) continue;
         const blob = await medios.leer(t.id).catch(() => null); if (!blob) continue;
@@ -162,6 +172,7 @@ document.addEventListener("click", e => {
 function alUsuario(u) {
   if (parar) { parar(); parar = null; }
   user = u; primera = true; pendiente = false; error = "";
+  dispatchEvent(new CustomEvent("nube-usuario"));
   if (!u) return pintar();
   // lo de este navegador era de otra cuenta (ya está en la suya): fuera antes de unir
   if (meta.uid && meta.uid !== u.uid) { vaciarLocal(); dispatchEvent(new CustomEvent("nube-cambio", { detail: ["todo"] })); }
@@ -191,11 +202,23 @@ async function firebase() {
     poner: (uid, o) => F.setDoc(F.doc(db, "users", uid, "n", o.id), o),
     ponerTrozo: (uid, o) => F.setDoc(F.doc(db, "users", uid, "medios", o.id), { ...o, datos: F.Bytes.fromUint8Array(o.datos) }),
     leerTrozo: async (uid, id) => { const d = await F.getDoc(F.doc(db, "users", uid, "medios", id)); if (!d.exists()) return null; const x = d.data(); return { ...x, datos: x.datos.toUint8Array() }; },
-    borrarTrozo: (uid, id) => F.deleteDoc(F.doc(db, "users", uid, "medios", id))
+    borrarTrozo: (uid, id) => F.deleteDoc(F.doc(db, "users", uid, "medios", id)),
+    // listas compartidas: listas/{código}; quien tenga el enlace (y haya entrado con su cuenta) la ve y la cambia
+    listaCrear: o => F.setDoc(F.doc(db, "listas", o.id), o),
+    listaPoner: (id, cambio) => F.setDoc(F.doc(db, "listas", id), cambio, { merge: true }),
+    listaEscuchar: (id, cb, mal) => F.onSnapshot(F.doc(db, "listas", id), { includeMetadataChanges: true }, s => cb(s.exists() ? s.data() : null, s.metadata.hasPendingWrites), mal)
   };
 }
 
-window.nubeN = { marcar, bajar, borrarMedio, pintar, conectado: () => !!user };
+// ── Lista de la compra compartida en directo (como AnyList o Bring!) ──
+// Cada artículo es un campo del mapa «it»: dos personas marcando a la vez no se pisan (se une campo a campo).
+const codigo = () => Array.from(crypto.getRandomValues(new Uint8Array(20)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+const lista = {
+  crear(nombre, it) { const id = codigo(), t = Date.now(); B.listaCrear({ id, dueno: user.uid, nombre: String(nombre).slice(0, 190), creado: t, cambiado: t, it }).catch(e => { error = "No se ha podido compartir la lista: " + (e.code || e.message); pintar(); }); return id; },
+  poner(id, it) { return B.listaPoner(id, { it, cambiado: Date.now() }).catch(e => { error = "No se ha podido cambiar la lista: " + (e.code || e.message); pintar(); }); },
+  escuchar(id, cb, mal) { if (!B?.listaEscuchar || !user) { mal({ code: "sin-cuenta" }); return () => {}; } return B.listaEscuchar(id, cb, mal); }
+};
+window.nubeN = { marcar, bajar, borrarMedio, pintar, lista, conectado: () => !!user };
 (window.__nubeFalsa ? Promise.resolve(window.__nubeFalsa) : firebase())
   .then(b => { B = b; listo = true; B.alUsuario(alUsuario); pintar(); addEventListener("online", () => { vaciarCola(); subirMedios(); }); })
   .catch(e => { console.warn("Nube no disponible", e); listo = true; B = null; pintar(); });

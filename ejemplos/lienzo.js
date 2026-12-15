@@ -4,6 +4,7 @@
 // Herramientas: mover, seleccionar, lápiz, resaltador, goma (borra el trozo que toca), texto, nota adhesiva, formas
 // (rectángulo, elipse, flecha), audio (con transcripción si el navegador la da), foto, iconos y deshacer.
 // Con Apple Pencil: el lápiz dibuja y el dedo mueve (no se pinta con la palma).
+// Conectores (C): flechas de caja a caja que siguen a las cajas al moverlas. Minimapa abajo a la derecha (botón junto al zoom).
 // Lo seleccionado lleva encima un menú negro: duplicar, delante/detrás, tamaño, color, bloquear y borrar.
 // Todo se guarda en este navegador (localStorage + IndexedDB para audios y fotos).
 import * as medios from "../medios.js";
@@ -41,6 +42,8 @@ const I = {
   papelera: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   puntos: "M5 12h.01M12 12h.01M19 12h.01",
   escenas: "M6 3h12v18l-6-4-6 4z",
+  conector: "M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6M15 12l3 3 3-3",
+  mapa: "M3 5h18v14H3zM12 11h6v5h-6z",
   dedo: "M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-2.5 0-4-1-5.5-3L3 15a1.5 1.5 0 0 1 2.4-1.8L8 16"
 };
 const ico = (k, t = 20) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="${k === "puntos" ? 3.4 : 1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${I[k]}"/></svg>`;
@@ -129,6 +132,15 @@ const CSS = `
 .zona{position:absolute;z-index:3;border:1px solid #2340a8;background:rgba(35,64,168,.08);pointer-events:none;display:none}
 .guias{position:absolute;inset:0;pointer-events:none;z-index:3}.guias i{position:absolute;background:#e0218a;min-width:1px;min-height:1px}
 .pane[data-modo=selec] .it,.pane[data-modo=selec] g[data-id]{cursor:default}
+.pane[data-modo=conector],.pane[data-modo=conector] .it,.pane[data-modo=conector] g[data-id]{cursor:crosshair}
+.mundo path.cxl{pointer-events:none}
+.mundo g.cx.gsel .hit{stroke:rgba(35,64,168,.28)}
+.it.cx-dest{outline:2px solid #2340a8;outline-offset:3px}
+.mundo g.cx-dest .hit{stroke:rgba(35,64,168,.3)}
+.mapa{position:absolute;right:10px;bottom:10px;z-index:3;width:180px;height:120px;background:var(--l-papel,#fbfaf7);border:2px solid #111;cursor:crosshair;touch-action:none}
+.mapa[hidden]{display:none}
+.mapa canvas{display:block;width:100%;height:100%}
+.nts:not(.lat) .mapa{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px)}
 .flechas{position:absolute;inset:0;pointer-events:none;z-index:2}
 .flecha{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 8px;border-radius:99px;border:0;background:#1c1a17;color:#fff;font:700 12px system-ui;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);white-space:nowrap}
 .flecha svg{flex:none}
@@ -158,7 +170,7 @@ const CSS = `
 .pnl-ic .rej button:hover{background:#f3f0ea}
 .pnl-ic .rej h4{grid-column:1/-1;margin:8px 4px 0;font:800 13px system-ui}
 .pnl-ic .x{width:38px;height:38px;border:0;background:#f3f0ea;border-radius:50%;cursor:pointer;font:800 16px system-ui}
-.pane .nombre{position:absolute;left:12px;top:10px;z-index:2;font:700 15px var(--l-letra,system-ui);background:color-mix(in srgb,var(--l-papel,#fbfaf7) 85%,transparent);padding:4px 10px;border-radius:8px;cursor:text;outline:0}
+.pane .nombre{position:absolute;left:12px;top:10px;max-width:calc(100% - 232px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2;font:700 15px var(--l-letra,system-ui);background:color-mix(in srgb,var(--l-papel,#fbfaf7) 85%,transparent);padding:4px 10px;border-radius:8px;cursor:text;outline:0}
 .pane .zoom{position:absolute;right:10px;top:10px;z-index:2;display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #ddd8ce;border-radius:10px;padding:2px}
 .pane .zoom button{width:34px;height:34px;border:0;background:none;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:#1c1a17}
 .pane .zoom button:hover{background:#f1eee8}
@@ -214,8 +226,8 @@ const CSS = `
 .pane.soltar{box-shadow:inset 0 0 0 3px #111}
 .transc{position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);z-index:5;background:#fff;border:1.5px solid #1c1a17;border-radius:12px;padding:10px 14px;max-width:min(520px,calc(100% - 24px));font:15px/1.4 system-ui;box-shadow:4px 4px 0 #1c1a17}
 .transc b{color:#e2412d}
-@media (max-width:760px){.herr{gap:0}.herr button{min-width:34px;padding:0 3px}.herr .sep{margin:0 1px}.nts .panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.nts.uno .panes{grid-template-rows:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--l-linea,#e2ddd3)}}
-@media (max-width:380px){.herr button{min-width:31px;padding:0 2px}.herr .sep{margin:0}}
+@media (max-width:760px){.mapa{width:150px;height:100px}.herr{gap:0}.herr button{min-width:34px;padding:0 3px}.herr .sep{margin:0 1px}.nts .panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.nts.uno .panes{grid-template-rows:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--l-linea,#e2ddd3)}}
+@media (max-width:380px){.herr button{min-width:31px;padding:0 2px}.herr .sep{margin:0}.pane .zoom button{width:30px}.pane .zoom span{min-width:40px}}
 `;
 
 // ── Lienzos guardados ──
@@ -251,7 +263,7 @@ export function borrarLienzo(id) {
 export function nuevoLienzo(nombre = "Lienzo nuevo") { const l = lienzos(), id = uid(); l.unshift({ id, nombre }); localStorage.setItem(LK, JSON.stringify(l)); return id; }
 // foto o audio: de este navegador o, si no está, de tu cuenta (nube.js)
 const leerM = id => medios.leer(id).then(b => b || window.nubeN?.bajar(id) || null);
-const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) return s; } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };
+const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) { s.items.forEach(t => { t.id ||= uid(); }); return s; } } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };
 const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); window.nubeN?.marcar("ejemplos-lienzo-" + id); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) {} };
 
 
@@ -272,13 +284,14 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const el = document.createElement("div"); el.className = "pane"; el.tabIndex = 0; raiz.querySelector(".panes").appendChild(el);
     const P = { i, id, el, st: leerL(id), hist: [], grupo: new Set() };
     el.innerHTML = `<div class="mundo"><svg></svg></div><div class="nombre" contenteditable="plaintext-only" spellcheck="false"></div>
-      <div class="zoom"><button data-z="escenas" aria-label="Vistas guardadas" title="Vistas guardadas">${ico("escenas")}</button><button data-z="menos" aria-label="Alejar">${ico("menos")}</button><span></span><button data-z="mas" aria-label="Acercar">${ico("mas")}</button><button data-z="encajar" aria-label="Ver todo" title="Ver todo (⇧1)">${ico("encajar")}</button></div><div class="flechas"></div><div class="marco"></div><div class="zona"></div><div class="guias"></div><div class="asa"></div><div class="msel" role="toolbar" aria-label="Lo seleccionado"></div><div class="candado" title="Bloqueado">${ico("candado", 14)}</div>`;
+      <div class="zoom"><button data-z="escenas" aria-label="Vistas guardadas" title="Vistas guardadas">${ico("escenas")}</button><button data-z="menos" aria-label="Alejar">${ico("menos")}</button><span></span><button data-z="mas" aria-label="Acercar">${ico("mas")}</button><button data-z="encajar" aria-label="Ver todo" title="Ver todo (⇧1)">${ico("encajar")}</button><button data-z="mapa" aria-label="Minimapa" title="Minimapa" aria-pressed="false">${ico("mapa")}</button></div><div class="mapa" hidden><canvas></canvas></div><div class="flechas"></div><div class="marco"></div><div class="zona"></div><div class="guias"></div><div class="asa"></div><div class="msel" role="toolbar" aria-label="Lo seleccionado"></div><div class="candado" title="Bloqueado">${ico("candado", 14)}</div>`;
     P.mundo = el.querySelector(".mundo"); P.svg = el.querySelector("svg");
     el.querySelector(".nombre").addEventListener("input", e => { P.st.nombre = e.target.textContent.trim() || "Lienzo"; guardarL(P.id, P.st); alCambiar(); });
     el.querySelector(".nombre").addEventListener("pointerdown", e => e.stopPropagation());
     el.querySelector(".zoom").addEventListener("pointerdown", e => e.stopPropagation());
     el.querySelector(".zoom").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; const r = el.getBoundingClientRect();
       if (b.dataset.z === "escenas") return escenas(P);
+      if (b.dataset.z === "mapa") return alternarMapa();
       if (b.dataset.z === "encajar") encajar(P); else zoomSuave(P, r.width / 2, r.height / 2, b.dataset.z === "mas" ? 1.5 : 1 / 1.5); });
     el.querySelector(".zoom span").addEventListener("click", () => { const r = el.getBoundingClientRect(); zoomEn(P, r.width / 2, r.height / 2, 1 / P.st.s); });
     el.querySelector(".flechas").addEventListener("pointerdown", e => { if (e.isPrimary) e.stopPropagation(); }); // el segundo dedo sí llega al lienzo (pellizco)
@@ -286,8 +299,8 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const ms = el.querySelector(".msel");
     ms.addEventListener("pointerdown", e => e.stopPropagation());
     ms.addEventListener("click", e => { const b = e.target.closest("button[data-m]"); if (b && !b.disabled) accionSel(P, b.dataset.m, b.dataset.c); });
-    escalar(P);
-    pintarItems(P); vista(P); escuchar(P);
+    escalar(P); minimapa(P);
+    pintarItems(P); vista(P); escuchar(P); ponerMapa(P);
     return P;
   }
   function abrir(i, id) { const P = panes[i]; P.id = id; P.st = leerL(id); P.hist = []; P.sel = null; P.grupo.clear(); P.el.querySelector(".esc-m")?.remove(); pintarItems(P); vista(P); }
@@ -306,13 +319,13 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     P.cajas = [];
     P.mundo.querySelectorAll(".it").forEach(n => { const t = P.st.items.find(x => x.id === n.dataset.id); if (t) P.cajas.push({ id: t.id, t: t.t, x: t.x, y: t.y, w: n.offsetWidth * t.k, h: n.offsetHeight * t.k }); });
     P.svg.querySelectorAll("path.tr").forEach(p => { try { const b = p.getBBox(); P.cajas.push({ id: p.parentNode.dataset.id, t: "tr", x: b.x, y: b.y, w: Math.max(b.width, 1), h: Math.max(b.height, 1) }); } catch (e) {} });
-    flechas(P);
+    pintarCx(P); flechas(P);
   }
   const NOMT = { tx: "texto", au: "audio", ft: "foto", ic: "icono", tr: "dibujo", nt: "nota" };
   function flechas(P) {
     const cap = P.el.querySelector(".flechas"); if (!cap || !P.cajas) return; const W = P.el.clientWidth, H = P.el.clientHeight; if (!W) return;
     const { x, y, s } = P.st, fuera = {}; let visibles = 0;
-    for (const c of P.cajas) {
+    for (const c of P.cajas) { if (c.t === "cx") continue;
       const l = c.x * s + x, t = c.y * s + y, r = l + c.w * s, b = t + c.h * s;
       if (r > 0 && b > 0 && l < W && t < H && (r - l > 2 || b - t > 2)) { visibles++; continue; }
       const cx = (l + r) / 2 - W / 2, cy = (t + b) / 2 - H / 2, ang = Math.atan2(cy, cx), sec = Math.round(ang / (Math.PI / 6));
@@ -325,9 +338,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     let html = marcas.map(({ g, a, px, py }) => { g.sort((a, b) => a.d - b.d); const c = g[0].c;
       const tipos = [...new Set(g.map(q => NOMT[q.c.t]))];
       return `<button class="flecha" data-lir="${c.id}" style="left:${px}px;top:${py}px" title="Ir a ${g.length > 1 ? g.length + " cosas" : "este " + NOMT[c.t]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${a}rad)"><path d="${I.flecha}"/></svg>${g.length > 1 ? g.length : NOMT[c.t]}${g.length > 1 && tipos.length === 1 ? " " + tipos[0] + "s" : ""}</button>`; }).join("");
-    if (!visibles && P.cajas.length) html += `<button class="vacio-l">Aquí no hay nada · ver todo lo tuyo</button>`;
+    if (!visibles && P.cajas.some(c => c.t !== "cx")) html += `<button class="vacio-l">Aquí no hay nada · ver todo lo tuyo</button>`;
     if (cap.innerHTML !== html) cap.innerHTML = html;
-    asa(P);
+    asa(P); pintarMapa(P);
   }
   // volar hasta una vista (posición y zoom), suave
   function volar(P, x1, y1, s1) {
@@ -343,6 +356,72 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     volar(P, W / 2 - (c.x + c.w / 2) * s1, H / 2 - (c.y + c.h / 2) * s1, s1);
   }
 
+  // ── Conectores {t:"cx", a, b|null, bx, by, c, w}: de borde a borde, en la recta que une los centros de las dos cajas ──
+  const medio = c => ({ x: c.x + c.w / 2, y: c.y + c.h / 2 });
+  // punto del borde de la caja (más un margen m) camino de «hacia»; null si «hacia» cae dentro
+  const borde = (c, hacia, m) => { const o = medio(c), dx = hacia.x - o.x, dy = hacia.y - o.y; if (!dx && !dy) return null;
+    const k = Math.min((c.w / 2 + m) / Math.abs(dx || 1e-9), (c.h / 2 + m) / Math.abs(dy || 1e-9)); return k >= 1 ? null : { x: o.x + dx * k, y: o.y + dy * k }; };
+  function pintarCx(P) {
+    const capa = P.svg.querySelector(".cxs"); if (!capa || !P.cajas) return;
+    P.cajas = P.cajas.filter(c => c.t !== "cx"); const por = new Map(P.cajas.map(c => [c.id, c])), m = 5 / P.st.s; let h = "";
+    for (const t of P.st.items) { if (t.t !== "cx") continue;
+      const A = por.get(t.a), B = t.b ? por.get(t.b) : null; if (!A || (t.b && !B)) continue;
+      const fin = B ? medio(B) : { x: t.bx, y: t.by }, pa = borde(A, fin, m), pb = B ? borde(B, medio(A), m) : fin;
+      if (!pa || !pb || (B && (pb.x - pa.x) * (fin.x - medio(A).x) + (pb.y - pa.y) * (fin.y - medio(A).y) <= 0)) continue; // cajas encima una de otra: no se ve
+      const L = Math.hypot(pb.x - pa.x, pb.y - pa.y) || 1, w = t.w || 2.5 / P.st.s, ux = (pa.x - pb.x) / L, uy = (pa.y - pb.y) / L, k = Math.min(L * .45, w * 6);
+      const rot = a => ({ x: pb.x + k * (ux * Math.cos(a) - uy * Math.sin(a)), y: pb.y + k * (ux * Math.sin(a) + uy * Math.cos(a)) }), d = `${dPol([pa, pb])} ${dPol([rot(.45), pb, rot(-.45)])}`;
+      h += `<g data-id="${t.id}" class="cx"><path class="hit" d="${d}" stroke-width="18" vector-effect="non-scaling-stroke"/><path class="cxl" d="${d}" stroke="${tinte(t.c)}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+      const x = Math.min(pa.x, pb.x), y = Math.min(pa.y, pb.y); P.cajas.push({ id: t.id, t: "cx", x, y, w: Math.max(Math.abs(pb.x - pa.x), 1), h: Math.max(Math.abs(pb.y - pa.y), 1) });
+    }
+    capa.innerHTML = h;
+  }
+  // fuera los conectores que se han quedado sin caja (se borró la caja); true si quitó alguno
+  function limpiarCx(P) { const ids = new Set(P.st.items.filter(t => t.t !== "cx").map(t => t.id)), n = P.st.items.length;
+    P.st.items = P.st.items.filter(t => t.t !== "cx" || (ids.has(t.a) && (!t.b || ids.has(t.b)))); return P.st.items.length !== n; }
+  // lo elegido más los conectores que lo unen (para duplicar y copiar)
+  const conCx = (P, src) => { const ids = new Set(src.map(t => t.id)); return [...src, ...P.st.items.filter(t => t.t === "cx" && !ids.has(t.id) && ids.has(t.a) && (!t.b || ids.has(t.b)))]; };
+  // la caja que hay bajo el puntero (no un conector): primero lo que está encima; si no, la forma o el dibujo más pequeño que lo contiene
+  function bajo(P, w, cx, cy, excl) {
+    for (const n of document.elementsFromPoint(cx, cy)) { const d = n.closest?.(".it[data-id],g[data-id]:not(.cx)"); if (d && P.el.contains(d) && d.dataset.id !== excl) return d.dataset.id; }
+    const cs = (P.cajas || []).filter(c => c.t === "tr" && c.id !== excl && w.x >= c.x && w.x <= c.x + c.w && w.y >= c.y && w.y <= c.y + c.h).sort((a, b) => a.w * a.h - b.w * b.h);
+    return cs[0]?.id || null;
+  }
+
+  // ── Minimapa: las cajas en pequeño y un recuadro con lo que se ve; tocar o arrastrar lleva la vista allí ──
+  const mapaOn = () => localStorage.getItem("lienzo-mapa") === "1";
+  function alternarMapa() { localStorage.setItem("lienzo-mapa", mapaOn() ? "0" : "1"); panes.forEach(ponerMapa); }
+  function ponerMapa(P) { const on = mapaOn(); P.el.querySelector(".mapa").hidden = !on; P.el.querySelector('[data-z="mapa"]').setAttribute("aria-pressed", String(on)); if (on) pintarMapa(P); }
+  function pintarMapa(P) {
+    const caja = P.el.querySelector(".mapa"); if (!caja || caja.hidden || !P.cajas) return;
+    const cv = caja.firstElementChild, W = caja.clientWidth, H = caja.clientHeight, VW = P.el.clientWidth, VH = P.el.clientHeight; if (!W || !VW) return;
+    const dpr = devicePixelRatio || 1; if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const { x, y, s } = P.st, v = { x: -x / s, y: -y / s, w: VW / s, h: VH / s }, cs = P.cajas.filter(c => c.t !== "cx");
+    let M = P.mapaFijo; // mientras se arrastra en el minimapa la escala no cambia (si no, bailaría)
+    if (!M) { const k0 = cajaDe([...cs, v]), pad = 7, k = Math.min((W - 2 * pad) / Math.max(k0.w, 1e-9), (H - 2 * pad) / Math.max(k0.h, 1e-9));
+      M = { k, ox: (W - k0.w * k) / 2 - k0.x * k, oy: (H - k0.h * k) / 2 - k0.y * k }; }
+    P.mapaM = M; const R = c => [c.x * M.k + M.ox, c.y * M.k + M.oy, Math.max(c.w * M.k, 2), Math.max(c.h * M.k, 2)];
+    const its = new Map(P.st.items.map(t => [t.id, t])), por = new Map(cs.map(c => [c.id, c]));
+    g.strokeStyle = "#8c8c8c"; g.lineWidth = 1; g.beginPath();
+    for (const t of P.st.items) if (t.t === "cx") { const A = por.get(t.a), B = t.b ? por.get(t.b) : null; if (!A || (t.b && !B)) continue; const a = medio(A), b = B ? medio(B) : { x: t.bx, y: t.by };
+      g.moveTo(a.x * M.k + M.ox, a.y * M.k + M.oy); g.lineTo(b.x * M.k + M.ox, b.y * M.k + M.oy); }
+    g.stroke();
+    for (const c of cs) { const t = its.get(c.id);
+      if (c.t === "nt") { g.fillStyle = t?.bg || NOTA_BG[0]; g.fillRect(...R(c)); g.strokeStyle = "rgba(17,17,17,.5)"; g.lineWidth = .6; g.strokeRect(...R(c)); }
+      else { g.fillStyle = c.t === "tr" ? "rgba(17,17,17,.22)" : "rgba(17,17,17,.6)"; g.fillRect(...R(c)); } }
+    const ac = getComputedStyle(P.el).getPropertyValue("--acento").trim() || "#e2412d", rv = R(v);
+    g.globalAlpha = .22; g.fillStyle = ac; g.fillRect(...rv); g.globalAlpha = 1; g.strokeStyle = "#111"; g.lineWidth = 1.5; g.strokeRect(rv[0] + .75, rv[1] + .75, rv[2] - 1.5, rv[3] - 1.5);
+  }
+  function minimapa(P) {
+    const caja = P.el.querySelector(".mapa");
+    const ir = e => { const r = caja.getBoundingClientRect(), M = P.mapaFijo, wx = (e.clientX - r.left - M.ox) / M.k, wy = (e.clientY - r.top - M.oy) / M.k;
+      P.st.x = P.el.clientWidth / 2 - wx * P.st.s; P.st.y = P.el.clientHeight / 2 - wy * P.st.s; vista(P); };
+    caja.addEventListener("pointerdown", e => { e.stopPropagation(); e.preventDefault(); if (!P.mapaM) return; parar(P); caja.setPointerCapture(e.pointerId); P.mapaFijo = P.mapaM; ir(e); });
+    caja.addEventListener("pointermove", e => { if (P.mapaFijo) ir(e); });
+    const fin = () => { if (!P.mapaFijo) return; P.mapaFijo = null; guardar(P); pintarMapa(P); };
+    caja.addEventListener("pointerup", fin); caja.addEventListener("pointercancel", fin);
+  }
+
   // ── Selección: recuadro, tirador de tamaño, candado y menú negro encima ──
   const selItems = P => P.st.items.filter(t => P.grupo.has(t.id));
   const libres = P => selItems(P).filter(t => !t.lk);
@@ -350,7 +429,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   const selUno = (P, id) => { P.grupo = new Set([id]); P.sel = id; };
   const cajaDe = cs => { const x = Math.min(...cs.map(c => c.x)), y = Math.min(...cs.map(c => c.y)); return { x, y, w: Math.max(...cs.map(c => c.x + c.w)) - x, h: Math.max(...cs.map(c => c.y + c.h)) - y }; };
   function menuSel(P, its) {
-    const bloq = its.every(t => t.lk), colorable = its.some(t => ["tx", "ic", "tr"].includes(t.t)), notas = its.some(t => t.t === "nt");
+    const bloq = its.every(t => t.lk), colorable = its.some(t => ["tx", "ic", "tr", "cx"].includes(t.t)), notas = its.some(t => t.t === "nt");
     const b = (m, k, t, x = "") => `<button data-m="${m}" title="${t}" aria-label="${t}" ${x}>${ico(k)}</button>`, no = bloq ? "disabled" : "";
     return `<div class="fila">${b("dup", "duplicar", "Duplicar (⌘D · ⌥ + arrastrar)")}${b("del", "delante", "Traer delante ( ] )")}${b("det", "detras", "Mandar detrás ( [ )")}${b("mas", "grande", "Más grande", no)}${b("men", "pequeno", "Más pequeño", no)}`
       + (colorable || notas ? b("col", "color", "Color", `aria-pressed="${!!P.colAbierto}"`) : "") + b("bloq", "candado", bloq ? "Desbloquear (⌘L)" : "Bloquear (⌘L)", `aria-pressed="${bloq}"`) + b("borrar", "papelera", "Borrar (Supr)", no) + `</div>`
@@ -362,9 +441,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const cs = [...P.grupo].map(id => P.cajas?.find(x => x.id === id)).filter(Boolean);
     if (!cs.length) { a.style.display = m.style.display = ms.style.display = ca.style.display = "none"; P.colAbierto = false; return; }
     const { x, y, s } = P.st, k = cajaDe(cs), L = k.x * s + x, T = k.y * s + y, R = L + k.w * s, B = T + k.h * s;
-    const its = selItems(P), uno = cs.length === 1 && cs[0].t !== "tr", bloq = its.some(t => t.lk);
+    const its = selItems(P), uno = cs.length === 1 && cs[0].t !== "tr" && cs[0].t !== "cx", soloCx = cs.every(c => c.t === "cx"), bloq = its.some(t => t.lk);
     if (uno) { P.mundo.querySelector(`.it[data-id="${cs[0].id}"]`)?.classList.add("sel"); m.style.display = "none"; }
-    else { P.grupo.forEach(id => P.el.querySelector(`.it[data-id="${id}"],g[data-id="${id}"]`)?.classList.add("gsel")); Object.assign(m.style, { display: "block", left: L - 6 + "px", top: T - 6 + "px", width: R - L + 12 + "px", height: B - T + 12 + "px" }); }
+    else { P.grupo.forEach(id => P.el.querySelector(`.it[data-id="${id}"],g[data-id="${id}"]`)?.classList.add("gsel")); Object.assign(m.style, { display: soloCx ? "none" : "block", left: L - 6 + "px", top: T - 6 + "px", width: R - L + 12 + "px", height: B - T + 12 + "px" }); }
     if (uno && !bloq && !P.arrastra) { a.style.display = "block"; a.style.left = R + 4 + "px"; a.style.top = B + 4 + "px"; } else a.style.display = "none";
     ca.style.display = bloq ? "grid" : "none"; if (bloq) { ca.style.left = R - 12 + "px"; ca.style.top = B - 12 + "px"; } // en la esquina de abajo, donde iría el tirador
     if (!(modo === "mover" || modo === "selec") || P.arrastra) { ms.style.display = "none"; return; }
@@ -380,7 +459,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const a = P.el.querySelector(".asa"); let g = null;
     a.addEventListener("pointerdown", e => { e.stopPropagation(); const t = P.st.items.find(x => x.id === P.sel), c = P.cajas.find(x => x.id === P.sel); if (!t || !c || t.lk) return; a.setPointerCapture(e.pointerId); antes(P);
       const r = P.el.getBoundingClientRect(), ox = r.left + c.x * P.st.s + P.st.x, oy = r.top + c.y * P.st.s + P.st.y; g = { t, ox, oy, d0: Math.hypot(e.clientX - ox, e.clientY - oy), k0: t.k }; });
-    a.addEventListener("pointermove", e => { if (!g) return; const d = Math.hypot(e.clientX - g.ox, e.clientY - g.oy); g.t.k = Math.max(.001, g.k0 * d / Math.max(10, g.d0)); const n = P.mundo.querySelector(`.it[data-id="${g.t.id}"]`); if (n) n.style.transform = `scale(${g.t.k})`; const c = P.cajas.find(x => x.id === g.t.id); if (c && n) { c.w = n.offsetWidth * g.t.k; c.h = n.offsetHeight * g.t.k; } asa(P); });
+    a.addEventListener("pointermove", e => { if (!g) return; const d = Math.hypot(e.clientX - g.ox, e.clientY - g.oy); g.t.k = Math.max(.001, g.k0 * d / Math.max(10, g.d0)); const n = P.mundo.querySelector(`.it[data-id="${g.t.id}"]`); if (n) n.style.transform = `scale(${g.t.k})`; const c = P.cajas.find(x => x.id === g.t.id); if (c && n) { c.w = n.offsetWidth * g.t.k; c.h = n.offsetHeight * g.t.k; } pintarCx(P); asa(P); });
     const fin = () => { if (g) { g = null; guardar(P); } }; a.addEventListener("pointerup", fin); a.addEventListener("pointercancel", fin);
   }
   // acciones sobre lo seleccionado (menú, teclas)
@@ -393,36 +472,39 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     if (a === "mas" || a === "men") return escalarSel(P, a === "mas" ? 1.25 : 1 / 1.25);
     if (a === "bloq") return bloquearSel(P);
     if (a === "borrar") return borrarSel(P);
-    if (a === "c") { antes(P); selItems(P).forEach(t => { if (["tx", "ic", "tr"].includes(t.t)) t.c = c; }); return cambio(P); }
+    if (a === "c") { antes(P); selItems(P).forEach(t => { if (["tx", "ic", "tr", "cx"].includes(t.t)) t.c = c; }); return cambio(P); }
     if (a === "bg") { antes(P); selItems(P).forEach(t => { if (t.t === "nt") t.bg = c; }); return cambio(P); }
   }
   // copia items (de este lienzo o del otro) desplazados; las fotos y audios llevan su propio archivo. Devuelve los ids nuevos
+  // los conectores van con sus cajas (ids nuevos); si una de sus cajas no viene ni está en este lienzo, el conector no se copia
   function clonar(P, src, dx, dy) {
-    return src.map(t0 => { const t = structuredClone(t0); delete t.lk;
-      t.id = t.t === "ft" ? "lf-" + uid() : t.t === "au" ? "la-" + uid() : uid();
-      if (t.t === "tr") t.d = moverD(t.d, dx, dy); else { t.x += dx; t.y += dy; }
+    const mapa = new Map(src.map(t => [t.id, t.t === "ft" ? "lf-" + uid() : t.t === "au" ? "la-" + uid() : uid()]));
+    const hay = id => P.st.items.some(x => x.id === id && x.t !== "cx"), ref = id => mapa.has(id) && src.find(x => x.id === id)?.t !== "cx" ? mapa.get(id) : hay(id) ? id : null;
+    return src.map(t0 => { const t = structuredClone(t0); delete t.lk; t.id = mapa.get(t0.id);
+      if (t.t === "cx") { t.a = ref(t0.a); if (t0.b) t.b = ref(t0.b); else { t.bx += dx; t.by += dy; } if (!t.a || (t0.b && !t.b)) return null; }
+      else if (t.t === "tr") t.d = moverD(t.d, dx, dy); else { t.x += dx; t.y += dy; }
       if (t.t === "ft" || t.t === "au") { if (urls[t0.id]) urls[t.id] = urls[t0.id]; leerM(t0.id).then(b => b && medios.guardar(t.id, b)).then(() => window.nubeN?.marcar("ejemplos-lienzo-" + P.id)).catch(() => {}); }
-      P.st.items.push(t); return t.id; });
+      P.st.items.push(t); return t.id; }).filter(Boolean);
   }
-  function duplicarSel(P) { const src = selItems(P); if (!src.length) return; antes(P); P.grupo = new Set(clonar(P, src, 20 / P.st.s, 20 / P.st.s)); unaSola(P); cambio(P); }
+  function duplicarSel(P) { const src = selItems(P); if (!src.length) return; antes(P); P.grupo = new Set(clonar(P, conCx(P, src), 20 / P.st.s, 20 / P.st.s)); unaSola(P); cambio(P); }
   function ordenSel(P, dir) { const sel = selItems(P), resto = P.st.items.filter(t => !P.grupo.has(t.id)); if (!sel.length) return; antes(P); P.st.items = dir > 0 ? [...resto, ...sel] : [...sel, ...resto]; cambio(P); }
   function escalarSel(P, f) {
     const its = libres(P), cs = its.map(t => P.cajas?.find(c => c.id === t.id)).filter(Boolean); if (!cs.length) return;
     const k = cajaDe(cs), cx = k.x + k.w / 2, cy = k.y + k.h / 2; antes(P);
-    for (const t of its) if (t.t === "tr") { t.d = t.d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${f2(cx + (+a - cx) * f)} ${f2(cy + (+b - cy) * f)}`); t.w *= f; } else { t.x = cx + (t.x - cx) * f; t.y = cy + (t.y - cy) * f; t.k *= f; }
+    for (const t of its) if (t.t === "cx") { t.w = (t.w || 2.5 / P.st.s) * f; if (!t.b) { t.bx = cx + (t.bx - cx) * f; t.by = cy + (t.by - cy) * f; } } else if (t.t === "tr") { t.d = t.d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${f2(cx + (+a - cx) * f)} ${f2(cy + (+b - cy) * f)}`); t.w *= f; } else { t.x = cx + (t.x - cx) * f; t.y = cy + (t.y - cy) * f; t.k *= f; }
     cambio(P);
   }
   function bloquearSel(P) { const its = selItems(P); if (!its.length) return; const todos = its.every(t => t.lk); antes(P); its.forEach(t => { if (todos) delete t.lk; else t.lk = true; }); cambio(P); }
-  function borrarSel(P) { const fuera = new Set(libres(P).map(t => t.id)); if (!fuera.size) return; antes(P); P.st.items = P.st.items.filter(t => !fuera.has(t.id)); P.grupo = new Set([...P.grupo].filter(id => !fuera.has(id))); unaSola(P); cambio(P); }
+  function borrarSel(P) { const fuera = new Set(libres(P).map(t => t.id)); if (!fuera.size) return; antes(P); P.st.items = P.st.items.filter(t => !fuera.has(t.id)); limpiarCx(P); P.grupo = new Set([...P.grupo].filter(id => P.st.items.some(t => t.id === id))); unaSola(P); cambio(P); }
   function empujar(P, e) {
     const its = libres(P); if (!its.length) return; const p = (e.shiftKey ? 10 : 1) / P.st.s, dx = { ArrowLeft: -p, ArrowRight: p }[e.key] || 0, dy = { ArrowUp: -p, ArrowDown: p }[e.key] || 0;
     if (performance.now() - (P.tEmp || 0) > 800) antes(P); P.tEmp = performance.now();
-    its.forEach(t => { if (t.t === "tr") t.d = moverD(t.d, dx, dy); else { t.x += dx; t.y += dy; } }); cambio(P);
+    its.forEach(t => { if (t.t === "cx") { if (!t.b) { t.bx += dx; t.by += dy; } } else if (t.t === "tr") t.d = moverD(t.d, dx, dy); else { t.x += dx; t.y += dy; } }); cambio(P);
   }
   // portapapeles interno: copiar y pegar cosas entre los dos lienzos
-  function copiar(P) { const its = selItems(P); if (!its.length) return false; porta = { items: structuredClone(its), txt: its.filter(t => t.txt).map(t => t.txt).join("\n\n"), de: P.id, n: 0, t: performance.now() }; return true; }
+  function copiar(P) { const its = selItems(P); if (!its.length) return false; porta = { items: structuredClone(conCx(P, its)), txt: its.filter(t => t.txt).map(t => t.txt).join("\n\n"), de: P.id, n: 0, t: performance.now() }; return true; }
   function pegarInterno(P) {
-    if (!porta?.items.length) return; const pts = porta.items.flatMap(t => t.t === "tr" ? polilinea(t.d).flat() : [{ x: t.x, y: t.y }]); if (!pts.length) return;
+    if (!porta?.items.length) return; const pts = porta.items.filter(t => t.t !== "cx").flatMap(t => t.t === "tr" ? polilinea(t.d).flat() : [{ x: t.x, y: t.y }]); if (!pts.length) return;
     const k = cajaDe(pts.map(q => ({ ...q, w: 0, h: 0 }))), cx = k.x + k.w / 2, cy = k.y + k.h / 2, sx = cx * P.st.s + P.st.x, sy = cy * P.st.s + P.st.y;
     let dx, dy; if (porta.de === P.id && sx > 0 && sy > 0 && sx < P.el.clientWidth && sy < P.el.clientHeight) { porta.n++; dx = dy = 20 * porta.n / P.st.s; } else { const v = centro(P); dx = v.x - cx; dy = v.y - cy; }
     antes(P); P.grupo = new Set(clonar(P, porta.items, dx, dy)); unaSola(P); if (modo !== "mover" && modo !== "selec") ponerModo("mover"); cambio(P);
@@ -431,11 +513,12 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   const urls = {};
   function pintarTrazos(P) {
     const tr = P.st.items.filter(t => t.t === "tr"), orden = [...tr.filter(t => t.hl), ...tr.filter(t => !t.hl)]; // el resaltador, siempre debajo
-    P.svg.innerHTML = orden.map(t => `<g data-id="${t.id}"><path class="hit" d="${t.d}" stroke-width="${t.hl ? 24 : 18}" vector-effect="non-scaling-stroke"/><path class="tr" d="${t.d}" stroke="${t.hl ? tinteH(t.c) : tinte(t.c)}" stroke-width="${t.w}"${t.hl ? ' stroke-opacity=".35"' : ""} fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
+    const cxs = P.svg.querySelector(".cxs")?.innerHTML || "";
+    P.svg.innerHTML = orden.map(t => `<g data-id="${t.id}"><path class="hit" d="${t.d}" stroke-width="${t.hl ? 24 : 18}" vector-effect="non-scaling-stroke"/><path class="tr" d="${t.d}" stroke="${t.hl ? tinteH(t.c) : tinte(t.c)}" stroke-width="${t.w}"${t.hl ? ' stroke-opacity=".35"' : ""} fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("") + `<g class="cxs">${cxs}</g>`;
   }
   function pintarItems(P) {
-    pintarTrazos(P);
-    const otros = P.st.items.filter(t => t.t !== "tr");
+    limpiarCx(P); pintarTrazos(P);
+    const otros = P.st.items.filter(t => t.t !== "tr" && t.t !== "cx");
     P.mundo.querySelectorAll(".it").forEach(n => n.remove());
     P.mundo.insertAdjacentHTML("beforeend", otros.map(t => {
       const st = `left:${t.x}px;top:${t.y}px;transform:scale(${t.k});--k:${t.k}`, cl = `it ${t.t}${t.lk ? " lk" : ""}`;
@@ -487,7 +570,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
         document.execCommand("insertLineBreak"); document.execCommand("insertText", false, m[1] + (m[3] ? +m[3] + 1 + m[4] : m[2]) + " "); });
     }
     tg.addEventListener("blur", () => { tg.contentEditable = "false"; n.classList.remove("editando"); const it = P.st.items.find(t => t.id === n.dataset.id); if (!it) return; const v = tg.innerText.replace(/\n$/, "");
-      if (!v.trim() && !nota) { P.st.items = P.st.items.filter(t => t !== it); n.remove(); P.grupo.delete(it.id); unaSola(P); } else it.txt = v; guardar(P); medir(P); }, { once: true });
+      if (!v.trim() && !nota) { P.st.items = P.st.items.filter(t => t !== it); n.remove(); P.grupo.delete(it.id); limpiarCx(P); unaSola(P); } else it.txt = v; guardar(P); medir(P); }, { once: true });
   }
 
   const moverD = (d, dx, dy) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${(+a + dx).toFixed(2)} ${(+b + dy).toFixed(2)}`);
@@ -497,7 +580,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const cap = P.el.querySelector(".guias"), os = g.o.filter(o => o.c); if (!os.length) { cap.innerHTML = ""; return { dx, dy }; }
     const s = P.st.s, tol = 5 / s, W = P.el.clientWidth, H = P.el.clientHeight;
     const x0 = Math.min(...os.map(o => o.cx0)), y0 = Math.min(...os.map(o => o.cy0)), x1 = Math.max(...os.map(o => o.cx0 + o.c.w)), y1 = Math.max(...os.map(o => o.cy0 + o.c.h));
-    const otros = (P.cajas || []).filter(c => !P.grupo.has(c.id) && c.x * s + P.st.x < W && (c.x + c.w) * s + P.st.x > 0 && c.y * s + P.st.y < H && (c.y + c.h) * s + P.st.y > 0);
+    const otros = (P.cajas || []).filter(c => c.t !== "cx" && !P.grupo.has(c.id) && c.x * s + P.st.x < W && (c.x + c.w) * s + P.st.x > 0 && c.y * s + P.st.y < H && (c.y + c.h) * s + P.st.y > 0);
     let bx = null, by = null;
     for (const c of otros) {
       if (eje !== "y") for (const a of [x0, (x0 + x1) / 2, x1]) for (const v of [c.x, c.x + c.w / 2, c.x + c.w]) { const d = v - (a + dx); if (Math.abs(d) < tol && (!bx || Math.abs(d) < Math.abs(bx.d))) bx = { d, v, c }; }
@@ -509,7 +592,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     if (by) { const l = Math.min(x0 + dx, by.c.x), r = Math.max(x1 + dx, by.c.x + by.c.w); h += `<i style="top:${Math.round(by.v * s + P.st.y)}px;left:${l * s + P.st.x}px;height:1px;width:${(r - l) * s}px"></i>`; }
     cap.innerHTML = h; return { dx, dy };
   }
-  const prepararO = P => P.st.items.filter(t => P.grupo.has(t.id) && !t.lk).map(t => { const c = P.cajas?.find(k => k.id === t.id); return { t, x0: t.x, y0: t.y, d0: t.d, c, cx0: c?.x, cy0: c?.y }; });
+  const prepararO = P => P.st.items.filter(t => P.grupo.has(t.id) && !t.lk).map(t => { const c = P.cajas?.find(k => k.id === t.id); return { t, x0: t.t === "cx" ? t.bx : t.x, y0: t.t === "cx" ? t.by : t.y, d0: t.d, c, cx0: c?.x, cy0: c?.y }; });
 
   function escuchar(P) {
     const el = P.el, dedos = new Map(), toque = { t: 0, id: null, x: 0, y: 0 }; let gesto = null;
@@ -520,7 +603,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (gesto.tipo === "grupo") { if (gesto.movido || gesto.alt) { P.st.items = JSON.parse(P.hist.pop()); pintarItems(P); } else P.hist.pop(); P.arrastra = false; el.querySelector(".guias").innerHTML = ""; asa(P); }
       if (gesto.tipo === "goma" && !gesto.borro) P.hist.pop();
       if (gesto.tipo === "zona") el.querySelector(".zona").style.display = "none";
+      if (gesto.tipo === "cx") { P.st.items = P.st.items.filter(t => t !== gesto.t); P.hist.pop(); destino(null); medir(P); }
       gesto = null; };
+    const destino = id => { el.querySelectorAll(".cx-dest").forEach(n => n.classList.remove("cx-dest")); if (id) el.querySelector(`.it[data-id="${id}"],g[data-id="${id}"]`)?.classList.add("cx-dest"); };
     el.addEventListener("pointerdown", e => {
       if (e.target.closest("[contenteditable=true],[data-play]") || e.button === 2) return;
       const pen = e.pointerType === "pen";
@@ -539,7 +624,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       }
       // qué hace este puntero: el lápiz dibuja salvo con goma, selección, texto y las otras herramientas de dibujo; con lápiz visto, el dedo no dibuja
       let m = modo;
-      if (pen) { if (!["borrar", "selec", "texto", "resaltar", "forma", "nota"].includes(m)) m = "lapiz"; }
+      if (pen) { if (!["borrar", "selec", "texto", "resaltar", "forma", "nota", "conector"].includes(m)) m = "lapiz"; }
       else if (e.pointerType === "touch" && lapiz() === "1" && ["lapiz", "resaltar", "forma", "borrar"].includes(m)) m = "mover";
       gesto = empezar(e, m); if (gesto) gesto.pen = pen;
     });
@@ -553,6 +638,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (m === "borrar") { antes(P); const gm = { tipo: "goma", cache: new Map(), ult: { x: e.clientX, y: e.clientY } }; goma(gm, e.clientX, e.clientY); return gm; }
       if (m === "texto") { e.preventDefault(); if (it && (it.classList.contains("tx") || it.classList.contains("nt"))) editar(P, it); else nuevoTexto(P, w); return null; }
       if (m === "nota") { e.preventDefault(); if (it?.classList.contains("nt")) editar(P, it); else nuevaNota(P, w); return null; }
+      // conector: se arrastra desde una caja; al soltar sobre otra queda unido a ella; en vacío, ese extremo queda suelto
+      if (m === "conector") { const de = id && !g?.classList.contains("cx") ? id : bajo(P, w, e.clientX, e.clientY); if (!de) return pan();
+        antes(P); const t = { id: uid(), t: "cx", a: de, b: null, bx: w.x, by: w.y, c: color, w: 2.5 / P.st.s }; P.st.items.push(t); return { tipo: "cx", t, cx: e.clientX, cy: e.clientY, dest: null }; }
       // mover y seleccionar: tocar elige (con ⇧ suma o quita), arrastrar mueve todo lo elegido; ⌥ + arrastrar arrastra una copia
       if (id) {
         const t = P.st.items.find(x => x.id === id);
@@ -561,7 +649,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
         if (!P.grupo.has(id)) P.grupo = new Set([id]); unaSola(P);
         if (t?.lk && P.grupo.size === 1) { asa(P); return pan(id); } // bloqueado: se elige (sale el candado) pero no se mueve
         antes(P);
-        if (e.altKey) { P.grupo = new Set(clonar(P, libres(P), 0, 0)); unaSola(P); pintarItems(P); }
+        if (e.altKey) { P.grupo = new Set(clonar(P, conCx(P, libres(P)), 0, 0)); unaSola(P); pintarItems(P); }
         const gg = { tipo: "grupo", id, alt: e.altKey, cx: e.clientX, cy: e.clientY, movido: false, o: prepararO(P) };
         // pulsación larga con el dedo: añade a lo elegido, como en Freeform
         if (e.pointerType === "touch") gg.largo = setTimeout(() => { if (gesto !== gg || gg.movido) return; gg.largo = 0; P.grupo = new Set([...previo, id]); unaSola(P); gg.o = prepararO(P); gg.hecho = true; navigator.vibrate?.(12); asa(P); }, 450);
@@ -582,14 +670,16 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (gesto.tipo === "forma") { gesto.t.d = dForma(forma, gesto.a, aMundo(P, e.clientX, e.clientY), e.shiftKey, P.st.s);
         if (!gesto.path) { pintarTrazos(P); gesto.path = P.svg.querySelector(`g[data-id="${gesto.t.id}"] path.tr`); gesto.hit = P.svg.querySelector(`g[data-id="${gesto.t.id}"] path.hit`); }
         gesto.path?.setAttribute("d", gesto.t.d); gesto.hit?.setAttribute("d", gesto.t.d); return; }
+      if (gesto.tipo === "cx") { const w = aMundo(P, e.clientX, e.clientY); gesto.t.bx = w.x; gesto.t.by = w.y; const d = bajo(P, w, e.clientX, e.clientY, gesto.t.a);
+        if (d !== gesto.dest) { gesto.dest = d; destino(d); } pintarCx(P); return; }
       if (gesto.tipo === "goma") { const u = gesto.ult, n = Math.max(1, Math.ceil(Math.hypot(e.clientX - u.x, e.clientY - u.y) / 5)); for (let k = 1; k <= n; k++) goma(gesto, u.x + (e.clientX - u.x) * k / n, u.y + (e.clientY - u.y) * k / n); gesto.ult = { x: e.clientX, y: e.clientY }; return; }
       if (gesto.tipo === "grupo") { let dx = (e.clientX - gesto.cx) / P.st.s, dy = (e.clientY - gesto.cy) / P.st.s;
         if (!gesto.movido && Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < (e.pointerType === "touch" ? 8 : 3)) return;
         sinLargo(); if (!gesto.movido) { gesto.movido = true; P.arrastra = true; }
         let eje = null; if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) { dy = 0; eje = "x"; } else { dx = 0; eje = "y"; } } // ⇧: solo en horizontal o en vertical
         ({ dx, dy } = imanes(P, gesto, dx, dy, eje)); gesto.dx = dx; gesto.dy = dy;
-        for (const o of gesto.o) { if (o.t.t === "tr") P.svg.querySelector(`g[data-id="${o.t.id}"]`)?.setAttribute("transform", `translate(${dx} ${dy})`); else { o.t.x = o.x0 + dx; o.t.y = o.y0 + dy; const n = P.mundo.querySelector(`.it[data-id="${o.t.id}"]`); if (n) { n.style.left = o.t.x + "px"; n.style.top = o.t.y + "px"; } } if (o.c) { o.c.x = o.cx0 + dx; o.c.y = o.cy0 + dy; } }
-        asa(P); return; }
+        for (const o of gesto.o) { if (o.t.t === "cx") { if (!o.t.b) { o.t.bx = o.x0 + dx; o.t.by = o.y0 + dy; } } else if (o.t.t === "tr") P.svg.querySelector(`g[data-id="${o.t.id}"]`)?.setAttribute("transform", `translate(${dx} ${dy})`); else { o.t.x = o.x0 + dx; o.t.y = o.y0 + dy; const n = P.mundo.querySelector(`.it[data-id="${o.t.id}"]`); if (n) { n.style.left = o.t.x + "px"; n.style.top = o.t.y + "px"; } } if (o.c) { o.c.x = o.cx0 + dx; o.c.y = o.cy0 + dy; } }
+        pintarCx(P); asa(P); return; }
       if (gesto.tipo === "zona") { const r = el.getBoundingClientRect(), z = el.querySelector(".zona"), l = Math.min(e.clientX, gesto.cx) - r.left, t = Math.min(e.clientY, gesto.cy) - r.top, w = Math.abs(e.clientX - gesto.cx), h = Math.abs(e.clientY - gesto.cy);
         Object.assign(z.style, { display: "block", left: l + "px", top: t + "px", width: w + "px", height: h + "px" });
         const a = aMundo(P, Math.min(e.clientX, gesto.cx), Math.min(e.clientY, gesto.cy)), b = aMundo(P, Math.max(e.clientX, gesto.cx), Math.max(e.clientY, gesto.cy)), lk = new Set(P.st.items.filter(t => t.lk).map(t => t.id));
@@ -610,6 +700,9 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
         asa(P); }
       if (gesto.tipo === "zona") el.querySelector(".zona").style.display = "none";
       if (gesto.tipo === "goma" && !gesto.borro) P.hist.pop();
+      if (gesto.tipo === "cx") { destino(null);
+        if (Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 6) { P.st.items = P.st.items.filter(t => t !== gesto.t); P.hist.pop(); }
+        else if (gesto.dest) { gesto.t.b = gesto.dest; delete gesto.t.bx; delete gesto.t.by; } }
       // doble toque (dedo, lápiz o ratón): sobre un texto o una nota lo abre para escribir; en vacío, con «mover», crea un texto
       const quieto = gesto.tipo === "grupo" ? !gesto.movido && !gesto.hecho : gesto.tipo === "pan" ? Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 8 : false;
       if (quieto && e.type === "pointerup") { const id = gesto.id ?? null, ya = performance.now();
@@ -638,7 +731,8 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     el.addEventListener("drop", e => { el.classList.remove("soltar"); const f = [...e.dataTransfer.files].find(f => f.type.startsWith("image/")); if (!f) return; e.preventDefault(); activo = P.i; marcarActivo(); ponerFoto(P, f, aMundo(P, e.clientX, e.clientY)); });
     // goma: textos, notas, iconos, fotos y audios se van enteros; de los trazos solo el trozo que toca (radio 10 px de pantalla)
     function goma(gm, cx, cy) {
-      for (const n of document.elementsFromPoint(cx, cy)) { const d = n.closest?.(".it[data-id]"); if (d && P.el.contains(d)) { const t = P.st.items.find(x => x.id === d.dataset.id); if (t && !t.lk) { P.st.items = P.st.items.filter(x => x !== t); d.remove(); P.grupo.delete(t.id); gm.borro = true; } } }
+      let fuera = false;
+      for (const n of document.elementsFromPoint(cx, cy)) { const d = n.closest?.(".it[data-id],g.cx[data-id]"); if (d && P.el.contains(d)) { const t = P.st.items.find(x => x.id === d.dataset.id); if (t && !t.lk) { P.st.items = P.st.items.filter(x => x !== t); d.remove(); P.grupo.delete(t.id); gm.borro = fuera = true; } } }
       const w = aMundo(P, cx, cy), r0 = 10 / P.st.s; let toco = false; const nuevos = [];
       for (const t of P.st.items) {
         if (t.t !== "tr" || t.lk) { nuevos.push(t); continue; }
@@ -650,6 +744,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
         if (!trozos.length) P.grupo.delete(t.id);
       }
       if (toco) { P.st.items = nuevos; gm.borro = true; pintarTrazos(P); }
+      if (fuera || toco) { limpiarCx(P); medir(P); }
     }
   }
   function marcarActivo() { panes.forEach(p => p.el.classList.toggle("activo", p.i === activo)); }
@@ -670,13 +765,14 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
 
   // ── Barra de herramientas (flota: el zoom no le afecta) ──
   let herr = raiz.querySelector(".herr");
+  if (op.barra) raiz.classList.add("lat");
   if (op.barra) { herr.remove(); herr = op.barra; herr.classList.add("herr", "lateral"); herr.setAttribute("role", "toolbar"); }
   let rec = null, fueEst = estrecho();
-  const HERR = ["mover", "selec", "lapiz", "resaltar", "borrar", "texto", "nota", "forma"];
-  const NOM = { mover: "Mover", selec: "Seleccionar", lapiz: "Lápiz", resaltar: "Resaltador", borrar: "Goma", texto: "Texto", nota: "Nota", forma: "Formas" };
-  const TEC = { mover: "V", selec: "S", lapiz: "L", resaltar: "H", borrar: "E", texto: "T", nota: "N", forma: "R · O · A" };
+  const HERR = ["mover", "selec", "lapiz", "resaltar", "borrar", "texto", "nota", "forma", "conector"];
+  const NOM = { mover: "Mover", selec: "Seleccionar", lapiz: "Lápiz", resaltar: "Resaltador", borrar: "Goma", texto: "Texto", nota: "Nota", forma: "Formas", conector: "Conector" };
+  const TEC = { mover: "V", selec: "S", lapiz: "L", resaltar: "H", borrar: "E", texto: "T", nota: "N", forma: "R · O · A", conector: "C" };
   const NFORMA = { rect: "Rectángulo", elipse: "Elipse", flecha: "Flecha" }, TFORMA = { rect: "R", elipse: "O", flecha: "A" };
-  const DIBUJO = ["lapiz", "resaltar", "texto", "forma"];
+  const DIBUJO = ["lapiz", "resaltar", "texto", "forma", "conector"];
   function barra() {
     const b = (k, t, { pr, tit, ic = k, cls = "" } = {}) => `<button data-h="${k}"${cls ? ` class="${cls}"` : ""} aria-label="${t}" title="${tit || t}"${pr != null ? ` aria-pressed="${pr}"` : ""}>${ico(ic)}<span class="tl">${t}</span></button>`;
     const hb = k => b(k, NOM[k], { pr: modo === k, tit: `${NOM[k]} (${TEC[k]})` });
@@ -688,7 +784,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const unoB = b(uno ? "dos" : "uno", uno ? "Dos lienzos" : "Un lienzo", { cls: "solo" }), dedoB = sl ? b("dedo", "Dibujar con el dedo", { pr: sl === "dedo", cls: "solo", tit: "Con Apple Pencil el dedo solo mueve; actívalo para dibujar también con el dedo" }) : "";
     const desh = b("deshacer", "Deshacer", { cls: "solo", tit: "Deshacer (⌘Z)" }), sep = `<span class="sep"></span>`;
     if (est) { // móvil: lo de siempre a la vista y el resto en «Más» (cabe en 360 px)
-      const enMas = ["resaltar", "nota", "forma"].includes(modo);
+      const enMas = ["resaltar", "nota", "forma", "conector"].includes(modo);
       herr.innerHTML = hb("mover") + (rec ? "" : hb("selec")) + hb("lapiz") + hb("borrar") + hb("texto")
         + (rec ? "" : `<button data-h="color" class="ccol" aria-label="Color" title="Color" aria-pressed="${pop === "color"}"><i style="background:${color}"></i></button>`)
         + audio + iconosB + desh + `<button data-h="mas" aria-label="Más herramientas" title="Más herramientas" aria-pressed="${enMas || pop === "mas"}">${ico(enMas ? (modo === "forma" ? "f-" + forma : modo) : "puntos")}</button>`;
@@ -702,7 +798,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     let n = raiz.querySelector(".pop"); if (!pop || !est) { n?.remove(); return; }
     if (!n) { n = document.createElement("div"); raiz.appendChild(n); n.addEventListener("pointerdown", e => e.stopPropagation()); n.addEventListener("click", clicHerr); }
     n.className = "pop" + (pop === "color" ? " colores" : ""); n.setAttribute("role", "toolbar");
-    n.innerHTML = pop === "color" ? x.cols : x.hb("resaltar") + x.hb("nota") + FORMAS.map(x.fb).join("") + x.b("foto", "Foto") + x.unoB + x.dedoB;
+    n.innerHTML = pop === "color" ? x.cols : x.hb("resaltar") + x.hb("nota") + x.hb("conector") + FORMAS.map(x.fb).join("") + x.b("foto", "Foto") + x.unoB + x.dedoB;
   }
   async function clicHerr(e) {
     const c = e.target.closest("[data-col]"); if (c) { color = c.dataset.col; pop = null; return barra(); }
@@ -725,7 +821,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     try { const r = await medios.reducirFoto(f, 1400), id = "lf-" + uid(); await medios.guardar(id, r.blob); const alto = 260 * r.h / r.w; antes(P); P.st.items.push({ id, t: "ft", x: c.x - 130 / P.st.s, y: c.y - (alto / 2) / P.st.s, k: 1 / P.st.s }); selUno(P, id); pintarItems(P); guardar(P); }
     catch (err) { aviso("No he podido abrir esa foto. Prueba con otra o haz una captura de ella."); } }
   // al pulsar varios iconos seguidos no se amontonan: cada uno busca el primer hueco libre en espiral alrededor del centro
-  function hueco(P, c) { const paso = 84 / P.st.s, ocupado = (x, y) => P.st.items.some(t => t.t !== "tr" && Math.abs(t.x - x) < paso * .8 && Math.abs(t.y - y) < paso * .8);
+  function hueco(P, c) { const paso = 84 / P.st.s, ocupado = (x, y) => P.st.items.some(t => t.t !== "tr" && t.t !== "cx" && Math.abs(t.x - x) < paso * .8 && Math.abs(t.y - y) < paso * .8);
     for (let r = 0; r < 8; r++) for (const i of [0, ...Array.from({ length: 2 * r }, (_, k) => (k % 2 ? -1 : 1) * Math.ceil((k + 1) / 2))]) for (const [dx, dy] of r ? [[r, i], [-r, i], [i, r], [i, -r]] : [[0, 0]]) { const x = c.x - 36 / P.st.s + dx * paso, y = c.y - 36 / P.st.s + dy * paso * .9; if (!ocupado(x, y)) return { x: x + 36 / P.st.s, y: y + 36 / P.st.s }; }
     return c; }
   function ponerIcono(P, n, c) { c ??= hueco(P, centro(P)); const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: color, x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); selUno(P, id); pintarItems(P); guardar(P); }
@@ -784,7 +880,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const a = new Audio(URL.createObjectURL(blob)); sonando = { a, b, id: b.dataset.play }; b.innerHTML = ico("pausa"); a.play(); a.onended = () => { b.innerHTML = ico("play"); sonando = null; }; });
   function aviso(t) { const n = document.createElement("div"); n.className = "transc"; n.textContent = t; raiz.appendChild(n); setTimeout(() => n.remove(), 2600); }
 
-  // teclado: V mover · S seleccionar · L/P lápiz · H resaltador · E goma · T texto · N nota · R rectángulo · O elipse · A flecha
+  // teclado: V mover · S seleccionar · L/P lápiz · H resaltador · E goma · T texto · N nota · C conector · R rectángulo · O elipse · A flecha
   // ⌘Z deshacer · ⌘A todo · ⌘D duplicar · ⌘C/⌘X/⌘V copiar, cortar y pegar (también entre los dos lienzos) · ⌘L bloquear
   // flechas empujan 1 px (⇧ 10) · ⇧1 ver todo · ⇧2 ver lo elegido · ] delante · [ detrás · Supr borrar · espacio + arrastrar mueve el lienzo
   // hay texto elegido fuera del lienzo (en la columna, en la página): ⌘C copia ese texto, no las cosas del lienzo
@@ -804,7 +900,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     if (!cmd && e.key.startsWith("Arrow") && hay) { e.preventDefault(); empujar(P, e); return; }
     if (cmd || e.altKey) return;
     const fm = { r: "rect", o: "elipse", a: "flecha" }[k]; if (fm) { forma = fm; localStorage.setItem("lienzo-forma", fm); ponerModo("forma"); return; }
-    const m = { v: "mover", s: "selec", l: "lapiz", p: "lapiz", h: "resaltar", t: "texto", e: "borrar", n: "nota" }[k]; if (m) { ponerModo(m); return; }
+    const m = { v: "mover", s: "selec", l: "lapiz", p: "lapiz", h: "resaltar", t: "texto", e: "borrar", n: "nota", c: "conector" }[k]; if (m) { ponerModo(m); return; }
     if ((e.key === "Backspace" || e.key === "Delete") && hay) { e.preventDefault(); borrarSel(P); return; }
     if (e.key === "Escape") { P.sel = null; P.grupo.clear(); P.el.querySelector(".esc-m")?.remove(); ponerModo("mover"); return; }
     if (e.key === "+" || e.key === "-") { zoomSuave(P, P.el.clientWidth / 2, P.el.clientHeight / 2, e.key === "+" ? 1.5 : 1 / 1.5); }

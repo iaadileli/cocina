@@ -3,7 +3,9 @@
 import { chromium } from "playwright-core";
 const URL0 = process.argv[2] || "http://localhost:8765/index.html", FOTO = "/private/tmp/claude-1594544871/s/389364954381/scratchpad/foto.png";
 const b = await chromium.launch({ channel: "chromium" });
-const docs = new Map(), trozos = new Map(), pags = []; let escrituras = 0, fallos = 0;
+const docs = new Map(), trozos = new Map(), listas = new Map(), pags = [];
+const mezclar = (a, b) => { for (const [k, v] of Object.entries(b)) a[k] = v && typeof v === "object" && !Array.isArray(v) ? mezclar(a[k] && typeof a[k] === "object" ? a[k] : {}, v) : v; return a; };
+const avisarLista = id => setTimeout(() => pags.forEach(q => q.evaluate(([id, d]) => window.__fLcb?.[id]?.(d, false), [id, listas.get(id) || null]).catch(() => {})), 40); let escrituras = 0, fallos = 0;
 const ok = (c, m) => { console.log((c ? "  ✓ " : "  ✗ ") + m); if (!c) fallos++; };
 const espera = ms => new Promise(r => setTimeout(r, ms));
 async function dispositivo(nombre, local, ancho = 1180) {
@@ -11,6 +13,9 @@ async function dispositivo(nombre, local, ancho = 1180) {
   await ctx.exposeFunction("__fListar", () => [...docs.values()]);
   await ctx.exposeFunction("__fPoner", o => { escrituras++; docs.set(o.id, JSON.parse(JSON.stringify(o))); const ds = [...docs.values()]; setTimeout(() => pags.forEach(q => q.evaluate(d => window.__fCb?.(d, { pendiente: false }), ds).catch(() => {})), 30); });
   await ctx.exposeFunction("__fTrozo", o => { trozos.set(o.id, o); });
+  await ctx.exposeFunction("__fLcrear", o => { listas.set(o.id, JSON.parse(JSON.stringify(o))); avisarLista(o.id); });
+  await ctx.exposeFunction("__fLponer", (id, c) => { listas.set(id, mezclar(listas.get(id) || {}, c)); avisarLista(id); });
+  await ctx.exposeFunction("__fLleer", id => listas.get(id) || null);
   await ctx.exposeFunction("__fLeerTrozo", id => trozos.get(id) || null);
   await ctx.exposeFunction("__fBorrarTrozo", id => { trozos.delete(id); });
   await ctx.addInitScript(local => {
@@ -24,7 +29,10 @@ async function dispositivo(nombre, local, ancho = 1180) {
       poner: (uid, o) => window.__fPoner(o),
       ponerTrozo: (uid, o) => window.__fTrozo({ ...o, datos: Array.from(o.datos) }),
       leerTrozo: async (uid, id) => { const x = await window.__fLeerTrozo(id); return x && { ...x, datos: new Uint8Array(x.datos) }; },
-      borrarTrozo: (uid, id) => window.__fBorrarTrozo(id)
+      borrarTrozo: (uid, id) => window.__fBorrarTrozo(id),
+      listaCrear: o => window.__fLcrear(o),
+      listaPoner: (id, c) => window.__fLponer(id, c),
+      listaEscuchar(id, cb) { (window.__fLcb ||= {})[id] = cb; window.__fLleer(id).then(d => cb(d, false)); return () => { delete window.__fLcb[id]; }; }
     };
   }, local);
   await p.goto(URL0 + "#/notas"); await p.waitForTimeout(700); pags.push(p); return p;
@@ -84,6 +92,42 @@ await A.goto(URL0 + "#/recetas/som-tum"); await A.waitForTimeout(400); await A.c
 ok((await ls(I, "n-mis-recetas"))?.fav?.includes("som-tum") && (await ls(I, "n-mis-recetas"))?.notas?.["som-tum"] === "Más lima", "iPad: favorita y nota llegan");
 ok((await ls(I, "n-aprender"))?.platos?.some(x => x.receta === "som-tum"), "iPad: el plato de Aprender llega");
 await I.goto(URL0 + "#/aprender"); await I.waitForTimeout(400); ok(/Som tum/.test(await I.locator("main").innerText()), "iPad: se ve en Aprender sin recargar nada más");
+
+console.log("6c. Lista de la compra en directo: el Mac la comparte, el iPad marca y los dos lo ven");
+await A.evaluate(() => { const c = JSON.parse(localStorage.getItem("n-compra")); c.sel = "A"; c.cenas.find(x => x.id === "A").platos = [{ id: "som-tum" }]; localStorage.setItem("n-compra", JSON.stringify(c)); window.nubeN.marcar("n-compra"); });
+await A.waitForTimeout(1200); await A.goto(URL0 + "#/notas"); await A.reload(); await A.goto(URL0 + "#/compra"); await A.waitForTimeout(800);
+await A.click("[data-cdirecto]"); await A.waitForTimeout(700);
+const cod = (await A.evaluate(() => location.hash)).split("/")[2];
+ok(cod && cod.length >= 16 && listas.has(cod), "se crea la lista compartida con su código: " + cod);
+const nArt = Object.keys(listas.get(cod)?.it || {}).length; ok(nArt > 3, `con los artículos de la cena (${nArt})`);
+ok(/En directo/.test(await A.locator("main").innerText()), "Mac: se ve «En directo»");
+await I.goto(URL0 + "#/lista/" + cod); await I.waitForTimeout(700);
+ok(await I.locator("[data-lvok]").count() === nArt, "iPad: abre el enlace y ve los mismos artículos");
+await I.locator("[data-lvok]").first().check(); await I.waitForTimeout(500);
+ok(await A.locator("[data-lvok]:checked").count() === 1, "Mac: ve al momento lo que ha marcado el iPad");
+await A.fill("[data-lvnuevo]", "hielo"); await A.press("[data-lvnuevo]", "Enter"); await A.waitForTimeout(500);
+ok(/Hielo/.test(await I.locator("main").innerText()), "iPad: le llega «Hielo», añadido en el Mac");
+const M = await dispositivo("Móvil", {}, 390); await M.click('#nube [data-nube="entrar"]'); await M.waitForTimeout(1200);
+await M.goto(URL0 + "#/lista/" + cod); await M.waitForTimeout(700);
+ok(await M.locator("[data-lvok]").count() === nArt + 1, "móvil: también la ve");
+ok(await M.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "móvil: sin desbordar");
+await M.screenshot({ path: "/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/lista-movil.png", fullPage: true });
+await A.screenshot({ path: "/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/lista-mac.png" });
+await I.click("[data-lvdesp]"); await I.waitForTimeout(300);
+ok((await ls(I, "n-cocina")).despensa.some(d => d.e === "hay"), "iPad: lo comprado pasa a la despensa como «Hay»");
+await I.click("[data-lvlimpiar]"); await I.waitForTimeout(500);
+ok(await A.locator("[data-lvok]").count() === nArt, "Mac: «Quitar lo comprado» lo quita en los dos (queda " + (await A.locator("[data-lvok]").count()) + ")");
+await A.goto(URL0 + "#/compra"); await A.waitForTimeout(300); ok(/Lista en directo/.test(await A.locator("[data-cdirecto]").innerText()), "Cenas recuerda que esa cena ya tiene lista en directo");
+
+console.log("6d. Foto del punto en sous vide: del Mac al iPad");
+await A.goto(URL0 + "#/vacio/lengua-de-ternera"); await A.waitForTimeout(400);
+await A.locator("#sv-lengua-de-ternera [data-svfoto]").first().setInputFiles(FOTO); await A.waitForTimeout(1500);
+ok(await A.locator(".svft img[src]").count() === 1, "Mac: la foto sale junto a su punto");
+await I.goto(URL0 + "#/vacio/lengua-de-ternera"); await I.waitForTimeout(1800);
+ok(await I.locator(".svft img[src]").count() === 1, "iPad: la foto le llega (bajada de la cuenta)");
+await I.click("#sv-lengua-de-ternera .svft"); await I.waitForTimeout(300); ok(await I.locator("#svver img[src]").count() === 1, "iPad: se abre en grande");
+await I.click("[data-svborrar]"); await I.waitForTimeout(1500); await A.goto(URL0 + "#/vacio/lengua-de-ternera"); await A.waitForTimeout(500);
+ok(await A.locator(".svft").count() === 0, "borrada en el iPad, desaparece en el Mac");
 
 console.log("7. Sin bucles: quieto no se escribe nada");
 const e0 = escrituras; await espera(4000); ok(escrituras === e0, `escrituras en 4 s de calma: ${escrituras - e0}`);

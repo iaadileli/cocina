@@ -421,7 +421,21 @@ body.cocinando #relojes{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px
 .cing{list-style:none;margin:12px 0 0;padding:0;font-size:14px;columns:2;column-gap:24px}.cing li{padding:3px 0;border-top:1px solid var(--linea);break-inside:avoid}.cing b{display:inline-block;min-width:76px}
 .cmol{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cmol h4{margin:6px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}.cmol .cf>span{min-width:0;flex-basis:100%}
 .ctmp{margin-top:14px;text-align:left;cursor:pointer;font:inherit;max-width:280px}
-#relojes{z-index:75}body.con-relojes{padding-bottom:120px}
+#relojes{z-index:75}
+.ck-der{display:flex;align-items:center;gap:10px;flex:none}.ck-a .ck-der>button{border:2px solid #fff;background:none;color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
+.ck-a [data-ckvoz][aria-pressed=true]{background:var(--rojo);border-color:var(--rojo)}.ck-oido{color:#fff}.ck-tit{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){.ck-a{flex-wrap:wrap}.ck-a .ck-tit{flex:1 1 100%}.ck-der{margin-left:auto}.ck-a .ck-der>button{padding:8px 12px}}.ck-ayuda{margin:6px 0 0;color:#aaa;font-size:14px}
+.ret.lv>*{grid-column:1/-1}.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/span 7}.lv>.volver{font-weight:700;color:var(--acento);text-decoration:none;font-size:14px}.lv .art{grid-template-columns:28px 1fr;font-size:17px;padding:10px 0}.lv .art input{width:22px;height:22px}.lv .art b{display:none}.lv>.nueva{justify-self:start;width:auto}
+@media (max-width:820px){.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/-1}}
+.lv .vivo{color:var(--verde,#1e8a4c);font-weight:700}.lv .vivo::before{content:"● "}
+.lv-acc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.lv-acc button,.lv-n button{border:2px solid var(--tinta);background:none;font-weight:700;padding:9px 14px;cursor:pointer;min-height:42px}.lv-acc .si{background:var(--tinta);color:#fff}
+.lv-n{display:flex;gap:8px;margin:0 0 18px;max-width:640px}.lv-n input{flex:1;border:2px solid var(--tinta);padding:10px 12px;font:inherit;background:#fff;min-width:0}
+.lv .lista{max-width:640px}.lv .art.ok span{text-decoration:line-through;color:#888}
+.cab-l [data-cdirecto].si{background:var(--tinta);color:#fff}
+.svfs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.svft{width:52px;height:52px;padding:0;border:1px solid var(--tinta);background:#ddd;cursor:pointer;overflow:hidden}.svft img{width:100%;height:100%;object-fit:cover;display:block}.svft.falta{opacity:.3}
+.svadd{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:1px dashed var(--tinta);font-size:13px;font-weight:700;cursor:pointer}
+#svver{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}#svver figure{margin:0;max-width:min(92vw,900px);color:#fff}#svver img{max-width:100%;max-height:72svh;display:block}#svver figcaption{margin-top:8px}
+#svver>div{display:flex;gap:10px}#svver button{border:2px solid #fff;background:none;color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}#svver .si{background:#fff;color:#000}body.con-relojes{padding-bottom:120px}
 .aviso-b{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;background:var(--tinta);color:#fff;font-weight:700;padding:10px 16px;max-width:calc(100vw - 32px)}
 .pers .ir-lista{display:none}
 @media (pointer:coarse){
@@ -458,6 +472,7 @@ import * as F from "./ejemplos/fermentos.js";
 import { BALDWIN } from "./ejemplos/baldwin.js";
 import { montarRelojes, nuevoReloj, tiempoDe, RE_TIEMPOS, durTxt, despierta, CSS_RELOJ } from "./ejemplos/reloj.js";
 import { montarPaleta, CSS_PALETA } from "./ejemplos/paleta.js";
+import * as MED from "./medios.js";
 const $ = s => document.querySelector(s);
 document.head.insertAdjacentHTML("beforeend", `<style>${CSS_RELOJ}${CSS_PALETA}</style>`);
 const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"], ["tecnica", "Técnica"], ["vacio", "Sous vide"], ["calc", "Calculadoras"], ["compra", "Cenas"], ["cocina", "Mi cocina"]];
@@ -476,7 +491,7 @@ function pintarNotas(id) {
   if (!notas) {
     const ancho = matchMedia("(min-width:821px)").matches;
     $("#main").innerHTML = `<section class="notas"><aside class="col-n"><h1><i></i>Notas</h1><div class="lzs"><p class="k">Lienzos</p><ul class="lz" id="lz"></ul><button class="nuevo" id="nuevo" style="margin-top:10px">+ Lienzo nuevo</button></div>
-      ${ancho ? `<div><p class="k">Herramientas · atajos V S L H E T N R O A</p><div id="barra-l"></div></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
+      ${ancho ? `<div><p class="k">Herramientas · atajos V S L H E T N C R O A</p><div id="barra-l"></div></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
       </aside><div class="lienzo" id="lienzo"></div></section>`;
     notas = montarNotas($("#lienzo"), [act, ls.find(l => l.id !== act)?.id], () => lista(notas.activo()),
       { colores: ["#111111", "#f2b705", "#8c8c8c"], ...(ancho ? { barra: $("#barra-l"), iconos: $("#iconos-l") } : {}) });
@@ -598,17 +613,19 @@ let ck = null;
 let ckIng = null; const ckIngAbierto = () => ckIng ?? matchMedia("(min-width:821px)").matches;
 document.addEventListener("toggle", e => { if (e.target.classList?.contains("ck-ing")) ckIng = e.target.open; }, true);
 function cocinar(ids, n = 0) { ck = { ids, r: 0, n }; document.body.classList.add("cocinando"); despierta(true); pintarCk(); $("#cocinar .sig")?.focus(); }
-function cerrarCk() { ck = null; document.body.classList.remove("cocinando"); despierta(false); $("#cocinar")?.remove(); }
+function cerrarCk() { vozOff(false); ck = null; document.body.classList.remove("cocinando"); despierta(false); $("#cocinar")?.remove(); }
 function pintarCk() {
   let el = $("#cocinar"); if (!el) { el = document.createElement("div"); el.id = "cocinar"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Modo cocinar"); document.body.appendChild(el); }
   const x = rec(ck.ids[ck.r]), N = x.pasos.length, p = x.pasos[ck.n], m = marcasDe(x.id), base = C.racionesBase(x), f = escala[x.id] == null ? 1 : base ? escala[x.id] / base : escala[x.id];
   const t = p && tiempoDe(p.min);
-  el.innerHTML = `<div class="ck-a">${ck.ids.length > 1 ? `<div class="ck-tabs">${ck.ids.map((id, i) => `<button data-ckr="${i}" aria-pressed="${i === ck.r}">${esc(rec(id).titulo.split(/[:(]/)[0])}</button>`).join("")}</div>` : `<b class="ck-tit">${esc(x.titulo)}</b>`}<button data-ckfuera>Cerrar ✕</button></div>
+  el.innerHTML = `<div class="ck-a">${ck.ids.length > 1 ? `<div class="ck-tabs">${ck.ids.map((id, i) => `<button data-ckr="${i}" aria-pressed="${i === ck.r}">${esc(rec(id).titulo.split(/[:(]/)[0])}</button>`).join("")}</div>` : `<b class="ck-tit">${esc(x.titulo.split(/[:(]/)[0].trim())}</b>`}<span class="ck-der">${SR ? `<button data-ckvoz aria-pressed="${!!voz}" title="Te lee los pasos; dile «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»">${voz ? "● Escuchando" : "Voz"}</button>` : ""}<button data-ckfuera>Cerrar ✕</button></span></div>
+    ${voz ? `<p class="ck-ayuda">${oido ? `He oído <b class="ck-oido">«${esc(oido)}»</b> · ` : ""}Di «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»</p>` : ""}
     <div class="ck-c"><details class="ck-ing" ${ckIngAbierto() ? "open" : ""}><summary><h3>Ingredientes${f !== 1 ? ` · ×${nd(f)}` : ""}</h3></summary><ul>${x.ing.map((i, k) => filaIng(x, i, f, k, m.ing.has(k))).join("")}</ul></details>
       <div class="ck-p">${p ? `<small>Paso ${ck.n + 1} de ${N}${p.t ? " · " + inl(p.t) : ""}</small><p class="ck-txt">${conTiempos(inl(p.txt), x.titulo.split(/[:(]/)[0] + " · paso " + (ck.n + 1))}</p>
         ${t && t.seg >= 20 ? `<button class="ck-tmp" data-tmp="${t.seg}|${esc(x.titulo.split(/[:(]/)[0] + " · " + (p.t || "paso " + (ck.n + 1)))}">Temporizador · ${esc(p.min)}</button>` : ""}` : `<p class="ck-txt">Esta receta no tiene pasos.</p>`}</div></div>
     <div class="ck-b"><button data-ckpaso="-1" ${ck.n === 0 ? "disabled" : ""}>← Anterior</button><div class="ck-barra">${x.pasos.map((_, i) => `<i class="${i < ck.n ? "si" : i === ck.n ? "ya" : ""}" data-ckn="${i}"></i>`).join("")}</div>
       ${ck.n < N - 1 ? `<button class="sig" data-ckpaso="1">Siguiente →</button>` : ck.r < ck.ids.length - 1 ? `<button class="sig" data-ckr="${ck.r + 1}">Siguiente plato →</button>` : `<button class="sig" data-ckfuera>¡Hecho!</button>`}</div>`;
+  const clave = ck.r + ":" + ck.n; if (voz && leido !== clave) { leido = clave; leerPaso(); }
 }
 addEventListener("keydown", e => { if (!ck || e.target.closest?.("input,textarea")) return; const x = rec(ck.ids[ck.r]);
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); if (ck.n < x.pasos.length - 1) { ck.n++; pintarCk(); } else if (ck.r < ck.ids.length - 1) { ck.r++; ck.n = 0; pintarCk(); } }
@@ -732,7 +749,7 @@ function compra0() {
       ${c.hecha ? `<div class="como-fue"><label>Quién vino <input data-cinv value="${esc(c.invitados || "")}" placeholder="Luis, Ana…"></label><label>Cómo fue <textarea data-cnota rows="3" placeholder="Lo que quieras recordar para la próxima">${esc(c.nota || "")}</textarea></label></div>` : ""}
       <div class="cn-acc">${mios.some(p => !p.hecho && rec(p.id).pasos.length) ? `<button class="si" data-ccocinar>▶ Cocinar la cena</button>` : ""}<button data-crepetir>Repetir esta cena</button>${c.fecha ? `<button data-cics>Al calendario</button>` : ""}<button class="borrar-c" data-cborrar>Borrar esta cena</button></div>
     </section>
-    <section class="lista" id="lista-c"><div class="cab-l"><b>Lista de la compra</b><span>${L.filter(l => !tengo.has(l.clave)).length + rep.length} por comprar</span>${navigator.share ? `<button data-compartir>Compartir</button>` : ""}<button data-copiar>Copiar</button></div>
+    <section class="lista" id="lista-c"><div class="cab-l"><b>Lista de la compra</b><span>${L.filter(l => !tengo.has(l.clave)).length + rep.length} por comprar</span>${L.length || rep.length ? `<button class="si" data-cdirecto title="Una lista que se actualiza sola en el móvil de cada uno: lo que marca uno lo ven los demás">${misListas()[c.id] ? "Lista en directo ↗" : "Compartir en directo"}</button>` : ""}${navigator.share ? `<button data-compartir>Compartir</button>` : ""}<button data-copiar>Copiar</button></div>
       ${L.some(l => tengo.has(l.clave)) ? `<label class="ocultar"><input type="checkbox" data-cocultar ${cmp.ocultar ? "checked" : ""}> Ocultar lo que ya tengo (${L.filter(l => tengo.has(l.clave)).length})</label>` : ""}
       ${L.length ? PAS.map(g => { const xs = L.filter(l => l.pasillo === g && !(cmp.ocultar && tengo.has(l.clave))); if (!xs.length) return "";
         return `<h4>${g}</h4>${[...xs.filter(l => !tengo.has(l.clave)), ...xs.filter(l => tengo.has(l.clave))].map(linea).join("")}`; }).join("")
@@ -777,6 +794,117 @@ function pista(c, p) {
 function textoCompra() { const c = cenaSel(), L = C.listaCompra(c, rec), t = new Set(tengoDe(c, L));
   const rp = reponer(L);
   return (`${c.nombre} · ${c.comensales} comensales${(c.aporto ?? 1) !== 1 || c.platos.some(p => p.otro) ? " (solo lo que hago yo)" : ""}\n` + PAS.map(g => { const xs = L.filter(l => l.pasillo === g && !t.has(l.clave)); return xs.length ? `\n${g}\n` + xs.map(l => `- ${C.cantLinea(l) ? C.cantLinea(l) + " " : ""}${l.nombre}`).join("\n") : ""; }).join("\n") + (rp.length ? `\n\nReponer\n` + rp.map(d => "- " + d.n).join("\n") : "")).replace(/\n{3,}/g, "\n\n"); }
+// ── Lista de la compra compartida en directo (como AnyList o Bring!): lo que marca una persona lo ven las demás al momento ──
+const LSK = "n-listas"; // {idCena: código de su lista compartida}
+const misListas = () => { try { return JSON.parse(localStorage.getItem(LSK)) || {}; } catch (e) { return {}; } };
+const guardarListas = o => { try { localStorage.setItem(LSK, JSON.stringify(o)); window.nubeN?.marcar(LSK); } catch (e) {} };
+const idArt = k => "k" + (sinTilde(k).toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 60) || Math.random().toString(36).slice(2));
+function articulosDe(c) { const L = C.listaCompra(c, rec), t = new Set(tengoDe(c, L)), it = {}, o = Date.now();
+  L.filter(l => !t.has(l.clave)).forEach((l, i) => { it[idArt(l.clave)] = { t: `${C.cantLinea(l) ? C.cantLinea(l) + " " : ""}${l.nombre}`, g: l.pasillo, k: l.clave, ok: false, o: o + i }; });
+  reponer(L).forEach((d, i) => { it[idArt(d.k)] ??= { t: d.n, g: "Reponer", k: d.k, ok: false, o: o + 500 + i }; });
+  return it; }
+function enDirecto() { const c = cenaSel(); if (!c) return;
+  if (!window.nubeN?.conectado()) { avisoBreve("Para compartir en directo, entra con tu cuenta de Google"); $('#nube [data-nube="entrar"]')?.click(); return; }
+  const ls = misListas(); if (!ls[c.id]) { ls[c.id] = window.nubeN.lista.crear(c.nombre + (c.fecha ? " · " + fechaCorta(c.fecha) : ""), articulosDe(c)); guardarListas(ls); }
+  location.hash = "#/lista/" + ls[c.id]; }
+let lv = null; // la lista abierta: {id, d (doc o null si no existe), parar}
+function listaVivo(id) {
+  if (lv?.id !== id) { lv?.parar?.(); lv = { id }; }
+  if (!lv.parar && window.nubeN?.conectado()) lv.parar = window.nubeN.lista.escuchar(id, (d, pend) => { lv.d = d; lv.pend = pend; if (location.hash.startsWith("#/lista/")) pintarLV(); }, e => { lv.d = null; lv.err = e.code; lv.parar = null; if (location.hash.startsWith("#/lista/")) pintarLV(); });
+  pintarLV();
+}
+addEventListener("nube-usuario", () => { if (lv) { lv.parar?.(); lv.parar = null; lv.d = undefined; } if (location.hash.startsWith("#/lista/")) setTimeout(ruta, 0); });
+const urlLista = id => location.origin + location.pathname + "#/lista/" + id;
+function pintarLV() {
+  const m = $("#main"), d = lv.d, cab0 = `<a class="volver" href="#/compra">← Cenas</a><h1><i></i>Lista compartida</h1>`;
+  const nuevo = $("[data-lvnuevo]"), escrito = nuevo?.value || "", foco = document.activeElement === nuevo;
+  if (!window.nubeN?.conectado()) return m.innerHTML = `<div class="ret sec lv">${cab0}<p class="sub">Es una lista de la compra en directo: lo que marca una persona lo ven las demás al momento, cada una en su móvil. Para verla, entra con tu cuenta de Google.</p><button class="nueva" data-nube="entrar">Entrar con Google</button></div>`;
+  if (d === undefined) return m.innerHTML = `<div class="ret sec lv">${cab0}<p class="sub">Abriendo la lista…</p></div>`;
+  if (!d) return m.innerHTML = `<div class="ret sec lv">${cab0}<p class="sub">Esta lista no existe o ya no se comparte. Pide a quien te la mandó que te pase el enlace otra vez.</p></div>`;
+  const xs = Object.entries(d.it || {}).map(([id, v]) => ({ id, ...v })).filter(x => !x.x).sort((a, b) => (a.o || 0) - (b.o || 0));
+  const gs = [...new Set([...PAS, "Reponer", ...xs.map(x => x.g || "Añadido")])].filter(g => xs.some(x => (x.g || "Añadido") === g));
+  const falta = xs.filter(x => !x.ok).length, hechos = xs.filter(x => x.ok), ls = misListas(), cid = Object.keys(ls).find(k => ls[k] === lv.id), c = cid && cmp.cenas.find(x => x.id === cid);
+  m.innerHTML = `<div class="ret sec lv">${cab0}<p class="sub"><b>${esc(d.nombre || "")}</b> · <span class="vivo">${lv.pend ? "Guardando…" : "En directo"}</span> · ${falta ? `${falta} por comprar` : xs.length ? "¡Todo comprado!" : "Vacía"}</p>
+    <div class="lv-acc"><button class="si" data-lvcompartir>Mandar el enlace</button>${c ? `<button data-lvsync>Añadir lo que falte de la cena</button>` : ""}${hechos.length ? `<button data-lvdesp>Lo comprado, a la despensa</button><button data-lvlimpiar>Quitar lo comprado (${hechos.length})</button>` : ""}</div>
+    <form class="lv-n" data-lvform><input data-lvnuevo placeholder="Añadir: pan, limas, hielo…" aria-label="Añadir a la lista" autocomplete="off"><button>Añadir</button></form>
+    <section class="lista">${gs.map(g => { const ys = xs.filter(x => (x.g || "Añadido") === g); return `<h4>${esc(g)}</h4>${[...ys.filter(x => !x.ok), ...ys.filter(x => x.ok)].map(x => `<label class="art${x.ok ? " ok" : ""}"><input type="checkbox" data-lvok="${esc(x.id)}" ${x.ok ? "checked" : ""}><b></b><span>${esc(x.t)}</span></label>`).join("")}`; }).join("") || `<p class="pie">No hay nada. Añade cosas aquí arriba.</p>`}</section>
+    <p class="pie">Quien tenga el enlace y entre con su cuenta de Google ve esta lista y puede marcar y añadir. Funciona sin cobertura en el súper: lo que marques se manda al volver la red.</p></div>`;
+  const n2 = $("[data-lvnuevo]"); if (n2) { n2.value = escrito; if (foco) n2.focus(); }
+}
+function lvClic(e) { const d = k => e.target.closest(`[data-${k}]`); if (!lv?.d) return false;
+  const xs = Object.entries(lv.d.it || {}).map(([id, v]) => ({ id, ...v })).filter(x => !x.x);
+  if (d("lvcompartir")) { const u = urlLista(lv.id); if (navigator.share) navigator.share({ title: "Lista de la compra", text: lv.d.nombre, url: u }).catch(() => {}); else navigator.clipboard?.writeText(u).then(() => avisoBreve("Enlace copiado: mándalo por WhatsApp o donde quieras")).catch(() => {}); return true; }
+  if (d("lvlimpiar")) { window.nubeN.lista.poner(lv.id, Object.fromEntries(xs.filter(x => x.ok).map(x => [x.id, { x: true }]))); return true; }
+  if (d("lvsync")) { const ls = misListas(), cid = Object.keys(ls).find(k => ls[k] === lv.id), c = cmp.cenas.find(x => x.id === cid); if (!c) return true;
+    const ya = lv.d.it || {}, nuevos = Object.fromEntries(Object.entries(articulosDe(c)).filter(([id]) => !ya[id] || ya[id].x).map(([id, v]) => [id, { ...v, x: false }]));
+    if (Object.keys(nuevos).length) window.nubeN.lista.poner(lv.id, nuevos); avisoBreve(Object.keys(nuevos).length ? `Añadidas ${Object.keys(nuevos).length} cosas` : "No falta nada: ya estaba todo"); return true; }
+  if (d("lvdesp")) { let n = 0; xs.filter(x => x.ok).forEach(x => { const k = x.k || C.clave(x.t); if (!k) return; const y = enDespensa(k); if (y) { if (y.e !== "hay") { y.e = "hay"; n++; } } else { coc.despensa.push({ k, n: x.t.replace(/^[\d½¼¾.,–\s-]+(?:kg|g|ml|l|ud\.?|×)?\s*(?:de\s+)?/i, "").replace(/^./, s => s.toUpperCase()), e: "hay" }); n++; } });
+    coc.despensa.sort((a, b) => a.n.localeCompare(b.n, "es")); guardarK(); avisoBreve(n ? `${n} cosas, en la despensa como «Hay»` : "Ya estaba todo en la despensa"); return true; }
+  return false; }
+document.addEventListener("change", e => { const t = e.target; if (t.dataset?.lvok != null && lv) window.nubeN.lista.poner(lv.id, { [t.dataset.lvok]: { ok: t.checked } }); });
+document.addEventListener("submit", e => { if (!e.target.matches?.("[data-lvform]")) return; e.preventDefault(); const i = $("[data-lvnuevo]"), t = i.value.trim(); if (!t || !lv) return;
+  i.value = ""; window.nubeN.lista.poner(lv.id, { ["a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)]: { t: t.charAt(0).toUpperCase() + t.slice(1), g: "Añadido", k: C.clave(t), ok: false, o: Date.now() } }); i.focus(); });
+
+// ── Sous vide: tus fotos del punto, junto a la temperatura a la que lo hiciste (como las de Joule o Anova, pero tuyas) ──
+const SVF = "n-sv-fotos";
+const leerSVF = () => { try { const o = JSON.parse(localStorage.getItem(SVF)); if (o?.fotos) return o; } catch (e) {} return { fotos: {}, borradas: [] }; };
+const svf = leerSVF();
+const guardarSVF = () => { try { localStorage.setItem(SVF, JSON.stringify(svf)); window.nubeN?.marcar(SVF); } catch (e) {} };
+const urlFoto = new Map();
+async function verFoto(img) { const id = img.dataset.svimg; if (urlFoto.has(id)) { img.src = urlFoto.get(id); return; }
+  const b = await MED.leer(id).catch(() => null) || await window.nubeN?.bajar(id); if (!b) { img.closest(".svft")?.classList.add("falta"); return; }
+  const u = URL.createObjectURL(b); urlFoto.set(id, u); img.src = u; }
+const fotosPunto = (x, i) => { const xs = (svf.fotos[x.id] || []).filter(f => f.p === i);
+  return `<div class="svfs">${xs.map(f => `<button class="svft" data-svver="${x.id}|${f.id}" aria-label="Ver tu foto del ${esc(f.f)}"><img data-svimg="${f.id}" alt=""></button>`).join("")}<label class="svadd" title="Haz una foto al cortarlo y quedará aquí, con su temperatura">+ Foto<input type="file" accept="image/*" data-svfoto="${x.id}|${i}" hidden></label></div>`; };
+function hidratarFotos() { document.querySelectorAll("img[data-svimg]:not([src])").forEach(verFoto); }
+document.addEventListener("change", async e => { const t = e.target; if (t.dataset?.svfoto == null || !t.files?.[0]) return;
+  const [eid, p] = t.dataset.svfoto.split("|"), id = "sv" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try { const r = await MED.reducirFoto(t.files[0], 1400); await MED.guardar(id, r.blob); } catch (er) { avisoBreve("No se ha podido guardar la foto"); return; }
+  (svf.fotos[eid] ||= []).push({ id, p: +p, f: new Date().toISOString().slice(0, 10) }); guardarSVF(); vacio(eid); avisoBreve("Foto guardada"); });
+function svVer(eid, id) { const x = SV.entradas.find(y => y.id === eid), f = (svf.fotos[eid] || []).find(y => y.id === id); if (!x || !f) return;
+  const p = (x.punto || [])[f.p], el = document.createElement("div"); el.id = "svver"; el.setAttribute("role", "dialog");
+  el.innerHTML = `<figure><img data-svimg="${id}" alt=""><figcaption><b>${esc(x.nombre)}</b> · ${p ? `${esc(p.punto ? p.punto + " · " : "")}${nd(p.t)} °C · ${esc(p.tiempo || "")}` : ""} · ${new Date(f.f + "T12:00").toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" })}</figcaption></figure><div><button data-svborrar="${eid}|${id}">Borrar la foto</button><button class="si" data-svcerrar>Cerrar</button></div>`;
+  document.body.appendChild(el); hidratarFotos(); }
+function svClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; let v;
+  if ((v = d("svver"))) { svVer(...v.svver.split("|")); return true; }
+  if (d("svcerrar") || e.target.id === "svver") { $("#svver")?.remove(); return true; }
+  if ((v = d("svborrar"))) { const [eid, id] = v.svborrar.split("|"); svf.fotos[eid] = (svf.fotos[eid] || []).filter(f => f.id !== id); if (!svf.fotos[eid].length) delete svf.fotos[eid];
+    svf.borradas = [...new Set([...(svf.borradas || []), id])]; guardarSVF(); MED.borrar(id); window.nubeN?.borrarMedio(id); $("#svver")?.remove(); vacio(eid); return true; }
+  return false; }
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#svver")) $("#svver").remove(); });
+
+// ── Voz en el modo cocinar: te lee cada paso y le dices «siguiente», «atrás», «repite», «ingredientes», «temporizador 5 minutos»… ──
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let voz = null, oido = "", leido = "";
+const plano = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
+function decir(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = 1; const v = speechSynthesis.getVoices().find(v => /^es(-|_)ES/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+function leerPaso() { if (!ck) return; const x = rec(ck.ids[ck.r]), p = x.pasos[ck.n]; if (!p) return decir("Esta receta no tiene pasos.");
+  decir(`Paso ${ck.n + 1} de ${x.pasos.length}. ${p.t ? plano(inl(p.t)) + ". " : ""}${plano(inl(p.txt))}`); }
+function leerIng() { if (!ck) return; const x = rec(ck.ids[ck.r]); decir("Ingredientes: " + x.ing.map(i => plano(`${i.cant || ""} ${inl(i.txt)}`)).join(". ")); }
+function vozOn() { if (!SR || voz) return; const r = new SR(); r.lang = "es-ES"; r.continuous = true; r.interimResults = false;
+  r.onresult = e => { if (window.speechSynthesis?.speaking) return; const t = e.results[e.results.length - 1][0].transcript.toLowerCase().trim(); oido = t; ordenVoz(t); };
+  r.onend = () => { if (voz?.r === r && ck) setTimeout(() => { try { r.start(); } catch (er) {} }, 250); };
+  r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture/.test(e.error)) { voz = null; avisoBreve("Sin permiso para el micrófono: dalo en los ajustes del navegador"); if (ck) pintarCk(); } };
+  voz = { r }; try { r.start(); } catch (er) {} leido = ""; pintarCk(); }
+function vozOff(pintar = true) { const r = voz?.r; voz = null; oido = ""; try { r?.stop(); } catch (er) {} window.speechSynthesis?.cancel(); if (pintar && ck) pintarCk(); }
+const NUM = { un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, quince: 15, veinte: 20, treinta: 30, cuarenta: 40 };
+function ordenVoz(t) { if (!ck) return; t = sinTilde(t);
+  const x = rec(ck.ids[ck.r]), p = x.pasos[ck.n];
+  if (/\b(temporizador|alarma|avisame|pon)\b/.test(t)) {
+    const n = t.replace(/\bmedia hora\b/, "30 min").replace(/\bhora y media\b/, "90 min").replace(/\b(un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|quince|veinte|treinta|cuarenta)\b/g, w => NUM[w]).replace(/minutos?/, "min").replace(/horas?/, "h").replace(/segundos?/, "s");
+    const q = tiempoDe(n) || (/temporizador/.test(t) && tiempoDe(p?.min));
+    if (q) { nuevoReloj(`${x.titulo.split(/[:(]/)[0]} · ${q.txt}`, q.seg); decir("Temporizador de " + q.txt.replace(/\bmin\b/, "minutos").replace(/\bh\b/, "horas").replace(/\bs\b/, "segundos")); }
+    else decir("¿De cuánto? Di, por ejemplo: temporizador cinco minutos."); return pintarCk(); }
+  if (/\b(siguiente|sigue|adelante|vale|hecho|listo|ya esta)\b/.test(t)) return ckMover(1);
+  if (/\b(atras|anterior|vuelve|antes)\b/.test(t)) return ckMover(-1);
+  if (/\bingrediente/.test(t)) { leerIng(); return pintarCk(); }
+  if (/\b(repite|lee|otra vez|que|como)\b/.test(t)) { leido = ""; return pintarCk(); }
+  if (/\b(cierra|salir|terminar|termina|para de escuchar|callate)\b/.test(t)) { vozOff(); return; }
+  pintarCk(); }
+function ckMover(dir) { if (!ck) return; const x = rec(ck.ids[ck.r]);
+  if (dir > 0) { if (ck.n < x.pasos.length - 1) ck.n++; else if (ck.r < ck.ids.length - 1) { ck.r++; ck.n = 0; } else { decir("¡Hecho! Que aproveche."); return pintarCk(); } }
+  else if (ck.n > 0) ck.n--; pintarCk(); }
+
 // en la receta: cuántos sois, y los ingredientes recalculados
 const escala = {};
 function filaIng(x, i, f, k, ok) { const at = `data-ingk="${x.id}|${k}" class="${ok ? "ok" : ""}"`;
@@ -854,6 +982,7 @@ function vacio(id) {
     <div class="sv-t" id="sv-t">${svFilas(pasa, id)}</div>
     <aside class="sv-r"><a class="tj" href="#/calc/pasteurizar"><small>Calculadora</small><b>¿Cuánto para pasteurizar?</b><span>Por grosor y temperatura (tablas de Baldwin)</span></a><h3>Reglas que no se saltan</h3>${SV.reglas.map((r, i) => `<details class="tj regla"><summary><small>${n2(i)}</small><b>${esc(r.titulo || "")}</b></summary><span>${inl(r.texto || "")}</span></details>`).join("")}</aside></div>`;
   if (id) document.getElementById("sv-" + id)?.scrollIntoView({ block: "center" });
+  hidratarFotos();
 }
 const svTmp = (x, p) => { const t = tiempoDe(p?.tiempo); return t && t.seg >= 60 ? `<button class="tmp" data-tmp="${t.seg}|${esc(x.nombre + " a " + nd(p.t) + " °C")}">Temporizador ${esc(t.txt)}</button>` : ""; };
 function svFilas(pasa, abierto) {
@@ -861,8 +990,8 @@ function svFilas(pasa, abierto) {
   return xs.length ? xs.map(x => { const pts = x.punto || [], t0 = pts[0];
     return `<details class="svf" id="sv-${x.id}" ${x.id === abierto || xs.length === 1 ? "open" : ""}><summary><b class="nm">${esc(x.nombre)}<small>${esc(x.grupo)}</small></b>
       <span class="gr">${pts.length > 1 ? `${nd(Math.min(...pts.map(p => p.t)))}–${nd(Math.max(...pts.map(p => p.t)))}` : t0 ? nd(t0.t) : ""}<i>°C</i></span><span class="ti">${pts.length > 1 ? "según el punto" : esc(t0?.tiempo || "")}</span></summary>
-      <div class="svd">${pts.length > 1 ? `<div class="pts">${pts.map(p => `<div class="tj"><small>${esc(p.punto || "")}</small><b>${nd(p.t)} °C</b><span>${esc(p.tiempo)}</span>${svTmp(x, p)}</div>`).join("")}</div>` : ""}
-        ${pts.length === 1 ? svTmp(x, t0) : ""}${x.antes ? `<p><b>Antes.</b> ${inl(x.antes)}</p>` : ""}${x.acabado ? `<p><b>Para acabar.</b> ${inl(x.acabado)}</p>` : ""}${x.nota ? `<p class="nota"><b>Ojo.</b> ${inl(x.nota)}</p>` : ""}
+      <div class="svd">${pts.length > 1 ? `<div class="pts">${pts.map((p, i) => `<div class="tj"><small>${esc(p.punto || "")}</small><b>${nd(p.t)} °C</b><span>${esc(p.tiempo)}</span>${svTmp(x, p)}${fotosPunto(x, i)}</div>`).join("")}</div>` : ""}
+        ${pts.length === 1 ? svTmp(x, t0) + fotosPunto(x, 0) : ""}${x.antes ? `<p><b>Antes.</b> ${inl(x.antes)}</p>` : ""}${x.acabado ? `<p><b>Para acabar.</b> ${inl(x.acabado)}</p>` : ""}${x.nota ? `<p class="nota"><b>Ojo.</b> ${inl(x.nota)}</p>` : ""}
         ${x.fuentes?.length ? `<p class="fu">Fuentes: ${x.fuentes.map(f => { const m = String(f).match(/^(.*?):?\s*(https?:\/\/\S+)$/); return m ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || new URL(m[2]).hostname)}</a>` : esc(f); }).join(" · ")}</p>` : ""}</div></details>`; }).join("")
     : `<p class="pie">No está en la tabla. Dímelo y la busco con fuentes.</p>`;
 }
@@ -1010,6 +1139,8 @@ function ruta() {
   let [s0, id] = decodeURIComponent(location.hash.slice(2)).split("/");
   if (s0 === "quiero") s0 = "aprender"; // Quiero se unió a Aprender: los enlaces viejos siguen funcionando
   if (s0 === "cenas") s0 = "compra";
+  if (s0 !== "lista" && lv) { lv.parar?.(); lv = null; }
+  if (s0 === "lista" && id) { document.body.dataset.s = "compra"; cab("compra"); aviso(); if (ck) cerrarCk(); if (notas) { notas.destruir(); notas = null; } return listaVivo(id); }
   const s = RUTAS.includes(s0) ? s0 : "notas";
   document.body.dataset.s = s; cab(s); aviso(); if (ck) cerrarCk();
   if (s !== "notas" && notas) { notas.destruir(); notas = null; }
@@ -1051,6 +1182,9 @@ document.addEventListener("pointerover", e => { const a = e.target.closest("[dat
 function extrasClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; let v;
   if (d("buscar")) { paleta.abrir(); return true; }
   if (d("qfuera")) { q = ""; indice(location.hash.includes("utensilios") ? "utensilios" : "recetas"); return true; }
+  if (lvClic(e) || svClic(e)) return true;
+  if (d("cdirecto")) { enDirecto(); return true; }
+  if (d("ckvoz")) { voz ? vozOff() : vozOn(); return true; }
   if ((v = d("tmp"))) { e.stopPropagation(); const [seg, ...n] = v.tmp.split("|"); nuevoReloj(n.join("|"), +seg); const b = e.target.closest("[data-tmp]"); b.classList.add("puesto"); setTimeout(() => b.classList.remove("puesto"), 900); return true; }
   if ((v = d("cocinar"))) { cocinar([v.cocinar]); return true; }
   if (d("ckfuera")) { cerrarCk(); return true; }
@@ -1105,12 +1239,12 @@ document.addEventListener("input", e => { const t = e.target;
   if (t.dataset.mnota != null) { mis.notas[t.dataset.mnota] = t.value; clearTimeout(tNota); tNota = setTimeout(() => { mis.notas[t.dataset.mnota] = t.value; guardarM(); }, 500); return; }
   if (t.closest(".calcs") && t.matches("input,select")) { calcTodo(t.dataset.c); return; }
   if (t.dataset.qt != null) { qT = t.value; const p = x => (!fNivel || x.nivel === fNivel) && (!qT || sinTilde([x.nombre, x.otros, x.que].join(" ")).includes(sinTilde(qT))); $("#tec-l").innerHTML = tecLista(p); return; }
-  if (t.dataset.qv != null) { qV = t.value; $("#sv-t").innerHTML = svFilas(x => (!gV || x.grupo === gV) && (!qV || sinTilde(x.nombre + " " + x.grupo).includes(sinTilde(qV)))); return; } });
+  if (t.dataset.qv != null) { qV = t.value; $("#sv-t").innerHTML = svFilas(x => (!gV || x.grupo === gV) && (!qV || sinTilde(x.nombre + " " + x.grupo).includes(sinTilde(qV)))); hidratarFotos(); return; } });
 // llega de tu cuenta algo cambiado en otro dispositivo: se recarga lo de aquí y se repinta (si estás escribiendo, espera a que acabes)
 let tNube = 0, tecleo = 0;
 addEventListener("input", () => { tecleo = Date.now(); }, true);
 function deLaNube() {
-  for (const [o, n] of [[cmp, leerCmp()], [coc, leerCoc()], [mis, leerMis()], [apr, leerApr()]]) { for (const k of Object.keys(o)) delete o[k]; Object.assign(o, n); }
+  for (const [o, n] of [[cmp, leerCmp()], [coc, leerCoc()], [mis, leerMis()], [apr, leerApr()], [svf, leerSVF()]]) { for (const k of Object.keys(o)) delete o[k]; Object.assign(o, n); }
   repintarNube(); }
 function repintarNube() { const a = document.activeElement; clearTimeout(tNube);
   if (Date.now() - tecleo < 3000 && a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { tNube = setTimeout(repintarNube, 1500); return; } // estás escribiendo: se repinta cuando pares

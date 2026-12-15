@@ -13,6 +13,7 @@ async function pagina(vp, touch = false) {
 const st = (p, id = "cena") => p.evaluate(id => JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id) || "null"), id);
 const n = async (p, f, id) => (await st(p, id))?.items.filter(f).length ?? 0;
 const arrastra = async (p, x0, y0, x1, y1, pasos = 10) => { await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move(x1, y1, { steps: pasos }); await p.mouse.up(); };
+const bbR = r => r.x + r.width;
 const solapa = (a, c) => a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y + c.height && a.y + a.height > c.y;
 
 // ── 1. Escritorio (ratón) ──
@@ -139,6 +140,87 @@ const solapa = (a, c) => a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y
   await p.context().close();
 }
 
+// ── 1b. Conectores y minimapa (escritorio) ──
+{
+  const { p } = await pagina({ width: 1440, height: 900 }), pane = p.locator(".pane").first();
+  const caja = id => pane.locator(`.it[data-id="${id}"]`).boundingBox(), cxs = async (id) => ((await st(p, id))?.items || []).filter(t => t.t === "cx");
+  const centroDe = r => [r.x + r.width / 2, r.y + r.height / 2];
+  // extremos del conector en pantalla y distancia de cada uno al borde de su caja (fuera de ella, a pocos px)
+  const geo = (cid, ia, ib) => p.evaluate(([cid, ia, ib]) => { const pn = document.querySelector(".pane"), d = pn.querySelector(`g[data-id="${cid}"] path.cxl`)?.getAttribute("d"); if (!d) return null;
+    const n = d.match(/-?\d*\.?\d+/g).map(Number), m = pn.querySelector(".mundo").getBoundingClientRect(), s = +getComputedStyle(pn.querySelector(".mundo")).getPropertyValue("--s");
+    const scr = (x, y) => ({ x: m.left + x * s, y: m.top + y * s }), a = scr(n[0], n[1]), b = scr(n[2], n[3]);
+    const fuera = (q, id) => { if (!id) return 0; const r = pn.querySelector(`.it[data-id="${id}"]`).getBoundingClientRect(), dx = Math.max(r.left - q.x, 0, q.x - r.right), dy = Math.max(r.top - q.y, 0, q.y - r.bottom); return Math.hypot(dx, dy); };
+    let clic = null; for (let k = .2; k <= .8 && !clic; k += .05) { const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k; if (document.elementFromPoint(x, y)?.closest("g.cx")?.dataset.id === cid) clic = [x, y]; }
+    return { a, b, da: fuera(a, ia), db: fuera(b, ib), clic }; }, [cid, ia, ib]);
+  ok("la barra trae «Conector»", await p.locator('[data-h="conector"]').isVisible());
+  await p.keyboard.press("c"); ok("tecla C → conector", await p.locator('[data-h="conector"][aria-pressed="true"]').count() === 1);
+  const a = await caja("s1"), c = await caja("s4");
+  await arrastra(p, ...centroDe(a), ...centroDe(c), 12); await p.waitForTimeout(100);
+  let cx = (await cxs())[0]; ok("conector creado de caja a caja", cx && cx.a === "s1" && cx.b === "s4" && cx.bx === undefined, JSON.stringify(cx));
+  let gm = await geo(cx?.id, "s1", "s4");
+  ok("sale y llega al borde de cada caja", gm && gm.da > 0 && gm.da < 12 && gm.db > 0 && gm.db < 12, gm && `${gm.da.toFixed(1)} / ${gm.db.toFixed(1)} px`);
+  await p.screenshot({ path: `${OUT}/escritorio-conector.png` });
+  await p.keyboard.press("Meta+z"); ok("⌘Z quita el conector recién hecho", (await cxs()).length === 0);
+  await arrastra(p, ...centroDe(a), ...centroDe(c), 12); cx = (await cxs())[0];
+  // suelto en vacío
+  await arrastra(p, ...centroDe(c), c.x + c.width + 260, c.y + 260, 10);
+  const libre = (await cxs()).find(t => t.a === "s4"); ok("soltado en vacío: extremo libre", libre && libre.b === null && Number.isFinite(libre.bx), JSON.stringify(libre));
+  // mover una caja: el conector la sigue
+  await p.keyboard.press("v"); await p.keyboard.press("Escape"); const b0 = (await geo(cx.id, "s1", "s4")).b;
+  await arrastra(p, c.x + 10, c.y + 10, c.x + 160, c.y + 110, 8); await p.waitForTimeout(100);
+  gm = await geo(cx.id, "s1", "s4");
+  ok("al mover la caja, el conector la sigue", gm && Math.hypot(gm.b.x - b0.x, gm.b.y - b0.y) > 40 && gm.db > 0 && gm.db < 12, gm && `${gm.db.toFixed(1)} px del borde`);
+  // seleccionar el conector: menú negro, color, más grueso
+  ok("el conector se puede tocar", !!gm?.clic); await p.mouse.click(...gm.clic); await p.waitForTimeout(100);
+  const ms = pane.locator(".msel"); ok("menú negro al elegir el conector", await ms.isVisible() && await p.evaluate(id => document.querySelector(`.pane g[data-id="${id}"]`).classList.contains("gsel"), cx.id));
+  await ms.locator('[data-m="col"]').click(); await ms.locator('[data-m="c"]').nth(1).click(); ok("color del conector desde el menú", (await cxs()).find(t => t.id === cx.id).c === "#f2b705");
+  const w0 = (await cxs()).find(t => t.id === cx.id).w; await ms.locator('[data-m="mas"]').click(); ok("«Más grande» engorda el conector", Math.abs((await cxs()).find(t => t.id === cx.id).w / w0 - 1.25) < .001);
+  await p.screenshot({ path: `${OUT}/escritorio-conector-menu.png` });
+  await ms.locator('[data-m="borrar"]').click(); ok("borrar el conector desde el menú", !(await cxs()).some(t => t.id === cx.id));
+  await p.keyboard.press("Meta+z"); ok("⌘Z lo devuelve", (await cxs()).some(t => t.id === cx.id));
+  // borrar una caja se lleva sus conectores; deshacer los recupera
+  await p.keyboard.press("Escape"); const c2 = await caja("s4"); await p.mouse.click(c2.x + 10, c2.y + 10); await p.keyboard.press("Backspace"); await p.waitForTimeout(100);
+  ok("borrar una caja borra sus conectores", !(await st(p)).items.some(t => t.id === "s4") && (await cxs()).length === 0, `${(await cxs()).length} conectores`);
+  await p.keyboard.press("Meta+z"); await p.waitForTimeout(100); ok("⌘Z devuelve caja y conectores", (await cxs()).length === 2 && !!(await geo(cx.id, "s1", "s4")));
+  // duplicar dos cajas unidas: el conector va con ellas
+  await p.keyboard.press("Escape"); const a3 = await caja("s1"), c3 = await caja("s4");
+  await p.mouse.click(a3.x + 20, a3.y + 20); await p.keyboard.down("Shift"); await p.mouse.click(c3.x + 10, c3.y + 10); await p.keyboard.up("Shift");
+  const ids0 = new Set((await st(p)).items.map(t => t.id)); await p.keyboard.press("Meta+d"); await p.waitForTimeout(100);
+  const nuevos = (await st(p)).items.filter(t => !ids0.has(t.id)), ncx = nuevos.find(t => t.t === "cx");
+  ok("duplicar dos cajas unidas lleva su conector", nuevos.length === 4 && ncx && nuevos.some(t => t.id === ncx.a) && nuevos.some(t => t.id === ncx.b), `${nuevos.length} nuevos`);
+  await p.keyboard.press("Meta+z"); ok("⌘Z deshace el duplicado", (await st(p)).items.length === ids0.size);
+  // copiar al otro lienzo
+  await p.mouse.click(a3.x + 20, a3.y + 20); await p.keyboard.down("Shift"); await p.mouse.click(c3.x + 10, c3.y + 10); await p.keyboard.up("Shift"); await p.keyboard.press("Meta+c");
+  const pane2 = await p.locator(".pane").nth(1).boundingBox(); await p.mouse.click(pane2.x + pane2.width * .5, pane2.y + pane2.height * .75); await p.keyboard.press("Meta+v"); await p.waitForTimeout(300);
+  const id2 = (await st(p, "ideas"))?.items || [], cx2 = id2.filter(t => t.t === "cx");
+  // van los dos: el que las une y el que sale suelto de s4
+  ok("copiar dos cajas unidas a otro lienzo lleva sus conectores", cx2.length === 2 && cx2.every(t => id2.some(x => x.id === t.a) && (t.b === null || id2.some(x => x.id === t.b))) && cx2.some(t => t.b), `${cx2.length} conectores`);
+  ok("el conector pegado se dibuja", await p.evaluate(id => !!document.querySelectorAll(".pane")[1].querySelector(`g[data-id="${id}"] path.cxl`), cx2[0]?.id));
+  // lienzo viejo sin ids: se les da uno al abrir
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")); delete s.items.find(t => t.id === "s6").id; localStorage.setItem("ejemplos-lienzo-cena", JSON.stringify(s)); });
+  await p.reload(); await p.waitForTimeout(900); await pane.locator(".it").first().click(); await p.keyboard.press("ArrowRight");
+  ok("migración: todo item tiene id", (await st(p)).items.every(t => t.id));
+  // minimapa
+  ok("minimapa cerrado de inicio", await pane.locator(".mapa").isHidden());
+  await pane.locator('[data-z="mapa"]').click(); await p.waitForTimeout(100);
+  ok("botón abre el minimapa", await pane.locator(".mapa").isVisible() && await p.evaluate(() => localStorage.getItem("lienzo-mapa")) === "1");
+  const mb = await pane.locator(".mapa").boundingBox(); ok("minimapa de 180×120 abajo a la derecha", Math.abs(mb.width - 180) < 1 && Math.abs(mb.height - 120) < 1 && mb.x + mb.width > bbR(await pane.boundingBox()) - 20, JSON.stringify(mb));
+  const img = () => pane.locator(".mapa canvas").evaluate(c => c.toDataURL());
+  const v0 = await st(p), i0 = await img(); await p.mouse.click(mb.x + 15, mb.y + 15); await p.waitForTimeout(300); const v1 = await st(p);
+  ok("clic en el minimapa mueve la vista", Math.abs(v1.x - v0.x) > 20 || Math.abs(v1.y - v0.y) > 20, `${v0.x.toFixed(0)},${v0.y.toFixed(0)} → ${v1.x.toFixed(0)},${v1.y.toFixed(0)}`);
+  ok("el minimapa se repinta al mover la vista", await img() !== i0);
+  await arrastra(p, mb.x + 30, mb.y + 60, mb.x + 120, mb.y + 60, 8); await p.waitForTimeout(300); const v2 = await st(p);
+  ok("arrastrar en el minimapa lleva la vista (a la derecha)", v2.x < v1.x - 20, `${v1.x.toFixed(0)} → ${v2.x.toFixed(0)}`);
+  await p.screenshot({ path: `${OUT}/escritorio-minimapa.png` });
+  const i1 = await img(); const pb = await pane.boundingBox(); await arrastra(p, pb.x + pb.width * .5, pb.y + pb.height * .5, pb.x + pb.width * .3, pb.y + pb.height * .4, 5); await p.waitForTimeout(900);
+  ok("mover el lienzo actualiza el minimapa", await img() !== i1);
+  ok("sin animación continua", await p.evaluate(() => new Promise(ok => { let n = 0; const raf = requestAnimationFrame; window.requestAnimationFrame = f => { n++; return raf(f); }; setTimeout(() => { window.requestAnimationFrame = raf; ok(n === 0); }, 600); })));
+  await p.reload(); await p.waitForTimeout(900); ok("se recuerda abierto al volver", await pane.locator(".mapa").isVisible());
+  await pane.locator('[data-z="mapa"]').click(); ok("el botón lo cierra", await pane.locator(".mapa").isHidden() && await p.evaluate(() => localStorage.getItem("lienzo-mapa")) === "0");
+  await pane.locator('[data-z="mapa"]').click();
+  await p.context().close();
+}
+
 // ── 2. iPad (lápiz y dedo por CDP) ──
 {
   const { p, cdp } = await pagina({ width: 1180, height: 820 }, true), pane = p.locator(".pane").first(), bb = await pane.boundingBox();
@@ -171,6 +253,13 @@ const solapa = (a, c) => a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y
   await lapiz(raya(bb.x + bb.width * .2, bb.y + 560, bb.x + bb.width * .6, bb.y + 680)); const it2 = (await st(p)).items;
   ok("lápiz en «goma» borra (no dibuja)", !it2.some(t => t.t === "tr" && !ids1.has(t.id) && t.d.includes("Q")), `${it2.length} cosas`);
   await p.locator('[data-h="mover"]').click(); await p.screenshot({ path: `${OUT}/ipad.png` });
+  // conector con el dedo y minimapa en el iPad
+  await p.keyboard.press("Shift+Digit1"); await p.waitForTimeout(200); await p.locator('[data-h="conector"]').click();
+  const a1 = await pane.locator('.it[data-id="s1"]').boundingBox(), a4 = await pane.locator('.it[data-id="s4"]').boundingBox();
+  await dedo(raya(a1.x + a1.width / 2, a1.y + a1.height / 2, a4.x + a4.width / 2, a4.y + a4.height / 2)); await p.waitForTimeout(150);
+  ok("iPad: conector con el dedo", (await st(p)).items.some(t => t.t === "cx" && t.a === "s1" && t.b === "s4"));
+  await pane.locator('[data-z="mapa"]').click(); await p.waitForTimeout(150); ok("iPad: minimapa visible", await pane.locator(".mapa").isVisible());
+  await p.locator('[data-h="mover"]').click(); await p.screenshot({ path: `${OUT}/ipad-minimapa.png` });
   await p.context().close();
 }
 
@@ -185,6 +274,7 @@ for (const w of [390, 360]) {
   await p.screenshot({ path: `${OUT}/movil-${w}.png` });
   await p.locator('[data-h="mas"]').tap(); await p.waitForTimeout(100); await p.screenshot({ path: `${OUT}/movil-${w}-mas.png` });
   ok(`móvil ${w}: «Más» trae resaltador, nota y formas`, await p.locator('.pop [data-h="resaltar"]').isVisible() && await p.locator('.pop [data-h="nota"]').isVisible() && await p.locator(".pop [data-forma]").count() === 3);
+  ok(`móvil ${w}: «Más» trae el conector`, await p.locator('.pop [data-h="conector"]').isVisible());
   await p.locator('.pop [data-h="nota"]').tap(); ok(`móvil ${w}: «Más» enseña la herramienta activa`, await p.locator('[data-h="mas"][aria-pressed="true"]').count() === 1);
   const bb = await p.locator(".pane").first().boundingBox(); await p.touchscreen.tap(bb.x + bb.width / 2, bb.y + 300); await p.waitForTimeout(200); await p.keyboard.type("Nota en el móvil");
   await p.touchscreen.tap(bb.x + 30, bb.y + bb.height - 120); await p.waitForTimeout(200);
@@ -192,6 +282,11 @@ for (const w of [390, 360]) {
   const m = await p.locator(".pane .msel").first().boundingBox(); ok(`móvil ${w}: menú dentro de la pantalla`, m && m.x >= 0 && m.x + m.width <= w, JSON.stringify(m));
   await p.screenshot({ path: `${OUT}/movil-${w}-nota.png` });
   await p.locator('[data-h="color"]').tap(); await p.waitForTimeout(100); await p.screenshot({ path: `${OUT}/movil-${w}-color.png` });
+  await p.locator('[data-h="color"]').tap(); await p.locator('.pane >> nth=0 >> [data-z="mapa"]').tap(); await p.waitForTimeout(200);
+  const mm = await p.locator(".pane >> nth=0 >> .mapa").boundingBox(), hh = await p.locator(".herr").boundingBox(), zz = await p.locator(".pane >> nth=0 >> .zoom").boundingBox(), nn = await p.locator(".pane >> nth=0 >> .nombre").boundingBox();
+  ok(`móvil ${w}: el minimapa no tapa la barra`, mm && !solapa(mm, hh) && mm.x + mm.width <= w, JSON.stringify(mm));
+  ok(`móvil ${w}: el zoom no pisa el nombre`, !solapa(zz, nn), `${JSON.stringify(zz)} ${JSON.stringify(nn)}`);
+  await p.screenshot({ path: `${OUT}/movil-${w}-minimapa.png` });
   await ctx.close();
 }
 ok("sin errores de consola", !errores.length, errores.join(" | "));

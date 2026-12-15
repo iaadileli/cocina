@@ -11,6 +11,23 @@ service cloud.firestore {
         && request.resource.data.creado is int
         && (!('datos' in request.resource.data) || (request.resource.data.datos is string && request.resource.data.datos.size() <= 1000000));
     }
+    // Listas de la compra compartidas en directo: el código (20 letras al azar) es la llave.
+    // Solo se puede abrir una conociendo su código (get, nunca list), y hay que haber entrado con una cuenta.
+    match /listas/{id} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && id.size() >= 16
+        && request.resource.data.id == id && request.resource.data.dueno == request.auth.uid
+        && request.resource.data.keys().hasOnly(['id', 'dueno', 'nombre', 'creado', 'cambiado', 'it'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 200
+        && request.resource.data.it is map && request.resource.data.it.size() <= 400;
+      allow update: if request.auth != null
+        && request.resource.data.id == resource.data.id && request.resource.data.dueno == resource.data.dueno
+        && request.resource.data.creado == resource.data.creado
+        && request.resource.data.keys().hasOnly(['id', 'dueno', 'nombre', 'creado', 'cambiado', 'it'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 200
+        && request.resource.data.it is map && request.resource.data.it.size() <= 400;
+      allow delete: if request.auth != null && resource.data.dueno == request.auth.uid;
+    }
     // Páginas del cuaderno anterior (texto, y la ficha de sus audios y fotos).
     match /users/{uid}/paginas/{id} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
