@@ -47,7 +47,8 @@ if (enlace) { console.log("Enlace de la cena");
   const q = new URLSearchParams((enlace.split("#/nueva-cena?")[1] || ""));
   if (!enlace.includes("#/nueva-cena?")) mal("el enlace tiene que llevar #/nueva-cena?…");
   const ps = (q.get("p") || "").split(",").filter(Boolean); if (!ps.length) mal("el enlace no lleva platos (p=id1,id2)");
-  for (const id of ps) if (!ids.has(id)) mal(`el plato «${id}» del enlace no existe`);
+  for (const x of ps) { const [id, f] = x.split(":"); if (!ids.has(id)) mal(`el plato «${id}» del enlace no existe`);
+    if (f != null && !/^(\d+(\.\d+)?|\d+\/\d+)$/.test(f)) mal(`«${x}»: la parte va como número o fracción («:1», «:0.5», «:1/4»)`); }
   if (q.get("f") && !/^\d{4}-\d\d-\d\d$/.test(q.get("f"))) mal("f (fecha) tiene que ser AAAA-MM-DD");
   if (q.get("h") && !/^\d\d:\d\d$/.test(q.get("h"))) mal("h (hora) tiene que ser HH:MM");
   if (!fallos) console.log("  enlace correcto: " + ps.join(", ")); }

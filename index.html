@@ -1143,7 +1143,10 @@ function ruta() {
     if (!c) { c = nuevaCena((q.get("n") || "Cena nueva").slice(0, 80)); c.desde = mN[1];
       const n = parseInt(q.get("c"), 10); if (n > 0 && n < 100) c.comensales = n;
       if (/^\d{4}-\d\d-\d\d$/.test(q.get("f") || "")) c.fecha = q.get("f"); if (/^\d\d:\d\d$/.test(q.get("h") || "")) c.hora = q.get("h");
-      const ids = (q.get("p") || "").split(",").map(x => x.trim()).filter(Boolean), malos = ids.filter(id => !anadirPlato(c, id));
+      // cada plato puede llevar «:parte» (de ración por persona: 1, 0.5, 1/4…); sin ella, se reparte solo
+      const ps = (q.get("p") || "").split(",").map(x => x.trim()).filter(Boolean).map(x => { const [id, f] = x.split(":"), [n, d] = (f || "").split("/").map(Number); return { id, parte: f ? (d ? n / d : n) : null }; });
+      const malos = ps.filter(o => !anadirPlato(c, o.id)).map(o => o.id);
+      ps.forEach(o => { const pl = c.platos.find(x => x.id === o.id); if (pl && pl.parte != null && o.parte > 0 && o.parte <= 4) { pl.parte = o.parte; pl.aMano = true; } }); repartir(c);
       guardarC(); setTimeout(() => avisoBreve(`Cena «${c.nombre}» creada con ${c.platos.length} platos${malos.length ? ` (no encuentro: ${malos.join(", ")})` : ""}`), 300); }
     cmp.sel = c.id; guardarC(); history.replaceState(null, "", "#/compra"); }
   let [s0, id] = decodeURIComponent(location.hash.slice(2)).split("/");

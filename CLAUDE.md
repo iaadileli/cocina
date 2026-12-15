@@ -24,21 +24,27 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
 
 ```js
 {
-  id: "palometa-sushi-cuatro-maneras",          // minúsculas, sin tildes, con guiones; único
-  titulo: "Palometa roja en sushi, cuatro maneras",
+  id: "palometa-nigiri-aburi",                  // minúsculas, sin tildes, con guiones; único
+  titulo: "Nigiris de palometa roja, aburi (con soplete)",
   sub: "", sale: "4 raciones",                  // «N raciones» → la web escala por comensales. Si es una tanda, «1 bote», «unos 500 g»…
   pais: "Japón",                                // uno de: Tailandia, Japón, España, Italia, Reino Unido, Bélgica, China, Grecia, Perú, México (o "")
   tipo: "pescados-y-mariscos",                  // salsas, carnes, bases, bebidas, verduras, pescados-y-mariscos, legumbres-y-tofu, fermentos, arroces, huevos, caldos-y-sopas, pastas, conservas-y-curados
   tags: ["receta", "japón", "pescados-y-mariscos", "propuesta"], uso: [],
   intro: ["Propuesta mía, sin probar todavía en tu cocina. …de dónde sale (fuentes con nombre)…"],
-  ing: [ { cant: "200 g", txt: "arroz de sushi", nota: "" }, { cant: "1 ×", txt: "palometa roja de 1–1,5 kg", nota: "entera; los lomos para sushi y la cabeza y espinas para la sopa" } ],
-  pasos: [ { t: "Kobujime", min: "3 h", txt: "…" } ], // min = tiempo del paso («10 min», «2–3 min», «1 h», «30 s») → sale un botón de temporizador; "" si no tiene
+  ing: [ { cant: "1 ×", txt: "palometa roja", nota: "entera, de 1–1,5 kg; en cuatro lomos (la cabeza y las espinas, para la sopa)" }, { cant: "", txt: "sal en escamas", nota: "" } ],
+  pasos: [ { t: "Aburi", min: "", txt: "…" } ], // min = tiempo del paso («10 min», «2–3 min», «1 h», «30 s») → sale un botón de temporizador; "" si no tiene
   claves: ["…lo que hace que salga bien…"]
 }
 ```
 
 - **Cantidades** en gramos y mililitros (`"200 g"`, `"15 ml"`). Las piezas van con `"2 ×"`, y `""` si es «al gusto». Así la lista de la compra suma y escala bien.
-- **Un plato por receta.** Si se pide «un lomo de cada manera», va en una receta con un paso por manera (cada uno con su tiempo). Lo que se hace aparte, como una sopa con las espinas, va en su propia receta, porque así cada plato entra solo en la cena.
+- **Una manera, una receta.** Cada técnica o preparación es su propia receta, completa y pensada para la pieza entera, para poder hacerla sola otro día.
+  - Por ejemplo, «un lomo en aburi, otro en yubiki, otro en kobujime y otro natural» son **cuatro recetas**: `palometa-nigiri-aburi`, `-yubiki`, `-kobujime` y `-natural`, cada una para la palometa entera. Nunca una receta con «cuatro maneras».
+  - Lo que comparten va en **su propia receta** y no se repite dentro de cada una: el arroz de sushi (`arroz-sushi`), un caldo, una masa, una salsa. Cada receta dice en su intro qué otra receta necesita.
+  - Lo que se hace con lo que sobra, como una sopa con la cabeza y las espinas, es otra receta más.
+  - La combinación del día («un lomo de cada manera») **no es una receta: es la cena**. Se monta con el enlace, dando a cada plato su parte (ver abajo).
+  - Antes de crear una receta, busca si ya existe (`arroz-sushi`, salsas, caldos…) y úsala.
+- **Ingredientes que suman bien:** el mismo ingrediente, escrito exactamente igual en todas las recetas (por ejemplo `"palometa roja"`, con el tamaño en la nota). Así, en una cena, la lista de la compra lo suma en una sola línea. No pongas comas en `txt`: la lista corta el nombre en la primera coma.
 - **No inventes.** Tiempos, temperaturas, proporciones y técnicas sacados de fuentes fiables y nombradas en `intro` (libros, Serious Eats, Just One Cookbook, Rocook, Baldwin para sous vide…). Si no lo sabes, dilo.
 - **Seguridad alimentaria siempre:**
   - Pescado crudo o poco hecho: congelarlo antes por el anisakis. En casa, la AESAN recomienda −20 °C al menos 5 días (congelador de 3 estrellas o más), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. El soplete o un escaldado rápido no bastan: hace falta llegar a 60 °C en el centro durante 1 min. Que salga en `claves`.
@@ -52,7 +58,7 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
 Las cenas no viven en el repo, sino en el navegador y la cuenta de Google de quien usa la web. Para montar una cena, **da un enlace** que la crea al abrirlo:
 
 ```
-https://iaadileli.github.io/cocina/#/nueva-cena?n=Cena%20de%20palometa&c=4&f=2026-12-19&h=21:30&p=palometa-sushi-cuatro-maneras,sopa-palometa
+https://iaadileli.github.io/cocina/#/nueva-cena?n=Sushi%20de%20palometa&c=4&f=2026-12-19&h=21:30&p=arroz-sushi:1,palometa-nigiri-natural:1/4,palometa-nigiri-aburi:1/4,palometa-nigiri-yubiki:1/4,palometa-nigiri-kobujime:1/4,sopa-palometa:1
 ```
 
 - Parámetros:
@@ -61,13 +67,15 @@ https://iaadileli.github.io/cocina/#/nueva-cena?n=Cena%20de%20palometa&c=4&f=202
   - `f`: fecha AAAA-MM-DD;
   - `h`: hora HH:MM;
   - `p`: los id de las recetas, separados por comas. Pueden ser nuevos o de los que ya existen (búscalos en las recetas).
+    Cada uno puede llevar `:parte`, la ración por persona de ese plato: `:1` entera, `:1/2`, `:1/4`. Sin ella, la web reparte sola.
+    Si es un lomo de cada manera, cada técnica va con `:1/4`; el arroz y la sopa, con `:1`. Así la lista pide **una** palometa, no cuatro.
 - Solo `p` es obligatorio. Codifica los espacios como `%20`. Abrirlo dos veces no la duplica.
 - Al abrirlo salen la cena, la lista de la compra por pasillos y el plan del día con la hora.
 - Comprueba el enlace con `node test/recetas.mjs "<enlace>"` **antes** de darlo.
 
 ## Qué contestar al final (para leer en el móvil)
 
-1. **Primero de todo, en el primer mensaje**, la lista de la compra para el mercado, agrupada y con cantidades. No esperes a publicar para darla.
+1. **Primero de todo, en el primer mensaje**, la lista de la compra para el mercado, agrupada y con cantidades (una sola vez cada cosa, aunque la usen varias recetas). No esperes a publicar para darla.
 2. Al terminar:
    - el enlace de la cena (en un bloque de código);
    - el enlace de cada receta: `https://iaadileli.github.io/cocina/#/recetas/<id>`;
