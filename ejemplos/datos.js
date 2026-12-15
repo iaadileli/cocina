@@ -129,6 +129,67 @@ const PROPUESTAS = [{
     { t: "Guardar", min: "", txt: "Deja que se enfríe y a la nevera, en un tarro: aguanta hasta un mes." }
   ],
   claves: ["Stupak dice que sabe como un cruce entre el aceite de chile de Sichuan y una salsa picante de vinagre.", "Con chile piquín y almendras también sale, según él: hay muchísimas versiones.", "No le quites vinagre: es lo que la deja guardar un mes. Una macha solo de aceite con ajo no se guarda igual."]
+}, {
+  id: "palometa-sushi-cuatro-maneras", titulo: "Palometa roja en sushi, cuatro maneras", sub: "Aburi, yubiki, kobujime y natural", sale: "4 raciones", pais: "Japón", tipo: "pescados-y-mariscos", tags: ["receta", "japón", "pescados-y-mariscos", "propuesta"], uso: [],
+  intro: ["Propuesta mía, sin probar todavía en tu cocina. La palometa roja (Beryx splendens) es el kinmedai japonés, uno de los pescados clásicos del aburi y del yubiki por su piel roja y grasa. Arroz y su aliño, de Just One Cookbook («Sushi Rice»); kobujime, de la ficha «Kobujime» del Ministerio de Agricultura de Japón (MAFF) y de «Tai Kobujime» de Cooking with Dog; yubiki (escaldar la piel con agua hirviendo y cortar en hielo, el «matsukawa-zukuri») y aburi, de la técnica de sushi de toda la vida tal como la explican Just One Cookbook y Serious Eats. Seguridad: AESAN (anisakis) y Reglamento (CE) 853/2004.", "Cuentas: de una palometa de 1,5 kg salen unos 600 g de lomos con piel (dos filetes partidos en lomo alto y ventresca = cuatro lomos de unos 150 g). Con las mermas (piel, ventresca fina, recortes), cada lomo da unos 8–10 nigiris de 12–15 g de pescado: unos 32–40 en total, 8–10 por persona, uno de cada manera en cada ronda. Si quieres más, pide una pieza de 1,8–2 kg. La cabeza y las espinas van a la «Sopa de cabeza y espinas de palometa»."],
+  ing: [
+    { cant: "1 ×", txt: "palometa roja de 1–1,5 kg", nota: "escamada, en cuatro lomos con piel, sin espinas; congelada antes (mira las claves). La cabeza y las espinas, para la sopa" },
+    { cant: "400 g", txt: "arroz japonés de grano corto", nota: "para sushi" },
+    { cant: "480 ml", txt: "agua", nota: "para cocer el arroz" },
+    { cant: "70 ml", txt: "vinagre de arroz", nota: "" },
+    { cant: "30 g", txt: "azúcar", nota: "" },
+    { cant: "5 g", txt: "sal fina", nota: "para el aliño del arroz" },
+    { cant: "20 g", txt: "kombu", nota: "una lámina de unos 10 × 20 cm partida en dos, o lo que cubra el lomo por las dos caras; para el kobujime" },
+    { cant: "15 ml", txt: "sake", nota: "para limpiar el kombu" },
+    { cant: "2 g", txt: "sal fina", nota: "para salar el lomo del kobujime" },
+    { cant: "", txt: "sal en escamas", nota: "para el aburi" },
+    { cant: "1 ×", txt: "limón o lima", nota: "unas gotas y ralladura para el aburi" },
+    { cant: "", txt: "hielo", nota: "un bol con agua y hielo para el yubiki" },
+    { cant: "", txt: "wasabi", nota: "" },
+    { cant: "60 ml", txt: "salsa de soja", nota: "para mojar" },
+    { cant: "", txt: "gari (jengibre encurtido)", nota: "" }
+  ],
+  pasos: [
+    { t: "Congelar (días antes)", min: "", txt: "Si la palometa es fresca, hay que congelarla antes de comerla cruda: en casa, a −20 °C al menos 5 días (congelador de 3 estrellas o más), ya en lomos, bien envueltos en film y en una bolsa. Si no te da tiempo, pide en la pescadería que te la congelen en su abatidor para consumo en crudo, o cómprala ya congelada. Descongélala en la nevera, sin sacarla de la bolsa, unas 24 horas antes." },
+    { t: "Preparar los lomos", min: "", txt: "Seca los cuatro lomos con papel. Quita con unas pinzas las espinas que queden en la línea central. Decide cuál va de cada manera: los dos con la piel más bonita, para aburi y yubiki (se quedan con piel); a los otros dos, para kobujime y natural, quítales la piel deslizando el cuchillo entre la piel y la carne." },
+    { t: "Salar el lomo del kobujime", min: "20 min", txt: "Empieza unas 4 h y media antes de cenar (para las 21:30, hacia las 17:00). Sala ligeramente por las dos caras el lomo sin piel del kobujime (una pizca fina, como para un filete a la plancha) y déjalo en la nevera sobre una rejilla o papel. Saldrá algo de agua. Sécalo bien." },
+    { t: "Kobujime", min: "3 h", txt: "Pasa por el kombu un paño humedecido con sake para limpiarlo y ablandarlo (no lo laves). Pon el lomo entre las dos láminas, envuélvelo apretado en film y a la nevera unas 3 horas. Con más tiempo coge más sabor y se pone más firme; no pases de unas 12 horas. Mientras está, ten los otros tres lomos en la nevera, tapados. Es un curado suave: da sabor y textura, pero no mata el anisakis." },
+    { t: "Lavar el arroz", min: "30 min", txt: "Unas 2 horas antes de cenar (hacia las 19:30), mientras sigue el kobujime. Lava el arroz en un bol con agua fría, frotando suave y cambiando el agua hasta que salga casi clara. Escúrrelo y déjalo en remojo en los 480 ml de agua del cazo, unos 30 minutos." },
+    { t: "Cocer el arroz", min: "13 min", txt: "Tapa el cazo y llévalo a ebullición a fuego medio-alto; en cuanto hierva, fuego mínimo unos 13 minutos, sin destapar, hasta que no quede agua. (Con arrocera, usa su marca de sushi.)" },
+    { t: "Reposar el arroz", min: "10 min", txt: "Fuera del fuego, tapado, 10 minutos. Mientras, disuelve el azúcar y los 6 g de sal en el vinagre (si cuesta, unos segundos al fuego, sin que hierva)." },
+    { t: "Aliñar el arroz", min: "10 min", txt: "Pasa el arroz a un bol ancho (mejor de madera o, si no, de cristal), riégalo con el aliño sobre una espátula y mezcla con cortes, sin aplastar. Abanícalo mientras mezclas para que brille y baje a temperatura de la piel. Tápalo con un paño húmedo y no lo metas en la nevera: se endurece." },
+    { t: "Yubiki", min: "1 min", txt: "Lomo con piel sobre una tabla inclinada en el fregadero, piel hacia arriba, y un paño fino encima. Echa agua hirviendo despacio por toda la piel hasta que se encoja y se abra un poco, unos 10 segundos. Quita el paño y enseguida al bol de agua con hielo, solo hasta que se enfríe (menos de 1 minuto: si no, la piel se empapa), y sécalo muy bien. Vuelve a la nevera hasta cortarlo. La piel queda tierna y la carne cruda por dentro." },
+    { t: "Cortar", min: "", txt: "Con un cuchillo largo y bien afilado, corta cada lomo en láminas al bies de unos 5 mm y 12–15 g, de un solo tirón, sin serrar. El del kobujime, sácalo del kombu y córtalo igual. El natural, tal cual." },
+    { t: "Formar los nigiris", min: "30 min", txt: "Empieza hacia las 21:00. Moja las manos en agua con un chorrito de vinagre. Bolitas de unos 20 g de arroz, alargadas y sin apretar. Una lámina de pescado en la palma, un punto de wasabi, el arroz encima y aprieta suave con dos dedos para que se pegue; dale la vuelta y dale forma. Al de aburi y al de yubiki, la piel hacia arriba." },
+    { t: "Aburi", min: "", txt: "Justo antes de servir, los nigiris de aburi sobre una bandeja de metal: soplete a unos centímetros de la piel, en movimiento, hasta que la piel haga burbujas y tueste a manchas y la grasa brille, pocos segundos por pieza. Unas escamas de sal y unas gotas de limón o un poco de ralladura. Solo se dora la superficie: por dentro sigue crudo." },
+    { t: "Servir", min: "", txt: "Una tabla por persona con un nigiri de cada manera por ronda, en este orden: natural, kobujime, yubiki y aburi (de lo más limpio a lo más tostado). Soja, gari y wasabi aparte; el de aburi se come sin soja." }
+  ],
+  claves: ["Anisakis: todo esto es pescado crudo o casi crudo. Congélalo antes: en casa, −20 °C al menos 5 días en congelador de 3 estrellas o más, como recomienda la AESAN (compruébalo en aesan.gob.es); en una pescadería o restaurante, −20 °C 24 h o −35 °C 15 h. El soplete, el agua hirviendo y el kobujime solo tocan la superficie: no bastan, hace falta 60 °C en el centro durante 1 minuto.", "Si lo congelas en casa, cuenta los 5 días hacia atrás desde la víspera: para una cena en sábado, congelado como tarde el domingo anterior.", "Descongela en la nevera, nunca a temperatura ambiente ni en agua caliente, y una vez descongelado cómelo ese día o el siguiente.", "Arroz a temperatura ambiente, pescado frío: forma los nigiris lo más tarde posible y cómelos en menos de 1 hora; lo que sobre, no se guarda.", "El cuchillo, afilado y mojado: el pescado se corta de un tirón largo; si se sierra, se rompe."]
+}, {
+  id: "sopa-palometa", titulo: "Sopa de cabeza y espinas de palometa (ushiojiru)", sub: "", sale: "4 raciones", pais: "Japón", tipo: "caldos-y-sopas", tags: ["receta", "japón", "caldos-y-sopas", "propuesta"], uso: [],
+  intro: ["Propuesta mía, sin probar todavía en tu cocina. Es un ushiojiru, la sopa clara de cabeza y espinas de pescado blanco: se sala el pescado, se escalda para quitar sangre y olor, y se cuece suave con kombu en agua, sin dashi aparte, para que sepa solo a pescado. Es la técnica clásica de la cocina japonesa para cabezas de pescado blanco (salar y shimofuri); el caldo de kombu con sake y el aliño de sal y unas gotas de usukuchi siguen la sopa clara de Just One Cookbook («Japanese Clear Soup»). Aquí va con la cabeza y las espinas de la palometa de «Palometa roja en sushi, cuatro maneras»."],
+  ing: [
+    { cant: "", txt: "cabeza y espinas de palometa roja", nota: "salen de la palometa del sushi, no se compran aparte (si haces la sopa sola: las de una pieza de 1–1,5 kg); sin agallas, la cabeza partida en dos por la mitad y las espinas en trozos" },
+    { cant: "10 g", txt: "sal gruesa", nota: "para salar el pescado antes" },
+    { cant: "1200 ml", txt: "agua", nota: "fría" },
+    { cant: "10 g", txt: "kombu", nota: "una lámina de unos 10 × 10 cm" },
+    { cant: "30 ml", txt: "sake", nota: "" },
+    { cant: "", txt: "sal fina", nota: "para ajustar al final" },
+    { cant: "5 ml", txt: "salsa de soja clara (usukuchi)", nota: "opcional, unas gotas; o soja normal" },
+    { cant: "10 g", txt: "jengibre fresco", nota: "en tiras muy finas" },
+    { cant: "", txt: "cebollino o mitsuba", nota: "picado o en ramitas" },
+    { cant: "", txt: "piel de limón o yuzu", nota: "unas tiras finas, opcional" }
+  ],
+  pasos: [
+    { t: "Salar", min: "30 min–1 h", txt: "Lava la cabeza y las espinas, quita restos de sangre (sobre todo junto a la espina central) y de agallas. Échales la sal gruesa por todas partes y déjalas en un colador, en la nevera." },
+    { t: "Escaldar", min: "1 min", txt: "Pásalas a un bol, cúbrelas con agua hirviendo hasta que la superficie se ponga blanca y enseguida a agua fría. Lávalas con los dedos: fuera escamas, sangre y telillas. Es el shimofuri, lo que deja el caldo limpio." },
+    { t: "Kombu", min: "30 min", txt: "En una olla, el pescado, el agua fría y el kombu. Si tienes tiempo, déjalo así 30 minutos antes de encender." },
+    { t: "Calentar", min: "15 min", txt: "A fuego medio, despacio. Saca el kombu justo antes de que hierva. Retira la espuma con cuidado." },
+    { t: "Cocer suave", min: "10 min", txt: "Añade el sake y cuece a fuego muy suave, con burbuja pequeña, sin que llegue a hervir fuerte: si borbotea, el caldo se enturbia. Sigue espumando." },
+    { t: "Ajustar", min: "", txt: "Prueba y ajusta con sal fina poco a poco (el pescado ya trae sal) y, si quieres, unas gotas de usukuchi. Tiene que saber a mar suave, no a salado." },
+    { t: "Servir", min: "", txt: "En cuencos, un trozo de cabeza o de espina en cada uno, el caldo caliente por encima, y el jengibre, el cebollino y la piel de limón." }
+  ],
+  claves: ["Lo que hace la sopa es salar y escaldar antes: sin eso sabe a sangre y sale turbia.", "Nunca a hervor fuerte: fuego suave de principio a fin.", "La cabeza y las espinas se cuecen, así que no hace falta congelarlas: tenlas en la nevera, a 0–4 °C, y hazla el mismo día o al día siguiente de comprar el pescado. Si compras con varios días de antelación, congélalas el mismo día de la compra y descongélalas en la nevera la víspera.", "Se puede tener hecha unas horas antes y calentarla suave justo antes de servir."]
 }];
 const limpiar = r => { const l = LIMPIAS[r.id]; if (!l) return r; if (l.titulo) r.titulo = l.titulo; for (const k of ["intro", "ing", "pasos", "claves", "uso"]) if (Array.isArray(l[k])) r[k] = l[k]; r.explica = l.explica || null; r.historia = l.historia || ""; r.tradicional = l.tradicional || null; return r; };
 export const recetas = [...BASE.filter(b => b.id.startsWith("b-r-") || (b.id.startsWith("b-t-") && /#receta\b/.test(b.texto))).map(trocear), ...PROPUESTAS].map(limpiar).sort(porTitulo);
