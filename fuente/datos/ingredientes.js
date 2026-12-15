@@ -502,7 +502,7 @@ export const INGREDIENTES = [
     "cocina": "Tailandia",
     "que": "Gamba secada; la calidad varía mucho.",
     "uso": [
-      "La pequeña, «papaya salad», para machacar en el som tum; la más grande, «curry», para salsas, curris y para freír (1 minuto en aceite, hasta que cruja).",
+      "La pequeña, para machacar en el som tum; la más grande, para salsas, curris y para freír (1 minuto en aceite, hasta que cruja).",
       "Al vacío y en el congelador, en porciones de 50 g: se usa directamente congelada. Fuera del frío se enrancia y coge olor en semanas; congelada aguanta un año."
     ],
     "tengo": "2 bolsas, «Papaya salad» y «Curry» (por confirmar si ya están al vacío y congeladas).",

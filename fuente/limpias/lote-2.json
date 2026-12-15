@@ -1,0 +1,1587 @@
+{
+ "ajo-frito": {
+  "intro": [
+   "El crujiente por encima de sopas de fideos, arroces y del nam ngiao. El aceite que queda es aceite de ajo (o de chalota) para saltear."
+  ],
+  "ing": [
+   {
+    "cant": "30 g",
+    "txt": "de ajo picado fino (unos 6 dientes) o 60 g de chalota en láminas finas e iguales",
+    "nota": ""
+   },
+   {
+    "cant": "100 ml",
+    "txt": "de aceite neutro",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Ajo (o chalota) y aceite en un cazo pequeño, en frío. Fuego medio."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Remueve sin parar. Cuando empiece a coger un dorado claro, cuela enseguida: sigue dorándose fuera del aceite."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Extiéndelo sobre papel de cocina para que se enfríe y quede crujiente."
+   }
+  ],
+  "claves": [
+   "Si lo dejas llegar a marrón en el aceite, amarga.",
+   "Bote hermético: el crujiente aguanta varios días. El aceite, en un frasco aparte y en la nevera; gástalo en una semana (aceite de ajo a temperatura ambiente = riesgo de botulismo)."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El ajo y la chalota fritos son guarniciones básicas de la cocina tailandesa, sobre todo en sopas de fideos y arroces de influencia china, donde también se aprovecha el aceite aromatizado. No tienen un origen ni una fecha concretos: son una técnica doméstica compartida con otras cocinas del sudeste asiático y del sur de China.",
+  "tradicional": {
+   "texto": "En Tailandia se fríen en abundante aceite, a menudo empezando en frío o a fuego medio, y se retiran en cuanto toman un dorado claro, porque siguen cogiendo color fuera. En muchas casas y puestos se fríe el ajo en manteca de cerdo, y se venden ya fritos en bote.",
+   "diferencias": [
+    "Aquí se usa aceite neutro; en la cocina chino-tailandesa también es habitual la manteca de cerdo.",
+    "Aquí se fríe poca cantidad en un cazo pequeño con 100 ml de aceite; empezar en frío y retirar en dorado claro coincide con lo tradicional."
+   ]
+  }
+ },
+ "khao-khua": {
+  "intro": [
+   "No es un plato: es el ingrediente que da el punto tostado y arenoso al nam tok, al larb y al jaew, y espesa un poco el jugo."
+  ],
+  "ing": [
+   {
+    "cant": "30 g",
+    "txt": "de arroz glutinoso crudo, tal cual sale del paquete",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Tuesta el arroz en sartén seca, a fuego medio-bajo, unos 8–10 minutos, removiendo, hasta que esté dorado y huela a palomitas."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Muélelo grueso en el mortero o el almirez. Tiene que crujir, no ser harina."
+   }
+  ],
+  "claves": [
+   "Tiene que ser reciente: pierde el aroma en pocas semanas. Si no huele a palomitas tostadas, está viejo.",
+   "Se mezcla después del aliño y se sirve enseguida: si el plato espera, el arroz se bebe el jugo.",
+   "Nada de ácido en el almirez de bronce; para moler en seco sí vale."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El khao khua es un ingrediente de la cocina de Laos y del Isan (noreste de Tailandia), donde el arroz glutinoso es el cereal de diario. Es imprescindible en el larb y el nam tok de esa tradición. No hay fecha conocida de origen.",
+  "tradicional": {
+   "texto": "Se tuesta el arroz glutinoso crudo en wok o sartén seca hasta dorarlo y se muele en mortero, más o menos grueso. Muchas cocineras añaden al tostado rodajas de galanga, hierba limón u hojas de lima kaffir para perfumarlo.",
+   "diferencias": [
+    "Aquí se tuesta solo el arroz; en muchas versiones caseras se tuesta junto con galanga, hierba limón u hojas de lima kaffir.",
+    "Aquí se muele en mortero o almirez de bronce en seco; en Tailandia y Laos se usa mortero de piedra (granito) o molinillo."
+   ]
+  }
+ },
+ "cafe-aeropress": {
+  "intro": [
+   "Una taza en Aeropress, todo en gramos, hasta el agua. La cámara de la Aeropress llena da unos 200 a 250 g como mucho, y con el café dentro cabe menos: por eso el agua total es de 200 g."
+  ],
+  "ing": [
+   {
+    "cant": "15 g",
+    "txt": "Café molido medio-fino",
+    "nota": ""
+   },
+   {
+    "cant": "200 g",
+    "txt": "Agua a 85–90 °C",
+    "nota": "50 g para humedecer y 150 g más. Hiérvela y déjala reposar un minuto fuera del fuego, así baja a unos 85 o 90 grados."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pon el filtro, enjuágalo, coloca el café y añade 50 g de agua para humedecerlo. Espera 30 segundos a que desgasifique."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade 150 g más de agua, que ya te deja casi al borde, y remueve suavemente dos o tres veces."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Coloca el émbolo y deja un minuto de infusión."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Presiona despacio durante unos 30 segundos, hasta oír el siseo final. En total, alrededor de dos minutos."
+   }
+  ],
+  "claves": [
+   "Si quieres 250 g de bebida, se hace concentrado y se añade agua caliente en la taza al final.",
+   "Con agua hirviendo el café sale amargo y quemado, sobre todo en una Aeropress, que es una infusión corta. No rehiervas la misma agua varias veces. Pesan más el molido reciente, la dosis y un agua (filtrada o mineral) de mineralización débil que el hervor.",
+   "Si lo quieres más suave, acorta la infusión a 45 segundos.",
+   "Cinco minutos en Aeropress sobreextrae bastante: sale amargo o demasiado fuerte.",
+   "Si el café viene molido fino tipo espresso, acorta la infusión a 45 segundos para no sobreextraer. Si viene molido para émbolo (más grueso de lo ideal para Aeropress), alarga a dos minutos de infusión en vez de uno; si aun así sale flojo, dos minutos y medio; si sale áspero, bájalo.",
+   "Molido, guárdalo en un bote hermético y opaco, lejos del calor: pierde aroma rápido, en dos o tres semanas.",
+   "Aeropress Go con 16 g de café (método normal, no invertido): unos 200–220 g de agua, remueve 10 segundos; al minuto pon la tapa con el filtro y presiona despacio; termina hacia 1:20–1:40, cuando oigas el siseo del aire, sin exprimir hasta el fondo, que ahí saca el amargor. La ratio típica ronda 1:14: 16 g es más bien tirando a suave.",
+   "Para más pegada en la Go: sube a 17–18 g manteniendo el agua, o hazlo concentrado (16 g con 120–130 g de agua) y diluye con agua caliente en la taza; así separas la extracción de la dilución.",
+   "En Aeropress el molido va más fino que en prensa francesa, tipo sal fina o algo más grueso que el de espresso. Con el molido grueso de la francesa sale aguado por mucho que subas los gramos.",
+   "Para té sencha: el sencha bueno se hace a 70 °C, incluso a 60 si es de primera cosecha. Dos partes de agua hirviendo y una de agua fría la dejan sobre los 70 °C; que la fría sea de la misma calidad."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "La Aeropress la inventó el ingeniero estadounidense Alan Adler, creador del disco volador Aerobie, y salió a la venta en 2005. Combina infusión por inmersión con un prensado a través de un filtro de papel. La comunidad de baristas ha popularizado después muchas variantes, como el método invertido.",
+  "tradicional": {
+   "texto": "Las instrucciones originales del fabricante proponían agua por debajo del hervor (en torno a 80 °C), café molido fino, remover unos segundos y presionar enseguida para obtener un concentrado que se diluye con agua caliente en la taza.",
+   "diferencias": [
+    "Aquí el agua va a 85–90 °C; la receta original del fabricante la bajaba a unos 80 °C.",
+    "Aquí hay preinfusión de 30 segundos y un minuto de infusión; la receta original apenas dejaba unos segundos de contacto antes de prensar.",
+    "Aquí se prepara la taza directa con 200 g de agua; el método original daba un concentrado para diluir (aquí queda como opción para 250 g)."
+   ]
+  }
+ },
+ "prik-nam-pla": {
+  "intro": [
+   "El condimento que está en todas las mesas. Con él aliñas arroz, huevo frito o cualquier plato al que le falte sal."
+  ],
+  "ing": [
+   {
+    "cant": "30 ml",
+    "txt": "de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2–3 chiles ojo de pájaro en rodajas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 diente de ajo en láminas",
+    "nota": ""
+   },
+   {
+    "cant": "10 ml",
+    "txt": "de lima",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mézclalo todo."
+   }
+  ],
+  "claves": [
+   "Aguanta una semana en la nevera."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Condimento de mesa tailandés: salsa de pescado con chile ojo de pájaro en rodajas, a menudo con ajo y lima.",
+   "sabor": "Muy salado y umami, con el picor directo del chile fresco y un punto ácido si lleva lima. Es líquido, con los trozos de chile y ajo flotando.",
+   "con": "Se añade a cucharadas sobre arroz, huevo frito, arroz frito, salteados o cualquier plato al que le falte sal y picante."
+  },
+  "historia": "La salsa de pescado (nam pla) es el condimento salado básico de Tailandia y del sudeste asiático continental, con raíces antiguas en la fermentación de pescado con sal. El prik nam pla, salsa de pescado con chile, está en casi todas las mesas tailandesas; no tiene un origen ni una fecha concretos.",
+  "tradicional": {
+   "texto": "La forma más básica es solo salsa de pescado con chiles ojo de pájaro en rodajas, servida en un cuenquito con cuchara. Muchas versiones añaden ajo en láminas y un chorro de lima, y alguna, un poco de chalota.",
+   "diferencias": [
+    "Aquí lleva ajo y lima; la versión más simple es solo salsa de pescado y chile.",
+    "Aquí se fijan cantidades (30 ml de salsa de pescado, 10 ml de lima); en la mesa tailandesa se hace a ojo."
+   ]
+  }
+ },
+ "cold-brew-etiopia": {
+  "intro": [
+   "Cold brew fuerte pero equilibrado con un Etiopía Sidamo, un grano delicado, floral y afrutado: proporción 1:6,5, listo para beber directo."
+  ],
+  "ing": [
+   {
+    "cant": "115 g",
+    "txt": "Café Etiopía Sidamo molido grueso",
+    "nota": "Molido grueso, tipo sal marina o azúcar de grano grande. Para concentrado (1:5): 150 g."
+   },
+   {
+    "cant": "750 g",
+    "txt": "Agua",
+    "nota": "En el original: 750 ml (agua, 1 g/ml)."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mezcla el café con el agua, asegurándote de que todo el café quede mojado."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Tapa y deja reposar 14–16 horas a temperatura ambiente, o 18–24 horas en nevera. Para un resultado fuerte sin pasarse, 16 horas a temperatura ambiente."
+   },
+   {
+    "t": "Cuela con filtro de papel o tela",
+    "min": "",
+    "txt": "primero retira el grueso, luego filtra fino para que quede limpio."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Guarda en nevera; aguanta bien 5–7 días."
+   }
+  ],
+  "claves": [
+   "Para 1 kg de agua (1 litro), misma proporción 1:6,5: unos 155 g de café; concentrado para diluir (1:5): 200 g.",
+   "Demasiado fino enturbia y extrae de más.",
+   "El Sidamo es delicado: conviene no pasarse de tiempo para no apagar sus matices. 16 horas sacan buen cuerpo manteniendo la acidez brillante de Etiopía.",
+   "Usa un recipiente con espacio de sobra: el café molido absorbe agua y sube un poco de volumen al inicio.",
+   "Con un poco de hielo y sin leche se notan mejor las notas a frutas rojas y cítricos. Si la primera tanda sabe muy intensa, la próxima alarga a 1:7."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "En Japón se prepara café en frío por goteo lento (estilo Kioto) desde hace mucho tiempo; a veces se relaciona con comerciantes holandeses, aunque no hay prueba clara. El cold brew por inmersión se popularizó en Estados Unidos con el sistema Toddy, que se suele fechar en los años sesenta. Sidamo es una región cafetera del sur de Etiopía, el país de origen del arábica.",
+  "tradicional": {
+   "texto": "El cold brew habitual es por inmersión: café molido grueso en agua fría o a temperatura ambiente entre 12 y 24 horas, filtrado después. Lo más común es hacer un concentrado (proporciones en torno a 1:4 o 1:5) que luego se diluye con agua, leche o hielo.",
+   "diferencias": [
+    "Aquí la proporción es 1:6,5 para beberlo directo, sin diluir; la práctica común es un concentrado (aquí queda como opción a 1:5).",
+    "Aquí se elige un café de origen único, floral y afrutado, y 16 horas para no apagar su acidez."
+   ]
+  }
+ },
+ "phak-bung": {
+  "intro": [
+   "«Fai daeng», fuego rojo: la llamarada del wok. Se sirve también con moo krob (panceta crujiente)."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "1 manojo de espinaca de agua (ผักบุ้ง)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2 dientes de ajo machacados",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1–2 chiles",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharada de salsa de ostras",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharadita de tao jiao",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Un chorrito de agua",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Un poco de aceite",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Corta en trozos de unos 8 cm, separando tallos y hojas."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En un bol, mezcla ajo, chile, salsa de ostras, tao jiao y el agua."
+   },
+   {
+    "t": "Wok o sartén muy caliente con aceite",
+    "min": "",
+    "txt": "los tallos primero, después las hojas y la salsa, 1–2 minutos removiendo."
+   }
+  ],
+  "claves": [
+   "Tiene que quedar verde brillante y con el tallo crujiente."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El salteado de espinaca de agua (Ipomoea aquatica) con ajo, chile y soja fermentada es de influencia china y está en las cocinas de todo el sudeste asiático. En Tailandia es un plato de diario; en Phitsanulok se hizo famoso el espectáculo de lanzar la verdura desde el wok al plato (phak bung loi fa).",
+  "tradicional": {
+   "texto": "Se mezcla en un plato la espinaca de agua con ajo machacado, chile, tao jiao, salsa de ostras, a veces salsa de pescado y algo de azúcar, y se echa todo de golpe al wok muy caliente con aceite, con una llamarada. En menos de un minuto está hecho, verde y crujiente.",
+   "diferencias": [
+    "Aquí se echan primero los tallos y luego las hojas; en la versión de puesto callejero se echa todo junto de una vez.",
+    "Aquí no lleva azúcar ni salsa de pescado, que muchas versiones tailandesas sí añaden.",
+    "Aquí se separa el aliño en un bol; en la calle se suele aliñar directamente sobre la verdura en el plato."
+   ]
+  }
+ },
+ "gazpacho-andaluz": {
+  "intro": [
+   "El de toda la vida: tomate maduro, pan del día anterior, buen aceite y vinagre de Jerez. Sin cebolla y sin atajos."
+  ],
+  "ing": [
+   {
+    "cant": "1000 g",
+    "txt": "Tomates pera muy maduros",
+    "nota": ""
+   },
+   {
+    "cant": "80 g",
+    "txt": "Pimiento verde italiano",
+    "nota": ""
+   },
+   {
+    "cant": "150 g",
+    "txt": "Pepino, pelado",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Diente de ajo pequeño, sin germen",
+    "nota": ""
+   },
+   {
+    "cant": "60 g",
+    "txt": "Pan del día anterior, sin corteza",
+    "nota": ""
+   },
+   {
+    "cant": "92 g",
+    "txt": "Aceite de oliva virgen extra",
+    "nota": "En el original: 100 ml."
+   },
+   {
+    "cant": "30 g",
+    "txt": "Vinagre de Jerez",
+    "nota": "En el original: 30 ml."
+   },
+   {
+    "cant": "8 g",
+    "txt": "Sal",
+    "nota": ""
+   },
+   {
+    "cant": "150 g",
+    "txt": "Agua muy fría (opcional)",
+    "nota": "En el original: 150 ml."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Remojar el pan",
+    "min": "10 min",
+    "txt": "pon el pan en un bol con un chorrito de agua y el vinagre de Jerez. Déjalo que se empape bien."
+   },
+   {
+    "t": "Preparar la verdura",
+    "min": "",
+    "txt": "trocea los tomates, el pimiento (sin semillas ni pedúnculo) y el pepino. Pela el ajo y quítale el germen si lo tiene, que es lo que repite."
+   },
+   {
+    "t": "Triturar",
+    "min": "3 min",
+    "txt": "tritura primero el tomate con el ajo y la sal, luego añade pimiento, pepino y el pan escurrido. Bate hasta que quede muy fino."
+   },
+   {
+    "t": "Emulsionar el aceite",
+    "min": "2 min",
+    "txt": "con la batidora en marcha, añade el aceite en hilo fino y sin prisa. Así emulsiona y el gazpacho coge ese color anaranjado y textura cremosa."
+   },
+   {
+    "t": "Colar y ajustar",
+    "min": "",
+    "txt": "pásalo por un colador fino o chino apretando bien. Prueba y corrige de sal y vinagre. Si lo quieres más ligero para beber en vaso, añade el agua muy fría poco a poco."
+   },
+   {
+    "t": "Enfriar",
+    "min": "2 h",
+    "txt": "tápalo y mételo en la nevera. Sírvelo muy frío, sin hielo para no aguarlo."
+   }
+  ],
+  "claves": [
+   "Guarnición clásica (opcional): taquitos de pepino, pimiento, tomate y picatostes de pan frito.",
+   "Aguanta 2-3 días en nevera y al día siguiente suele estar mejor.",
+   "La clave está en el tomate. Si no está realmente maduro, de ese rojo intenso que casi se deshace, da igual lo demás: saldrá ácido y aguado. El pera o el de rama maduro funcionan mejor que el tomate de ensalada, porque tienen más carne y menos agua.",
+   "El pan y el aceite le dan cuerpo. El pan es herencia del gazpacho original, que era comida de jornaleros: pan, aceite, ajo, vinagre y agua, antes de que llegara el tomate de América. El aceite es lo que convierte una sopa de tomate en gazpacho: si lo echas de golpe, queda flotando; en hilo y con la batidora en marcha, emulsiona y le da ese tono anaranjado.",
+   "Sobre la cebolla: hay casas donde la ponen, pero en la versión andaluza más purista no va, porque tapa el tomate y repite.",
+   "El vinagre de Jerez tampoco es capricho: su punto avinado es el sabor de fondo que se reconoce en un buen gazpacho.",
+   "Colarlo es lo clásico, pero con una batidora de vaso potente muchos se lo saltan. Colado sale más fino y ligero; sin colar conserva más fibra y cuerpo. Las dos formas son válidas, según si es para beber en vaso o para tomar en cuenco con guarnición."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El gazpacho viene de Andalucía, donde era comida de jornaleros: pan, aceite, ajo, vinagre, sal y agua, majados en mortero. El tomate y el pimiento, llegados de América, se fueron incorporando después, y la versión roja se generalizó sobre todo a partir del siglo XIX.",
+  "tradicional": {
+   "texto": "Esta receta ya es la versión andaluza clásica: tomate maduro, pimiento, pepino, ajo, pan del día anterior, aceite de oliva, vinagre y sal. Antes de la batidora se majaba en dornillo (mortero de madera) y se aclaraba con agua fría.",
+   "diferencias": [
+    "Aquí se tritura con batidora y se emulsiona en hilo; tradicionalmente se majaba a mano en dornillo.",
+    "Aquí va sin cebolla; algunas casas andaluzas la añaden.",
+    "Aquí se cuela por chino (opcional con batidora potente); el majado a mano en dornillo no se colaba."
+   ]
+  }
+ },
+ "judias-mungo": {
+  "intro": [
+   "El crujiente de encima del mango sticky rice. La receta del mango sticky rice está pendiente."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "Moong dal amarilla (judía mungo pelada y partida), de tienda asiática o india",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Aceite para freír",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Sal",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Remójalas unas 2 horas."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Escúrrelas y sécalas muy bien con un paño."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Fríelas a fuego medio 4–5 minutos, hasta que estén doradas y crujientes."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Escúrrelas sobre papel y sala un poco."
+   }
+  ],
+  "claves": [
+   "Aguantan crujientes varios días en bote hermético.",
+   "Alternativa: tostarlas en sartén seca (quedan menos crujientes)."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El khao niao mamuang (arroz glutinoso con mango y leche de coco) es el postre de la temporada de mango en Tailandia, en primavera. El crujiente de judía mungo pelada y frita es su acabado habitual; no hay fecha clara de cuándo se incorporó.",
+  "tradicional": {
+   "texto": "Se usa judía mungo amarilla pelada y partida, remojada, bien seca y frita hasta dorada y crujiente; se espolvorea sobre el arroz y la crema de coco. También se vende ya frita en bolsas.",
+   "diferencias": [
+    "Esta receta coincide con la tradicional.",
+    "Aquí se propone como alternativa tostarlas en sartén seca, que es una variante casera."
+   ]
+  }
+ },
+ "larb-khua": {
+  "intro": [
+   "La versión cocinada del larb del norte. La cruda con sangre (larb dip), con cerdo nunca: transmite Streptococcus suis y triquina; se come siempre hecho. No lleva lima ni khao khua: el sabor viene de las especias secas y el makhwaen del nam prik larb."
+  ],
+  "ing": [
+   {
+    "cant": "300 g",
+    "txt": "de cerdo picado, con algo de grasa (aguja o un poco de panceta)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1–2 cucharadas (10–20 g) de nam prik larb",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "4 dientes de ajo y 2 chalotas: una parte frita aparte para coronar (ver «Ajo frito y chalota frita»), el resto crudo como guarnición",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Salsa de pescado o sal, para ajustar",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cebolleta, cilantro y culantro",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Aceite o manteca de cerdo",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Recomendable: menta, phak paew si lo encuentras, 50 ml de caldo de cerdo",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Más auténtico, opcional: hígado, tripa o piel de cerdo cocidos y picados",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Fríe aparte parte del ajo y de la chalota hasta que estén crujientes; resérvalos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mezcla el cerdo con el nam prik larb."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Saltéalo en un poco de grasa con un chorrito de caldo hasta que esté hecho y casi seco."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Ajusta con salsa de pescado o sal y termina con el ajo y la chalota fritos y las hierbas. El ajo y la chalota crudos, al lado."
+   }
+  ],
+  "claves": [
+   "Con arroz glutinoso, pepino, judía larga cruda y hojas frescas.",
+   "Si el cerdo es muy magro, queda seco.",
+   "Pasos de elaboración propia, a partir de los ingredientes."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El larb del norte (larb muang) es de la cocina lanna, la del antiguo reino de Chiang Mai, distinto del larb del Isan: no lleva lima ni khao khua y se sazona con una mezcla de especias secas (nam prik larb) con makhwaen, pimienta larga, chiles secos y especias de influencia china e india. Larb khua significa larb salteado, frente al larb dip, crudo.",
+  "tradicional": {
+   "texto": "El larb khua tradicional lleva cerdo (o búfalo) picado a cuchillo junto con sangre, hígado, tripa y piel, salteado con la pasta de especias hasta quedar casi seco. Se corona con ajo y chalota fritos y hierbas, y se come con arroz glutinoso y una cesta de verduras y hojas crudas, algunas amargas.",
+   "diferencias": [
+    "Aquí no lleva sangre; en el norte es habitual.",
+    "Aquí las vísceras son opcionales; en la versión clásica forman parte del plato.",
+    "Aquí se usa nam prik larb comercial; tradicionalmente cada casa tuesta y muele su mezcla.",
+    "Aquí el cerdo se compra picado; tradicionalmente se pica a cuchillo."
+   ]
+  }
+ },
+ "nam-ngiao": {
+  "intro": [
+   "La sopa de fideos del norte, en versión adaptada."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "Pasta: 6 chiles secos remojados, 4 chalotas, 4 dientes de ajo, 1 tallo de hierba limón, 1 disco de thua nao tostado, 10 g de kapi de curry",
+    "nota": ""
+   },
+   {
+    "cant": "20 ml",
+    "txt": "de aceite",
+    "nota": ""
+   },
+   {
+    "cant": "200 g",
+    "txt": "de cerdo picado",
+    "nota": ""
+   },
+   {
+    "cant": "300 g",
+    "txt": "de tomate cherry partido",
+    "nota": ""
+   },
+   {
+    "cant": "1 l",
+    "txt": "de agua",
+    "nota": ""
+   },
+   {
+    "cant": "400 g",
+    "txt": "de costilla de cerdo en trozos",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Fideo fino de arroz cocido",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cilantro, cebolleta, ajo frito, brotes de soja y lima",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machaca la pasta en el mortero."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sofríela en el aceite 2 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el cerdo picado y el tomate, 5 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Echa el agua y la costilla y deja a fuego lento 40–60 minutos, hasta que la costilla esté tierna."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sazona con salsa de pescado."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sirve sobre el fideo, con las hierbas, el ajo frito, los brotes y la lima al lado."
+   }
+  ],
+  "claves": [
+   "En la mesa, los cuatro botes (ver «Los cuatro botes de las sopas de fideos»)."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El nam ngiao es una sopa de fideos del norte de Tailandia asociada a los shan (tai yai), a quienes en el norte se llamaba ngiao. Se ha extendido por todo el norte (Lanna).",
+  "tradicional": {
+   "texto": "Caldo de costilla de cerdo con tomate y una pasta de chile seco, chalota, ajo, kapi y thua nao, con cerdo picado, dados de sangre de cerdo cuajada y flor seca de ngiu (ceiba roja, Bombax ceiba). Se sirve con khanom jeen (fideo de arroz fermentado) y, al lado, brotes de soja, col, mostaza encurtida, lima y ajo frito.",
+   "diferencias": [
+    "Aquí no lleva flor de ngiu ni sangre de cerdo, dos ingredientes característicos.",
+    "Aquí se usa fideo fino de arroz; lo más tradicional es khanom jeen.",
+    "Aquí se usa tomate cherry; en el norte se usan tomates pequeños y ácidos locales.",
+    "Aquí no se acompaña de col ni mostaza encurtida."
+   ]
+  }
+ },
+ "nam-prik-ong": {
+  "intro": [
+   "La otra salsa del norte: roja, de cerdo picado y tomate, menos picante que el noom. Lleva kapi de curry y, si se tiene, thua nao."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "5–6 chiles secos largos, remojados en agua caliente y sin semillas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3 chalotas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "4 dientes de ajo",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "de kapi de curry, tostado",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 disco de thua nao tostado, opcional",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 pizca de sal",
+    "nota": ""
+   },
+   {
+    "cant": "20 ml",
+    "txt": "de aceite",
+    "nota": ""
+   },
+   {
+    "cant": "150 g",
+    "txt": "de cerdo picado",
+    "nota": ""
+   },
+   {
+    "cant": "250 g",
+    "txt": "de tomate cherry partido",
+    "nota": ""
+   },
+   {
+    "cant": "50 ml",
+    "txt": "de agua",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Salsa de pescado o sal; azúcar solo si el tomate está muy ácido",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cilantro y cebolleta",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machaca en el mortero chile, sal, chalota, ajo, kapi y thua nao hasta una pasta."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sofríe la pasta en el aceite 2 minutos, hasta que huela."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el cerdo y cocina 3 minutos, deshaciéndolo."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el tomate y el agua y cocina 10–15 minutos a fuego suave, hasta una salsa espesa."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Ajusta la sal (y el azúcar, si hace falta) y termina con las hierbas."
+   }
+  ],
+  "claves": [
+   "Se come templada, con pepino, judía larga, col, chicharrón y arroz glutinoso."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa del norte de Tailandia de cerdo picado y tomate, cocinados con una pasta de chile seco, chalota, ajo, kapi y, a menudo, thua nao (soja fermentada).",
+   "sabor": "Ácida y algo dulce por el tomate, salada y umami por el kapi, con picor moderado. Es espesa, casi un ragú de cerdo.",
+   "con": "Se moja con verduras crudas o escaldadas (pepino, judía larga, col), chicharrón de cerdo y arroz glutinoso."
+  },
+  "historia": "El nam prik ong es uno de los nam prik (salsas de chile) más conocidos de la cocina del norte de Tailandia, asociada a Chiang Mai. Se suele servir junto al nam prik noom en las comidas tradicionales del norte; no hay fecha conocida de origen.",
+  "tradicional": {
+   "texto": "Esta receta sigue la forma tradicional: pasta de chile seco machacada en mortero, sofrita, con cerdo picado y tomate cocidos hasta espesar. En el norte se usan tomates pequeños y ácidos y se sirve templada con verduras y chicharrón.",
+   "diferencias": [
+    "Aquí se usa tomate cherry en lugar de los tomates pequeños y ácidos del norte.",
+    "Aquí el thua nao es opcional; en muchas versiones del norte es parte de la pasta."
+   ]
+  }
+ },
+ "larb-nam-tok-pla-ra": {
+  "intro": [
+   "Carne asada en tiras = nam tok. Carne picada salteada sin aceite = larb. El mismo aliño."
+  ],
+  "ing": [
+   {
+    "cant": "300 g",
+    "txt": "de presa o aguja de cerdo",
+    "nota": ""
+   },
+   {
+    "cant": "30 g",
+    "txt": "de arroz glutinoso crudo para el khao khua (usarás 15 g)",
+    "nota": ""
+   },
+   {
+    "cant": "25 ml",
+    "txt": "de lima",
+    "nota": ""
+   },
+   {
+    "cant": "10 ml",
+    "txt": "de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de pla ra",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharadita de chile seco en polvo",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2 chalotas en láminas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cebolleta, y un buen puñado de menta y cilantro",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Para acompañar: arroz glutinoso y col cruda",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Haz el khao khua (ver Bases)."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Asa la carne a la plancha o a la brasa, con el centro jugoso (62–65 °C). Reposa y corta en tiras finas a contrafibra."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En un bol, mezcla la lima, la salsa de pescado, el pla ra y el chile; añade la carne tibia y después 15 g del arroz tostado."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Al final, la chalota, la cebolleta y las hierbas."
+   }
+  ],
+  "claves": [
+   "No lleva mortero: se aliña en un bol.",
+   "Orden: aliño primero en el bol, luego la carne templada, después el khao khua y al final las hierbas. A la mesa en cuanto esté mezclado.",
+   "Cortes: presa (la mejor), pluma, cabecero o aguja. El secreto, mejor como kor moo yang con jaew."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El larb y el nam tok son de la cocina de Laos y del Isan. Nam tok significa «cascada»; se suele explicar por el jugo que gotea de la carne al asarla, aunque es una explicación popular. El pla ra, pescado fermentado con sal y salvado de arroz, es el condimento de fondo de esa cocina.",
+  "tradicional": {
+   "texto": "El nam tok moo del Isan se hace con cuello de cerdo (kor moo) asado a la brasa, cortado en tiras y aliñado con lima, salsa de pescado, chile seco en polvo y khao khua, con chalota, cebolleta, menta y culantro. En las versiones más rústicas se añade pla ra, a menudo casero. El larb de cerdo (larb moo) se hace con cerdo picado salteado con el mismo aliño.",
+   "diferencias": [
+    "Aquí se usa presa o aguja con punto de 62–65 °C; en el Isan se usa cuello de cerdo asado hasta hecho.",
+    "Aquí el pla ra es embotellado; en las casas del Isan suele ser casero y más fuerte.",
+    "Lo tradicional suele llevar culantro (phak chi farang) además de menta; aquí, cilantro y menta."
+   ]
+  }
+ },
+ "picantones-rellenos": {
+  "intro": [
+   "Picantones deshuesados rellenos de espinacas, queso de cabra y tomate seco, asados al horno o en freidora de aire."
+  ],
+  "ing": [
+   {
+    "cant": "2 ×",
+    "txt": "Picantones deshuesados",
+    "nota": ""
+   },
+   {
+    "cant": "150 g",
+    "txt": "Espinacas frescas",
+    "nota": ""
+   },
+   {
+    "cant": "100 g",
+    "txt": "Queso de cabra en rulo",
+    "nota": "Alternativas: feta (salada; reduce o quita la sal del relleno) o mozzarella (más suave y fundente; escúrrela bien). También manchego o ricotta con un poco de parmesano."
+   },
+   {
+    "cant": "40 g",
+    "txt": "Tomates secos",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Limón (la ralladura)",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Diente de ajo",
+    "nota": ""
+   },
+   {
+    "cant": "28 g",
+    "txt": "Aceite de oliva virgen extra",
+    "nota": "En el original: 30 ml (aceite ≈ 0,92 g/ml)."
+   },
+   {
+    "cant": "3 g",
+    "txt": "Sal",
+    "nota": ""
+   },
+   {
+    "cant": "1 g",
+    "txt": "Pimienta negra",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Precalentar el horno",
+    "min": "10 min",
+    "txt": "a 190 °C con calor arriba y abajo."
+   },
+   {
+    "t": "Saltear las espinacas",
+    "min": "5 min",
+    "txt": "pica el ajo y saltéalo en una sartén con la mitad del aceite. Añade las espinacas y saltea hasta que reduzcan. Escurre bien el líquido y deja templar."
+   },
+   {
+    "t": "Preparar el relleno",
+    "min": "",
+    "txt": "pica los tomates secos en trozos pequeños. En un bol mezcla las espinacas escurridas, el queso desmenuzado, el tomate seco y la ralladura de limón. Salpimienta ligeramente."
+   },
+   {
+    "t": "Rellenar y atar",
+    "min": "",
+    "txt": "reparte el relleno dentro de cada picantón. Cierra y ata con hilo de cocina para que mantengan la forma. Salpimienta el exterior con la sal y la pimienta."
+   },
+   {
+    "t": "Sellar la piel",
+    "min": "6 min",
+    "txt": "calienta el resto del aceite en una sartén y dora los picantones por todos los lados hasta que la piel quede dorada."
+   },
+   {
+    "t": "Asar al horno",
+    "min": "35–40 min",
+    "txt": "pasa los picantones a una fuente y hornea 35–40 minutos, hasta que el interior alcance 72 °C y los jugos salgan claros."
+   },
+   {
+    "t": "Reposar",
+    "min": "5 min",
+    "txt": "saca del horno y deja reposar 5 minutos antes de retirar el hilo y servir."
+   }
+  ],
+  "claves": [
+   "En freidora de aire salen mejor: piel más crujiente y dorada, y más rápida. Para dos picantones rellenos: unos 180 °C durante 22–28 min, dándoles la vuelta a media cocción. Deben caber sin amontonarse. Séllalos antes igualmente (o píntalos con aceite) y comprueba que llegan a 72 °C en el interior con un termómetro: al ir rellenos tardan algo más en hacerse por dentro.",
+   "El horno es mejor si se quiere hacer salsa en la propia fuente o acompañarlos con patatas debajo.",
+   "Escurrir bien las espinacas es clave: si queda agua, el relleno queda aguado y se desmonta. No te pases con la cantidad de relleno o costará cerrarlos.",
+   "El queso de cabra puede soltar grasa al hornear; para salsa, desglasa la fuente con un chorrito de vino blanco o caldo.",
+   "Un puré de patata o unas patatas panaderas debajo de la fuente absorben los jugos."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "No es un plato tradicional con historia propia: es una combinación moderna de inspiración mediterránea. El picantón es un pollo joven y pequeño, equivalente al poussin francés, y rellenar aves para asarlas es una práctica antigua en muchas cocinas europeas.",
+  "tradicional": {
+   "texto": "No hay una versión clásica de esta receta. Lo más habitual con el picantón en España es asarlo entero o abierto, con ajo, limón, hierbas y vino blanco, sin relleno.",
+   "diferencias": [
+    "Aquí va deshuesado y relleno de espinacas, queso de cabra y tomate seco; lo habitual es asarlo entero o abierto sin relleno.",
+    "Aquí se sella antes en sartén y se controla con termómetro hasta 72 °C.",
+    "Aquí se propone la freidora de aire como alternativa al horno."
+   ]
+  }
+ },
+ "nam-jim-satay": {
+  "intro": [
+   "El satay llegó del mundo malayo-indonesio y en Bangkok se sirve siempre con estas dos: la de cacahuete y el encurtido rápido de pepino que la corta."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "Salsa: 100 g de cacahuete tostado molido grueso",
+    "nota": ""
+   },
+   {
+    "cant": "20 g",
+    "txt": "de pasta de curry rojo",
+    "nota": ""
+   },
+   {
+    "cant": "200 ml",
+    "txt": "de leche de coco",
+    "nota": ""
+   },
+   {
+    "cant": "20 g",
+    "txt": "de azúcar de palma",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de pasta de tamarindo",
+    "nota": ""
+   },
+   {
+    "cant": "5 ml",
+    "txt": "de salsa de pescado o una pizca de sal",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Ajat: 50 ml de vinagre blanco, 30 g de azúcar, 50 ml de agua, 2 g de sal",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "½ pepino en cuartos de rodaja finos, 1 chalota en láminas, 1 chile rojo en rodajas",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Ajat",
+    "min": "",
+    "txt": "hierve vinagre, azúcar, agua y sal hasta disolver; enfría. Echa por encima del pepino, la chalota y el chile justo antes de servir."
+   },
+   {
+    "t": "Salsa",
+    "min": "",
+    "txt": "fríe la pasta de curry en 50 ml de la leche de coco 2–4 minutos, hasta que suelte aceite."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el resto del coco, el cacahuete, el azúcar y el tamarindo y cocina 5–8 minutos a fuego suave, removiendo, hasta que espese."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Ajusta la sal con la salsa de pescado."
+   }
+  ],
+  "claves": [
+   "Espesa al enfriar: aclárala con un poco de agua o coco.",
+   "El ajat no se guarda: el pepino se ablanda en unas horas."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Dos acompañamientos del satay tailandés: una salsa de cacahuete con curry rojo y leche de coco, y el ajat, un encurtido rápido de pepino, chalota y chile en almíbar de vinagre.",
+   "sabor": "La salsa es dulce, cremosa y especiada, con el fondo tostado del cacahuete y un toque ácido del tamarindo. El ajat es agridulce, fresco y crujiente, y corta la grasa.",
+   "con": "Con brochetas de satay de cerdo o pollo; en Tailandia también con tostadas de pan para mojar en la salsa."
+  },
+  "historia": "Se suele situar el origen del satay en Java (Indonesia), desde donde se extendió por el mundo malayo; se suele relacionar con la influencia de comerciantes árabes e indios, aunque su origen exacto es incierto. En Tailandia se suele decir que llegó por el sur y las comunidades musulmanas. Ajat viene del malayo acar, encurtido.",
+  "tradicional": {
+   "texto": "La salsa tailandesa clásica se hace friendo pasta de curry (roja o panang) en crema de coco y añadiendo cacahuete tostado molido, azúcar de palma, tamarindo y sal o salsa de pescado. El ajat es pepino, chalota y chile en vinagre, azúcar y sal, preparado al momento.",
+   "diferencias": [
+    "Aquí se usa pasta de curry rojo; algunas versiones usan panang o una pasta propia con especias secas.",
+    "Aquí se fríe la pasta en leche de coco; tradicionalmente se usa la parte más grasa, la crema de la lata."
+   ]
+  }
+ },
+ "salsa-macha": {
+  "intro": [
+   "La salsa macha de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Es una versión triturada y con vinagre, distinta de las machas de aceite con trozos, que Stupak conoció en Veracruz, y aguanta un mes en la nevera gracias al vinagre."
+  ],
+  "ing": [
+   {
+    "cant": "12 ×",
+    "txt": "chiles de árbol secos",
+    "nota": ""
+   },
+   {
+    "cant": "120 ml",
+    "txt": "aceite vegetal",
+    "nota": ""
+   },
+   {
+    "cant": "70 g",
+    "txt": "cacahuetes crudos, pelados y sin sal",
+    "nota": ""
+   },
+   {
+    "cant": "18 g",
+    "txt": "sésamo pelado",
+    "nota": "2 cucharadas"
+   },
+   {
+    "cant": "3 ×",
+    "txt": "dientes de ajo",
+    "nota": "pelados"
+   },
+   {
+    "cant": "1 ×",
+    "txt": "chipotle en adobo",
+    "nota": "de lata"
+   },
+   {
+    "cant": "240 ml",
+    "txt": "vinagre de sidra",
+    "nota": ""
+   },
+   {
+    "cant": "9 g",
+    "txt": "sal",
+    "nota": "1 cs de kosher Diamond Crystal, la que usa el libro; de sal fina, unos 9 g pesados (½ cs)"
+   },
+   {
+    "cant": "1 cs",
+    "txt": "miel",
+    "nota": "unos 20 g"
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Chiles",
+    "min": "",
+    "txt": "Quita el rabo a los chiles de árbol y hazlos rodar entre los dedos para sacar las semillas. Tira las semillas."
+   },
+   {
+    "t": "Freír",
+    "min": "5 min",
+    "txt": "En un cazo que no sea de aluminio, a fuego medio: aceite, cacahuetes, sésamo y ajo. Remueve hasta que los cacahuetes y el sésamo estén dorados y el ajo empiece a tostarse."
+   },
+   {
+    "t": "Infusionar",
+    "min": "10 min",
+    "txt": "Fuera del fuego, añade los chiles de árbol y el chipotle y deja reposar 10 minutos."
+   },
+   {
+    "t": "Triturar",
+    "min": "",
+    "txt": "Todo a la batidora con el vinagre, la sal y la miel, a máxima potencia hasta que quede completamente fino. Pásala por un colador de malla media."
+   },
+   {
+    "t": "Guardar",
+    "min": "",
+    "txt": "Deja que se enfríe y a la nevera, en un tarro: aguanta hasta un mes."
+   }
+  ],
+  "claves": [
+   "Stupak dice que sabe como un cruce entre el aceite de chile de Sichuan y una salsa picante de vinagre.",
+   "Con chile piquín y almendras también sale, según él: hay muchísimas versiones.",
+   "No le quites vinagre: es lo que la deja guardar un mes. Una macha solo de aceite con ajo no se guarda igual."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa mexicana de Veracruz a base de chiles secos fritos en aceite con ajo, cacahuete o semillas; esta versión lleva además vinagre y se tritura.",
+   "sabor": "Tostada y picante, con el fondo del cacahuete y el sésamo. Esta versión es ácida por el vinagre y queda lisa y emulsionada, no aceitosa con trocitos como la clásica.",
+   "con": "Se pone por encima de tacos, huevos, carnes asadas, frijoles o sopas."
+  },
+  "historia": "La salsa macha es de Veracruz, sobre todo de la zona de Orizaba y Córdoba, y se ha extendido por todo México. Es una salsa de aceite con chiles secos fritos, ajo y semillas. Esta versión es la que Alex Stupak publicó en «Tacos: Recipes and Provocations».",
+  "tradicional": {
+   "texto": "La macha veracruzana clásica se hace friendo chiles secos (morita, árbol o serrano seco), ajo y a veces cacahuete o sésamo en aceite, y se muele grueso, de modo que el aceite queda por encima con trozos crujientes. Normalmente no lleva vinagre.",
+   "diferencias": [
+    "Aquí lleva 240 ml de vinagre de sidra; la macha tradicional es de aceite.",
+    "Aquí se tritura a máxima potencia y se cuela; la clásica queda gruesa y crujiente.",
+    "Aquí lleva miel y chipotle en adobo, que no son habituales en la versión veracruzana."
+   ]
+  }
+ },
+ "nam-jim-seafood": {
+  "intro": [
+   "Verde, ácida y muy picante. La de las gambas a la brasa, el pescado a la sal y el calamar."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "3 dientes de ajo",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "4–6 chiles ojo de pájaro verdes",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2 raíces de cilantro (o un puñado de tallos)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 pizca de sal",
+    "nota": ""
+   },
+   {
+    "cant": "30 ml",
+    "txt": "de lima",
+    "nota": ""
+   },
+   {
+    "cant": "25 ml",
+    "txt": "de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "10 g",
+    "txt": "de azúcar",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machaca en el mortero ajo, chile, raíz de cilantro y sal hasta una pasta gruesa."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade la lima, la salsa de pescado y el azúcar, y remueve hasta disolverlo."
+   },
+   {
+    "t": "Prueba",
+    "min": "",
+    "txt": "ácido y picante delante, salado detrás, dulce apenas."
+   }
+  ],
+  "claves": [
+   "Mejor recién hecha: el ajo y la lima se apagan en unas horas.",
+   "Mortero de granito o molcajete; nada de bronce ni mármol con lima."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa tailandesa para mojar, hecha en mortero con chile verde, ajo y raíz de cilantro, aliñada con lima, salsa de pescado y azúcar.",
+   "sabor": "Muy ácida y picante, salada al fondo y apenas dulce. Es líquida, con trocitos machacados.",
+   "con": "Con marisco y pescado a la brasa o al vapor: gambas, calamar, pescado a la sal."
+  },
+  "historia": "El nombre mezcla tailandés e inglés: nam jim es salsa para mojar y seafood es marisco. Es la salsa de las marisquerías tailandesas; no hay fecha conocida de cuándo se fijó el nombre, aunque las salsas de chile verde, ajo y lima son mucho más antiguas.",
+  "tradicional": {
+   "texto": "Esta receta ya es la versión tradicional: ajo, chile verde y raíz de cilantro machacados con sal, con lima, salsa de pescado y azúcar.",
+   "diferencias": [
+    "Matiz: algunas versiones usan chile verde largo para menos picor o mezclan chiles rojos y verdes; aquí son ojo de pájaro verdes.",
+    "Aquí se admiten tallos de cilantro si no hay raíz."
+   ]
+  }
+ },
+ "spaghetti-alle-vongole": {
+  "intro": [
+   "La versión clásica napolitana «in bianco» (sin tomate). Cantidades para 9 raciones: pasta ajustada a la baja y almejas generosas, que son la estrella."
+  ],
+  "ing": [
+   {
+    "cant": "500 g",
+    "txt": "Spaghetti",
+    "nota": "Como segundo tras entrantes: unos 65-70 g por adulto y 40-45 g por niño; 550 g si se quiere margen. Como plato único, 90-100 g por persona."
+   },
+   {
+    "cant": "1500 g",
+    "txt": "Almejas frescas, ya purgadas",
+    "nota": "Con 1,2 kg también funciona."
+   },
+   {
+    "cant": "4 ×",
+    "txt": "Dientes de ajo, laminados",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Guindillas secas",
+    "nota": "O al gusto."
+   },
+   {
+    "cant": "175 g",
+    "txt": "Vino blanco seco",
+    "nota": "En el original: 175 ml (densidad ≈ 1,0)."
+   },
+   {
+    "cant": "69 g",
+    "txt": "AOVE",
+    "nota": "En el original: 75 ml (aceite, densidad ≈ 0,92). Para el sofrito y para el remate en crudo."
+   },
+   {
+    "cant": "",
+    "txt": "Perejil fresco picado: un buen manojo",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Sal gruesa para el agua de cocción: al gusto",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Pimienta negra recién molida (opcional): al gusto",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Purga las almejas unas 3 horas antes en agua con sal a ~35 g/L (imita el agua de mar), en oscuridad, cambiando el agua un par de veces. Descarta las que estén abiertas y no se cierren al darles un golpecito, las de concha rota y las que pesen rarísimo (suele ser arena)."
+   },
+   {
+    "t": "Cocer la pasta",
+    "min": "tiempo del paquete menos 2 min",
+    "txt": "pon abundante agua con sal gruesa a hervir. Cuece los spaghetti unos 2 minutos menos del tiempo que diga el paquete: se terminan en la sartén. Antes de escurrir, reserva un vaso del agua de cocción."
+   },
+   {
+    "t": "Abrir las almejas",
+    "min": "3 min",
+    "txt": "en una sartén ancha calienta parte del AOVE con el ajo y las guindillas. Antes de que el ajo coja color, echa las almejas y el vino, tapa y retira las almejas en cuanto abran (pasarse las acartona). Cuela el jugo por si trae arena y resérvalo: es oro."
+   },
+   {
+    "t": "Mantecar y servir",
+    "min": "",
+    "txt": "pasa los spaghetti escurridos a la sartén con el jugo colado y un chorrito del agua de cocción. Saltea fuerte removiendo hasta que el almidón ligue y quede cremoso. Devuelve las almejas; fuera del fuego añade el perejil, el resto del AOVE en crudo y la pimienta, y sirve al momento."
+   }
+  ],
+  "claves": [
+   "Nada de queso: en los mariscos italianos no se pone parmesano y aquí taparía las almejas.",
+   "La mantecatura con el almidón es lo que liga y da cremosidad sin nata.",
+   "500 g de pasta más 1,5 kg de almejas es bastante volumen. Si la sartén no es grande de verdad, abre las almejas en la sartén pero haz la mantecatura en una olla ancha, o reparte en dos tandas. Si se amontona todo, no liga y se enfría.",
+   "El vino que abre las almejas tiene que ser bebible: un blanco seco correcto (un verdejo, un albariño sencillo). Ese jugo es la salsa del plato. Nada de vino malo «de cocinar».",
+   "Si la quieres redonda, pela la mitad de las almejas (sabor) y deja la otra mitad con concha (presentación).",
+   "Remate opcional: una pizca de pan rallado tostado en AOVE por encima al servir da contraste de textura; o un toque de bottarga rallada.",
+   "Variante con un punto de tomate: un puñado de tomatitos cherry partidos al sofrito de ajo antes de las almejas. Se aparta de la receta canónica.",
+   "Es un plato de hacer y comer al momento: recalentado, las almejas se acartonan.",
+   "Conservar las almejas de un día para otro: están vivas y hay que mantenerlas vivas. En la parte más fría de la nevera (2-4 °C), en un bol abierto, tapadas con un paño de cocina húmedo, sin agua y nunca cerradas herméticamente ni en bolsa anudada. Nada de agua dulce (las mata), ni de purgarlas la víspera y dejarlas toda la noche en agua salada, ni de congelarlas vivas.",
+   "Purga más corta: 1-2 h en agua con sal a ~35 g/L, en oscuridad, cambiando el agua una o dos veces."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Los spaghetti alle vongole vienen de Nápoles y de la costa de Campania. Es plato típico de la cena de Nochebuena (la Vigilia) en Nápoles, aunque se come todo el año. Conviven la versión in bianco, sin tomate, y la de pomodorini; no hay una fecha clara de origen.",
+  "tradicional": {
+   "texto": "La versión napolitana in bianco lleva vongole veraci, ajo, aceite de oliva, guindilla y perejil, con la pasta terminada en la sartén con el jugo de las almejas. El vino blanco es opcional y discutido: muchos napolitanos no lo usan.",
+   "diferencias": [
+    "Aquí lleva 175 ml de vino blanco; en Nápoles muchas versiones no llevan.",
+    "Aquí se pela la mitad de las almejas como opción; lo más habitual es servirlas con concha.",
+    "Aquí se propone pan rallado tostado o bottarga como remate opcional, que no son de la receta clásica."
+   ]
+  }
+ },
+ "tofu-steak-tsuyu-ankake": {
+  "intro": [
+   "Losas de tofu firme doradas en plancha con salsa tsuyu ligada, daikon y jengibre. A diferencia del agedashi (frito), es un tofu steak, plato de izakaya que se sirve con el mismo tsuyu, ligado con fécula (ankake) para que se agarre a la superficie."
+  ],
+  "ing": [
+   {
+    "cant": "500 g",
+    "txt": "Tofu chino tradicional (firme)",
+    "nota": "Coagulado con cloruro y sulfato cálcico (E-509 y E-516). Con momen japonés: 2 bloques, 600 g (ver claves)."
+   },
+   {
+    "cant": "18 g",
+    "txt": "Sal para el escaldado",
+    "nota": "En el original: una cucharada (sal fina ≈ 6 g por cucharadita)."
+   },
+   {
+    "cant": "40 g",
+    "txt": "Katakuriko (fécula de patata) para las losas",
+    "nota": ""
+   },
+   {
+    "cant": "28 g",
+    "txt": "Aceite de girasol",
+    "nota": "En el original: 30 ml (aceite ≈ 0,92 g/ml)."
+   },
+   {
+    "cant": "300 g",
+    "txt": "Dashi",
+    "nota": "En el original: 300 ml (dashi ≈ 1 g/ml)."
+   },
+   {
+    "cant": "90 g",
+    "txt": "Mirin",
+    "nota": "En el original: 75 ml (mirin ≈ 1,2 g/ml)."
+   },
+   {
+    "cant": "86 g",
+    "txt": "Salsa de soja, mejor usukuchi",
+    "nota": "En el original: 75 ml (soja ≈ 1,15 g/ml)."
+   },
+   {
+    "cant": "10 g",
+    "txt": "Katakuriko para ligar la salsa",
+    "nota": ""
+   },
+   {
+    "cant": "30 g",
+    "txt": "Agua fría para disolver la fécula",
+    "nota": "En el original: 30 ml (agua ≈ 1 g/ml)."
+   },
+   {
+    "cant": "100 g",
+    "txt": "Daikon rallado y escurrido",
+    "nota": ""
+   },
+   {
+    "cant": "15 g",
+    "txt": "Jengibre fresco rallado",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Cebolletas, en aros muy finos",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "Katsuobushi para rematar",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Escaldar y prensar el tofu",
+    "min": "25–30 min",
+    "txt": "2 minutos en agua hirviendo con la cucharada de sal y escurrir. Luego envuélvelo en paño o papel de cocina, ponlo sobre rejilla y colócale encima 500 g de peso durante 25–30 minutos. Este tofu ya viene bastante escurrido de fábrica: 45 minutos con un kilo encima lo dejan seco y correoso."
+   },
+   {
+    "t": "Tsuyu ankake",
+    "min": "5 min",
+    "txt": "hierve el mirin 1 minuto para evaporar el alcohol. Añade el dashi y la soja, lleva a hervor suave y vierte la fécula disuelta en el agua fría en hilo, removiendo. Cocina 1 minuto hasta que napa la cuchara. Reserva caliente y tapada para que no forme piel."
+   },
+   {
+    "t": "Guarniciones",
+    "min": "2 min",
+    "txt": "ralla el daikon y el jengibre y escúrrelos apretando con la mano. Corta las cebolletas y déjalas en agua fría 2 minutos; escurre y seca."
+   },
+   {
+    "t": "Cortar en losas",
+    "min": "",
+    "txt": "corta el tofu en 6 losas de unos 2 cm de grosor —no dados: quieres superficie plana máxima contra la plancha— y sécalas a conciencia por las dos caras."
+   },
+   {
+    "t": "Calentar y enharinar",
+    "min": "5 min",
+    "txt": "calienta la plancha a 220 °C. Espolvorea la fécula sobre las losas justo antes de llevarlas, sacudiendo el exceso: la capa debe ser casi invisible. Engrasa la plancha con el aceite, no el tofu."
+   },
+   {
+    "t": "Marcar",
+    "min": "8 min",
+    "txt": "coloca las losas y no las toques durante 4 minutos. Si intentas moverlas antes, arrancas la costra que se está formando. Gira una sola vez y otros 3–4 minutos. Busca un dorado a manchas, no uniforme."
+   },
+   {
+    "t": "Montar",
+    "min": "",
+    "txt": "pon 2 losas por plato, salsea generosamente con el tsuyu ligado y corona con el daikon, el jengibre, la cebolleta y el katsuobushi. Sirve al momento."
+   }
+  ],
+  "claves": [
+   "Un dado de mantequilla en la plancha en el último minuto es truco de teppanyaki y aquí funciona: el tofu no tiene grasa propia y el dorado gana profundidad.",
+   "No hay crujiente, hay costra: la plancha solo trabaja dos caras y por conducción, así que el resultado es una piel dorada y algo correosa con los laterales blandos. Para el contraste crujiente-cremoso del agedashi, con plancha no se llega.",
+   "Sin freidora, lo más cercano al agedashi: freidora de aire a 200 °C, 12 minutos con volteo a mitad, sobre tofu sedoso escurrido y con la fécula bien fina. Se queda a un 70 % del agedashi frito y mantiene el interior sedoso.",
+   "Con una plancha de hierro sobre brasas mejora: más inercia térmica, dorado más rápido y menos tiempo de exudación. Ahí compensa un poco de aceite de sésamo tostado al final, fuera del fuego.",
+   "Si sobran losas, se recalientan bien en plancha; la salsa, aparte.",
+   "Tofu chino tradicional: más denso y poroso que el momen japonés, aguanta la plancha y absorbe el ankake como una esponja; sabor a soja más marcado y textura algo más granulosa. El escaldado quita el regusto a líquido de conservación —que a veces viene un pelín ácido— y homogeneiza la proteína, así que se raja menos al cortarlo.",
+   "La salsa se deja igual que para 600 g de tofu: el tofu chino chupa más que el japonés.",
+   "Con momen japonés (para 4 raciones): 2 bloques, 600 g; sin escaldar; prensado de 45 minutos con 1 kg de peso (una olla con agua) —aquí sí quieres presión real: cada gramo de agua que saques es dorado que ganas luego—; salen 8 losas de 2 cm, 2 por plato. El resto de ingredientes y pasos, igual."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El tofu steak (tofu suteki) es un plato casero y de izakaya japonés: el nombre viene del inglés steak, como en otros platos de estilo occidental, y no tiene fecha de origen clara. El ankake, salsa ligada con fécula de kuzu o de patata, es una técnica clásica japonesa de influencia china.",
+  "tradicional": {
+   "texto": "Se hace con tofu firme japonés (momen) prensado, cortado en losas, pasado por katakuriko y dorado en sartén con aceite o mantequilla. Se sirve con salsa de soja y mantequilla o con un ankake de dashi, soja y mirin, y se corona con daikon y jengibre rallados, cebolleta y katsuobushi.",
+   "diferencias": [
+    "Aquí se usa tofu chino escaldado con sal; lo habitual es momen japonés sin escaldar.",
+    "Aquí se dora en plancha a 220 °C; lo habitual es sartén.",
+    "Aquí el prensado es más corto (25–30 minutos con 500 g) porque el tofu chino viene más seco."
+   ]
+  }
+ },
+ "tsuyu-zaru-soba": {
+  "intro": [
+   "La salsa de los zaru soba en Japón es el tsuyu (soba tsuyu o men-tsuyu): dashi, soja y mirin. Se sirve fría en un tazoncito aparte para mojar los fideos."
+  ],
+  "ing": [
+   {
+    "cant": "80 g",
+    "txt": "Agua",
+    "nota": "En el original: 80 ml (agua ≈ 1 g/ml)."
+   },
+   {
+    "cant": "2 g",
+    "txt": "Katsuobushi",
+    "nota": "Un puñadito de hojuelas de bonito."
+   },
+   {
+    "cant": "",
+    "txt": "Kombu (opcional pero recomendado): un trocito de unos 3×3 cm",
+    "nota": ""
+   },
+   {
+    "cant": "35 g",
+    "txt": "Salsa de soja",
+    "nota": "En el original: 2 cucharadas (30 ml); soja ≈ 1,15 g/ml."
+   },
+   {
+    "cant": "18 g",
+    "txt": "Mirin",
+    "nota": "En el original: 1 cucharada (15 ml); mirin ≈ 1,2 g/ml."
+   },
+   {
+    "cant": "2 g",
+    "txt": "Azúcar (opcional, al gusto)",
+    "nota": "En el original: ½ cucharadita (1 cucharadita de azúcar ≈ 4 g)."
+   },
+   {
+    "cant": "",
+    "txt": "Soba 100 % trigo sarraceno (juwari soba): 1 ración",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cebollín picado y wasabi: al gusto",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pon el kombu en el agua fría unos 10 minutos si hay tiempo. Calienta a fuego medio y retíralo justo antes de que hierva."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el katsuobushi, deja que dé un hervor suave 1–2 minutos y apaga. Espera a que las hojuelas se vayan al fondo (1–2 minutos) y cuela."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En ese dashi, añade la soja, el mirin y el azúcar. Calienta un minuto solo para que se integre, sin que hierva fuerte."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Enfría completamente en la nevera antes de servir."
+   },
+   {
+    "t": "Soba",
+    "min": "",
+    "txt": "cuécelos 4–5 minutos en abundante agua hirviendo, sin sal (los soba no se salan, a diferencia de la pasta italiana). El agua tiene que estar hirviendo fuerte antes de echarlos; remueve suavemente al principio para que no se peguen."
+   },
+   {
+    "t": "Pruébalos a partir del minuto 3",
+    "min": "",
+    "txt": "deben quedar tiernos pero con un poquito de mordida."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En cuanto estén, escúrrelos y enjuágalos con agua muy fría frotándolos con las manos para quitar el almidón. Esto es clave para el zaru soba: les da la textura resbaladiza y firme. Si quieres, termina con un baño en agua con hielo, y escurre bien antes de servir sobre la esterilla o plato."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sirve el tsuyu frío con cebollín picado y un poco de wasabi aparte."
+   }
+  ],
+  "claves": [
+   "Con dashi en polvo: 80 g de agua caliente y 1 g aprox. de dashi en polvo (en el original: ½ cucharadita, aprox. 1 g); luego la soja, el mirin y el azúcar como antes. Revisa el bote: marcas como Hondashi suelen indicar 1 cucharadita (~3 g) por cada 300 ml de agua. Si el tsuyu queda muy salado, sobra dashi: la soja ya aporta bastante sal.",
+   "Los soba 100 % trigo sarraceno (juwari soba) son más delicados que los normales porque no llevan harina de trigo que los ligue.",
+   "Guarda un poco del agua de cocción (sobayu) en una jarrita: al final se bebe mezclada con el tsuyu sobrante, es parte del ritual.",
+   "Si sobra tsuyu, aguanta 2–3 días en la nevera.",
+   "Yakumi (condimentos): cebollín picado (negi), wasabi rallado y a veces nori."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa japonesa para mojar fideos fríos, de dashi de katsuobushi (y kombu) con soja y mirin.",
+   "sabor": "Salada y algo dulce, con el fondo ahumado y umami del bonito. Es líquida y más concentrada que un caldo de sopa.",
+   "con": "Para mojar zaru soba frío; también sirve para somen o udon fríos."
+  },
+  "historia": "La soba en tiras (soba-kiri) se extendió en el periodo Edo, y en Edo se popularizó comerla fría sobre una bandeja de bambú (zaru) mojándola en tsuyu. Beber el agua de cocción (sobayu) al final es una costumbre de las tiendas de soba.",
+  "tradicional": {
+   "texto": "En las tiendas de soba se prepara aparte el kaeshi (soja, mirin y azúcar) y se deja madurar días; luego se mezcla con un dashi fuerte de katsuobushi para hacer el tsuyu. Se sirve frío, con negi, wasabi y a veces nori.",
+   "diferencias": [
+    "Aquí se hace al momento, sin kaeshi madurado.",
+    "Aquí se puede añadir kombu; el dashi clásico de las tiendas de soba de Tokio es solo de katsuobushi (a menudo con sababushi o sōdabushi). Hay alternativa con dashi en polvo.",
+    "Aquí el azúcar es opcional; en el kaeshi suele ir siempre."
+   ]
+  }
+ }
+}

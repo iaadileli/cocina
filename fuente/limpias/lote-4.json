@@ -1,0 +1,1867 @@
+{
+ "anchoas-salazon": {
+  "intro": [
+   "Proceso tradicional de salazón de bocarte del Cantábrico. La maduración no se hace en la nevera: madura en bodega, a unos 15-18 °C; la nevera llega al final, cuando ya están fileteadas y en aceite."
+  ],
+  "ing": [
+   {
+    "cant": "1000 g",
+    "txt": "Bocarte (anchoa) fresco, grande (14-16 cm)",
+    "nota": "Para empezar, con un kilo basta: cabe en un recipiente de 2-3 litros."
+   },
+   {
+    "cant": "1000 g",
+    "txt": "Sal gorda marina sin yodo",
+    "nota": "Más o menos el mismo peso de sal que de pescado. Quedarse corto es el error típico."
+   },
+   {
+    "cant": "",
+    "txt": "Salmuera saturada: agua con toda la sal que admita, hasta que quede sal sin disolver en el fondo (≈ 26 %, unos 360 g por litro de agua); para el desangrado y para rellenar durante la maduración",
+    "nota": "En el original: «hasta que un huevo flote». No basta: el huevo flota ya hacia el 10 % de sal."
+   },
+   {
+    "cant": "",
+    "txt": "Aceite de oliva suave: para cubrir los filetes",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Compra el bocarte en la costera del Cantábrico, en primavera",
+    "min": "",
+    "txt": "entra entre marzo y junio, y abril y mayo suelen ser el punto óptimo. Que sea de la mañana: ojo brillante, cuerpo rígido, olor a mar y nada de vientre roto. Del mercado a casa con hielo."
+   },
+   {
+    "t": "Congela antes del desangrado",
+    "min": "recomendación de la AESAN para salazones caseras",
+    "txt": "a -20 °C, al menos 5 días, en un congelador de tres o cuatro estrellas."
+   },
+   {
+    "t": "Descabezado y eviscerado",
+    "min": "",
+    "txt": "pellizca la cabeza y tira hacia abajo; sale arrastrando las tripas. No las laves con agua del grifo, porque el agua dulce ablanda la carne."
+   },
+   {
+    "t": "Desangrado",
+    "min": "",
+    "txt": "mételas en salmuera saturada unas 12-24 horas en frío. Así sueltan sangre y la carne queda más limpia de color."
+   },
+   {
+    "t": "Montaje en capas",
+    "min": "",
+    "txt": "en un recipiente de barro, vidrio o plástico alimentario, nunca de metal, empieza con una capa de sal gorda. Coloca encima los bocartes en círculo, con la cola hacia el centro y el lomo hacia fuera, bien apretados. Alterna capas de sal y pescado y termina con una buena capa de sal."
+   },
+   {
+    "t": "Prensado",
+    "min": "",
+    "txt": "pon encima una tapa o plato que ajuste y un peso considerable (piedras limpias o garrafas de agua). El pescado soltará líquido y formará su propia salmuera."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Maduración, de 6 a 12 meses a 15-18 °C. Durante las primeras semanas retira la grasa que sube a la superficie, que es lo que se enrancia. Añade salmuera saturada si hace falta para que el pescado siempre quede cubierto, y vigila que no le falte peso."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Estará lista cuando la carne tenga un color caoba o rojizo, un olor agradable y profundo, sin notas rancias ni amoniacales, y la espina se separe sola con facilidad. A los 6 meses ya se puede probar una; entre 9 y 12 se ponen realmente buenas."
+   },
+   {
+    "t": "Sobado",
+    "min": "",
+    "txt": "saca solo las que vayas a consumir. Enjuágalas en agua con algo de sal y frótalas con un trapo o con los dedos para quitar la piel. Ábrelas por el lomo, retira la espina y repasa los bordes con tijera para quitar las espinitas laterales y la aleta."
+   },
+   {
+    "t": "Secado y envasado",
+    "min": "",
+    "txt": "sécalas bien, una a una, con papel absorbente o un paño; el agua es la enemiga del aceite. Colócalas en tarros y cúbrelas con aceite de oliva suave. A partir de aquí van a la nevera, y en aceite aguantan bien uno o dos meses."
+   }
+  ],
+  "claves": [
+   "Si es muy magro, la anchoa queda seca y fibrosa; si es demasiado graso, al final de temporada, se enrancia antes durante la salazón.",
+   "Un pescado azul que ha pasado horas sin frío acumula histamina, y eso la sal no lo arregla.",
+   "Por encima de 20-22 °C la maduración se acelera y aumenta el riesgo: busca el sitio más fresco y estable.",
+   "A 4 °C las enzimas del pescado apenas trabajan: al cabo de un año en nevera sale un bocarte salado, pálido y sin el sabor profundo de una buena anchoa. Alargarlo a 18-24 meses mejora algo, pero no llega al nivel de una madurada a 16 °C.",
+   "Sin bodega, para un resultado excelente hace falta controlar la temperatura: una nevera portátil de compresor (no termoeléctrica) que sostenga 16 °C de forma estable, o una nevera pequeña con un termostato externo. Con un táper rectangular y bajo, los bocartes van en una o dos capas y se prensa con una tabla y peso plano.",
+   "El táper vale si es de plástico alimentario decente (polipropileno) y sin partes metálicas: la sal saturada se come el metal.",
+   "Un virgen extra muy intenso tapa el sabor de la anchoa.",
+   "No filetees todo de golpe: en la salazón, bien cubiertas y en fresco, se conservan muchísimo tiempo. Se soba un tarro cada vez.",
+   "El recorte a tijera de los bordes es lo que distingue una anchoa artesana de una industrial.",
+   "Una cura larga de meses con sal saturada reduce muchísimo el riesgo de anisakis y los salazoneros tradicionales no congelan, pero en casa no se controlan las condiciones como en una fábrica. Congelar altera un poco la textura; con una cura tan larga, la diferencia es pequeña."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "La salazón de pescado en el Cantábrico es antigua, pero la anchoa sobada y en aceite tal como se conoce hoy se atribuye a los salazoneros italianos, sobre todo sicilianos, que se instalaron en la costa cántabra a finales del siglo XIX. Introdujeron el sobado y el fileteado a mano y el envasado en aceite, y Santoña se convirtió en el centro de esta industria.",
+  "tradicional": {
+   "texto": "En los obradores de Santoña el bocarte de la costera de primavera se descabeza y se coloca en capas alternas con sal en latas o bidones grandes, prensado con peso. Madura de 6 a 12 meses en su propia salmuera, retirando la grasa que sube, y después se soba a mano, se filetea, se recorta a tijera y se envasa en aceite.",
+   "diferencias": [
+    "Aquí el pescado se congela a -20 °C al menos 5 días antes de salar; los salazoneros tradicionales no congelan.",
+    "Aquí se sala 1 kg en un recipiente doméstico de 2-3 litros; en los obradores se trabaja en bidones de muchos kilos.",
+    "Sin bodega, aquí se propone una nevera de compresor estable a 16 °C en lugar de una bodega fresca."
+   ]
+  }
+ },
+ "khao-khluk-kapi": {
+  "intro": [
+   "Plato de «montar»: el arroz en el centro y montoncitos alrededor. Con kapi dulce y gamba seca."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "2 dientes de ajo picados",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de aceite",
+    "nota": ""
+   },
+   {
+    "cant": "20 g",
+    "txt": "de kapi dulce",
+    "nota": ""
+   },
+   {
+    "cant": "400 g",
+    "txt": "de arroz cocido del día anterior, frío",
+    "nota": ""
+   },
+   {
+    "cant": "15 g",
+    "txt": "de gamba seca, frita 1 minuto hasta crujiente",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Tortilla en tiras finas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Chalota en láminas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Mango verde en tiras (o manzana Granny Smith)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Chile en rodajas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Opcional: 200 g de panceta en dados, dorada y cocida con 30 g de azúcar y 15 ml de salsa de pescado hasta que espese",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Dora el ajo en el aceite."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el kapi y deshazlo 1 minuto."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Echa el arroz y saltéalo hasta que quede de color uniforme."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sirve con los montoncitos alrededor."
+   }
+  ],
+  "claves": [],
+  "uso": [],
+  "explica": null,
+  "historia": "Es un plato del centro de Tailandia que consiste en mezclar el arroz con kapi, la pasta de gamba fermentada, y rodearlo de guarniciones de contraste. No hay fecha clara de origen: es comida de casa y de puesto, muy extendida en Bangkok.",
+  "tradicional": {
+   "texto": "El arroz se saltea con ajo y kapi y se sirve rodeado de montoncitos: cerdo dulce caramelizado (moo wan), tortilla en tiras, mango verde, chalota, chile y gamba seca; a menudo también judía larga y un trozo de lima.",
+   "diferencias": [
+    "Aquí el cerdo dulce (panceta con azúcar y salsa de pescado) es opcional; en la versión clásica es casi fijo.",
+    "Aquí se admite manzana Granny Smith en lugar de mango verde.",
+    "Aquí no aparecen la judía larga ni la lima."
+   ]
+  }
+ },
+ "carbonade-flamande-picada": {
+  "intro": [
+   "El perfil de sabor de la carbonade (cebolla dorada, cerveza brune, pan de especias con mostaza) en algo más de una hora. No es una carbonade más rápida: es otro plato de la misma familia, más cerca de un ragú belga que de un estofado."
+  ],
+  "ing": [
+   {
+    "cant": "600 g",
+    "txt": "Carne picada de vacuno, 15-20 % de grasa",
+    "nota": ""
+   },
+   {
+    "cant": "600 g",
+    "txt": "Cebollas grandes, en juliana",
+    "nota": "3 cebollas, unos 600 g en total."
+   },
+   {
+    "cant": "30 g",
+    "txt": "Mantequilla",
+    "nota": ""
+   },
+   {
+    "cant": "14 g",
+    "txt": "Aceite de oliva suave",
+    "nota": "En el original: 15 ml."
+   },
+   {
+    "cant": "15 g",
+    "txt": "Azúcar moreno o cassonade",
+    "nota": ""
+   },
+   {
+    "cant": "330 g",
+    "txt": "Cerveza brune/dubbel belga",
+    "nota": "En el original: 330 ml. Tipo Leffe Brune o Chimay Roja; nada de cervezas lupuladas."
+   },
+   {
+    "cant": "150 g",
+    "txt": "Caldo de carne",
+    "nota": "En el original: 150 ml."
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Rebanadas de pan de especias (o pan de molde integral)",
+    "nota": ""
+   },
+   {
+    "cant": "30 g",
+    "txt": "Mostaza de Dijon",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Hojas de laurel",
+    "nota": ""
+   },
+   {
+    "cant": "3 ×",
+    "txt": "Ramitas de tomillo",
+    "nota": ""
+   },
+   {
+    "cant": "15 g",
+    "txt": "Vinagre de sidra",
+    "nota": "En el original: 15 ml."
+   },
+   {
+    "cant": "5 g",
+    "txt": "Sal",
+    "nota": "Ajustar al final; más una pizca para la cebolla."
+   },
+   {
+    "cant": "",
+    "txt": "Pimienta negra recién molida: al gusto",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Dorar las cebollas",
+    "min": "25 min",
+    "txt": "en una cazuela ancha, derrite la mantequilla a fuego medio. Añade las cebollas con una pizca de sal y remueve de vez en cuando hasta que estén doradas oscuras y blandas. No subas el fuego para ir más rápido."
+   },
+   {
+    "t": "Dorar la carne en dos tandas",
+    "min": "6 min por tanda",
+    "txt": "mientras se hacen las cebollas, calienta mucho una sartén con el aceite. Echa la mitad de la carne, aplástala en una capa y no la toques hasta que haga costra (unos 4 min). Dale la vuelta, dórala 2 min más y rómpela en trozos irregulares, no en grano fino. Repite con la otra mitad."
+   },
+   {
+    "t": "Caramelizar y desglasar",
+    "min": "3 min",
+    "txt": "pasa la carne a la cazuela con las cebollas. Espolvorea el azúcar y remueve 1 min. Vierte la cerveza y raspa bien el fondo; desglasa también la sartén de la carne con un chorro y añádelo. Deja reducir a fuego vivo."
+   },
+   {
+    "t": "Guisar con el pan",
+    "min": "30 min",
+    "txt": "añade el caldo, el laurel y el tomillo. Unta las rebanadas de pan con la mostaza y colócalas encima con la mostaza hacia abajo, hundiéndolas un poco. Tapa y cuece a fuego bajo. A mitad de tiempo remueve para que el pan se deshaga y espese la salsa."
+   },
+   {
+    "t": "Ajustar y reducir",
+    "min": "8 min",
+    "txt": "destapa, retira el laurel y el tomillo. Añade el vinagre, la sal y la pimienta. Prueba: si amarga, un poco más de azúcar; si empalaga, unas gotas más de vinagre. Reduce destapado hasta que la salsa napee."
+   },
+   {
+    "t": "Reposar",
+    "min": "5 min",
+    "txt": "apaga el fuego y deja reposar tapado antes de servir."
+   }
+  ],
+  "claves": [
+   "Con patatas fritas (lo canónico en Bélgica) o puré. Como la clásica, al día siguiente está mejor.",
+   "Para más profundidad, dora 60 g de panceta en dados antes de la cebolla y cocina la cebolla en esa grasa.",
+   "Lleva menos caldo que la clásica a propósito: la picada no necesita tanto líquido para cocerse, y con menos tiempo de reducción quedaría aguada.",
+   "Tiempos comparados: la clásica lleva 35-40 min de preparación y dorado y 2,5-3 h de guiso (3,5 h aprox. en total); con picada, 30 min (cebolla y carne en paralelo) y 30-35 min de guiso (1 h 10 aprox.).",
+   "La textura cambia: la aguja o la carrillada pasan 2,5-3 h al fuego hasta que el colágeno se convierte en gelatina; la picada no tiene ese colágeno que transformar y, pasados unos 40 minutos de guiso, se vuelve granulosa y seca.",
+   "El sabor viene sobre todo de la cebolla bien dorada, la reducción de cerveza y el equilibrio entre amargor, dulce y ácido (azúcar, vinagre, pan de especias con mostaza). Nada de eso depende de que la carne sea en tacos.",
+   "El cuello de botella son las cebollas: necesitan sus 25 minutos para dorarse. Si las aceleras, el plato queda plano.",
+   "En un guiso de 3 h el amargor de la cerveza se suaviza mucho; en uno de 35 minutos, bastante menos. Una IPA arruina el plato. No escatimes con el azúcar y el vinagre.",
+   "El dorado de la picada es donde casi todo el mundo falla: si la echas toda a la vez y la remueves, suelta agua y se cuece. Esa costra hace aquí el papel del sellado de los tacos.",
+   "Para la carbonade de siempre en menos tiempo hay atajos mejores: olla exprés con la receta de siempre (aguja en tacos, 40-45 minutos a presión, más los 30 de cebolla y dorado), o tacos pequeños de 1,5 cm de babilla o redondo con 45-50 minutos de guiso.",
+   "La versión picada funciona muy bien como relleno: en volovanes, sobre patatas fritas al estilo belga o en un pastel tipo cottage pie con puré gratinado encima.",
+   "Versión lenta (sin cantidades escritas): cerveza Trappistes Rochefort 6, mezcla de tres cortes (osobuco por el hueso y el tuétano, morcillo por el colágeno, aguja por la grasa), más horas de cocción en cocotte de hierro y final en el horno."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "La carbonade flamande (stoofvlees o stoverij en neerlandés) es el estofado de vacuno con cerveza de Flandes y del norte de Francia. No hay un origen documentado con fecha; se asocia a la tradición cervecera de la región y al uso del pan de especias con mostaza para espesar. En Bélgica se sirve con patatas fritas.",
+  "tradicional": {
+   "texto": "Tacos de un corte de vacuno para guisar (aguja, carrillada) dorados y guisados con mucha cebolla, cerveza oscura belga, pan de especias untado con mostaza, tomillo y laurel, con un toque de azúcar moreno y vinagre. Se cuece a fuego lento entre 2,5 y 3 horas, hasta que la carne se deshace.",
+   "diferencias": [
+    "Aquí la carne es picada en lugar de tacos de un corte con colágeno.",
+    "Aquí el guiso dura 30-35 minutos en lugar de 2,5-3 horas.",
+    "Aquí lleva menos caldo, porque la picada necesita menos líquido.",
+    "Aquí la carne se dora en dos tandas, aplastada hasta hacer costra, en lugar de sellar tacos."
+   ]
+  }
+ },
+ "prik-pon": {
+  "intro": [
+   "El chile del nam tok, del larb y del jaew. Lo que lo diferencia del chile de bolsa es el tostado previo."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "Chiles secos pequeños y enteros, lo más parecidos posible al prik kee nu haeng.",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Tuesta los chiles enteros en sartén seca, a fuego bajo y removiendo, hasta que se oscurezcan y huelan a tostado, sin quemarlos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Deja la mitad gruesa, en el mortero."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Muele la otra mitad muy fina, en molinillo de café o de especias, como harina."
+   }
+  ],
+  "claves": [
+   "El grueso da golpes de picante y sabor tostado; el fino tiñe de rojo y reparte el picante por igual.",
+   "Para un nam tok de 2: ½ cucharadita de cada uno. Más fino si lo quieres más rojo y picante; más grueso si lo quieres más tostado.",
+   "El fino también puede ser cayena molida pura (que solo ponga cayena o chile).",
+   "No uses gochugaru (dulce, casi no pica) ni pimentón de la Vera (sabor ahumado español)."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El chile llegó al sudeste asiático desde América en el siglo XVI, con el comercio portugués según la explicación más aceptada, y se convirtió en básico de la cocina tailandesa. El prik pon es uno de los condimentos de mesa de los puestos de fideos, junto al azúcar, la salsa de pescado y el vinagre con chile, y una base de la cocina de Isan.",
+  "tradicional": {
+   "texto": "Chiles secos pequeños tostados en wok o sartén seca hasta oscurecer y molidos en mortero hasta copos, de grano más bien grueso.",
+   "diferencias": [
+    "Aquí se divide en dos: la mitad gruesa en mortero y la otra mitad muy fina en molinillo.",
+    "Aquí se usan chiles secos chinos de tienda asiática como sustituto del prik kee nu haeng.",
+    "Aquí se admite cayena molida pura para la parte fina."
+   ]
+  }
+ },
+ "curry-verde-tailandes": {
+  "intro": [
+   "Gaeng khiao wan. Veinte minutos de fuego, pero el plato se decide en los cinco primeros."
+  ],
+  "ing": [
+   {
+    "cant": "70 g",
+    "txt": "Pasta de curry verde",
+    "nota": "Depende de la marca: Maesri y Mae Ploy pican de verdad, empieza con 50 g y sube; las marcas occidentales son flojas y hará falta casi el doble."
+   },
+   {
+    "cant": "800 g",
+    "txt": "Leche de coco entera, sin agitar",
+    "nota": "En el original: 800 ml, 2 latas de 400 ml (leche de coco ≈ 1 g/ml). Que no lleve goma guar ni emulgentes: Chaokoh y Aroy-D separan bien la nata."
+   },
+   {
+    "cant": "600 g",
+    "txt": "Contramuslo de pollo deshuesado, en trozos de 3 cm",
+    "nota": "Pechuga no: se seca."
+   },
+   {
+    "cant": "250 g",
+    "txt": "Berenjena tailandesa (makhuea proh), en cuartos",
+    "nota": "Si no hay, berenjena pequeña normal."
+   },
+   {
+    "cant": "50 g",
+    "txt": "Berenjena guisante (makhuea puang), desgranada",
+    "nota": ""
+   },
+   {
+    "cant": "225 g",
+    "txt": "Brotes de bambú en tiras, escurridos",
+    "nota": "Una lata de 225 g."
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Pimientos rojos largos, en juliana fina",
+    "nota": "O guindilla roja grande."
+   },
+   {
+    "cant": "9 ×",
+    "txt": "Hojas de lima kaffir",
+    "nota": "8–10; fresca o congelada, la seca no sirve."
+   },
+   {
+    "cant": "",
+    "txt": "Albahaca tailandesa (horapha), solo las hojas: 1 manojo grande",
+    "nota": ""
+   },
+   {
+    "cant": "54 g",
+    "txt": "Salsa de pescado (nam pla)",
+    "nota": "En el original: 45 ml, 3 cucharadas (salsa de pescado ≈ 1,2 g/ml)."
+   },
+   {
+    "cant": "30 g",
+    "txt": "Azúcar de palma rallado",
+    "nota": ""
+   },
+   {
+    "cant": "400 g",
+    "txt": "Arroz jazmín",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Mise en place completa",
+    "min": "",
+    "txt": "deja listo todo antes de encender el fuego: el pollo troceado, la berenjena tailandesa en cuartos, la berenjena guisante desgranada, los brotes de bambú escurridos y enjuagados, el pimiento en juliana, las hojas de lima kaffir rasgadas a mano por los lados del nervio central (a cuchillo no sueltan el aceite) y las hojas de albahaca sueltas en un bol. Una vez arranca, el curry no da tiempo de picar nada."
+   },
+   {
+    "t": "Arrancar el arroz",
+    "min": "",
+    "txt": "pon el arroz jazmín a cocer por el método habitual. Tarda lo mismo que el curry entero."
+   },
+   {
+    "t": "Romper la nata de coco",
+    "min": "5 min",
+    "txt": "abre una lata de leche de coco sin agitarla y saca con cuchara la nata espesa de la superficie, unos 200 g. Pásala a un wok o cazuela ancha a fuego medio y déjala borbotear sin tocarla. Primero espesa, luego se vuelve granulosa y al final se separa y aparece un aceite claro en los bordes. Ese es el punto y no hay atajo: si diluyes la pasta en toda la leche de coco de golpe, tendrás leche de coco con sabor a pasta, no un curry."
+   },
+   {
+    "t": "Freír la pasta en el aceite de coco",
+    "min": "3 min",
+    "txt": "añade la pasta de curry a ese aceite y aplasta y remueve contra el fondo 2–3 minutos. Tiene que dejar de oler a crudo y pasar a oler tostado y punzante, y el aceite teñirse de verde. Si humea o se oscurece, baja el fuego: la pasta quemada amarga todo el plato."
+   },
+   {
+    "t": "Impregnar el pollo",
+    "min": "3 min",
+    "txt": "mete el pollo y remuévelo para que cada trozo quede embadurnado. Dos o tres minutos, solo hasta que el exterior pierda el rosa. No busques dorado: aquí el pollo se está impregnando, no sellando."
+   },
+   {
+    "t": "Leche de coco, lima y verdura",
+    "min": "11 min",
+    "txt": "vierte el resto de la leche de coco y las hojas de lima kaffir. Lleva a burbujeo suave, nunca a hervor fuerte. Añade las dos berenjenas y los brotes de bambú, y cocina de 10 a 12 minutos, hasta que la berenjena esté tierna pero entera y el pollo hecho. La salsa debe quedar fluida, no espesa como una crema."
+   },
+   {
+    "t": "Sazonar y probar",
+    "min": "2 min",
+    "txt": "añade la salsa de pescado y el azúcar de palma, remueve y prueba. Busca salado primero, dulce de fondo y picante detrás. Corrige ahora, con el fuego aún encendido y margen de un par de minutos para que se integre."
+   },
+   {
+    "t": "Pimiento y albahaca, fuera del fuego",
+    "min": "1 min",
+    "txt": "echa el pimiento, apaga el fuego y solo entonces incorpora la albahaca, removiendo con el calor residual. La albahaca tailandesa pierde todo su anís en treinta segundos de cocción: va fuera del fuego o no va."
+   },
+   {
+    "t": "Reposar y servir",
+    "min": "5 min",
+    "txt": "deja reposar 5 minutos tapado. Sirve el curry en bol aparte y el arroz en otro: en Tailandia no se sirve el curry encima del arroz, se va mojando. La salsa se mantiene más limpia y el arroz no se apelmaza."
+   }
+  ],
+  "claves": [
+   "No lleva tamarindo (es de los curries agrios, del massaman y del pad thai; además oscurece la salsa), ni pasta de gambas extra (el kapi ya va dentro de la pasta; solo si la pasta es de las occidentales sin kapi, como Thai Kitchen, tiene sentido media cucharadita disuelta en la leche de coco: mira la etiqueta), ni lima encurtida (manao dong: aporta salado-amargo y choca con el dulzor del coco). El cítrico del verde viene de la hoja de lima kaffir, en aroma, no en acidez.",
+   "Tampoco pongas cebolla, ajo o jengibre extra (ya van en la pasta y la emborronan), zanahoria, curry en polvo, nata, ni calabacín de relleno. Guisantes o brócoli, no.",
+   "Si solo hay albahaca genovesa, mejor no poner nada: el perfil anisado no se sustituye con el de pesto, y el plato sale confuso.",
+   "El azúcar blanco endulza plano; el de palma tiene tostado.",
+   "Si la leche de coco lleva goma guar o polisorbato, no se va a separar nunca. Si a los 8 minutos sigue siendo una crema homogénea, no insistas: añade una cucharada de aceite neutro, fríe la pasta en ese aceite y sigue. Sale un escalón por debajo, pero es mejor que reducir la leche hasta quemarla.",
+   "Prueba la salsa antes de meter el pollo, que luego ya no hay vuelta atrás.",
+   "No hiervas a borbotones una vez montado el curry: la leche de coco se rompe en grumos y la salsa pierde el cuerpo sedoso. Burbujeo perezoso, nada más.",
+   "Con gambas en lugar de pollo: entran cuando ya han ablandado las berenjenas, y se cocinan 2–3 minutos. Si se meten al principio quedan de goma.",
+   "Rectificar al final es parte de la receta, no un remedio. Si sabe plano, falta nam pla; si pica demasiado, azúcar de palma; si está empalagoso, unas gotas de lima fresca. Las tres palancas son salado, dulce y ácido, y van en ese orden.",
+   "Al día siguiente está más integrado pero la albahaca ya no huele a nada. Si se va a guardar la mitad, reserva hojas frescas y échalas al recalentar.",
+   "Opcional: gambas o albóndigas de pescado, 300 g, si se quiere mixto o sin pollo; 1 lima fresca para rectificar al final; 3–4 guindillas verdes ojo de pájaro para subir el picante por encima de lo que dé la pasta.",
+   "En tienda asiática: las dos berenjenas, la hoja de lima, la albahaca horapha y el azúcar de palma."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Es uno de los curries más recientes de la cocina tailandesa: su aparición se suele situar a principios del siglo XX, en el centro del país, aunque no hay fecha clara. «Khiao wan» significa «verde dulce»; según la interpretación más extendida, «dulce» alude al tono claro del verde y no al sabor.",
+  "tradicional": {
+   "texto": "La pasta se machaca en mortero con chiles verdes frescos, hierba limón, galanga, raíz de cilantro, chalota, ajo, kapi y especias tostadas. Se fríe en nata de coco recién exprimida hasta que separa el aceite y se cuece con pollo, ternera o albóndigas de pescado, berenjenas, lima kaffir y albahaca tailandesa. Se come con arroz o con fideos de arroz (khanom jeen).",
+   "diferencias": [
+    "Aquí la pasta es comprada (Maesri, Mae Ploy) en lugar de machacada en casa.",
+    "Aquí se usa leche de coco de lata sin emulgentes; en la versión tradicional la nata se exprime del coco rallado.",
+    "Aquí la proteína es contramuslo de pollo, con gambas o albóndigas de pescado como opción.",
+    "Romper la nata y freír la pasta es la técnica tradicional; añadir la albahaca fuera del fuego es una precisión de esta receta."
+   ]
+  }
+ },
+ "galeras-cocidas": {
+  "intro": [
+   "Cocción corta en agua bien salada y choque en frío para conservar el dulzor y que la carne se despegue del caparazón. Es la forma de apreciar la galera llena, con huevas, en los meses fríos."
+  ],
+  "ing": [
+   {
+    "cant": "600 g",
+    "txt": "Galeras frescas, vivas o recién pescadas",
+    "nota": ""
+   },
+   {
+    "cant": "2500 g",
+    "txt": "Agua para la cocción",
+    "nota": "En el original: 2,5 l (agua ≈ 1 g/ml)."
+   },
+   {
+    "cant": "150 g",
+    "txt": "Sal gorda para la cocción",
+    "nota": ""
+   },
+   {
+    "cant": "1000 g",
+    "txt": "Hielo",
+    "nota": ""
+   },
+   {
+    "cant": "1200 g",
+    "txt": "Agua fría para el baño helado",
+    "nota": "En el original: 1,2 l (agua ≈ 1 g/ml)."
+   },
+   {
+    "cant": "35 g",
+    "txt": "Sal gorda para el baño helado",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Preparar el baño helado",
+    "min": "",
+    "txt": "en un bol mezcla el agua fría, el hielo y la sal del baño. Déjalo listo junto al fuego antes de empezar."
+   },
+   {
+    "t": "Hervir el agua",
+    "min": "7 min",
+    "txt": "pon el agua de cocción con su sal en una olla a fuego fuerte hasta que hierva a borbotones. Mientras, enjuaga rápidamente las galeras con agua fría."
+   },
+   {
+    "t": "Cocer las galeras",
+    "min": "1 min",
+    "txt": "échalas de golpe. El hervor tardará unos 30–60 segundos en volver. Desde que vuelva a hervir, cuenta 1 minuto para piezas medianas o hasta 90 segundos si son grandes. No te pases: es mejor quedarse corto."
+   },
+   {
+    "t": "Choque en frío",
+    "min": "2–3 min",
+    "txt": "sácalas con una espumadera y pásalas directamente al baño helado durante 2 o 3 minutos."
+   },
+   {
+    "t": "Escurrir y servir",
+    "min": "",
+    "txt": "escúrrelas bien y sírvelas templadas o frías. Para pelarlas, corta con tijeras los dos bordes laterales del caparazón a lo largo, levanta la placa dorsal y saca la carne entera."
+   }
+  ],
+  "claves": [
+   "La proporción es 60 g de sal por litro de agua de cocción (más que el mar), y unos 4 litros de agua por kilo de galeras. Para 600 g lo exacto serían 2400 g de agua; se sube a 2500 g para que el hervor vuelva rápido. Para 1 kg: 4000 g de agua con 240 g de sal gorda; baño de 2000 g de agua fría, 1500 g de hielo y 60 g de sal.",
+   "El minuto de cocción se cuenta desde que el agua vuelve a hervir, no desde que se echan. Si son muy pequeñas, con 45 segundos basta.",
+   "No uses una olla pequeña con menos agua: si el hervor tarda mucho en volver, las galeras se van cociendo a medias en agua caliente y la carne queda blanda y se pega al caparazón.",
+   "El choque en agua helada corta la cocción al instante y evita que la carne se vuelva harinosa.",
+   "Lo que más importa es la materia prima: tienen que estar vivas o recién sacadas. La galera se estropea rapidísimo y huele a amoniaco en cuanto pasa de punto. Temporada buena: los meses fríos, de otoño a finales de invierno.",
+   "A la plancha o a la brasa: corta antes los bordes laterales con tijeras (se hacen más uniformes, entra la sal y se pelan en un segundo), sal gorda y un hilo de aceite, fuego muy fuerte y 1,5–2 minutos por lado según tamaño. Medio minuto de más y la carne se seca. Al final, un chorrito de aceite con ajo y perejil.",
+   "Al horno: a 220 °C sobre sal gorda, unos 5–6 minutos. Sale correcto, pero menos tostado y más fácil que se resequen.",
+   "Sous vide no merece la pena: a 52–55 °C la carne no se suelta del caparazón, las espinas perforan las bolsas y no se gana sabor frente a una cocción de un minuto."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "La galera (Squilla mantis) es un crustáceo estomatópodo del Mediterráneo y del Atlántico oriental, muy apreciado en Cataluña, la Comunidad Valenciana, Murcia y Andalucía (Huelva, Cádiz), y también en el Adriático. En la cocina española se toma cocida, a la plancha y en arroces y caldos marineros; es comida de lonja sin un origen concreto.",
+  "tradicional": {
+   "texto": "En la costa mediterránea se cuecen apenas un minuto en agua de mar o muy salada y se escurren, o se hacen a la plancha con sal gorda. También son base de arroces y suquets.",
+   "diferencias": [
+    "Aquí la sal se fija en 60 g por litro en lugar de usar agua de mar o salar a ojo.",
+    "Aquí se añade un baño helado salado para cortar la cocción."
+   ]
+  }
+ },
+ "huevos-onsen": {
+  "intro": [
+   "Onsen tamago en sous vide: 68 °C durante 35 minutos y luego baño de hielo. Es lo que más se acerca al huevo de las cadenas de gyudon Matsuya y Sukiya."
+  ],
+  "ing": [
+   {
+    "cant": "12 ×",
+    "txt": "Huevos a temperatura ambiente",
+    "nota": "Clasificados por peso: no mezcles tamaños (M japonés = 58–64 g)."
+   },
+   {
+    "cant": "6000 g",
+    "txt": "Agua para el baño (no cambia con las raciones)",
+    "nota": "En el original: 6 L (mínimo 5–6 L)."
+   },
+   {
+    "cant": "",
+    "txt": "Hielo y agua, para enfriar: lo necesario",
+    "nota": ""
+   },
+   {
+    "cant": "100 g",
+    "txt": "Dashi (para el tare)",
+    "nota": "En el original: 100 ml."
+   },
+   {
+    "cant": "23 g",
+    "txt": "Salsa de soja (para el tare)",
+    "nota": "En el original: 20 ml."
+   },
+   {
+    "cant": "24 g",
+    "txt": "Mirin (para el tare)",
+    "nota": "En el original: 20 ml."
+   },
+   {
+    "cant": "",
+    "txt": "Azúcar (para el tare): una pizca",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Baño a 68 °C real (calibrado), 6 L, tapado con film para que no baje el nivel."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Huevos a temperatura ambiente, en cesta o rejilla, sin amontonar."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "35 min desde que el baño recupera la temperatura, no desde que los metes."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Agua corriente para bajar el golpe de calor, luego hielo 15 min. Seca y a la nevera."
+   },
+   {
+    "t": "Al servir",
+    "min": "",
+    "txt": "templar a 60 °C 15–20 min. Antes de cascarlo, agita el huevo unas 10 veces: así la clara no se queda pegada a la cáscara."
+   },
+   {
+    "t": "Tare",
+    "min": "",
+    "txt": "lleva a hervor suave el dashi, la soja, el mirin y la pizca de azúcar, enfríalo y viértelo sobre el huevo ya en el bol."
+   }
+  ],
+  "claves": [
+   "Según un estudio de la Revista de la Sociedad Japonesa de Ciencia Culinaria (2019, Tatsuguchi y Dai), con el baño constante el centro del huevo alcanza la temperatura del agua a los 30 min a 65 °C, a los 28 min a 68 °C y a los 27 min a 70 °C. A 65 °C la clara sigue fluida incluso tras 210 minutos; a 68 °C la fluidez va disminuyendo con el tiempo; a 70 °C, a los 30 minutos ya se ha perdido del todo. La yema cuaja más con el tiempo a 65 y a 68 °C.",
+   "Por debajo de unos 28 minutos se está en zona transitoria: el resultado depende de la temperatura inicial, del tamaño y de cuántos huevos haya. Pasados los 30 min el centro ya está equilibrado con el baño. Cocinar un poco de más es lo que da repetibilidad.",
+   "La yema empieza a cuajar en torno a 65 °C y la clara sobre 75 °C: en la franja 65–68 °C la clara queda más blanda que la yema.",
+   "68 °C / 30–35 min: yema cuajada pero cremosa, clara lechosa y semilíquida, el punto «cadena de gyudon». 67 °C / 35 min: un pelín más tembloroso. 65 °C / 45–60 min: yema fluida, casi salsa, pero con cierto sabor a huevo crudo y un punto amargo (mejor para TKG). 70 °C: se cuaja la clara.",
+   "Calibración: los circuladores domésticos tienen errores de ±1 °C, y en este rango 1 °C lo cambia todo. Mide el baño con un termómetro independiente y anota la diferencia.",
+   "Masa térmica: 12 huevos son unos 750 g entrando de golpe. Mínimo 5–6 L de agua y cesta o rejilla para que la circulación pase entre ellos.",
+   "Temperatura inicial: sé siempre consistente, o siempre ambiente, o siempre nevera.",
+   "Los de Matsuya se sirven fríos, y el frío los endurece: un 68 °C / 30 min guardado en nevera queda más firme, y se recupera buena parte de la textura templándolo a 60 °C / 20 min. Así se sirven 12 huevos sin cocinarlos de uno en uno.",
+   "Sin el tare, por muy perfecto que salga el huevo, no sabe a Matsuya."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El onsen tamago nace de cocer huevos en manantiales termales japoneses (onsen) cuya agua ronda los 65-70 °C: a esa temperatura la yema cuaja antes que la clara. No hay fecha clara de origen. Las cadenas de gyudon como Matsuya y Sukiya lo ofrecen como acompañamiento del bol de ternera.",
+  "tradicional": {
+   "texto": "Los huevos se sumergen con cáscara, en cestas, en el agua termal, o en casa en agua caliente fuera del fuego, durante un tiempo largo. Se sirven cascados en un cuenco con un poco de dashi, soja y mirin.",
+   "diferencias": [
+    "Aquí se usa un baño sous vide calibrado a 68 °C en lugar de agua termal o agua caliente sin control.",
+    "Aquí se cocinan 12 a la vez, se enfrían con hielo y se templan a 60 °C antes de servir.",
+    "Aquí se agitan antes de cascarlos para que la clara no se pegue a la cáscara."
+   ]
+  }
+ },
+ "kaeng-som": {
+  "intro": [
+   "Curry ácido del sur, sin coco. Con kapi de curry y gamba seca."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "Pasta: 8 chiles secos remojados y sin semillas, 4 chalotas, 3 dientes de ajo, 20 g de cúrcuma fresca (o 1 cucharadita molida), 15 g de kapi de curry tostado, 10 g de gamba seca",
+    "nota": ""
+   },
+   {
+    "cant": "700 ml",
+    "txt": "de agua",
+    "nota": ""
+   },
+   {
+    "cant": "300 g",
+    "txt": "de verdura: papaya verde, col, judía, coliflor o calabacín",
+    "nota": ""
+   },
+   {
+    "cant": "300 g",
+    "txt": "de gambas o pescado blanco en trozos",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "30–40 ml de pasta de tamarindo",
+    "nota": ""
+   },
+   {
+    "cant": "20 ml",
+    "txt": "de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "5–10 g de azúcar",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machaca la pasta en el mortero."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Hierve el agua y disuelve la pasta."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "La verdura, 5 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Las gambas o el pescado, 2–3 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Ajusta con el tamarindo, la salsa de pescado y el azúcar."
+   }
+  ],
+  "claves": [
+   "Tiene que quedar ácido primero, luego salado y picante.",
+   "Con cúrcuma ya es la versión amarilla, kaeng lueang."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El kaeng som («curry agrio») es uno de los curries más antiguos de Tailandia y no lleva leche de coco. Hay dos grandes familias: la del centro, de pasta roja de chiles secos espesada con pescado, y la del sur, con cúrcuma y más picante, que en el resto del país se conoce como kaeng lueang («curry amarillo»).",
+  "tradicional": {
+   "texto": "En el sur la pasta se machaca con chiles, chalota, ajo, cúrcuma fresca y kapi, se disuelve en agua hirviendo y se cuece con pescado o gambas y verduras como papaya verde o brotes de bambú, acidulado con tamarindo o fruta agria. En la versión del centro se maja pescado cocido en la pasta para dar cuerpo.",
+   "diferencias": [
+    "Aquí la pasta lleva gamba seca además del kapi; no lleva pescado majado, como la versión del centro.",
+    "Aquí las verduras pueden ser de mercado (col, judía, coliflor o calabacín) además de la papaya verde.",
+    "Aquí lleva 5–10 g de azúcar; en el sur suele ir muy poco endulzado."
+   ]
+  }
+ },
+ "misozuke-pepino": {
+  "intro": [
+   "Pepino libanés curado en miso blanco dentro de una bolsa zip: al sacar el aire, el miso se pega a la superficie y basta con una capa fina. El curado sale parejo y la bolsa se queda plana en la nevera."
+  ],
+  "ing": [
+   {
+    "cant": "367 g",
+    "txt": "Pepino libanés, sin puntas y sin pepitas",
+    "nota": "Peso neto. Corresponde a unos 547 g de pepino con las puntas puestas."
+   },
+   {
+    "cant": "7 g",
+    "txt": "Sal (para el salado previo)",
+    "nota": "1,9 % del pepino. Con 10 g (2,7 %) quedan algo salados aunque se enjuaguen a conciencia."
+   },
+   {
+    "cant": "95 g",
+    "txt": "Miso blanco (shiro)",
+    "nota": "El rojo o el awase salan más: habría que bajar el azúcar y acortar tiempos."
+   },
+   {
+    "cant": "22 g",
+    "txt": "Mirin tipo mirin-fū (condimento sabor mirin)",
+    "nota": "En el original: 18 ml (densidad del mirin ≈ 1,2). Con un mirin tipo mirin-fū (みりん風調味料) no hace falta azúcar."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Lava los pepinos, sécalos y quítales las puntas, sin pelar. Córtalos a lo largo por la mitad, de punta a punta; si alguno es gordo, en cuartos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Raspa las pepitas del centro con una cucharilla, sin profundizar demasiado: solo lo blando y acuoso, que la carne firme de alrededor es la que interesa conservar."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Espolvoréalos con la sal, repartida por todas las caras, y déjalos 30 minutos en un escurridor sobre un bol. Van a soltar bastante agua."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pasados los 30 minutos, enjuágalos rápido bajo el grifo para quitar la sal de la superficie y sécalos muy bien con papel de cocina: el agua que quede diluye el miso."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mezcla el miso y el mirin hasta que quede una pasta lisa, sin grumos, con textura de crema espesa que se sostiene en la cuchara. Si queda muy espesa y cuesta extenderla, aflójala con una cucharadita de agua."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mete la mitad del miso en la bolsa zip, extiéndelo, coloca encima los pepinos con la cara cortada hacia abajo y cúbrelos con el resto. Masajea la bolsa desde fuera para que el miso toque toda la superficie."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Saca el aire sumergiendo la bolsa abierta en un bol de agua hasta justo debajo del cierre, y ciérrala con la presión del agua empujando. A la nevera, en plano."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "El punto bueno está entre las 12 y las 24 horas; el momento exacto, sobre las 18 horas. A las 13 horas ya salen muy crujientes."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Para sacarlos, retira el miso con el canto de una cuchara o con los dedos, devolviéndolo a la bolsa. Luego un enjuague rápido bajo el grifo con agua fría, tres o cuatro segundos por pieza, solo para arrastrar la película que queda; no los dejes en remojo ni los frotes mucho."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sécalos a conciencia con papel de cocina, por las dos caras, y al táper con un papel de cocina en el fondo, en mitades enteras, sin cortar. Se cortan en rodajas justo antes de comerlos."
+   }
+  ],
+  "claves": [
+   "Cortados a lo largo dejan una cara de carne abierta al miso y la otra protegida por la piel: el miso entra de forma controlada y la piel hace de freno para que no se pase de salado. Enteros, el exterior queda salado y el centro soso y crudo.",
+   "El pepino libanés va muy bien: piel fina que no hace falta pelar, pocas pepitas, carne densa y bastante menos agua que el holandés. Cura rápido.",
+   "No te saltes el enjuague después del salado: si dejas la sal superficial puesta y encima le metes el miso, se sala de más.",
+   "A partir de las 24 horas se vuelve más salado, más denso, más chicloso, y pierde el frescor. A los tres días es otra cosa: un encurtido fuerte de los de acompañar arroz blanco a bocaditos pequeños.",
+   "Sacarlo del miso al llegar al punto es lo que para el reloj. Limpio y seco, aguanta 3 o 4 días en nevera en buenas condiciones; hasta cinco todavía se come, pero va perdiendo crujiente y soltando agua.",
+   "Un poco saladito es como tiene que saber: el tsukemono es un acompañamiento y va en pequeñas cantidades al lado del arroz blanco. Pruébalo con un poco de arroz. Si se pasa de sal, un remojo de cinco minutos en agua fría y a secar otra vez.",
+   "Con mirin auténtico (hon-mirin) la mezcla para este peso de pepino es: 95 g de miso, 18 ml de mirin (22 g), 6 g de azúcar y, opcional, un poco de sake. El sake se puede quitar sin notarlo.",
+   "El miso que ha estado con verduras sirve para una o dos tandas más, cada vez más aguado y flojo: prueba con nabo, zanahoria o apio. El que ha estado con pescado o carne cruda no se reutiliza para nada que se coma crudo; como mucho, para algo que vaya a hervir.",
+   "El miso abierto, en la nevera y bien tapado, dura tranquilamente un año. Aplana la superficie y pon un film tocando directamente la pasta, sin aire: se oxida mucho menos.",
+   "No es como el nukadoko: allí el salvado está vivo y fermenta; aquí el miso ya está fermentado y lo que hace es deshidratar el pepino por ósmosis y traspasarle sabor. Por eso importa tanto la superficie expuesta."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El misozuke es una de las formas clásicas de tsukemono, los encurtidos japoneses: verduras, pescado o carne enterrados en miso, que los cura por ósmosis y les da sabor. Encurtir en miso se practica en Japón desde hace siglos, aunque no hay fecha clara de origen.",
+  "tradicional": {
+   "texto": "Las verduras, a veces saladas antes, se entierran en un recipiente lleno de miso (misodoko) y se dejan días, semanas o meses según el resultado buscado. El miso se reutiliza para varias tandas.",
+   "diferencias": [
+    "Aquí se cura en bolsa zip con una capa fina de miso en lugar de en un recipiente lleno.",
+    "Aquí el curado es corto, de 12 a 24 horas, para que quede fresco y crujiente.",
+    "Aquí se usa pepino libanés en lugar de pepino japonés."
+   ]
+  }
+ },
+ "nam-prik-nam-poo": {
+  "intro": [
+   "Para el nam poo, la pasta negra de cangrejo de arrozal del norte. Es intensa: poca cantidad."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "3 chalotas, con piel",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3 dientes de ajo, con piel",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3–5 chiles ojo de pájaro (o secos)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1–2 cucharadas de nam poo (15–25 g)",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de agua",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Hierba limón picada fina, opcional",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Asa chalotas, ajos y chiles en sartén seca hasta que se ablanden; pela."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machácalos en el mortero."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En una sartén pequeña, calienta el nam poo con el agua 1–2 minutos, removiendo."
+   },
+   {
+    "t": "Mezcla con lo del mortero. Prueba antes de añadir sal",
+    "min": "",
+    "txt": "el nam poo ya es salado."
+   }
+  ],
+  "claves": [
+   "Con verduras al vapor (col, judía larga, berenjena) y arroz glutinoso.",
+   "El bote, en la nevera con la tapa reforzada (zip o al vacío con el bote dentro); si hay más de uno, se puede congelar.",
+   "Otro uso: una cucharadita en un som tum al estilo del norte (tam nam poo)."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa de chile del norte de Tailandia hecha con nam poo, una pasta negra que se obtiene machacando cangrejos de arrozal y reduciendo su jugo, majada con chalota, ajo y chile asados.",
+   "sabor": "Muy intensa: salada, terrosa y picante, con fondo de marisco. Textura de pasta espesa.",
+   "con": "Con verduras al vapor o crudas y arroz glutinoso; una cucharadita sirve para el som tum del norte (tam nam poo)."
+  },
+  "historia": "El nam poo es un producto sobre todo del norte de Tailandia (Lanna): los pequeños cangrejos de los arrozales se machacan, se cuelan y su jugo se reduce durante horas hasta una pasta negra. El nam prik nam poo es una de las salsas de chile (nam prik) de la cocina del norte; no hay fecha clara de origen.",
+  "tradicional": {
+   "texto": "Chalota, ajo y chiles asados y majados en mortero, mezclados con nam poo y a veces con hierba limón. Se sirve con verduras al vapor y arroz glutinoso.",
+   "diferencias": [
+    "Es prácticamente la versión tradicional.",
+    "Aquí el nam poo se calienta con agua 1-2 minutos antes de mezclarlo."
+   ]
+  }
+ },
+ "nam-tok-jugoso-neng": {
+  "intro": [
+   "Versión con fondo de jugo; muchas versiones salen casi secas. Así se consigue."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "25–30 ml de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "35 ml",
+    "txt": "de lima",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "40–60 ml de caldo de cerdo templado (caldo rápido de huesos, o el fondo desglasado de la bandeja del moo krob)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3–5 g de azúcar",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "5–10 ml de pla ra, opcional",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "4–5 g de chile en polvo",
+    "nota": ""
+   },
+   {
+    "cant": "15 g",
+    "txt": "de khao khua",
+    "nota": ""
+   },
+   {
+    "cant": "250 g",
+    "txt": "de carne asada (presa, entrecot, o moo krob en dados de 2 cm)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cebolla morada en medias lunas, menta entera, judía larga",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mezcla todo el aliño antes de echar la carne y pruébalo a cucharadas: tiene que estar sabroso e intenso por sí solo."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade la carne y mezcla."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "El khao khua al final, y a la mesa enseguida."
+   }
+  ],
+  "claves": [
+   "Si se añade caldo sin subir la salsa de pescado y la lima, queda insípido: hay que hacer más aliño, no solo aguarlo.",
+   "Mucho khao khua bebe jugo: hace falta más líquido.",
+   "Conviene probar una tanda solo con caldo y otra con caldo y pla ra, y quedarse con la que más guste."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El nam tok es un plato de Isan y de Laos, de la misma familia que el larb: carne asada, cortada y aliñada con lima, salsa de pescado, chile y arroz tostado molido. «Nam tok» significa «cascada»; se suele explicar por el jugo que gotea de la carne al asarla, aunque el origen del nombre no está claro.",
+  "tradicional": {
+   "texto": "Ternera o cerdo a la brasa, en lonchas, aliñado con salsa de pescado, lima, chile tostado molido, khao khua, chalota, cebolleta, menta y culantro. Se sirve con arroz glutinoso y verduras crudas. Lleva el jugo que suelta la carne, normalmente sin caldo añadido.",
+   "diferencias": [
+    "Aquí se añade caldo de cerdo templado para dejar fondo de jugo.",
+    "Aquí se admite moo krob (panceta crujiente) en lugar de carne a la brasa.",
+    "Aquí el pla ra es opcional.",
+    "Aquí lleva 3–5 g de azúcar; el nam tok de Isan suele ir sin azúcar o con muy poco."
+   ]
+  }
+ },
+ "oyakodon": {
+  "intro": [
+   "El clásico bol de «padre e hijo»: pollo y huevo guisados en caldo dulce-salado sobre arroz. Receta al estilo Kanto, como en el Tamahide de Tokio, donde nació hacia 1891."
+  ],
+  "ing": [
+   {
+    "cant": "120 g",
+    "txt": "Muslo de pollo deshuesado",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Huevos",
+    "nota": ""
+   },
+   {
+    "cant": "50 g",
+    "txt": "Cebolla en juliana fina",
+    "nota": ""
+   },
+   {
+    "cant": "60 g",
+    "txt": "Dashi",
+    "nota": "En el original: 60 ml (dashi ≈ 1 g/ml)."
+   },
+   {
+    "cant": "17 g",
+    "txt": "Salsa de soja",
+    "nota": "En el original: 15 ml (soja ≈ 1,15 g/ml)."
+   },
+   {
+    "cant": "18 g",
+    "txt": "Mirin",
+    "nota": "En el original: 15 ml (mirin ≈ 1,2 g/ml)."
+   },
+   {
+    "cant": "15 g",
+    "txt": "Sake",
+    "nota": "En el original: 15 ml (sake ≈ 1 g/ml)."
+   },
+   {
+    "cant": "5 g",
+    "txt": "Azúcar",
+    "nota": "Opcional: la versión más antigua y austera prescinde de él."
+   },
+   {
+    "cant": "250 g",
+    "txt": "Arroz japonés cocido y caliente",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Mitsuba o cebolleta: para decorar",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Preparar la salsa",
+    "min": "",
+    "txt": "en un cazo pequeño (idealmente uno individual tipo oyakodon-nabe), mezcla el dashi, la soja, el mirin, el sake y el azúcar. Ponlo a fuego medio."
+   },
+   {
+    "t": "Pochar la cebolla",
+    "min": "3–4 min",
+    "txt": "añade la cebolla y déjala hacerse en la salsa hasta que esté tierna y translúcida, unos 3–4 minutos."
+   },
+   {
+    "t": "Cocer el pollo",
+    "min": "5 min",
+    "txt": "corta el muslo en trozos de bocado y añádelos. Cuece a fuego medio hasta que esté hecho por dentro, unos 5 minutos, dándole la vuelta a media cocción."
+   },
+   {
+    "t": "Batir el huevo",
+    "min": "poco",
+    "txt": "casca los huevos en un bol y bátelos MUY poco, solo unos golpes con los palillos. Tienen que quedar vetas de clara y yema sin integrar del todo: ese es el secreto de la textura."
+   },
+   {
+    "t": "Primera tanda de huevo",
+    "min": "1 min",
+    "txt": "sube un pelín el fuego. Vierte unos dos tercios del huevo en círculo sobre el pollo y la cebolla. NO remuevas. Tapa y deja cuajar 1 minuto."
+   },
+   {
+    "t": "Segunda tanda y reposo",
+    "min": "30 s",
+    "txt": "vierte el huevo restante por encima, tapa y apaga el fuego. Deja 30 segundos con el calor residual: el huevo debe quedar brillante y apenas cuajado (hanjuku), nunca seco."
+   },
+   {
+    "t": "Montar el bol",
+    "min": "",
+    "txt": "pon el arroz en un bol hondo y desliza encima toda la mezcla de pollo y huevo de una vez, intentando que el huevo quede arriba. Decora con mitsuba o cebolleta y, si quieres, un toque de shichimi togarashi."
+   }
+  ],
+  "claves": [
+   "Lo que separa un oyakodon bueno de uno mediocre es el punto del huevo: hanjuku, medio cuajado, sedoso, casi como una crema, con la capa de arriba todavía brillante y un pelín líquida. Se bate poco, se echa en dos tandas (la primera liga con el pollo, la segunda se queda arriba apenas hecha) y no se remueve nunca una vez dentro.",
+   "De uno en uno: se hace ración a ración en sartén pequeña. Es la única forma de controlar el punto del huevo: el margen entre perfecto y pasado son 15–20 segundos. Para varias raciones, repite el proceso entero, no lo multipliques en una sartén grande (se apelmaza el huevo).",
+   "Dashi de verdad: kombu en agua fría, calienta sin que llegue a hervir, retíralo justo antes de que rompa el hervor, echa el katsuobushi, apaga, deja 1–2 minutos y cuela. Con dashi instantáneo, baja un poco la soja porque suele venir ya salado.",
+   "Kanto vs Kansai: esta es la versión de Tokio (Kanto), más oscura por la soja. En Kansai usan soja clara (usukuchi) y queda más pálido y suave.",
+   "«Oyako» significa «padre e hijo»: el pollo y el huevo. «Don» viene de donburi, el bol de arroz. Nació de las sobras del nabe (olla) de pollo shamo del Tamahide, en Ningyocho."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Se atribuye al restaurante Tamahide, en Ningyōchō (Tokio), especializado desde el siglo XVIII en nabe de pollo shamo: hacia 1891 se empezó a servir el pollo y el huevo sobre arroz. «Oyako» significa «padre e hijo», por el pollo y el huevo, y «don» viene de donburi, el bol de arroz.",
+  "tradicional": {
+   "texto": "Pollo y cebolla cocidos en un caldo de dashi, soja y mirin, ligados con huevo poco batido y apenas cuajado, ración a ración en un cazo individual, y deslizados sobre arroz. En Tamahide se hace con pollo shamo.",
+   "diferencias": [
+    "Es esencialmente la versión clásica de Kanto.",
+    "Aquí se usa muslo de pollo común en lugar de shamo.",
+    "Aquí el azúcar es opcional."
+   ]
+  }
+ },
+ "ponzu-casera": {
+  "intro": [
+   "Ponzu en gramos con soja marudaizu, zumo de yuzu puro, mirin tipo y vinagre negro de arroz (kurozu). El mirin suaviza la acidez y aporta cuerpo; el vinagre alarga el punto ácido sin gastar tanto yuzu."
+  ],
+  "ing": [
+   {
+    "cant": "90 g",
+    "txt": "Salsa de soja (marudaizu)",
+    "nota": "46 %. Hecha con soja entera, más redonda y algo dulce. Toda la sal de la ponzu la da la soja."
+   },
+   {
+    "cant": "70 g",
+    "txt": "Zumo de yuzu 100 %",
+    "nota": "36 %. Zumo puro, sin sal añadida."
+   },
+   {
+    "cant": "20 g",
+    "txt": "Mirin tipo (mirin-fū chōmiryō)",
+    "nota": "10 %. Con hon-mirin: 24 g, hervido 30 segundos antes para evaporar el alcohol."
+   },
+   {
+    "cant": "16 g",
+    "txt": "Kurozu (vinagre negro de arroz)",
+    "nota": "8 %. O vinagre de arroz blanco, la misma cantidad."
+   },
+   {
+    "cant": "5 g",
+    "txt": "Alga kombu",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "Katsuobushi",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mezcla en frío la soja, el yuzu, el mirin y el kurozu, y pruébalo. Si se nota ácido, sube el mirin de 5 en 5 g. Si se nota dulce o pesado, añade un poco más de yuzu, no más vinagre."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el kombu y el katsuobushi y déjalo reposar en la nevera 24 horas; luego cuélalo."
+   }
+  ],
+  "claves": [
+   "El kombu y el katsuobushi dan el umami de fondo que distingue la ponzu casera de la de supermercado. En nevera aguanta semanas.",
+   "El mirin tipo (みりん風調味料, «condimento estilo mirin») no es hon-mirin: es un jarabe de azúcares de arroz con menos del 1 % de alcohol. No hace falta hervirlo, y como es algo más dulce y plano, se usa un poco menos.",
+   "El kurozu es menos punzante y más redondo que el vinagre de arroz blanco, con notas maltosas y algo de umami. Oscurece un poco el color y su aroma puede tapar al yuzu si se pone de más: el protagonista tiene que ser el yuzu.",
+   "Versión rápida, solo con soja y yuzu: proporción clásica 1:1 en volumen, que en gramos queda 55 % de soja y 45 % de yuzu (p. ej. 55 g y 45 g; soja ≈ 1,15 g/ml, yuzu ≈ 1,03 g/ml). Sale muy ácida y directa: para gyozas o pescado va bien; para fideos se queda un poco agresiva.",
+   "Versión con hon-mirin y vinagre de arroz blanco: 90 g de soja, 70 g de yuzu, 24 g de mirin y 16 g de vinagre de arroz.",
+   "La ponzu es un concentrado. Para fideos fríos para mojar (soba, somen, udon frío): 1 parte de ponzu por 1 o 2 de dashi frío, o de agua si no hay dashi. Para fideos aliñados en el bol: unos 15–20 g de ponzu sin diluir por cada 100 g de fideo cocido, con un chorrito de aceite de sésamo para que se reparta.",
+   "Remata con cebolleta, sésamo y, si hay, un poco de daikon rallado, que con ponzu es una combinación clásica."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa japonesa de cítrico y soja. «Ponzu» designaba el zumo de cítricos acidulado; mezclado con soja es el ponzu shōyu, que es lo que hoy se conoce como ponzu.",
+   "sabor": "Ácida, salada y aromática, con fondo de umami del kombu y el katsuobushi. Líquida, sin espesor.",
+   "con": "Para mojar nabe, shabu-shabu, gyozas, pescado o tataki, y para aliñar fideos fríos y ensaladas."
+  },
+  "historia": "El nombre se suele derivar del neerlandés «pons» (ponche), llegado con el comercio holandés en la época Edo, unido a «su», vinagre en japonés. Tradicionalmente se hace con cítricos japoneses como yuzu, sudachi, kabosu o daidai.",
+  "tradicional": {
+   "texto": "Zumo de cítrico, soja, mirin y a menudo vinagre de arroz, con kombu y katsuobushi en reposo un día o más, y colado.",
+   "diferencias": [
+    "Aquí se usa kurozu (vinagre negro de arroz) en lugar de vinagre de arroz blanco.",
+    "Aquí el mirin es mirin-fū, sin hervir, en lugar de hon-mirin.",
+    "Aquí hay más soja que cítrico (46 % frente a 36 %); la proporción clásica es cercana a 1:1 en volumen."
+   ]
+  }
+ },
+ "nam-jim-khao-man-gai": {
+  "intro": [
+   "La base es el tao jiao (soja amarilla fermentada) y el jengibre manda. Si queda aguada, es por exceso de caldo: añádelo poco a poco."
+  ],
+  "ing": [
+   {
+    "cant": "45 g",
+    "txt": "de tao jiao (3 cucharadas), con los granos un poco aplastados",
+    "nota": ""
+   },
+   {
+    "cant": "20 g",
+    "txt": "de jengibre fresco, rallado o picado muy fino",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3 dientes de ajo picados muy finos",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3–5 chiles ojo de pájaro picados (o chile verde largo: con menos de la mitad ya pica bastante)",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de vinagre blanco o de arroz",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de soja oscura dulce (o soja oscura + 5 g más de azúcar)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "10–15 g de azúcar",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de caldo de cocer el pollo, o agua",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "5–10 ml de lima, opcional",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machaca ligeramente el ajo, el jengibre y el chile en el mortero, solo para que suelten jugo."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En un bol, mezcla el tao jiao, el azúcar, el vinagre, la soja oscura y el caldo hasta que el azúcar se disuelva."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade lo del mortero y mezcla."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Reposo de 15 minutos."
+   },
+   {
+    "t": "Prueba",
+    "min": "",
+    "txt": "salada y dulce a la vez, punto ácido, picor y el jengibre bien presente. Muy salada → caldo; plana → vinagre o jengibre."
+   }
+  ],
+  "claves": [
+   "Con pasta de soja amarilla china (黄豆酱): misma cantidad, 15–20 ml de caldo y empieza con 5 g de azúcar, que ya es dulce. Si queda pesada, más vinagre y jengibre.",
+   "Con miso no queda igual. Healthy Boy es la marca tailandesa de referencia: más clara, salada y líquida que la china; con ella, empieza con los 10 g de azúcar y la cantidad de caldo de la receta.",
+   "Aguanta 3–4 días en la nevera, pero lo mejor es hacerla el mismo día."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa que acompaña al khao man gai, el arroz con pollo tailandés de origen hainanés. Se hace con tao jiao (soja amarilla fermentada), jengibre, ajo, chile, vinagre y azúcar.",
+   "sabor": "Salada y dulce a la vez, con punto ácido, picante y el jengibre muy presente. Textura de salsa ligera con granos de soja.",
+   "con": "Con el pollo cocido y el arroz hecho en su caldo del khao man gai; también va con otras carnes hervidas."
+  },
+  "historia": "El khao man gai procede del arroz con pollo de Hainan, llevado al sudeste asiático por emigrantes chinos de esa isla. En Tailandia el plato adoptó esta salsa de tao jiao con jengibre y chile, distinta de las salsas de chile y jengibre de Singapur o Malasia.",
+  "tradicional": {
+   "texto": "Tao jiao machacado con jengibre, ajo y chile ojo de pájaro, vinagre, azúcar y soja oscura dulce, a veces aligerado con caldo del pollo.",
+   "diferencias": [
+    "Es prácticamente la versión tradicional.",
+    "Aquí se dan alternativas para la soja oscura dulce (soja oscura con azúcar).",
+    "Aquí la lima es opcional."
+   ]
+  }
+ },
+ "salsa-verde-asada": {
+  "intro": [
+   "Es la «Roasted Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Él la prefiere a la cruda y a la hervida: asar los tomatillos los vuelve dulces, casi a caramelo."
+  ],
+  "ing": [
+   {
+    "cant": "140 g",
+    "txt": "tomatillos",
+    "nota": "3–4 medianos, sin la cáscara de papel, lavados y secos"
+   },
+   {
+    "cant": "1 ×",
+    "txt": "diente de ajo",
+    "nota": "con piel"
+   },
+   {
+    "cant": "½ ×",
+    "txt": "cebolla blanca",
+    "nota": "en rodajas de unos 6 mm"
+   },
+   {
+    "cant": "2 ×",
+    "txt": "chiles serranos",
+    "nota": ""
+   },
+   {
+    "cant": "3 g",
+    "txt": "sal",
+    "nota": "1 cc de kosher Diamond Crystal, la del libro; de sal fina, ½ cc. Y más al gusto"
+   },
+   {
+    "cant": "1 cc",
+    "txt": "miel",
+    "nota": ""
+   },
+   {
+    "cant": "10 rama",
+    "txt": "cilantro",
+    "nota": "unas 40 hojas, picadas gruesas"
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Tomatillos",
+    "min": "14 min",
+    "txt": "Precalienta el gratinador del horno. Los tomatillos en una bandeja, debajo, hasta que se ennegrezcan a manchas: unos 7 minutos; dales la vuelta y otros 7. Deja que se enfríen."
+   },
+   {
+    "t": "Ajo, cebolla y chiles",
+    "min": "6 min",
+    "txt": "Hierro a fuego medio, 5 minutos para que se caliente. Asa el ajo, la cebolla y los chiles, girándolos de vez en cuando, hasta que se ablanden un poco y tengan manchas negras. Enfría, pela el ajo y quita el rabo a los chiles."
+   },
+   {
+    "t": "Molcajete",
+    "min": "",
+    "txt": "Machaca el ajo con la sal hasta hacer pasta. Añade la cebolla y los chiles picados gruesos y sigue hasta que quede basta; luego los tomatillos en dados, hasta que quede pulposa. (El libro no dice cuándo van los chiles: este orden es una adaptación.)"
+   },
+   {
+    "t": "Terminar",
+    "min": "",
+    "txt": "Ajusta de sal, añade la miel y mezcla con una cuchara. Por último, el cilantro picado, removiendo; si la vas a guardar, todavía no (mira las claves)."
+   }
+  ],
+  "claves": [
+   "Mejor el mismo día. Si la haces antes, echa el cilantro el día que la sirves: es lo primero que se estropea. Sin el cilantro aguanta hasta 3 días en la nevera: el libro lo dice para sus tres salsas verdes.",
+   "Sin molcajete: todo menos el cilantro a la batidora, a golpes, y el cilantro después, removiendo.",
+   "El libro no lo dice: en España los tomatillos frescos cuestan de encontrar; en lata vienen ya cocidos, así que no se asan igual."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa mexicana de tomatillo asado, chile serrano, ajo, cebolla y cilantro, molida en molcajete.",
+   "sabor": "Ácida y algo dulce por el asado, con el picante del serrano y notas tostadas. Textura pulposa y basta.",
+   "con": "Con tacos, carnes asadas, huevos y antojitos; es una salsa de mesa."
+  },
+  "historia": "El tomatillo (Physalis philadelphica) se domesticó en Mesoamérica y se usa en salsas desde época prehispánica; el molcajete de piedra volcánica es la herramienta tradicional para molerlas. Esta versión procede del libro «Tacos: Recipes and Provocations», de Alex Stupak y Jordana Rothman (2015).",
+  "tradicional": {
+   "texto": "Tomatillos, chiles, ajo y cebolla asados (tatemados) en comal y molidos en molcajete con sal; se termina con cilantro picado.",
+   "diferencias": [
+    "Aquí los tomatillos se asan bajo el gratinador del horno en lugar de en comal.",
+    "Aquí se añade miel."
+   ]
+  }
+ },
+ "shio-koji": {
+  "intro": [
+   "Un condimento que sustituye a la sal y que ablanda y da umami a carnes, pescados y verduras. Cinco minutos de trabajo y cero vigilancia."
+  ],
+  "ing": [
+   {
+    "cant": "200 g",
+    "txt": "Koji de arroz seco",
+    "nota": "Un paquete típico."
+   },
+   {
+    "cant": "60 g",
+    "txt": "Sal",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "250–300 g Agua",
+    "nota": "En el original: 250–300 ml (agua, 1 g/ml). Que quede como un risotto caldoso."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Frota el koji con la sal y ponlo en un tarro."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Cubre con el agua, hasta que quede caldoso."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Déjalo 7–10 días a temperatura ambiente, removiendo una vez al día con cuchara limpia, hasta que huela dulzón y el grano esté blando."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Luego a la nevera, donde aguanta meses."
+   }
+  ],
+  "claves": [
+   "Uso: aproximadamente un 10 % del peso del alimento (100 g de pollo, 10 g de shio koji).",
+   "Tiempos de marinado, siempre en nevera: pollo o cerdo, 12–24 horas; pescado, de 30 minutos a unas pocas horas, como máximo una noche (si se pasa de tiempo se vuelve blando, casi pastoso); verduras, de 30 minutos a un par de horas según el grosor. Con media hora ya se nota diferencia.",
+   "Se quema antes por los azúcares: usa fuego algo más suave y retira el exceso antes de cocinar.",
+   "Carne y pescado: retira el exceso a mano o con el dorso de un cuchillo. Si lo enjuagas, sécalo muy bien con papel: si va húmedo a la sartén no se dora, se cuece.",
+   "Calabaza al horno: córtala en gajos o dados, úntala con shio koji (~10 % del peso), reposo de 30 minutos a una hora, quita los granos pegados con un trapo, papel o los dedos (nada de agua: entra húmeda y se cuece al vapor), un chorro de aceite y al horno a unos 180 °C en vez de doscientos y pico, porque se dora muy rápido y puede amargar.",
+   "Tomate verde: en rodajas de medio centímetro o en gajos, salado un poco antes para que suelte agua, y poco tiempo, unas horas o una noche como mucho.",
+   "Si se deja montado unos días sin remover, que el koji quede bien cubierto de líquido, con un par de dedos por encima, para que no se seque por arriba.",
+   "Shoyu koji: lo mismo pero con salsa de soja en lugar de sal y agua, a partes iguales de koji y soja; una semana a temperatura ambiente removiendo a diario y a la nevera. Más oscuro e intenso; va con huevos, tofu, arroz o aliños.",
+   "El koji seco, una vez abierto, guárdalo en la nevera o incluso en el congelador, que así no pierde actividad."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El koji es arroz inoculado con el hongo Aspergillus oryzae, base del miso, la salsa de soja y el sake. El shio koji (koji fermentado con sal y agua) era una conserva doméstica en algunas zonas de Japón y se popularizó en todo el país hacia 2011; esa difusión se atribuye a una tienda de koji de Saiki, en la prefectura de Ōita.",
+  "tradicional": {
+   "texto": "Koji de arroz, sal y agua, con algo más de un 10 % de sal sobre el total, fermentado una o dos semanas a temperatura ambiente y removido a diario.",
+   "diferencias": [
+    "Es la versión tradicional; las proporciones de koji, sal y agua son las habituales."
+   ]
+  }
+ },
+ "tare-yakitori": {
+  "intro": [
+   "La salsa madre del yakitori: soja, mirin y sake reducidos con pollo tostado hasta que napa la cuchara. Dulce, salada y con cuerpo. Mejora cada vez que se usa."
+  ],
+  "ing": [
+   {
+    "cant": "230 g",
+    "txt": "Salsa de soja japonesa",
+    "nota": "En el original: 200 ml (soja, 1,15 g/ml)."
+   },
+   {
+    "cant": "240 g",
+    "txt": "Mirin",
+    "nota": "En el original: 200 ml (mirin, 1,2 g/ml)."
+   },
+   {
+    "cant": "100 g",
+    "txt": "Sake",
+    "nota": "En el original: 100 ml (sake, 1 g/ml)."
+   },
+   {
+    "cant": "60 g",
+    "txt": "Azúcar",
+    "nota": ""
+   },
+   {
+    "cant": "400 g",
+    "txt": "Alitas o carcasa de pollo",
+    "nota": "Para enriquecer; unas 4–6 alitas."
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Parte verde de un puerro",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Diente de ajo, aplastado",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Rodaja de jengibre",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Tostar el pollo a fondo",
+    "min": "unos 10 minutos",
+    "txt": "asa o dora bien las alitas o la carcasa en sartén, horno o brasa hasta que estén muy tostadas, casi negras por algunos puntos. Ese tostado es todo el sabor del tare: no te quedes corto aquí."
+   },
+   {
+    "t": "Juntar todo",
+    "min": "",
+    "txt": "en un cazo mezcla la soja, el mirin, el sake y el azúcar. Añade el pollo tostado, la parte verde del puerro, el ajo y el jengibre."
+   },
+   {
+    "t": "Reducir despacio",
+    "min": "unos 40 minutos",
+    "txt": "lleva a hervor suave y baja el fuego enseguida. Retira la espuma que suba los primeros minutos. Deja reducir sin tapar, a fuego lento, hasta que espese ligeramente y nape el dorso de una cuchara. No lo dejes hervir fuerte o amarga y se evapora de golpe."
+   },
+   {
+    "t": "Colar y guardar",
+    "min": "",
+    "txt": "cuela para retirar pollo, puerro, ajo y jengibre, apretando bien para sacar todo el jugo. Deja enfriar y guarda en un bote de cristal en la nevera."
+   }
+  ],
+  "claves": [
+   "Versión rápida (sin pollo): mezcla soja, mirin, sake y azúcar y reduce a fuego lento unos 15–20 minutos hasta que espese un pelín. Lista, pero más plana. La de pollo es muy superior: el tostado de las alitas le da el color oscuro y el fondo profundo.",
+   "Cómo se usa: el bote de tare al lado de la brasa; se sumerge la brocheta casi hecha, se escurre, vuelve a la brasa a que se lacree, y se repite 2–3 veces para que se glasee capa a capa. No es pincelar una salsa espesa al final.",
+   "El punto: líquido con cuerpo. Napa apenas el dorso de la cuchara pero aún cae con facilidad. Si queda aguado como soja de bote, no se agarra al pollo y no lacrea.",
+   "El tare entra al final, en los últimos dos o tres minutos y en una zona no demasiado rabiosa: el azúcar y el mirin se queman rápido sobre brasa viva y amargan.",
+   "Si lo quieres más denso para glaseado final, redúcelo un poco más; si te pasas y queda como caramelo, aflójalo con un chorrito de agua o sake.",
+   "La proporción 2:2:1 de soja:mirin:sake más azúcar es un tare clásico y equilibrado. Más dulce y espeso tipo teriyaki: sube mirin y azúcar. Más seco y salado: más soja. Prueba cuando esté reducido y ajusta antes de colar.",
+   "Sin mirin bueno: mirin más sake; sin sake, un jerez fino seco hace un apaño decente, aunque no es lo mismo.",
+   "Aguanta semanas en nevera y mejora con cada uso, porque se enriquece con los jugos del pollo. Las alitas coladas están blandas pero se pueden picar y aprovechar.",
+   "Si hay brasa fuera de casa, mejor hacerlo antes en casa: son 40 minutos de reducción tranquila.",
+   "Si se mojan en el bote piezas de pollo, hierve el tare después de cada uso, antes de guardarlo en la nevera."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa japonesa de soja, mirin, sake y azúcar reducidos, a menudo con pollo tostado; es la salsa de base de los puestos de yakitori.",
+   "sabor": "Dulce y salada, con fondo tostado y umami; líquida pero con cuerpo, napa apenas la cuchara.",
+   "con": "Para glasear brochetas de pollo a la brasa en varias pasadas; también sirve para otras carnes a la parrilla, berenjena o arroz."
+  },
+  "historia": "El yakitori se popularizó en puestos callejeros de Japón desde la era Meiji y, sobre todo, tras la Segunda Guerra Mundial. En los yakitori-ya el tare se guarda en un bote que se rellena y se usa a diario durante años, y cada casa lo considera parte de su identidad.",
+  "tradicional": {
+   "texto": "Soja, mirin, sake y azúcar reducidos, a menudo con huesos o carcasas de pollo asados. El bote no se vacía nunca: se repone y se enriquece con los jugos de cada brocheta que se moja.",
+   "diferencias": [
+    "Aquí se hace una tanda en casa, con unos 40 minutos de reducción.",
+    "Aquí se hierve después de cada uso si se han mojado piezas de pollo.",
+    "Aquí se aromatiza con puerro, ajo y jengibre; no todas las casas lo hacen."
+   ]
+  }
+ },
+ "tororo-jiru": {
+  "intro": [
+   "Crema cruda de nagaimo rallado y majado, aligerada con dashi y miso; se sirve sobre arroz caliente (mugi-toro) o como sopa espesa. Plato antiquísimo de comida de camino: en el Tōkaidō, la posta de Mariko era famosa por su tororo-jiru."
+  ],
+  "ing": [
+   {
+    "cant": "300 g",
+    "txt": "Nagaimo o yamaimo (ñame japonés)",
+    "nota": "No vale el ñame africano ni el caribeño. Si hay que elegir, yamaimo."
+   },
+   {
+    "cant": "300 g",
+    "txt": "Agua para el dashi",
+    "nota": "En el original: 300 ml."
+   },
+   {
+    "cant": "5 g",
+    "txt": "Alga kombu",
+    "nota": ""
+   },
+   {
+    "cant": "8 g",
+    "txt": "Katsuobushi (virutas de bonito seco)",
+    "nota": ""
+   },
+   {
+    "cant": "20 g",
+    "txt": "Miso blanco (shiro miso)",
+    "nota": ""
+   },
+   {
+    "cant": "11,5 g",
+    "txt": "Salsa de soja clara usukuchi",
+    "nota": "En el original: 10 ml."
+   },
+   {
+    "cant": "30 g",
+    "txt": "Vinagre de arroz, para las manos (no cambia con las raciones)",
+    "nota": "En el original: 30 ml."
+   },
+   {
+    "cant": "20 g",
+    "txt": "Cebolleta japonesa negi o cebolleta tierna, picada fina",
+    "nota": ""
+   },
+   {
+    "cant": "2 g",
+    "txt": "Alga nori en tiras finas",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "Wasabi",
+    "nota": ""
+   },
+   {
+    "cant": "400 g",
+    "txt": "Arroz japonés recién hecho, o arroz con cebada (mugimeshi)",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Yema de huevo (opcional)",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Infusionar el kombu",
+    "min": "30 min",
+    "txt": "pon el kombu en el agua en un cazo y déjalo en remojo en frío. No lo laves ni le quites el polvillo blanco: es glutamato natural."
+   },
+   {
+    "t": "Levantar el dashi",
+    "min": "10 min",
+    "txt": "calienta a fuego suave hasta que empiecen a subir burbujas por los bordes, unos 60 °C, y retira el kombu justo antes de que hierva. Si hierve, amarga y suelta viscosidad."
+   },
+   {
+    "t": "Añadir el katsuobushi",
+    "min": "2 min",
+    "txt": "apaga el fuego, echa el katsuobushi de golpe y déjalo reposar sin remover. Cuela sin apretar las virutas."
+   },
+   {
+    "t": "Enfriar el dashi",
+    "min": "20 min",
+    "txt": "disuelve el miso y la soja en el dashi templado y luego enfríalo del todo. Este punto es innegociable: el dashi caliente corta el tororo."
+   },
+   {
+    "t": "Pelar el ñame",
+    "min": "",
+    "txt": "mójate las manos con el vinagre de arroz diluido en agua para evitar el picor. Pela el ñame con pelador, dejando la carne blanca limpia, y pásalo un momento por agua avinagrada para que no se oxide."
+   },
+   {
+    "t": "Rallar",
+    "min": "",
+    "txt": "ralla el ñame en un rallador japonés (oroshiki de cerámica u oroshigane metálico) con movimientos circulares, no de vaivén. Recoge todo el líquido: ahí está la textura."
+   },
+   {
+    "t": "Majar en el suribachi",
+    "min": "2–3 min",
+    "txt": "pasa el rallado al suribachi y trabájalo con el surikogi hasta que pierda las hebras y se vuelva homogéneo y algo esponjoso."
+   },
+   {
+    "t": "Aligerar con el dashi",
+    "min": "",
+    "txt": "sin dejar de majar, incorpora el dashi frío a hilo, muy poco a poco. Pasa de pasta densa a crema fluida. Para tororo sobre arroz busca textura de nata montada floja; para sopa, más líquido."
+   },
+   {
+    "t": "Montar y servir",
+    "min": "",
+    "txt": "sirve el arroz caliente en un cuenco, vierte el tororo por encima y remata con la cebolleta, el nori y una punta de wasabi. Si te va, hunde la yema en el centro. Se come inmediatamente, mezclando y sorbiendo."
+   }
+  ],
+  "claves": [
+   "El ingrediente: nagaimo o yamaimo (Dioscorea polystachya, sin. D. opposita), que crudo es acuoso y viscoso. El yamaimo es más denso y pegajoso; el nagaimo, más aguado. En supermercados chinos puede venir etiquetado como shan yao o huai shan, en tramos cilíndricos envueltos en serrín.",
+   "Por qué rallar y luego majar: el rallado rompe las células y libera el mucílago, pero deja una textura granulosa y con hebras. El suribachi emulsiona, incorpora aire y convierte esa baba en una crema sedosa y ligeramente esponjosa.",
+   "El dashi se añade frío o templado y a hilo, como si montaras una mayonesa; si lo echas caliente o de golpe, se corta y queda un engrudo con grumos.",
+   "Aviso: la piel y el mucílago llevan cristales de oxalato cálcico que pican muchísimo en las manos. Mójate las manos en agua con vinagre antes de pelarlo, o pela sujetándolo con papel.",
+   "Sin suribachi: un mortero de cerámica o, en último caso, un bol y unas varillas, pero quedará menos aireado. La batidora de mano no vale: rompe el mucílago y deja un líquido baboso y muerto.",
+   "Guarda el tororo tapado y como mucho unas horas en frío: se oxida y pierde gracia.",
+   "Si pica la boca al comerlo, es el oxalato; el miso y la soja lo atenúan bastante.",
+   "La textura es el plato: no hay cocción que enmascare un mal majado.",
+   "Variantes: el mugi-toro (sobre arroz con cebada) es la versión clásica de Mariko y la más rústica; en Kioto lo aligeran más con dashi y lo sirven como sopa; hay quien lo monta con yema cruda batida dentro. El mismo tororo crudo se usa como aglutinante en el okonomiyaki y en la yamakake soba.",
+   "Advertencia médica: con tendencia a cálculos renales de oxalato, el nagaimo crudo en cantidad no conviene. Puntualmente no pasa nada, pero no es plato para comer a diario."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Es un plato antiguo de la cocina rural japonesa. Su fama está ligada a Mariko-juku, posta de la ruta del Tōkaidō: Hiroshige la retrató en su serie de las 53 estaciones con una casa de tororo-jiru, y Bashō la cita en un haiku. La casa Chōjiya de Mariko afirma servirlo desde finales del siglo XVI.",
+  "tradicional": {
+   "texto": "En Mariko se usa jinenjo, el ñame silvestre de montaña, rallado y majado en suribachi, aligerado con caldo de miso y servido sobre arroz con cebada (mugimeshi).",
+   "diferencias": [
+    "Aquí se usa nagaimo o yamaimo cultivado en lugar de jinenjo silvestre.",
+    "Aquí se añade soja usukuchi al caldo de miso.",
+    "Aquí se añaden nori, wasabi y una yema de huevo opcional."
+   ]
+  }
+ },
+ "vitello-tonnato": {
+  "intro": [
+   "Ternera cocida y feteada finísima bajo una crema sedosa de atún, anchoa y alcaparra, con la salsa emulsionada a partir de yema de huevo cocido, no mayonesa de bote. El entrante frío más elegante que se hace con un día de antelación."
+  ],
+  "ing": [
+   {
+    "cant": "700 g",
+    "txt": "Redondo o babilla de ternera, atado con hilo de cocina",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Cebolla grande, partida en cuartos",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Zanahoria, en trozos",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Rama de apio, en trozos",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Hoja de laurel",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Clavo de olor",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Granos de pimienta negra: unos 8",
+    "nota": ""
+   },
+   {
+    "cant": "250 g",
+    "txt": "Vino blanco seco",
+    "nota": "En el original: 250 ml (densidad ≈ 1,0)."
+   },
+   {
+    "cant": "18 g",
+    "txt": "Sal para el caldo",
+    "nota": "En el original: al gusto, ~1 cucharada (sal fina, 6 g por cucharadita). Aprox."
+   },
+   {
+    "cant": "",
+    "txt": "Agua: hasta cubrir",
+    "nota": ""
+   },
+   {
+    "cant": "200 g",
+    "txt": "Atún en aceite de oliva, escurrido (mejor ventresca)",
+    "nota": ""
+   },
+   {
+    "cant": "5 ×",
+    "txt": "Filetes de anchoa en aceite",
+    "nota": ""
+   },
+   {
+    "cant": "18 g",
+    "txt": "Alcaparras escurridas",
+    "nota": "En el original: 2 cucharadas, más extra para decorar. Aprox., a unos 9 g por cucharada."
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Yemas de huevo cocido",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Zumo de limón: el de medio limón",
+    "nota": "Ralladura opcional para decorar."
+   },
+   {
+    "cant": "110 g",
+    "txt": "AOVE suave para emulsionar",
+    "nota": "En el original: 120 ml (aceite, densidad ≈ 0,92)."
+   },
+   {
+    "cant": "",
+    "txt": "45–60 g Caldo de la cocción, para aligerar",
+    "nota": "En el original: 3-4 cucharadas (densidad ≈ 1,0)."
+   },
+   {
+    "cant": "",
+    "txt": "Perejil picado, para decorar: al gusto",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Pimienta negra recién molida: al gusto",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Cocer la carne",
+    "min": "unos 75 min",
+    "txt": "pon en una olla la ternera con la cebolla, la zanahoria, el apio, el laurel, el clavo y la pimienta en grano. Añade el vino, sala y cubre con agua. Lleva a hervor suave (que apenas borbotee, nunca a fuego fuerte o se queda seca) y cuece tapada hasta que esté tierna al pincharla."
+   },
+   {
+    "t": "Enfriar en su caldo",
+    "min": "1 h",
+    "txt": "apaga el fuego y deja que la carne se enfríe dentro del caldo: es el truco para que quede jugosa. Cuando temple, métela en la nevera, idealmente toda la noche, sumergida en el líquido. Cuela y guarda unas cucharadas del caldo aparte."
+   },
+   {
+    "t": "Huevos cocidos",
+    "min": "",
+    "txt": "cuece los huevos 10 minutos desde que rompe el hervor, enfríalos en agua con hielo, pélalos y separa las yemas. Reserva las claras para otro uso."
+   },
+   {
+    "t": "Hacer la salsa tonnata",
+    "min": "",
+    "txt": "tritura el atún, las anchoas, las alcaparras, las yemas y el zumo de limón hasta tener una pasta. Con la batidora en marcha, ve añadiendo el AOVE en hilo fino para que emulsione. Aligera con el caldo hasta una crema fluida que caiga de la cuchara. Ajusta de pimienta. No suele necesitar sal (anchoa y alcaparra ya salan)."
+   },
+   {
+    "t": "Fetear muy fina",
+    "min": "",
+    "txt": "saca la carne bien fría, retira el hilo y córtala lo más fina que puedas con cuchillo afilado. Cuanto más fría, más limpio el corte. Con cortafiambres o mandolina, mejor aún."
+   },
+   {
+    "t": "Montar y servir",
+    "min": "",
+    "txt": "extiende una base de salsa en la fuente, coloca las lonchas solapadas, cúbrelas con más salsa y decora con alcaparras, perejil, ralladura de limón, un hilo de AOVE y pimienta. Sírvelo fresco, no helado: sácalo de la nevera 15 min antes."
+   }
+  ],
+  "claves": [
+   "Hazlo el día antes: gana muchísimo reposado. Una vez montado, aguanta un par de horas tapado en nevera.",
+   "La clave es no pasarse de fuego al cocer y enfriarla dentro del caldo; lo demás es montar.",
+   "El corte fino es el 80 % del plato. Si la carne se desmiga al cortar, está poco fría o el cuchillo no corta lo suficiente.",
+   "Atajo exprés: si no quieres emulsionar, sustituye las yemas y el AOVE por 150 g de buena mayonesa y tritúrala con el atún, las anchoas, las alcaparras y el limón. Sale antes, pero es menos fino que la versión clásica.",
+   "Con solomillo cambia la técnica por completo: es magrísimo y, cocido 75-90 min como el redondo, queda seco, gris y acartonado. Se hace poco hecho, se enfría y se fetea finísimo, estilo roast beef. Manda la temperatura interior, no el tiempo: poco hecho (rojo), sácalo a ~50 °C; al punto rosa (lo ideal aquí), a ~52-54 °C; a ~58 °C ya es demasiado para fetearlo fino en frío. Sube 2-3 °C reposando.",
+   "Solomillo pochado sin horno: séllalo entero en sartén bien caliente con un hilo de aceite, todas las caras incluidas las puntas, hasta buena costra, 8-10 min en total. Pásalo al caldo aromático a 60-65 °C, que nunca hierva, sumergido del todo, hasta ~53 °C en el centro: para una pieza de medio kilo y 5-6 cm de grueso, 30-45 min. Reposa y enfríalo del todo en nevera (mínimo 3-4 h, mejor toda la noche).",
+   "Caldo a 60-65 °C sin termómetro: se ven vapor y burbujitas pequeñas formándose en el fondo, pero la superficie sigue quieta, sin borbotear. Si borbotea, aparta la olla del fuego unos segundos y vuelve a ponerla. A esa temperatura la carne no puede pasar de ahí por mucho que la dejes; el único riesgo es que el caldo hierva.",
+   "Solomillo con horno: sellar 8-10 min y al horno a 200 °C hasta ~52 °C de centro; para 5-6 cm de grueso, 10-15 min. Reposa 10 min y enfría del todo en nevera. Con sous vide: 54 °C, 1-2 h, sellado rápido y a enfriar.",
+   "Solomillo en sartén tapada (más costra): sellas igual, bajas el fuego al mínimo, tapas y lo giras cada 2-3 min hasta ~52 °C de centro (8-15 min según grosor). Reposa 10 min. El punto queda menos uniforme: más riesgo de un anillo gris cerca de la superficie.",
+   "Ternera o vaca: tiempos y temperaturas idénticos; la vaca o el buey madurado tiene más gusto y algo más de grasa infiltrada.",
+   "Comerlo poco hecho es seguro: en una pieza entera de músculo las bacterias están solo en la superficie, y esa se sella."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Es un plato piamontés (vitel tonnè en dialecto). Se suele contar que las versiones más antiguas no llevaban atún y que este aparece en el siglo XIX; Pellegrino Artusi lo recoge en «La scienza in cucina e l'arte di mangiar bene» (1891). La mayonesa se incorporó más tarde y hoy convive con la salsa de yemas cocidas.",
+  "tradicional": {
+   "texto": "Redondo o babilla de ternera cocidos en vino blanco con verduras, enfriados y feteados finos, cubiertos con una salsa de atún, anchoa, alcaparra, aceite y limón; más tarde la salsa se ligó también con yema de huevo cocido o con mayonesa. Se prepara con antelación y se sirve frío.",
+   "diferencias": [
+    "Sigue una versión sin mayonesa, ligada con yemas cocidas; las versiones antiguas, como la de Artusi (1891), ligan la salsa con atún, anchoa, aceite y limón.",
+    "Aquí se propone un atajo con mayonesa y variantes con solomillo poco hecho, ajenas al clásico."
+   ]
+  }
+ }
+}

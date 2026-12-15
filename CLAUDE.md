@@ -30,7 +30,7 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   pais: "Japón",                                // uno de: Tailandia, Japón, España, Italia, Reino Unido, Bélgica, China, Grecia, Perú, México (o "")
   tipo: "pescados-y-mariscos",                  // salsas, carnes, bases, bebidas, verduras, pescados-y-mariscos, legumbres-y-tofu, fermentos, arroces, huevos, caldos-y-sopas, pastas, conservas-y-curados
   tags: ["receta", "japón", "pescados-y-mariscos", "propuesta"], uso: [],
-  intro: ["Propuesta mía, sin probar todavía en tu cocina. …de dónde sale (fuentes con nombre)…"],
+  intro: ["Qué es y de dónde sale (fuentes con nombre)…"],
   ing: [ { cant: "1 ×", txt: "palometa roja", nota: "entera, de 1–1,5 kg; en cuatro lomos (la cabeza y las espinas, para la sopa)" }, { cant: "", txt: "sal en escamas", nota: "" } ],
   pasos: [ { t: "Aburi", min: "", txt: "…" } ], // min = tiempo del paso («10 min», «2–3 min», «1 h», «30 s») → sale un botón de temporizador; "" si no tiene
   claves: ["…lo que hace que salga bien…"]
@@ -38,6 +38,7 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
 ```
 
 - **Cantidades** en gramos y mililitros (`"200 g"`, `"15 ml"`). Las piezas van con `"2 ×"`, y `""` si es «al gusto». Así la lista de la compra suma y escala bien.
+- **SIEMPRE recetas separadas.** Si se piden cuatro recetas, son cuatro recetas, aunque sean para la misma cena. Nunca se juntan en una.
 - **Una manera, una receta.** Cada técnica o preparación es su propia receta, completa y pensada para la pieza entera, para poder hacerla sola otro día.
   - Por ejemplo, «un lomo en aburi, otro en yubiki, otro en kobujime y otro natural» son **cuatro recetas**: `palometa-nigiri-aburi`, `-yubiki`, `-kobujime` y `-natural`, cada una para la palometa entera. Nunca una receta con «cuatro maneras».
   - Lo que comparten va en **su propia receta** y no se repite dentro de cada una: el arroz de sushi (`arroz-sushi`), un caldo, una masa, una salsa. Cada receta dice en su intro qué otra receta necesita.
@@ -50,6 +51,12 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   - Pescado crudo o poco hecho: congelarlo antes por el anisakis. En casa, la AESAN recomienda −20 °C al menos 5 días (congelador de 3 estrellas o más), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. El soplete o un escaldado rápido no bastan: hace falta llegar a 60 °C en el centro durante 1 min. Que salga en `claves`.
   - Lo mismo con huevos crudos, curados y fermentos: lo que digan las fuentes oficiales.
 - **Revisión doble:** cuando la receta esté escrita, pide a dos subagentes independientes que la revisen (datos, seguridad, que los pasos se entiendan y el orden de cocina) y comprueba tú lo que encuentren antes de aplicarlo.
+- **Tono objetivo, como un libro de cocina.** Nada que hable de quien la pide:
+  - ni «tu despensa», «lo que tienes», «lo que trajiste», «tu bote», «como te gusta»;
+  - ni marcas de lo que haya en su casa. Por ejemplo, «gamba seca», no «gamba seca «papaya salad»». Una marca solo si la receta original la exige por un motivo técnico;
+  - ni «propuesta mía» ni «sin probar en tu cocina».
+
+  Las instrucciones en segunda persona («corta», «añade») sí.
 - **Nada personal:** no pongas nombres de personas, firmas ni fechas de autoría. La web es pública.
 - **No edites** `paginas-base.js` ni `ejemplos/limpias.js`: son ficheros generados.
 

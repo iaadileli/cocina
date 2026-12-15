@@ -188,7 +188,7 @@ export const TANDA1 = [
       "Reposar y servir (5 min): deja reposar 5 minutos tapado. Sirve el curry en bol aparte y el arroz en otro: en Tailandia no se sirve el curry encima del arroz, se va mojando. La salsa se mantiene más limpia y el arroz no se apelmaza."
     ],
     "claves": [
-      "No lleva tamarindo (es de los curries agrios, del massaman y del pad thai; además oscurece la salsa), ni pasta de gambas extra (el kapi ya va dentro de la pasta; solo si tu pasta es de las occidentales sin kapi, como Thai Kitchen, tiene sentido media cucharadita disuelta en la leche de coco: mira la etiqueta), ni lima encurtida (manao dong: aporta salado-amargo y choca con el dulzor del coco). El cítrico del verde viene de la hoja de lima kaffir, en aroma, no en acidez.",
+      "No lleva tamarindo (es de los curries agrios, del massaman y del pad thai; además oscurece la salsa), ni pasta de gambas extra (el kapi ya va dentro de la pasta; solo si la pasta es de las occidentales sin kapi, como Thai Kitchen, tiene sentido media cucharadita disuelta en la leche de coco: mira la etiqueta), ni lima encurtida (manao dong: aporta salado-amargo y choca con el dulzor del coco). El cítrico del verde viene de la hoja de lima kaffir, en aroma, no en acidez.",
       "Tampoco pongas cebolla, ajo o jengibre extra (ya van en la pasta y la emborronan), zanahoria, curry en polvo, nata, ni calabacín de relleno. Guisantes o brócoli, no.",
       "Si solo hay albahaca genovesa, mejor no poner nada: el perfil anisado no se sustituye con el de pesto, y el plato sale confuso.",
       "El azúcar blanco endulza plano; el de palma tiene tostado.",
@@ -730,7 +730,7 @@ export const TANDA1 = [
         "nota": "36 %. Zumo puro, sin sal añadida."
       },
       {
-        "n": "Mirin tipo (mirin-fū chōmiryō, tipo Hinode)",
+        "n": "Mirin tipo (mirin-fū chōmiryō)",
         "g": 20,
         "nota": "10 %. Con hon-mirin: 24 g, hervido 30 segundos antes para evaporar el alcohol."
       },
@@ -1937,7 +1937,7 @@ export const TANDA1 = [
       {
         "n": "Salsa de soja japonesa",
         "g": 230,
-        "nota": "En el original: 200 ml (soja, 1,15 g/ml). Kikkoman vale de sobra."
+        "nota": "En el original: 200 ml (soja, 1,15 g/ml)."
       },
       {
         "n": "Mirin",
@@ -2006,7 +2006,7 @@ export const TANDA1 = [
       {
         "n": "Koji de arroz seco",
         "g": 200,
-        "nota": "Un paquete típico (p. ej., Miyako)."
+        "nota": "Un paquete típico."
       },
       {
         "n": "Sal",
@@ -2273,7 +2273,7 @@ export const TANDA1 = [
       {
         "n": "Mirin tipo mirin-fū (condimento sabor mirin)",
         "g": 22,
-        "nota": "En el original: 18 ml (densidad del mirin ≈ 1,2). Con un mirin tipo mirin-fū (みりん風調味料, como el Hinode) no hace falta azúcar."
+        "nota": "En el original: 18 ml (densidad del mirin ≈ 1,2). Con un mirin tipo mirin-fū (みりん風調味料) no hace falta azúcar."
       }
     ],
     "pasos": [
@@ -2385,7 +2385,7 @@ export const TANDA1 = [
       "Salvado fresco: cada 3-4 semanas, o cuando la masa esté demasiado húmeda, añade un par de puñados de nuka con su sal proporcional.",
       "Capa blanca en la superficie: levadura kahm, inofensiva. Si es fina, mézclala hacia dentro; si es gruesa y huele a disolvente, retírala y airea más. Moho verde, negro o rosa peludo: retira esa zona con margen generoso; si vuelve, descarta el lecho.",
       "Olor a alcohol o acetona: exceso de temperatura o falta de sal y de removido. Demasiado ácido: añade salvado fresco, sal y una cucharada de mostaza en polvo, y remueve más a menudo.",
-      "Para acelerar el arranque: un chorro de cerveza sin pasteurizar, pan mojado o sake, e incluso cáscaras de huevo; las pieles de manzana o caqui funcionan bien porque en la piel están las bacterias lácticas. Mezclar 200-300 g de un nukadoko ya fermentado (por ejemplo, el Mitake 発酵ぬかどこ; casi seguro es el que Muji vende con su etiqueta) inocula flora establecida y ahorra buena parte de las semanas de arranque.",
+      "Para acelerar el arranque: un chorro de cerveza sin pasteurizar, pan mojado o sake, e incluso cáscaras de huevo; las pieles de manzana o caqui funcionan bien porque en la piel están las bacterias lácticas. Mezclar 200-300 g de un nukadoko ya fermentado inocula flora establecida y ahorra buena parte de las semanas de arranque.",
       "Dónde comprar el salvado en España: Kenshô vende «Nuka, harina de salvado de arroz eco», no pasteurizada y con germen, indicada para nukazuke. Plan B: Kokujo de Kioko (París), salvado tostado en recarga de 800 g. El salvado de proveedores agrícolas solo si confirman por escrito grado alimentario humano."
     ]
   },
@@ -2440,7 +2440,7 @@ export const TANDA1 = [
       "Un pescado azul que ha pasado horas sin frío acumula histamina, y eso la sal no lo arregla.",
       "Por encima de 20-22 °C la maduración se acelera y aumenta el riesgo: busca el sitio más fresco y estable.",
       "A 4 °C las enzimas del pescado apenas trabajan: al cabo de un año en nevera sale un bocarte salado, pálido y sin el sabor profundo de una buena anchoa. Alargarlo a 18-24 meses mejora algo, pero no llega al nivel de una madurada a 16 °C.",
-      "Sin bodega, para un resultado excelente hace falta controlar la temperatura: una nevera portátil de compresor (no termoeléctrica) que sostenga 16 °C de forma estable, como la Alpicool C15 o una Vevor de 15 litros, o una nevera pequeña con un termostato externo tipo Inkbird. Con un táper rectangular y bajo, los bocartes van en una o dos capas y se prensa con una tabla y peso plano.",
+      "Sin bodega, para un resultado excelente hace falta controlar la temperatura: una nevera portátil de compresor (no termoeléctrica) que sostenga 16 °C de forma estable, o una nevera pequeña con un termostato externo. Con un táper rectangular y bajo, los bocartes van en una o dos capas y se prensa con una tabla y peso plano.",
       "El táper vale si es de plástico alimentario decente (polipropileno) y sin partes metálicas: la sal saturada se come el metal.",
       "Un virgen extra muy intenso tapa el sabor de la anchoa.",
       "No filetees todo de golpe: en la salazón, bien cubiertas y en fresco, se conservan muchísimo tiempo. Se soba un tarro cada vez.",
@@ -2582,7 +2582,7 @@ export const TANDA1 = [
     },
     "ing": [
       {
-        "n": "Spaghetti (Rummo)",
+        "n": "Spaghetti",
         "g": 500,
         "nota": "Como segundo tras entrantes: unos 65-70 g por adulto y 40-45 g por niño; 550 g si se quiere margen. Como plato único, 90-100 g por persona."
       },

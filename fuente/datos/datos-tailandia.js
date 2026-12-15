@@ -5,19 +5,19 @@
 export const REGIONES = [
   { id: "bases", nombre: "Bases", th: "พื้นฐาน", intro: "Lo que va debajo de todo: los dos arroces, el arroz tostado, el chile tostado, el tamarindo, el kapi y el equilibrio de sabores. Si esto sale bien, lo demás es combinarlo." },
   { id: "salsas", nombre: "Salsas", th: "น้ำจิ้ม · น้ำพริก", intro: "En Tailandia la salsa no es un acompañamiento: muchas comidas son una salsa (nam prik) con verdura, arroz y algo de proteína alrededor. Los nam jim son para mojar; los nam prik, pastas de chile que se comen como plato." },
-  { id: "isan", nombre: "Isan", th: "อีสาน", intro: "Nordeste. Salado, ácido y picante, con el dulce casi sin notarse; pla ra, khao khua, brasa y arroz glutinoso. Tu plan en 6 pasos va aquí." },
+  { id: "isan", nombre: "Isan", th: "อีสาน", intro: "Nordeste. Salado, ácido y picante, con el dulce casi sin notarse; pla ra, khao khua, brasa y arroz glutinoso." },
   { id: "centro", nombre: "Centro y Bangkok", th: "ภาคกลาง", intro: "La cocina más conocida fuera: curris con leche de coco, salteados al wok, sopas como el tom yum y la herencia chino-tailandesa (khao man gai, moo krob). Más redonda y algo más dulce." },
   { id: "norte", nombre: "Norte", th: "ภาคเหนือ", intro: "Chiang Mai y Chiang Rai. Menos ácido y menos dulce; especias secas, amargor, thua nao, chiles asados y arroz glutinoso. El larb del norte no lleva lima." },
   { id: "sur", nombre: "Sur", th: "ภาคใต้", intro: "Andamán (Krabi, Phuket) y golfo (Surat Thani, Nakhon Si Thammarat). El más picante del país: cúrcuma, kapi, curris sin coco muy ácidos junto a otros con coco, y salteados secos de pasta de chile." }
 ];
 
-// Orden propuesto para aprender (la Isan conserva tu plan de 6 pasos).
+// Orden propuesto para aprender (la Isan conserva el plan de 6 pasos).
 export const RUTA = [
   { paso: 1, titulo: "Bases", txt: "Los dos arroces, khao khua, prik pon, tamarindo, kapi tostado y el equilibrio de sabores.", region: "bases" },
   { paso: 2, titulo: "Salsas de mesa", txt: "Prik nam pla, jaew, nam jim seafood y nam jim kai: con cuatro salsas ya calibras salado, ácido, picante y dulce.", region: "salsas" },
-  { paso: 3, titulo: "Isan", txt: "Tu plan: arroz glutinoso + khao khua + jaew → parrilla → nam tok y larb → som tum (Thai y luego Lao) → sopas → y el moo krob en paralelo.", region: "isan" },
+  { paso: 3, titulo: "Isan", txt: "Arroz glutinoso + khao khua + jaew → parrilla → nam tok y larb → som tum (Thai y luego Lao) → sopas → y el moo krob en paralelo.", region: "isan" },
   { paso: 4, titulo: "Centro y Bangkok", txt: "Tom yum, salteados al wok, curris de pasta, khao man gai y kai manao.", region: "centro" },
-  { paso: 5, titulo: "Norte", txt: "Con lo que trajiste: nam prik noom y ong, larb khua, nam ngiao con thua nao, khao soi.", region: "norte" },
+  { paso: 5, titulo: "Norte", txt: "Nam prik noom y ong, larb khua, nam ngiao con thua nao, khao soi.", region: "norte" },
   { paso: 6, titulo: "Sur", txt: "Kaeng som (kaeng lueang), khua kling y phat sato: el picante del sur.", region: "sur" }
 ];
 
@@ -101,9 +101,9 @@ export const RECETAS = [
   {
     id: "arroz-glutinoso", region: "bases", origen: "nueva",
     th: "ข้าวเหนียวนึ่ง", rom: "khao niao nueng", es: "Arroz glutinoso al vapor",
-    intro: "El arroz del norte y de Isan. Se come con la mano, en bolitas, mojando. En el chat te lo dejaron claro: «el arroz es lo que más cuesta dominar: remojo de toda la noche, vapor en el huad y darle la vuelta a mitad».",
+    intro: "El arroz del norte y de Isan. Se come con la mano, en bolitas, mojando. Es lo que más cuesta dominar: remojo de toda la noche, vapor en el huad y darle la vuelta a mitad.",
     para: "2",
-    ing: ["300 g de arroz glutinoso tailandés (el Sky Swan Sanpatong que tienes vale)", "Agua fría para el remojo"],
+    ing: ["300 g de arroz glutinoso tailandés", "Agua fría para el remojo"],
     pasos: [
       "Lava el arroz 2–3 veces en agua fría y déjalo en remojo, cubierto de agua de sobra, entre 8 y 12 horas (mínimo 4).",
       "Escúrrelo bien.",
@@ -131,7 +131,7 @@ export const RECETAS = [
     th: "พริกป่น", rom: "prik pon", es: "Chile seco tostado y molido",
     intro: "El chile del nam tok, del larb y del jaew. Lo que lo diferencia del chile de bolsa es el tostado previo.",
     para: "un bote pequeño",
-    ing: ["Chiles secos pequeños y enteros: el Eaglobe 小辣椒干 (bolsa roja) es lo más parecido al prik kee nu haeng. Segunda opción: EMB «super picante»."],
+    ing: ["Chiles secos pequeños y enteros, lo más parecidos posible al prik kee nu haeng."],
     pasos: [
       "Tuesta los chiles enteros en sartén seca, a fuego bajo y removiendo, hasta que se oscurezcan y huelan a tostado, sin quemarlos.",
       "Deja la mitad gruesa, en el mortero.",
@@ -155,7 +155,7 @@ export const RECETAS = [
   {
     id: "kapi-tostado", region: "bases", origen: "chat", fecha: "25-nov-2026",
     th: "กะปิ", rom: "kapi", es: "Kapi (pasta de gamba fermentada) tostado",
-    intro: "Tienes dos de Laem Thong: el dulce (สูตรกะปิหวาน) para salsas de mojar y arroz salteado, y el de curry (สูตรกะปิแกง) para pastas de curry y sopas.",
+    intro: "Hay kapi dulce (สูตรกะปิหวาน), para salsas de mojar y arroz salteado, y kapi de curry (สูตรกะปิแกง), para pastas de curry y sopas.",
     para: "lo que pida la receta",
     ing: ["1 cucharada de kapi (unos 15 g)", "Papel de aluminio"],
     pasos: [
@@ -192,7 +192,7 @@ export const RECETAS = [
   {
     id: "equilibrio", region: "bases", origen: "nueva", tipo: "guia",
     th: "เปรี้ยว เค็ม หวาน เผ็ด", rom: "priao · khem · wan · phet", es: "El equilibrio de sabores",
-    intro: "Ácido, salado, dulce y picante. No se trata de que estén iguales, sino de que cada plato tenga su orden. En el chat lo resumieron para Isan: «ácido y salado, picante, y el dulce casi sin notarse».",
+    intro: "Ácido, salado, dulce y picante. No se trata de que estén iguales, sino de que cada plato tenga su orden. En Isan se resume así: «ácido y salado, picante, y el dulce casi sin notarse».",
     secciones: [
       { t: "De dónde sale cada sabor", l: ["Salado: salsa de pescado (la sal de la cocina tailandesa), kapi, pla ra, soja.", "Ácido: lima (fresco, punzante), tamarindo (redondo, afrutado), vinagre (en salsas de mesa como el prik nam som).", "Dulce: azúcar de palma (redondo, a caramelo), azúcar blanco (limpio).", "Picante: chile fresco (golpe vivo) y chile seco tostado (picante tostado y más largo)."] },
       { t: "Cómo cambia por región", l: ["Isan: salado, ácido y picante; dulce casi nada.", "Centro: más redondo, el dulce se nota más; coco en los curris.", "Norte: poco ácido y poco dulce; amargor, fermentados (thua nao, nam poo) y la mezcla de especias secas del nam prik larb.", "Sur: muy picante, cúrcuma y kapi; el ácido de los curris sin coco."] },
@@ -213,7 +213,7 @@ export const RECETAS = [
   {
     id: "jaew", region: "salsas", origen: "nueva",
     th: "น้ำจิ้มแจ่ว", rom: "nam jim jaew", es: "Jaew, la salsa de la brasa Isan",
-    intro: "La salsa oscura para el kor moo yang, el kai yang y la carne a la brasa: salada y ácida, con el tostado del chile y del arroz. Es el paso 1 de tu plan Isan.",
+    intro: "La salsa oscura para el kor moo yang, el kai yang y la carne a la brasa: salada y ácida, con el tostado del chile y del arroz. Es el paso 1 de la ruta de Isan.",
     para: "2",
     ing: ["30 ml de salsa de pescado", "20 ml de lima", "15 ml de pasta de tamarindo", "5 g de azúcar de palma (o moreno)", "1 cucharadita (unos 2 g) de prik pon", "1 cucharada (unos 8 g) de khao khua", "1 chalota en láminas finas", "Un poco de cilantro y cebolleta picados"],
     pasos: [
@@ -239,7 +239,7 @@ export const RECETAS = [
   {
     id: "nam-jim-kai", region: "salsas", origen: "nueva",
     th: "น้ำจิ้มไก่", rom: "nam jim kai", es: "Salsa dulce de chile (para el pollo)",
-    intro: "La que pediste en Krabi para el kai yang, la suave. También para fritos.",
+    intro: "Salsa suave. Acompaña el kai yang (en Isan se come sobre todo con jaew) y fritos.",
     para: "unos 150 ml",
     ing: ["100 ml de vinagre blanco", "100 g de azúcar", "50 ml de agua", "4 g de sal", "3 chiles rojos largos (o 1 largo + 2 ojo de pájaro), casi sin semillas", "3 dientes de ajo"],
     pasos: [
@@ -253,9 +253,9 @@ export const RECETAS = [
   {
     id: "nam-jim-khao-man-gai", region: "salsas", origen: "chat", fecha: "26-nov-2026",
     th: "น้ำจิ้มข้าวมันไก่", rom: "nam jim khao man gai", es: "Salsa del khao man gai (tao jiao)",
-    intro: "Tu salsa. La base es el tao jiao (soja amarilla fermentada) y el jengibre manda. Ya la has hecho: te salió algo aguada (se pasó de caldo) «pero muy rica».",
+    intro: "La base es el tao jiao (soja amarilla fermentada) y el jengibre manda. Si queda aguada, es por exceso de caldo: añádelo poco a poco.",
     para: "2–3",
-    ing: ["45 g de tao jiao (3 cucharadas), con los granos un poco aplastados", "20 g de jengibre fresco, rallado o picado muy fino", "3 dientes de ajo picados muy finos", "3–5 chiles ojo de pájaro picados (o chile verde largo: con menos de la mitad picaba bastante)", "15 ml de vinagre blanco o de arroz", "15 ml de soja oscura dulce (Kikkoman Sweet Soy o Lee Kum Kee dark + 5 g más de azúcar)", "10–15 g de azúcar", "15 ml de caldo de cocer el pollo, o agua", "5–10 ml de lima, opcional"],
+    ing: ["45 g de tao jiao (3 cucharadas), con los granos un poco aplastados", "20 g de jengibre fresco, rallado o picado muy fino", "3 dientes de ajo picados muy finos", "3–5 chiles ojo de pájaro picados (o chile verde largo: con menos de la mitad ya pica bastante)", "15 ml de vinagre blanco o de arroz", "15 ml de soja oscura dulce (o soja oscura + 5 g más de azúcar)", "10–15 g de azúcar", "15 ml de caldo de cocer el pollo, o agua", "5–10 ml de lima, opcional"],
     pasos: [
       "Machaca ligeramente el ajo, el jengibre y el chile en el mortero, solo para que suelten jugo.",
       "En un bol, mezcla el tao jiao, el azúcar, el vinagre, la soja oscura y el caldo hasta que el azúcar se disuelva.",
@@ -263,14 +263,14 @@ export const RECETAS = [
       "Reposo de 15 minutos.",
       "Prueba: salada y dulce a la vez, punto ácido, picor y el jengibre bien presente. Muy salada → caldo; plana → vinagre o jengibre."
     ],
-    claves: ["Con Haday 黄豆酱 (la que encontraste): misma cantidad, 15–20 ml de caldo y empieza con 5 g de azúcar, que ya es dulce. Si la notas pesada, más vinagre y jengibre.", "Con miso el resultado no te convenció. Ya tienes la Healthy Boy: es la original, más clara, salada y líquida que la Haday; empieza con los 10 g de azúcar y la cantidad de caldo de la receta.", "Aguanta 3–4 días en la nevera, pero lo mejor es hacerla el mismo día."]
+    claves: ["Con pasta de soja amarilla china (黄豆酱): misma cantidad, 15–20 ml de caldo y empieza con 5 g de azúcar, que ya es dulce. Si queda pesada, más vinagre y jengibre.", "Con miso no queda igual. Healthy Boy es la marca tailandesa de referencia: más clara, salada y líquida que la china; con ella, empieza con los 10 g de azúcar y la cantidad de caldo de la receta.", "Aguanta 3–4 días en la nevera, pero lo mejor es hacerla el mismo día."]
   },
   {
     id: "nam-prik-kapi", region: "salsas", origen: "chat", fecha: "25-nov-2026",
     th: "น้ำพริกกะปิ · ปลาทูทอด", rom: "nam prik kapi · pla thu thot", es: "Nam prik kapi con caballa frita",
-    intro: "Un clásico del centro. Con kapi dulce y gamba seca «curry». En Tailandia, con pla thu; aquí la caballa o el jurel son casi lo mismo.",
+    intro: "Un clásico del centro. Con kapi dulce y gamba seca. En Tailandia, con pla thu; aquí la caballa o el jurel son casi lo mismo.",
     para: "2",
-    ing: ["15 g de kapi dulce", "3 dientes de ajo", "5–8 chiles ojo de pájaro", "10 g de gamba seca «curry»", "30 ml de lima", "5 ml de salsa de pescado", "5 g de azúcar", "15 ml de agua", "Para acompañar: 2 caballas pequeñas enharinadas y fritas hasta que crujan; pepino, col y judía verde crudos o al vapor; una tortilla francesa; arroz jazmín"],
+    ing: ["15 g de kapi dulce", "3 dientes de ajo", "5–8 chiles ojo de pájaro", "10 g de gamba seca", "30 ml de lima", "5 ml de salsa de pescado", "5 g de azúcar", "15 ml de agua", "Para acompañar: 2 caballas pequeñas enharinadas y fritas hasta que crujan; pepino, col y judía verde crudos o al vapor; una tortilla francesa; arroz jazmín"],
     pasos: [
       "Tuesta el kapi en papel de aluminio (ver «Kapi tostado»).",
       "Machaca el ajo, los chiles y la gamba seca.",
@@ -282,7 +282,7 @@ export const RECETAS = [
   {
     id: "nam-prik-noom", region: "salsas", origen: "nueva",
     th: "น้ำพริกหนุ่ม", rom: "nam prik noom", es: "Nam prik noom (chile verde asado, Chiang Mai)",
-    intro: "Tienes uno de tarro: este es para hacerlo en casa y comparar. Pasta de chiles verdes, chalota y ajo asados, en hebras, no en puré.",
+    intro: "Pasta de chiles verdes, chalota y ajo asados, en hebras, no en puré.",
     para: "2",
     ing: ["6–8 chiles verdes largos de tienda asiática (si pican poco, añade 1–2 ojo de pájaro)", "4 chalotas, con piel", "6 dientes de ajo, con piel", "10–15 ml de salsa de pescado (o sal al gusto)", "Cilantro picado, opcional"],
     pasos: [
@@ -296,7 +296,7 @@ export const RECETAS = [
   {
     id: "nam-prik-ong", region: "salsas", origen: "nueva",
     th: "น้ำพริกอ่อง", rom: "nam prik ong", es: "Nam prik ong (cerdo y tomate, Chiang Mai)",
-    intro: "La otra salsa del norte: roja, de cerdo picado y tomate, menos picante que el noom. Usa tu thua nao y tu kapi de curry.",
+    intro: "La otra salsa del norte: roja, de cerdo picado y tomate, menos picante que el noom. Lleva kapi de curry y, si se tiene, thua nao.",
     para: "2",
     ing: ["5–6 chiles secos largos, remojados en agua caliente y sin semillas", "3 chalotas", "4 dientes de ajo", "5 g de kapi de curry, tostado", "1 disco de thua nao tostado, opcional", "1 pizca de sal", "20 ml de aceite", "150 g de cerdo picado", "250 g de tomate cherry partido", "50 ml de agua", "Salsa de pescado o sal; azúcar solo si el tomate está muy ácido", "Cilantro y cebolleta"],
     pasos: [
@@ -323,8 +323,8 @@ export const RECETAS = [
   },
   {
     id: "nam-prik-nam-poo", region: "salsas", origen: "nueva",
-    th: "น้ำพริกน้ำปู", rom: "nam prik nam poo", es: "Nam prik nam poo (con tu pasta de cangrejo)",
-    intro: "Para tus dos botes de nam poo, la pasta negra de cangrejo de arrozal del norte. Es intensa: poca cantidad.",
+    th: "น้ำพริกน้ำปู", rom: "nam prik nam poo", es: "Nam prik nam poo (pasta de cangrejo de arrozal)",
+    intro: "Para el nam poo, la pasta negra de cangrejo de arrozal del norte. Es intensa: poca cantidad.",
     para: "2",
     ing: ["3 chalotas, con piel", "3 dientes de ajo, con piel", "3–5 chiles ojo de pájaro (o secos)", "1–2 cucharadas de nam poo (15–25 g)", "15 ml de agua", "Hierba limón picada fina, opcional"],
     pasos: [
@@ -333,7 +333,7 @@ export const RECETAS = [
       "En una sartén pequeña, calienta el nam poo con el agua 1–2 minutos, removiendo.",
       "Mezcla con lo del mortero. Prueba antes de añadir sal: el nam poo ya es salado."
     ],
-    claves: ["Con verduras al vapor (col, judía larga, berenjena) y arroz glutinoso.", "El bote, en la nevera con la tapa reforzada (zip o al vacío con el bote dentro); uno se puede congelar.", "Otro uso: una cucharadita en un som tum al estilo del norte (tam nam poo)."]
+    claves: ["Con verduras al vapor (col, judía larga, berenjena) y arroz glutinoso.", "El bote, en la nevera con la tapa reforzada (zip o al vacío con el bote dentro); si hay más de uno, se puede congelar.", "Otro uso: una cucharadita en un som tum al estilo del norte (tam nam poo)."]
   },
   {
     id: "nam-jim-satay", region: "salsas", origen: "nueva",
@@ -374,7 +374,7 @@ export const RECETAS = [
     th: "ส้มตำไทย · ตำลาว", rom: "som tum Thai · tum Lao", es: "Som tum: el Thai y el de Isan",
     intro: "Todo som tum sale de dos bases: la Thai (dulce y ácida, con gamba seca) y la Lao/Isan (con pla ra, más funky). En el krok de madera.",
     para: "2",
-    ing: ["150 g de papaya verde en tiras finas (si no hay: pepino o zanahoria)", "1 diente de ajo", "2–4 chiles ojo de pájaro", "1 cucharada (10 g) de gamba seca «papaya salad»", "2 judías verdes en trozos de 3 cm", "6 tomates cherry partidos", "20 ml de lima", "10–15 ml de salsa de pescado", "10 g de azúcar de palma o moreno"],
+    ing: ["150 g de papaya verde en tiras finas (si no hay: pepino o zanahoria)", "1 diente de ajo", "2–4 chiles ojo de pájaro", "1 cucharada (10 g) de gamba seca", "2 judías verdes en trozos de 3 cm", "6 tomates cherry partidos", "20 ml de lima", "10–15 ml de salsa de pescado", "10 g de azúcar de palma o moreno"],
     pasos: [
       "Machaca el ajo y los chiles, sin hacerlos pasta.",
       "Añade la gamba y las judías y dales unos golpes.",
@@ -382,7 +382,7 @@ export const RECETAS = [
       "Echa los tomates y la papaya. Mezcla golpeando con el mazo y dando la vuelta con una cuchara: se magulla, no se tritura.",
       "Prueba: ácido, salado y picante a la vez, con el dulce por debajo."
     ],
-    claves: ["Tum Lao (Isan): quita el azúcar y la gamba, baja la salsa de pescado a 5 ml y añade 20 ml de pla ra Megachef. Se come con arroz glutinoso.", "Término medio que te propusieron: gamba + 5 ml de pla ra.", "Para el tum Thai, la Claude del móvil también te dio esta otra versión, más cargada (dice «1 ración» con la misma papaya: tómala como la versión más dulce y con tamarindo y cacahuete): 1 ajo, 1–4 chiles, 20 g de azúcar de palma, 20 ml de salsa de pescado, 25 ml de lima, 10 g de tamarindo, 150 g de papaya, 20 g de judía, 60 g de cherry, 8 g de gamba seca y 20 g de cacahuete.", "Con nam poo: en el norte hacen som tum con nam poo (tam nam poo); prueba una cucharadita."]
+    claves: ["Tum Lao (Isan): quita el azúcar y la gamba, baja la salsa de pescado a 5 ml y añade 20 ml de pla ra. Se come con arroz glutinoso.", "Término medio: gamba + 5 ml de pla ra.", "Versión más cargada del tum Thai, más dulce y con tamarindo y cacahuete: 1 ajo, 1–4 chiles, 20 g de azúcar de palma, 20 ml de salsa de pescado, 25 ml de lima, 10 g de tamarindo, 150 g de papaya, 20 g de judía, 60 g de cherry, 8 g de gamba seca y 20 g de cacahuete. La fuente la da para 1 ración, aunque usa la misma papaya que la base, que es para 2.", "Con nam poo: en el norte hacen som tum con nam poo (tam nam poo); prueba una cucharadita."]
   },
   {
     id: "kor-moo-yang", region: "isan", origen: "nueva",
@@ -413,14 +413,14 @@ export const RECETAS = [
       "Al final, 1–2 minutos sobre la parte más caliente para dorar la piel.",
       "Reposo de 5 minutos y a trozos, con el hueso."
     ],
-    claves: ["Despacio: con brasa fuerte el adobo se quema antes de que el pollo esté hecho.", "Con piel queda más jugoso y es lo típico. Sin piel (como te gusta el pollo del khao man gai) se seca antes: pincela con el adobo que sobre en las primeras vueltas y guíate por el termómetro, no por el reloj.", "El adobo crudo, nunca en los últimos 5 minutos de brasa.", "En Tailandia es un pollo entero abierto, o medio, sujeto entre cañas de bambú. Los contramuslos son la adaptación para casa.", "Sin brasa: horno a 200 °C, 30–35 minutos, hasta 75–80 °C junto al hueso, y 3–4 minutos de grill para dorar.", "El adobo que ha tocado el pollo crudo no se usa como salsa."]
+    claves: ["Despacio: con brasa fuerte el adobo se quema antes de que el pollo esté hecho.", "Con piel queda más jugoso y es lo típico. Sin piel se seca antes: pincela con el adobo que sobre en las primeras vueltas y guíate por el termómetro, no por el reloj.", "El adobo crudo, nunca en los últimos 5 minutos de brasa.", "En Tailandia es un pollo entero abierto, o medio, sujeto entre cañas de bambú. Los contramuslos son la adaptación para casa.", "Sin brasa: horno a 200 °C, 30–35 minutos, hasta 75–80 °C junto al hueso, y 3–4 minutos de grill para dorar.", "El adobo que ha tocado el pollo crudo no se usa como salsa."]
   },
   {
     id: "larb-nam-tok-pla-ra", region: "isan", origen: "chat", fecha: "25-nov-2026",
     th: "น้ำตกหมู · ลาบหมู", rom: "nam tok moo · larb moo", es: "Nam tok o larb de cerdo con pla ra",
     intro: "Carne asada en tiras = nam tok. Carne picada salteada sin aceite = larb. El mismo aliño.",
     para: "2",
-    ing: ["300 g de presa o aguja de cerdo", "30 g de arroz glutinoso crudo para el khao khua (usarás 15 g)", "25 ml de lima", "10 ml de salsa de pescado", "15 ml de pla ra Megachef", "1 cucharadita de chile seco en polvo", "2 chalotas en láminas", "Cebolleta, y un buen puñado de menta y cilantro", "Para acompañar: arroz glutinoso y col cruda"],
+    ing: ["300 g de presa o aguja de cerdo", "30 g de arroz glutinoso crudo para el khao khua (usarás 15 g)", "25 ml de lima", "10 ml de salsa de pescado", "15 ml de pla ra", "1 cucharadita de chile seco en polvo", "2 chalotas en láminas", "Cebolleta, y un buen puñado de menta y cilantro", "Para acompañar: arroz glutinoso y col cruda"],
     pasos: [
       "Haz el khao khua (ver Bases).",
       "Asa la carne a la plancha o a la brasa, con el centro jugoso (62–65 °C). Reposa y corta en tiras finas a contrafibra.",
@@ -431,8 +431,8 @@ export const RECETAS = [
   },
   {
     id: "nam-tok-jugoso-neng", region: "isan", origen: "chat", fecha: "25-nov-2026",
-    th: "น้ำตก", rom: "nam tok", es: "Nam tok con mucho jugo (como el de Neng)",
-    intro: "En los vídeos de YouTube sale casi seco; en Neng tenía un fondo de jugo. Así se consigue. (La receta completa del nam tok moo krob de Neng te la dieron en tarjeta y llegó cortada: queda pendiente.)",
+    th: "น้ำตก", rom: "nam tok", es: "Nam tok con mucho jugo",
+    intro: "Versión con fondo de jugo; muchas versiones salen casi secas. Así se consigue.",
     para: "250 g de carne",
     ing: ["25–30 ml de salsa de pescado", "35 ml de lima", "40–60 ml de caldo de cerdo templado (caldo rápido de huesos, o el fondo desglasado de la bandeja del moo krob)", "3–5 g de azúcar", "5–10 ml de pla ra, opcional", "4–5 g de chile en polvo", "15 g de khao khua", "250 g de carne asada (presa, entrecot, o moo krob en dados de 2 cm)", "Cebolla morada en medias lunas, menta entera, judía larga"],
     pasos: [
@@ -440,14 +440,14 @@ export const RECETAS = [
       "Añade la carne y mezcla.",
       "El khao khua al final, y a la mesa enseguida."
     ],
-    claves: ["Si añades caldo sin subir salsa de pescado y lima, queda insípido: hay que hacer más aliño, no solo aguarlo.", "Mucho khao khua (como en Neng) bebe jugo: necesitas más líquido.", "Prueba una vez solo con caldo y otra con caldo + pla ra, y quédate con el que más se parezca."]
+    claves: ["Si añades caldo sin subir salsa de pescado y lima, queda insípido: hay que hacer más aliño, no solo aguarlo.", "Mucho khao khua bebe jugo: hace falta más líquido.", "Conviene probar una tanda solo con caldo y otra con caldo y pla ra, y quedarse con la que más guste."]
   },
   {
     id: "nam-tok-magret", region: "isan", origen: "chat", fecha: "25-nov-2026",
     th: "น้ำตกเป็ด", rom: "nam tok pet", es: "Nam tok de magret de pato",
     intro: "El larb y el nam tok de pato existen en Isan. El magret tiene la grasa que hace el papel del cuello de cerdo; el atún, no.",
     para: "2",
-    ing: ["1 magret de 350–400 g", "20 g de arroz glutinoso crudo, para el khao khua", "25 ml de lima", "10 ml de salsa de pescado", "10–15 ml de pla ra Megachef", "1 cucharadita de chile seco molido", "1 pizca de azúcar", "2 chalotas en láminas finas", "2 cebolletas picadas", "Un buen puñado de menta y otro de cilantro (y culantro si lo encuentras)"],
+    ing: ["1 magret de 350–400 g", "20 g de arroz glutinoso crudo, para el khao khua", "25 ml de lima", "10 ml de salsa de pescado", "10–15 ml de pla ra", "1 cucharadita de chile seco molido", "1 pizca de azúcar", "2 chalotas en láminas finas", "2 cebolletas picadas", "Un buen puñado de menta y otro de cilantro (y culantro si lo encuentras)"],
     pasos: [
       "Haz el khao khua.",
       "Cortes en rombo en la grasa, sin llegar a la carne; sala poco.",
@@ -456,7 +456,7 @@ export const RECETAS = [
       "En un bol: lima, salsa de pescado, pla ra, chile y azúcar. Echa la carne tibia con su jugo de la tabla. Mezcla, 1 cucharada de khao khua, la chalota, la cebolleta y las hierbas, y vuelve a mezclar con suavidad.",
       "Prueba: ácido, salado y picante, en ese orden."
     ],
-    claves: ["El pato es más graso: un poco más de lima y de hierba.", "La grasa que sueltas es oro para un arroz frito.", "Pasado de punto, el magret se vuelve correoso."]
+    claves: ["El pato es más graso: un poco más de lima y de hierba.", "La grasa que suelta el magret sirve para un arroz frito.", "Pasado de punto, el magret se vuelve correoso."]
   },
   {
     id: "nam-tok-lengua", region: "isan", origen: "chat", fecha: "25-nov-2026",
@@ -477,7 +477,7 @@ export const RECETAS = [
   {
     id: "tom-yum-kung", region: "centro", origen: "chat", fecha: "25-nov-2026",
     th: "ต้มยำกุ้ง", rom: "tom yum kung", es: "Tom yum de gambas con nam prik pao",
-    intro: "Con tu único sobre de nam prik pao Maepranom (25 g): va entero aquí.",
+    intro: "Lleva un sobre entero de nam prik pao (25 g).",
     para: "2",
     ing: ["700 ml de agua o caldo de gamba (hecho con las cabezas)", "2 tallos de hierba limón aplastados", "4 láminas de galanga", "4 hojas de lima kaffir rotas", "3 chiles aplastados", "150 g de champiñón o seta de ostra", "300 g de gambas", "1 sobre de nam prik pao (25 g)", "30 ml de salsa de pescado", "40 ml de lima", "50 ml de leche evaporada o de coco, opcional"],
     pasos: [
@@ -493,7 +493,7 @@ export const RECETAS = [
     th: "ข้าวคลุกกะปิ", rom: "khao khluk kapi", es: "Arroz salteado con kapi",
     intro: "Plato de «montar»: el arroz en el centro y montoncitos alrededor. Con kapi dulce y gamba seca.",
     para: "2",
-    ing: ["2 dientes de ajo picados", "15 ml de aceite", "20 g de kapi dulce", "400 g de arroz cocido del día anterior, frío", "15 g de gamba seca «curry», frita 1 minuto hasta crujiente", "Tortilla en tiras finas", "Chalota en láminas", "Mango verde en tiras (o manzana Granny Smith)", "Chile en rodajas", "Opcional: 200 g de panceta en dados, dorada y cocida con 30 g de azúcar y 15 ml de salsa de pescado hasta que espese"],
+    ing: ["2 dientes de ajo picados", "15 ml de aceite", "20 g de kapi dulce", "400 g de arroz cocido del día anterior, frío", "15 g de gamba seca, frita 1 minuto hasta crujiente", "Tortilla en tiras finas", "Chalota en láminas", "Mango verde en tiras (o manzana Granny Smith)", "Chile en rodajas", "Opcional: 200 g de panceta en dados, dorada y cocida con 30 g de azúcar y 15 ml de salsa de pescado hasta que espese"],
     pasos: [
       "Dora el ajo en el aceite.",
       "Añade el kapi y deshazlo 1 minuto.",
@@ -505,7 +505,7 @@ export const RECETAS = [
   {
     id: "phak-bung", region: "centro", origen: "chat", fecha: "26-nov-2026",
     th: "ผัดผักบุ้งไฟแดง", rom: "phat phak bung fai daeng", es: "Espinaca de agua al wok",
-    intro: "«Fai daeng», fuego rojo: la llamarada del wok. Estaba en la carta de Neng, también con moo krob.",
+    intro: "«Fai daeng», fuego rojo: la llamarada del wok. Se sirve también con moo krob (panceta crujiente).",
     para: "2",
     ing: ["1 manojo de espinaca de agua (ผักบุ้ง)", "2 dientes de ajo machacados", "1–2 chiles", "1 cucharada de salsa de ostras", "1 cucharadita de tao jiao", "Un chorrito de agua", "Un poco de aceite"],
     pasos: [
@@ -527,7 +527,7 @@ export const RECETAS = [
   {
     id: "judias-mungo", region: "centro", origen: "chat", fecha: "16-nov-2026",
     th: "ถั่วทองทอด", rom: "thua thong thot", es: "Judías mungo fritas (para el mango sticky rice)",
-    intro: "El crujiente de encima del mango sticky rice. La pediste para guardarla. (La receta completa del mango sticky rice está pendiente.)",
+    intro: "El crujiente de encima del mango sticky rice. La receta del mango sticky rice está pendiente.",
     para: "un bote",
     ing: ["Moong dal amarilla (judía mungo pelada y partida), de tienda asiática o india", "Aceite para freír", "Sal"],
     pasos: [
@@ -541,11 +541,11 @@ export const RECETAS = [
 
   // ───────────── NORTE (del chat) ─────────────
   {
-    id: "larb-khua", region: "norte", origen: "mixta", fecha: "25-nov-2026", nota: "Ingredientes del chat del 25-nov; los pasos se han escrito para esta web.",
+    id: "larb-khua", region: "norte", origen: "mixta", fecha: "25-nov-2026", nota: "Pasos de elaboración propia, a partir de los ingredientes.",
     th: "ลาบคั่ว", rom: "larb khua", es: "Larb del norte salteado",
     intro: "La versión cocinada del larb del norte. La cruda con sangre (larb dip), con cerdo nunca: transmite Streptococcus suis y triquina; se come siempre hecho. No lleva lima ni khao khua: el sabor viene de las especias secas y el makhwaen del nam prik larb.",
     para: "2",
-    ing: ["300 g de cerdo picado, con algo de grasa (aguja o un poco de panceta)", "1–2 cucharadas (10–20 g) de nam prik larb Mae Chan Nuan", "4 dientes de ajo y 2 chalotas: una parte frita aparte para coronar (ver «Ajo frito y chalota frita»), el resto crudo como guarnición", "Salsa de pescado o sal, para ajustar", "Cebolleta, cilantro y culantro", "Aceite o manteca de cerdo", "Recomendable: menta, phak paew si lo encuentras, 50 ml de caldo de cerdo", "Más auténtico, opcional: hígado, tripa o piel de cerdo cocidos y picados"],
+    ing: ["300 g de cerdo picado, con algo de grasa (aguja o un poco de panceta)", "1–2 cucharadas (10–20 g) de nam prik larb", "4 dientes de ajo y 2 chalotas: una parte frita aparte para coronar (ver «Ajo frito y chalota frita»), el resto crudo como guarnición", "Salsa de pescado o sal, para ajustar", "Cebolleta, cilantro y culantro", "Aceite o manteca de cerdo", "Recomendable: menta, phak paew si lo encuentras, 50 ml de caldo de cerdo", "Más auténtico, opcional: hígado, tripa o piel de cerdo cocidos y picados"],
     pasos: [
       "Fríe aparte parte del ajo y de la chalota hasta que estén crujientes; resérvalos.",
       "Mezcla el cerdo con el nam prik larb.",
@@ -557,7 +557,7 @@ export const RECETAS = [
   {
     id: "nam-ngiao", region: "norte", origen: "chat", fecha: "25-nov-2026",
     th: "น้ำเงี้ยว", rom: "nam ngiao", es: "Nam ngiao (sin flor de ngiu ni sangre)",
-    intro: "La sopa de fideos del norte, en versión de Madrid.",
+    intro: "La sopa de fideos del norte, en versión adaptada.",
     para: "2",
     ing: ["Pasta: 6 chiles secos remojados, 4 chalotas, 4 dientes de ajo, 1 tallo de hierba limón, 1 disco de thua nao tostado, 10 g de kapi de curry", "20 ml de aceite", "200 g de cerdo picado", "300 g de tomate cherry partido", "1 l de agua", "400 g de costilla de cerdo en trozos", "Salsa de pescado", "Fideo fino de arroz cocido", "Cilantro, cebolleta, ajo frito, brotes de soja y lima"],
     pasos: [
@@ -575,9 +575,9 @@ export const RECETAS = [
   {
     id: "kaeng-som", region: "sur", origen: "chat", fecha: "25-nov-2026",
     th: "แกงส้มกุ้ง", rom: "kaeng som kung", es: "Kaeng som de gambas",
-    intro: "Curry ácido del sur, sin coco. Con kapi de curry y gamba seca. El que más se parece a lo que comiste en Krabi.",
+    intro: "Curry ácido del sur, sin coco. Con kapi de curry y gamba seca.",
     para: "2",
-    ing: ["Pasta: 8 chiles secos remojados y sin semillas, 4 chalotas, 3 dientes de ajo, 20 g de cúrcuma fresca (o 1 cucharadita molida), 15 g de kapi de curry tostado, 10 g de gamba seca «curry»", "700 ml de agua", "300 g de verdura: papaya verde, col, judía, coliflor o calabacín", "300 g de gambas o pescado blanco en trozos", "30–40 ml de pasta de tamarindo", "20 ml de salsa de pescado", "5–10 g de azúcar"],
+    ing: ["Pasta: 8 chiles secos remojados y sin semillas, 4 chalotas, 3 dientes de ajo, 20 g de cúrcuma fresca (o 1 cucharadita molida), 15 g de kapi de curry tostado, 10 g de gamba seca", "700 ml de agua", "300 g de verdura: papaya verde, col, judía, coliflor o calabacín", "300 g de gambas o pescado blanco en trozos", "30–40 ml de pasta de tamarindo", "20 ml de salsa de pescado", "5–10 g de azúcar"],
     pasos: [
       "Machaca la pasta en el mortero.",
       "Hierve el agua y disuelve la pasta.",

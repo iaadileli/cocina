@@ -1,0 +1,1764 @@
+{
+ "agedashi-tofu": {
+  "intro": [
+   "Tofu sedoso frito en fécula, servido en caldo tsuyu con daikon y jengibre rallados. Son tres cosas —tofu bien escurrido, rebozado de fécula recién puesto y tsuyu caliente— y todas se pueden estropear por prisa."
+  ],
+  "ing": [
+   {
+    "cant": "600 g",
+    "txt": "Tofu sedoso (kinugoshi)",
+    "nota": "2 bloques."
+   },
+   {
+    "cant": "60 g",
+    "txt": "Katakuriko (fécula de patata)",
+    "nota": ""
+   },
+   {
+    "cant": "920 g",
+    "txt": "Aceite de girasol o cacahuete para freír (no cambia con las raciones)",
+    "nota": "En el original: 1 l aprox. (aceite ≈ 0,92 g/ml)."
+   },
+   {
+    "cant": "400 g",
+    "txt": "Dashi",
+    "nota": "En el original: 400 ml (dashi ≈ 1 g/ml)."
+   },
+   {
+    "cant": "120 g",
+    "txt": "Mirin",
+    "nota": "En el original: 100 ml (mirin ≈ 1,2 g/ml)."
+   },
+   {
+    "cant": "115 g",
+    "txt": "Salsa de soja, mejor usukuchi",
+    "nota": "En el original: 100 ml (soja ≈ 1,15 g/ml). Con dashi instantáneo, 92 g (80 ml)."
+   },
+   {
+    "cant": "100 g",
+    "txt": "Daikon rallado y escurrido",
+    "nota": ""
+   },
+   {
+    "cant": "15 g",
+    "txt": "Jengibre fresco rallado",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Cebolletas, en aros muy finos",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "Katsuobushi para rematar",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Escurrir el tofu",
+    "min": "30 min",
+    "txt": "sácalo del envase, envuélvelo en papel de cocina y ponlo sobre una rejilla con una tabla ligera encima. 30 minutos. Sin peso de verdad: el kinugoshi se aplasta. Solo quieres que suelte el agua superficial."
+   },
+   {
+    "t": "Hacer el tsuyu",
+    "min": "5 min",
+    "txt": "lleva el mirin a hervor suave 1 minuto para evaporar el alcohol. Añade el dashi y la soja y calienta sin que llegue a hervir. Reserva caliente."
+   },
+   {
+    "t": "Guarniciones",
+    "min": "2 min",
+    "txt": "ralla el daikon y el jengibre y escúrrelos apretando suavemente con la mano. Corta las cebolletas y déjalas en agua fría un par de minutos para quitarles el picor, luego sécalas bien."
+   },
+   {
+    "t": "Cortar y secar",
+    "min": "",
+    "txt": "corta el tofu en 8 tacos regulares. Sécalos otra vez por todas las caras con papel: cualquier humedad que quede hará que la fécula se apelmace y salte el aceite."
+   },
+   {
+    "t": "Calentar el aceite",
+    "min": "8 min",
+    "txt": "a 175 °C. Con termómetro, no a ojo: por debajo de 165 °C el tofu absorbe grasa y por encima de 185 °C la fécula se dora antes de sellar."
+   },
+   {
+    "t": "Rebozar",
+    "min": "",
+    "txt": "justo antes de freír —no antes— pasa cada taco por la fécula y sacude bien el exceso. La capa tiene que ser finísima, casi translúcida. Si rebozas con antelación, la fécula se hidrata y queda gomosa."
+   },
+   {
+    "t": "Freír",
+    "min": "3–4 min",
+    "txt": "en dos tandas, 3–4 minutos, dándoles la vuelta a mitad. Buscas una costra pálida y crujiente, no dorada: el tofu no tiene azúcares que caramelicen. Escurre sobre rejilla, nunca sobre papel."
+   },
+   {
+    "t": "Montar",
+    "min": "",
+    "txt": "pon 2 tacos en cada cuenco hondo. Vierte el tsuyu caliente por el borde, hasta cubrir un tercio de la altura. Corona con el daikon, el jengibre, la cebolleta y el katsuobushi."
+   }
+  ],
+  "claves": [
+   "El tsuyu va al fondo, nunca por encima: el crujiente tiene que aguantar hasta el último bocado. Sirve inmediatamente.",
+   "Katakuriko vs. maicena: la fécula de patata da una costra más fina y cristalina que se rompe limpio; la maicena queda más opaca y harinosa. Si solo hay maicena, reduce el tiempo de fritura medio minuto.",
+   "Kinugoshi, no momen: el sedoso crea el contraste entre costra crujiente e interior casi líquido. El firme da un plato correcto pero anodino. El sedoso se rompe si se manipula mal: muévelo con espátula y córtalo con cuchillo mojado.",
+   "Nada de doble fritura: la segunda pasada reseca el tofu por dentro sin mejorar la costra, porque la fécula ya sella a la primera.",
+   "El dashi manda: con un ichiban dashi recién hecho (kombu a 60 °C una hora, katsuobushi 30 segundos) es otro plato. Con dashi instantáneo, baja la soja a 92 g (80 ml), porque los granulados ya vienen salados.",
+   "Para subirlo un punto: cambia la cebolleta por momiji oroshi (daikon rallado con un chile seco insertado antes de rallar) y añade unos hilos de yuzu."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Es un plato clásico de la cocina japonesa de izakaya y de casa. Suele citarse entre las recetas del Tōfu Hyakuchin, un libro de cien preparaciones de tofu publicado en 1782, en el periodo Edo, lo que indica que ya era conocido entonces. Su origen concreto no está documentado.",
+  "tradicional": {
+   "texto": "Tofu en tacos, rebozado en katakuriko y frito, servido en un caldo caliente de dashi, mirin y soja, con daikon rallado, jengibre y cebolleta; a menudo con katsuobushi. Se usa tanto tofu sedoso (kinugoshi) como firme (momen).",
+   "diferencias": [
+    "Esta receta es prácticamente la clásica.",
+    "Aquí se exige kinugoshi; en muchas casas e izakayas se usa momen, que se manipula mejor."
+   ]
+  }
+ },
+ "arroz-glutinoso": {
+  "intro": [
+   "El arroz del norte y de Isan. Se come con la mano, en bolitas, mojando. Es lo que más cuesta dominar: remojo de toda la noche, vapor en el huad y darle la vuelta a mitad."
+  ],
+  "ing": [
+   {
+    "cant": "300 g",
+    "txt": "de arroz glutinoso tailandés",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Agua fría para el remojo",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Lava el arroz 2–3 veces en agua fría y déjalo en remojo, cubierto de agua de sobra, entre 8 y 12 horas (mínimo 4)."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Escúrrelo bien."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pon 5–8 cm de agua a hervir en la olla del huad. Echa el arroz en el cono de bambú, que no toque el agua, y tápalo con una tapa o un paño húmedo."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Vapor 12–15 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Dale la vuelta al bloque entero (sacudiendo la cesta o con una espátula) y otros 10 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Está hecho cuando el grano es translúcido, tierno y sin centro blanco. Vuélcalo en una bandeja, extiéndelo un momento para que suelte el vapor y pásalo al kratip, tapado."
+   }
+  ],
+  "claves": [
+   "Nunca hervido: sale una pasta.",
+   "Si queda duro, rocía un poco de agua y 5 minutos más de vapor.",
+   "En el kratip se mantiene caliente y tierno; en un bol abierto se seca enseguida."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El arroz glutinoso es el alimento básico de Laos, de Isan y del norte de Tailandia desde hace siglos, aunque no hay fecha clara de cuándo se impuso allí. La cocción al vapor en cesta cónica de bambú (huad) sobre una olla y el servicio en el kratip, la cestita con tapa, son la forma tradicional de la región.",
+  "tradicional": {
+   "texto": "Así se hace tradicionalmente: remojo largo, vapor en el huad sobre olla de agua hirviendo, vuelta del bloque entero a mitad de cocción y servicio en el kratip, para comerlo con la mano.",
+   "diferencias": [
+    "Esta receta es la tradicional.",
+    "Aquí se admite dar la vuelta con espátula; lo habitual es voltear el bloque sacudiendo o lanzando la cesta."
+   ]
+  }
+ },
+ "berberechos-al-vapor": {
+  "intro": [
+   "Berberechos abiertos en su propio jugo con ajo y laurel: poco fuego, poca cosa añadida y dejar que se abran solos. La clave está en purgar bien la arena."
+  ],
+  "ing": [
+   {
+    "cant": "500 g",
+    "txt": "Berberechos frescos",
+    "nota": ""
+   },
+   {
+    "cant": "30 g",
+    "txt": "Sal gruesa para purgar",
+    "nota": ""
+   },
+   {
+    "cant": "1000 g",
+    "txt": "Agua fría para purgar",
+    "nota": "En el original: 1 l."
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Dientes de ajo, fileteados",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Hoja de laurel",
+    "nota": ""
+   },
+   {
+    "cant": "60 g",
+    "txt": "Vino blanco seco (opcional)",
+    "nota": "En el original: 60 ml. Sin vino el plato funciona perfectamente; alternativa: una pizca de Jerez fino o manzanilla."
+   },
+   {
+    "cant": "14 g",
+    "txt": "Aceite de oliva virgen extra",
+    "nota": "En el original: 15 ml."
+   },
+   {
+    "cant": "5 g",
+    "txt": "Perejil fresco picado",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Guindilla seca (opcional)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Ralladura de limón o lima (opcional): al gusto, al servir",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Limón (opcional): un chorrito al final o una cuña al lado",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Purgar la arena",
+    "min": "1 h; hasta 2-3 h",
+    "txt": "disuelve la sal en el agua y mete los berberechos en remojo, tapados con un paño húmedo, en un sitio fresco y oscuro para que suelten la arena. Es el paso más importante: sin purgar bien, comes arena."
+   },
+   {
+    "t": "Enjuagar",
+    "min": "",
+    "txt": "escurre, enjuaga bajo el grifo y descarta cualquier berberecho que esté roto o abierto que no se cierre al tocarlo. Esos están muertos."
+   },
+   {
+    "t": "Base aromática",
+    "min": "1,5 min",
+    "txt": "en una cazuela ancha con tapa, calienta el aceite a fuego medio y dora ligeramente el ajo, el laurel y la guindilla si la usas. Sin que se queme el ajo, solo que perfume."
+   },
+   {
+    "t": "Vapor",
+    "min": "30 s",
+    "txt": "sube el fuego, echa el vino si lo usas, deja evaporar el alcohol unos segundos y añade los berberechos. Tapa de inmediato."
+   },
+   {
+    "t": "Abrir al vapor",
+    "min": "unos 3 min",
+    "txt": "cocina tapado, agitando la cazuela un par de veces, hasta que todos se abran. En cuanto se abren están listos: pasarse los pone gomosos."
+   },
+   {
+    "t": "Servir",
+    "min": "",
+    "txt": "espolvorea el perejil y sirve enseguida con el jugo de la cazuela, con pan al lado para mojar. Si se notan planos, un golpe de ralladura por encima; si se quiere un punto ácido, el chorrito de limón, siempre fuera del fuego."
+   }
+  ],
+  "claves": [
+   "El purgado puede alargarse hasta 2-3 horas si vienen con mucha arena; cambia el agua salada a la mitad si el fondo se ensucia mucho.",
+   "No salar el plato: el berberecho ya trae sal de mar de sobra, y al reducir el jugo todavía concentra más. Prueba antes de añadir nada.",
+   "En cuanto se abren, fuera del fuego. Cuando la concha se abre, la carne ya está cocida.",
+   "El purgado: el berberecho es un filtrador y en agua salada sigue filtrando y escupe la arena del sifón. Tiene que ser agua salada (imita el mar; si no, se estresa y no purga) y a oscuras. Un chorrito de agua dulce mata el proceso: respeta unos 30 g de sal por litro.",
+   "Temperatura del purgado: lo ideal es agua fresca pero no helada, 15-18 °C. A 4 °C, en la nevera, purgan más despacio; a 24-25 °C se estresan y empiezan a morirse, y un molusco muerto en remojo se estropea enseguida. Con la cocina fresca (18-20 °C), fuera; si hace calor, a la nevera y 2-3 horas en vez de 1. Truco intermedio: agua fría del grifo, el bol en la parte más fresca y a la nevera a mitad de proceso si el ambiente calienta.",
+   "Tápalos con un paño húmedo, no con film ni tapa cerrada: necesitan oxígeno para seguir filtrando.",
+   "Lo de «al vapor» es medio truco de nombre: se abren con su propio líquido más el poquito de vino. La cazuela tiene que ir tapada y ancha; en una estrecha, los de abajo se pasan esperando a que abran los de arriba.",
+   "Sin vino: no compres un vino malo para esto (los de cartón suelen llevar bastante azúcar y poca acidez fina y dejan un fondo dulzón). El berberecho ya suelta su propio jugo, que es lo que hace la salsa.",
+   "El limón, nunca durante la cocción: el ácido cuece un poco la carne y tapa el sabor yodado. Al final, fuera del fuego, o una cuña al lado.",
+   "La ralladura (lima o limón) no es ácido, es aroma: no enmascara, realza. La lima es más punzante y lleva el plato a un registro más fresco; el limón es más clásico. Ralla solo la parte de color, nada del blanco, que amarga, y en el momento de servir.",
+   "Frente a las almejas, el berberecho es más delicado y se pasa antes: la ventana entre «perfecto» y «chicle» es más estrecha.",
+   "Los que sigan cerrados después de cocerlos, a la basura: no se fuerzan."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El berberecho (Cerastoderma edule) se marisquea desde antiguo en las rías gallegas y en otras costas atlánticas de la península. Abrirlo al vapor es una preparación doméstica y de taberna sin origen ni autor conocidos.",
+  "tradicional": {
+   "texto": "En Galicia se abren en una cazuela tapada con muy poca agua o un chorro de vino blanco, a veces con una hoja de laurel, y se sirven con su jugo y limón al lado.",
+   "diferencias": [
+    "Aquí se hace antes una base de aceite con ajo, laurel y guindilla; la versión más sencilla no lleva sofrito.",
+    "Aquí se terminan con perejil y, si se quiere, ralladura de limón o lima; lo clásico es solo limón al lado."
+   ]
+  }
+ },
+ "ceviche-peruano": {
+  "intro": [
+   "La versión clásica peruana es bastante simple y se basa en cuatro ingredientes esenciales: pescado fresco, limón (lima peruana), ají y cebolla morada."
+  ],
+  "ing": [
+   {
+    "cant": "600 g",
+    "txt": "Pescado blanco muy fresco (corvina, lenguado o mero)",
+    "nota": "En cubos de 2 cm."
+   },
+   {
+    "cant": "12 ×",
+    "txt": "Limas, recién exprimidas",
+    "nota": "En el original: 12 limones (idealmente limón peruano o key lime). En Perú «limón» es el limón sutil, una lima ácida; nunca limón amarillo (Citrus limon). Otra receta del mismo plato habla de unos 200 g de zumo, de 12 a 15 limas."
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Cebolla morada, en pluma fina",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Ají limo (o ají amarillo), sin venas ni semillas, picado fino",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Diente de ajo, machacado",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Culantro (cilantro) fresco, picado: 2 cucharadas",
+    "nota": "Sin densidad fiable para hierba picada; sin convertir."
+   },
+   {
+    "cant": "6 g",
+    "txt": "Sal",
+    "nota": "En el original: 1 cucharadita (sal fina ≈ 6 g)."
+   },
+   {
+    "cant": "0,5 g",
+    "txt": "Pimienta",
+    "nota": "En el original: ¼ de cucharadita (aprox.; pimienta molida ≈ 2–2,5 g por cucharadita)."
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Camote (batata) cocido, en rodajas, para acompañar",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Choclo (maíz peruano) cocido, para acompañar",
+    "nota": ""
+   },
+   {
+    "cant": "4 ×",
+    "txt": "Hojas de lechuga, para acompañar",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Congelar antes el pescado",
+    "min": "anisakis",
+    "txt": "cómpralo ya congelado o congélalo tú a −20 °C durante al menos 5 días, en un congelador de tres estrellas o más (recomendación de la AESAN). Descongélalo en la nevera. La lima no mata el parásito, por mucho que se diga que «cocina» el pescado."
+   },
+   {
+    "t": "Preparar el pescado",
+    "min": "",
+    "txt": "tiene que ser muy fresco antes de congelarlo. Córtalo en cubos uniformes de aproximadamente 2 cm y colócalo en un bol de vidrio bien frío."
+   },
+   {
+    "t": "Desflemar la cebolla",
+    "min": "",
+    "txt": "ponla en agua con hielo durante 10 minutos para suavizar su sabor. Escúrrela y reserva."
+   },
+   {
+    "t": "Sazonar el pescado",
+    "min": "",
+    "txt": "añade el ajo, el ají, la sal y la pimienta. Mezcla suavemente con una cuchara de madera."
+   },
+   {
+    "t": "Agregar la lima",
+    "min": "",
+    "txt": "exprime las limas directamente sobre el pescado, evitando exprimir hasta el final para que no amargue. El jugo debe cubrir el pescado. Mezcla con cuidado."
+   },
+   {
+    "t": "Marinar",
+    "min": "cocción en frío",
+    "txt": "deja reposar de 2 a 5 minutos. El pescado se «cocinará» con el ácido de la lima y se tornará blanco opaco por fuera. Tradicionalmente se prefiere poco tiempo para que quede jugoso por dentro."
+   },
+   {
+    "t": "Incorporar la cebolla y el culantro",
+    "min": "",
+    "txt": "añade la cebolla desflemada y el culantro. Mezcla suavemente y rectifica la sal."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Servir inmediatamente sobre las hojas de lechuga, con rodajas de camote y trozos de choclo. El líquido que queda en el bol se llama «leche de tigre» y se puede beber."
+   }
+  ],
+  "claves": [
+   "El pescado debe ser muy fresco y, además, congelado antes (ver el primer paso): fresco y congelado no se contradicen.",
+   "El tiempo de marinado moderno es corto (2–5 minutos); la versión antigua marinaba por horas, pero la cocina peruana contemporánea prefiere el pescado más jugoso.",
+   "Nunca uses limón amarillo (Citrus limon): el sabor cambia completamente.",
+   "Variantes: en Ecuador suele llevar limón, naranja y tomate, y se sirve con chifles o canguil; en México se mezcla con tomate y se sirve en tostadas."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Se considera de origen precolombino en la costa del Perú, donde se comía pescado con ají y con jugos ácidos de frutas locales, según algunas hipótesis, aunque la datación es incierta. Los españoles introdujeron los cítricos y la cebolla, base de la versión actual. El origen del nombre se discute (se relaciona con «escabeche» y con otras etimologías). Perú lo declaró Patrimonio Cultural de la Nación en 2004 y la UNESCO inscribió sus prácticas y significados en 2023.",
+  "tradicional": {
+   "texto": "El ceviche limeño clásico lleva pescado blanco en dados, sal, ají limo, cebolla morada en pluma, limón sutil exprimido al momento y culantro, con un marinado corto. Se sirve con camote y choclo, y a menudo con cancha (maíz tostado).",
+   "diferencias": [
+    "Aquí el pescado se congela antes por el anisakis; en Perú se usa fresco, sin congelar.",
+    "Aquí se usan limas; lo ideal es limón sutil o key lime, que son el mismo cítrico. Fuera del Perú lo habitual es la lima Tahití, menos aromática.",
+    "Aquí no lleva cancha; se acompaña con camote, choclo y lechuga.",
+    "Aquí lleva ajo y pimienta; en muchas versiones limeñas el ajo es mínimo o no va."
+   ]
+  }
+ },
+ "chupito-matcha": {
+  "intro": [
+   "Versión casera, con matcha, de los chupitos de té verde con limón sin azúcar que venden en Tailandia (Handy Herb Ener+G Wake Up): verde, ácido limpio y nada de azúcar."
+  ],
+  "ing": [
+   {
+    "cant": "2,5 g",
+    "txt": "Matcha",
+    "nota": "Mejor de Uji. Vale uno de grado culinario bueno; el ceremonial no hace falta."
+   },
+   {
+    "cant": "50 g",
+    "txt": "Agua a 75–80 °C",
+    "nota": "Pésala sin más: a 80 °C el agua pesa un 3 % menos por mililitro, no se nota."
+   },
+   {
+    "cant": "25 g",
+    "txt": "Agua fría o hielo",
+    "nota": "El hielo se pesa igual que el agua que sustituye."
+   },
+   {
+    "cant": "",
+    "txt": "23–26 g Zumo de limón recién exprimido",
+    "nota": ""
+   },
+   {
+    "cant": "7 g",
+    "txt": "Eritritol",
+    "nota": "O 2 gotas de estevia líquida."
+   },
+   {
+    "cant": "",
+    "txt": "Sal: una pizca (menos de 0,1 g)",
+    "nota": ""
+   },
+   {
+    "cant": "0,15 g",
+    "txt": "Ácido cítrico (opcional)",
+    "nota": "O el doble de ácido ascórbico (vitamina C): 0,3 g."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Tamiza el matcha para que no queden grumos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Bátelo con el agua caliente hasta que no quede polvo, con batidor de bambú o con un espumador de leche."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el agua fría o el hielo, el limón, el eritritol, la sal y el ácido, y remueve."
+   },
+   {
+    "t": "Para tomarlo frío",
+    "min": "",
+    "txt": "10–15 minutos en el congelador o 30 en la nevera. Agita antes de beber."
+   }
+  ],
+  "claves": [
+   "El agua nunca hirviendo: el matcha amarga.",
+   "Con solo 25 g de hielo no queda frío: el hielo se derrite entero al enfriar el agua caliente y la mezcla acaba a unos 20 °C.",
+   "El ácido da el punto ácido limpio que el limón solo no consigue. El cítrico es más ácido que el ascórbico: pon la mitad y prueba.",
+   "El ascórbico, además, es antioxidante y frena que el matcha se oscurezca; importa si haces tanda.",
+   "En tanda (×5) aguanta 2–3 días en la nevera en un bote cerrado; no más, porque el matcha se oscurece con el aire.",
+   "El chupito comercial no es de matcha: según su ficha en Big C (sin comprobar en la etiqueta), lleva unos 5 g de extracto de té verde, 1,1 g de vitamina C y solo 0,05 g de matcha. Para acercarse: infusiona 3 g de sencha en 60 g de agua a 80 °C 2 minutos, quédate con 50 g, y añade 0,2–0,3 g de matcha, 1,1 g de vitamina C, 2–3 g de limón y edulcorante.",
+   "Cafeína: unos 50–100 mg con 2,5 g de matcha, según el matcha; más o menos lo de un café."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El matcha es té verde molido en polvo; se atribuye al monje Eisai haber llevado a Japón, a finales del siglo XII, la costumbre china del té en polvo batido, que acabó dando la ceremonia del té. Esta receta imita un chupito comercial tailandés; la versión casera no tiene historia propia.",
+  "tradicional": {
+   "texto": "No hay versión tradicional. El referente es el chupito comercial tailandés (Handy Herb Ener+G Wake Up), hecho sobre todo con extracto de té verde y vitamina C, con muy poco matcha, según su ficha en Big C, sin comprobar en la etiqueta.",
+   "diferencias": [
+    "Aquí la base es matcha batido (2,5 g); el comercial usa extracto de té verde y solo 0,05 g de matcha.",
+    "Aquí la acidez viene sobre todo del zumo de limón; el comercial se acidula sobre todo con vitamina C (según su ficha)."
+   ]
+  }
+ },
+ "ensaladilla-elkano-txiki": {
+  "intro": [
+   "Reconstrucción de la campeona de España 2025 (Campeonato Nacional de Ensaladilla Rusa de San Sebastián Gastronomika): clásica, con dos patatas, mayonesa enriquecida por encima, ventresca, piparras y yema rallada."
+  ],
+  "ing": [
+   {
+    "cant": "400 g",
+    "txt": "Patata harinosa tipo Spunta",
+    "nota": "De Sanlúcar si la encuentras."
+   },
+   {
+    "cant": "400 g",
+    "txt": "Patata Monalisa",
+    "nota": ""
+   },
+   {
+    "cant": "150 g",
+    "txt": "Zanahoria",
+    "nota": ""
+   },
+   {
+    "cant": "4 ×",
+    "txt": "Huevos para cocer",
+    "nota": ""
+   },
+   {
+    "cant": "150 g",
+    "txt": "Bonito en conserva bien escurrido, para la mezcla",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Huevo para la mayonesa, a temperatura ambiente",
+    "nota": ""
+   },
+   {
+    "cant": "230 g",
+    "txt": "Aceite de girasol",
+    "nota": "En el original: 250 ml."
+   },
+   {
+    "cant": "46 g",
+    "txt": "Aceite de oliva virgen extra suave",
+    "nota": "En el original: 50 ml."
+   },
+   {
+    "cant": "10 g",
+    "txt": "Zumo de limón o vinagre de vino blanco",
+    "nota": "En el original: 10 ml."
+   },
+   {
+    "cant": "5 g",
+    "txt": "Sal fina",
+    "nota": ""
+   },
+   {
+    "cant": "50 g",
+    "txt": "Bonito en conserva para enriquecer la mayonesa",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Filetes de anchoa en aceite",
+    "nota": ""
+   },
+   {
+    "cant": "4 ×",
+    "txt": "Aceitunas verdes sin hueso",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Piparra de Ibarra, para la mayonesa",
+    "nota": ""
+   },
+   {
+    "cant": "110 g",
+    "txt": "Ventresca de bonito en lomos",
+    "nota": ""
+   },
+   {
+    "cant": "6 ×",
+    "txt": "Piparras de Ibarra, para decorar",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Sal para el agua de cocer las patatas: unos 10 g por litro",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Cocer las patatas",
+    "min": "unos 30 min",
+    "txt": "cuece las patatas con piel en agua con sal, empezando en frío, cada tipo por separado: dos ollas, o la misma olla sacando primero la que esté lista (la Monalisa se hace antes; vigílala para que no se rompa)."
+   },
+   {
+    "t": "Cocer zanahoria y huevos",
+    "min": "10 min",
+    "txt": "cuece la zanahoria pelada hasta que esté tierna pero entera. Cuece los huevos 10 minutos desde que hierva el agua y pásalos a agua con hielo."
+   },
+   {
+    "t": "Mayonesa base",
+    "min": "",
+    "txt": "emulsiona con la batidora el huevo, el zumo de limón o vinagre y la sal, añadiendo poco a poco el aceite de girasol y el de oliva hasta que quede espesa. Separa unos dos tercios para ligar la ensaladilla."
+   },
+   {
+    "t": "Mayonesa enriquecida",
+    "min": "",
+    "txt": "tritura el tercio restante de mayonesa con los 50 g de bonito, las anchoas, las aceitunas y la piparra. Cuélala por un colador fino para que quede lisa y untuosa: esta es la capa de arriba."
+   },
+   {
+    "t": "Cortar y mezclar",
+    "min": "",
+    "txt": "pela las patatas aún templadas y córtalas en dados: la Monalisa en dados limpios y la harinosa algo más deshecha, que es la que absorbe la mayonesa. Corta la zanahoria en dados pequeños. Pela los huevos, reserva 2 yemas para rallar y pica el resto. Mezcla todo con los 150 g de bonito desmigado y la mayonesa base, con cuidado para no hacer puré."
+   },
+   {
+    "t": "Reposar",
+    "min": "2 h",
+    "txt": "tapa y deja reposar en la nevera para que se asienten los sabores. Sácala unos 15 minutos antes de servir: muy fría pierde sabor."
+   },
+   {
+    "t": "Montar",
+    "min": "",
+    "txt": "sirve la ensaladilla en el plato y cúbrela con una capa generosa de mayonesa enriquecida. Coloca encima la ventresca en lascas, las piparras en trocitos y ralla las yemas reservadas por encima."
+   }
+  ],
+  "claves": [
+   "Lo confirmado por el propio chef: dos patatas, zanahoria, huevo, bonito, mayonesa enriquecida por encima, ventresca, piparras de Ibarra y yema rallada. Las cantidades y los tiempos son una reconstrucción.",
+   "Dos patatas con funciones distintas: la de Sanlúcar de Barrameda, harinosa y algo arenosa, absorbe muy bien la mayonesa; la Monalisa, más firme tras la cocción, mantiene los dados enteros y da estructura. Es el detalle que más la diferencia de una ensaladilla casera.",
+   "La mayonesa de encima la enriquecen con bonito en migas, guindilla, anchoas y aceitunas, lo trituran y lo cuelan hasta que queda una emulsión fina. No han dado proporciones.",
+   "La yema rallada es de huevo cocido: no consta en ninguna parte que sea curada. La yema curada es una buena variante y le da un punto salino más intenso, pero no es la del original.",
+   "La diferencia está en la ejecución: escurre muy bien el bonito, no machaques la patata al mezclar y busca piparras de Ibarra con sello Eusko Label. Las piparras genéricas pican más y son más ácidas, y eso desequilibra el plato.",
+   "La patata es el 70 % del plato. Cuece cada tipo por separado (no se hacen al mismo ritmo), con piel, enteras, de tamaño parecido y empezando en agua fría bien salada (unos 10 g de sal por litro): es la única ocasión de salar la patata por dentro. La patata pelada absorbe agua y luego no admite mayonesa.",
+   "Hervor suave, sin que las patatas golpeen entre sí: de 20 a 30 minutos según el tamaño, pero fíate de la puntilla y no del reloj. Están cuando la puntilla entra y sale sin resistencia pero la patata no se abre. La Monalisa, justo en ese punto; la harinosa puede ir un pelín más hecha.",
+   "Escurre y deja que se oreen un par de minutos en el colador: ese vapor es agua que no acabará en la ensaladilla. Pélalas templadas; si se enfrían del todo cuesta más y el almidón se vuelve más gomoso.",
+   "Corte: Monalisa en dados limpios de 1–1,5 cm; harinosa más irregular o desmigada con un tenedor, que hace de «pegamento».",
+   "Aliña en templado: mientras la patata está tibia, échale sal, un chorrito de aceite de oliva y, si quieres, unas gotas de vinagre, y mézclala con parte de la mayonesa. Templada absorbe el aliño hacia dentro; fría, solo lo recubre. Nunca caliente del todo, porque podría cortar la mayonesa.",
+   "Mezcla con espátula y movimientos envolventes, nunca batiendo.",
+   "Errores típicos: cocerla pelada y en dados para ganar tiempo; meterla en la nevera antes de aliñarla (se queda cerrada y no absorbe nada); usar patata nueva o cerosa para todo (queda bonita pero no liga).",
+   "Alternativa: asar la patata entera con piel en el horno a unos 180 °C, una hora aproximadamente según el tamaño. Concentra más el sabor y no hay riesgo de que se aguache. No es lo que hace Elkano.",
+   "Variante con yema curada (rallable): mezcla 200 g de sal fina con 150 g de azúcar (da para 4–6 yemas). Pon la mitad en un recipiente, haz huecos con la base de un huevo, coloca las yemas sin romperlas y cúbrelas con el resto. Nevera 5–7 días, dándoles la vuelta a mitad. Quita la sal con un pincel, pásalas rápido por agua fría y sécalas. Para que queden rallables: horno 1,5–2 h a 60–65 °C (puerta entreabierta si no baja tanto) o nevera envueltas en gasa unos 7 días más. Con 24–48 h quedan cremosas por dentro; con 4–7 días, firmes para láminas.",
+   "La yema curada sigue estando cruda: la sal la deshidrata, pero no la cocina. Usa huevos muy frescos y de confianza, o pasteurizados, sobre todo si va a comer alguien embarazada, mayor o inmunodeprimido. Curadas aguantan varias semanas en la nevera en recipiente cerrado; rállalas con un Microplane justo al servir.",
+   "La mayonesa casera lleva huevo crudo: usa huevos muy frescos, hazla en el día y guarda la ensaladilla en la nevera; o usa huevo pasteurizado."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Desciende de la ensalada Olivier, creada en Moscú hacia la década de 1860 por el cocinero Lucien Olivier en el restaurante Hermitage; su receta original no se conserva. En España arraigó a lo largo del siglo XX en una versión más sencilla, con patata, zanahoria, huevo, atún o bonito y mayonesa, y hoy es una tapa habitual de bar.",
+  "tradicional": {
+   "texto": "La ensaladilla de bar española: patata cocida, zanahoria, guisantes, huevo duro, atún o bonito y aceitunas, ligada con mayonesa y a menudo adornada con tiras de pimiento morrón.",
+   "diferencias": [
+    "Aquí se usan dos patatas con funciones distintas (harinosa y Monalisa); la de bar usa un solo tipo.",
+    "Aquí no lleva guisantes ni pimiento morrón.",
+    "Aquí la capa de arriba es una mayonesa enriquecida con bonito, anchoas, aceitunas y piparra, triturada y colada.",
+    "Aquí se corona con ventresca, piparras de Ibarra y yema rallada."
+   ]
+  }
+ },
+ "garbanzos-cocidos": {
+  "intro": [
+   "Agua caliente, siempre: justo lo contrario de las alubias. Remojo con sal y una pizca de bicarbonato, hervor suave y constante, sal sí, ácido no hasta el final."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "Garbanzos secos: la cantidad que quieras",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Agua para el remojo: abundante: doblan volumen",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Sal para el remojo: 10–15 g por litro de agua",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Bicarbonato para el remojo: unos 2,5 g por litro (aprox.)",
+    "nota": "En el original: media cucharadita por litro."
+   },
+   {
+    "cant": "",
+    "txt": "Agua nueva o caldo para cocer: que los cubra siempre",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Sal para la cocción: al gusto, desde el principio o casi",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "El remojo",
+    "min": "la noche antes, 8-12 h",
+    "txt": "ponlos en abundante agua, que los cubra de sobra porque doblan volumen. Échale sal al agua de remojo, alrededor de 10-15 g por litro, más un pellizco de bicarbonato (media cucharadita por litro). No te pases con el bicarbonato o sabrán a jabón y quedarán pastosos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Escurre el agua de remojo y enjuaga. Pon a hervir agua nueva (o mejor caldo) y, cuando rompa el hervor fuerte, echa los garbanzos. Que no dejen de estar cubiertos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Baja a fuego suave, un hervor tranquilo y constante, no borbotón bruto que los rompe. Espuma la superficie al principio: esas impurezas amargan un poco."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Sala desde el principio o casi. El tomate, el vinagre o el limón van al final, cuando el garbanzo ya está tierno."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Si necesitas reponer líquido porque baja, añade siempre agua hirviendo."
+   },
+   {
+    "t": "Tiempo",
+    "min": "",
+    "txt": "en olla normal, entre 1 h 30 y 2 h 30 según el garbanzo (el pico pardal es más rápido, el castellano grande tarda más). En olla exprés, 20-35 min desde que sube la válvula."
+   },
+   {
+    "t": "Cómo saber que están",
+    "min": "",
+    "txt": "un garbanzo perfecto se aplasta sin esfuerzo entre lengua y paladar, cremoso, sin punto harinoso ni «arenilla» en el centro. Prueba varios, no uno solo, porque siempre hay alguno rezagado."
+   }
+  ],
+  "claves": [
+   "Garbanzo, al agua hirviendo; alubia (y legumbre de piel fina en general), al agua fría. El garbanzo tiene una piel gruesa y resistente, y lo que le cuesta ablandarse es el interior. Si lo metes en agua fría y la vas subiendo poco a poco, el exterior se cuece antes que el corazón y quedan garbanzos con el centro duro o «harinoso». Con las alubias es al revés: la piel es tan fina que el choque de calor la revienta.",
+   "La sal en el remojo no endurece: es un mito. El sodio desplaza parte del calcio y el magnesio de las paredes celulares de la piel, y esas paredes se ablandan mucho mejor al cocer. Resultado: piel más tierna y cocción más uniforme. El bicarbonato sube ligeramente el pH y refuerza el efecto, ablandando la pectina.",
+   "Si el agua es muy dura (mucha cal), el bicarbonato ayuda todavía más porque contrarresta el calcio del agua, que es enemigo del garbanzo tierno.",
+   "La sal temprana en la cocción no los endurece; incluso ayuda. Lo que sí endurece de verdad es el ácido: si lo metes pronto, la piel se acartona.",
+   "Nada de agua fría a media cocción: corta la cocción y ahí sí que se quedan duros de verdad.",
+   "La olla exprés ayuda aquí porque la presión ablanda sin romper.",
+   "Para hummus o para que queden extra cremosos, alarga un poco la cocción y déjalos reposar en su propio caldo caliente: se terminan de asentar.",
+   "Para un cocido o un potaje, mételos en el caldo hirviendo directamente con el hueso y la carne ya en marcha: la piel coge más sabor con la grasa del guiso.",
+   "El garbanzo del año (cosecha reciente) cuece mucho mejor que uno viejo de dos temporadas. Uno viejo puede no ablandar por mucho que hagas todo bien."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El garbanzo se domesticó en el Creciente Fértil hace unos 10.000 años y llegó pronto al Mediterráneo; en España es la legumbre del cocido y del potaje. La costumbre de echarlo en agua hirviendo es tradición popular; el efecto de la sal y el bicarbonato en el remojo se ha explicado después desde la química de los alimentos.",
+  "tradicional": {
+   "texto": "En las casas españolas se ponen en remojo la víspera, a menudo con sal o con una pizca de bicarbonato, y se echan en agua o caldo ya hirviendo, normalmente dentro del propio cocido con las carnes y el hueso, a fuego suave.",
+   "diferencias": [
+    "Aquí se sala desde el principio; muchas recetas caseras salan al final por la creencia de que la sal endurece.",
+    "Aquí se cuecen como base, en agua o caldo; tradicionalmente se cuecen dentro del cocido o el potaje."
+   ]
+  }
+ },
+ "jaew": {
+  "intro": [
+   "La salsa oscura para el kor moo yang, el kai yang y la carne a la brasa: salada y ácida, con el tostado del chile y del arroz."
+  ],
+  "ing": [
+   {
+    "cant": "30 ml",
+    "txt": "de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "20 ml",
+    "txt": "de lima",
+    "nota": ""
+   },
+   {
+    "cant": "15 ml",
+    "txt": "de pasta de tamarindo",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "de azúcar de palma (o moreno)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharadita (unos 2 g) de prik pon",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharada (unos 8 g) de khao khua",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 chalota en láminas finas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Un poco de cilantro y cebolleta picados",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Disuelve el azúcar en la salsa de pescado, la lima y el tamarindo."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el chile y la chalota."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Justo antes de servir, el khao khua y las hierbas."
+   }
+  ],
+  "claves": [
+   "Tiene que quedar salada y ácida primero, picante después, y el dulce apenas.",
+   "Más Isan: añade 5 ml de pla ra.",
+   "Más picante: sube el prik pon, no la lima."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa para mojar de Isan, el noreste de Tailandia, y de Laos, a base de salsa de pescado, ácido de lima o tamarindo, chile seco molido y arroz glutinoso tostado (khao khua).",
+   "sabor": "Salada y ácida, con el picor del chile seco y un fondo tostado; líquida, con el grano del arroz tostado.",
+   "con": "Acompaña la carne a la brasa, como el kor moo yang (cuello de cerdo) o el kai yang (pollo), con arroz glutinoso."
+  },
+  "historia": "Es una salsa de la cocina lao e Isan, donde «jaew» designa toda una familia de salsas y pastas para mojar. Esta versión, con chile seco y arroz tostado, acompaña la carne a la brasa de los puestos callejeros; no hay origen ni fecha documentados.",
+  "tradicional": {
+   "texto": "En Isan se hace con salsa de pescado, lima o tamarindo, chile seco tostado y molido y khao khua, a veces con chalota y hierbas; el azúcar es mínimo o no lleva.",
+   "diferencias": [
+    "Aquí lleva lima y tamarindo a la vez; muchas versiones usan solo uno de los dos.",
+    "Aquí se añaden 5 g de azúcar de palma; en las versiones más rústicas no hay dulce.",
+    "El pla ra, frecuente en Isan, aquí es opcional."
+   ]
+  }
+ },
+ "kapi-tostado": {
+  "intro": [
+   "Hay kapi dulce (สูตรกะปิหวาน), para salsas de mojar y arroz salteado, y kapi de curry (สูตรกะปิแกง), para pastas de curry y sopas."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "1 cucharada de kapi (unos 15 g)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Papel de aluminio",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Envuelve el kapi en papel de aluminio, en un paquetito plano."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pásalo 2–3 minutos por sartén seca, por los dos lados."
+   }
+  ],
+  "claves": [
+   "Regla fija: el kapi nunca se come crudo. Tostado gana mucho aroma y es más seguro.",
+   "Se guarda en la nevera, dentro de una bolsa zip."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El kapi es pasta de gambita diminuta (Acetes) fermentada con sal y secada, básico en la cocina tailandesa. Hay pastas parecidas en todo el sudeste asiático, como el belacan malayo, el terasi indonesio o el mắm tôm vietnamita. Tostarlo antes de usarlo es una técnica tradicional para despertar el aroma.",
+  "tradicional": {
+   "texto": "En Tailandia el kapi se tuesta envuelto en hoja de plátano o en papel de aluminio, al fuego o en sartén seca, antes de llevarlo al mortero para nam prik y pastas de curry.",
+   "diferencias": [
+    "Aquí se envuelve en aluminio; la forma tradicional es en hoja de plátano.",
+    "En la cocina tailandesa no siempre se tuesta: algunos nam prik kapi lo usan crudo. Aquí se tuesta siempre."
+   ]
+  }
+ },
+ "mollejas-pollo-sous-vide": {
+  "intro": [
+   "Tiernas por dentro tipo confit, crujientes por fuera. Las mollejas son pura fibra muscular con muchísimo colágeno, así que necesitan cocción larga: la baja temperatura lo deshace sin resecar y el hierro bien caliente hace el resto."
+  ],
+  "ing": [
+   {
+    "cant": "500 g",
+    "txt": "Mollejas de pollo limpias",
+    "nota": ""
+   },
+   {
+    "cant": "5 g",
+    "txt": "Sal fina",
+    "nota": "~1 % del peso."
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Dientes de ajo aplastados",
+    "nota": ""
+   },
+   {
+    "cant": "1 ×",
+    "txt": "Hoja de laurel",
+    "nota": ""
+   },
+   {
+    "cant": "2 ×",
+    "txt": "Ramitas de tomillo fresco",
+    "nota": ""
+   },
+   {
+    "cant": "2 g",
+    "txt": "Pimienta negra recién molida",
+    "nota": ""
+   },
+   {
+    "cant": "14 g",
+    "txt": "Aceite de oliva o grasa de pato (para la bolsa)",
+    "nota": "En el original: 15 ml (aceite ≈ 0,92 g/ml)."
+   },
+   {
+    "cant": "14 g",
+    "txt": "Aceite de girasol o grasa de pato para sellar",
+    "nota": "En el original: 15 ml (aceite ≈ 0,92 g/ml)."
+   },
+   {
+    "cant": "",
+    "txt": "Escamas de sal: al gusto",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Limón (opcional): unas gotas al final",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Pimentón de la Vera, o ajo y perejil picados (opcional): al gusto",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Limpiar y salar",
+    "min": "",
+    "txt": "revisa las mollejas y retira restos de grasa amarilla o membrana dura si los hay. Sécalas y mézclalas con la sal fina y la pimienta. Si hay tiempo, déjalas saladas en la nevera 1–2 h (salado en seco previo, mejora sabor y textura)."
+   },
+   {
+    "t": "Embolsar",
+    "min": "",
+    "txt": "mete las mollejas en la bolsa de vacío con el ajo, el laurel, el tomillo y el aceite o la grasa de pato. Distribúyelas en una sola capa para que la cocción sea uniforme. Sella al vacío."
+   },
+   {
+    "t": "Cocción sous vide",
+    "min": "12 h",
+    "txt": "sumerge la bolsa en el baño a 75 °C durante 12 horas (hasta 24 h si las quieres aún más melosas). Alternativa: 68 °C durante 24–36 h para textura más firme y rosada. Cubre el baño para minimizar evaporación."
+   },
+   {
+    "t": "Secar a conciencia",
+    "min": "30 min",
+    "txt": "saca las mollejas de la bolsa (guarda el jugo gelatinoso para una salsa o un arroz). Sécalas muy bien con papel de cocina. Si puedes, déjalas destapadas en la nevera 30–60 min: superficie seca = costra crujiente."
+   },
+   {
+    "t": "Sellar en hierro",
+    "min": "2–3 min",
+    "txt": "calienta la sartén de hierro a fuego máximo hasta que casi humee. Añade el aceite o la grasa para sellar, coloca las mollejas sin amontonar y no las toques durante 60–90 segundos. Dales la vuelta y sella el otro lado. En total 2–3 minutos: solo buscas color y crujiente, ya están cocinadas."
+   },
+   {
+    "t": "Rematar y servir",
+    "min": "",
+    "txt": "fuera del fuego, termina con escamas de sal, unas gotas de limón y, si apetece, pimentón de la Vera o ajo y perejil picados. Sírvelas al momento, que el crujiente no espera."
+   }
+  ],
+  "claves": [
+   "75 °C durante 12–24 h: textura tipo confit, tiernas, se cortan con tenedor pero mantienen mordida; con 12 h ya están bien, con 24 h quedan de mantequilla. 68 °C durante 24–36 h: más rosadas y firmes, textura más carnosa.",
+   "El colágeno empieza a convertirse en gelatina de verdad a partir de ~68 °C, y cuanto más baja la temperatura, más horas hacen falta. Por debajo de 65 °C quedan gomosas aunque estén dos días.",
+   "No amontones en la sartén: los 500 g, en dos tandas. Mollejas apiladas sueltan humedad, la temperatura del hierro cae y en vez de costra sale un hervido gris. Grasa con punto de humo alto.",
+   "Tanda grande: como el sous vide pasteuriza, se puede hacer 1 kg de golpe, enfriar las bolsas en agua con hielo y guardarlas en la nevera (aguantan 4–5 días en su bolsa sin abrir); luego, 3 minutos de sartén.",
+   "El jugo de la bolsa es gelatina pura de colágeno: redúcelo con un chorrito de vino o brandy y sale una salsa.",
+   "Sin equipo de sous vide, la alternativa clásica es confitarlas en grasa a fuego mínimo 2–3 h.",
+   "Estilo yakitori: en vez de ajo y perejil, glaséalas al final con tare de yakitori. El colágeno de las mollejas agarra bien el glaseado."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Las mollejas de ave se cocinan en muchas tradiciones: confitadas en el suroeste de Francia (gésiers confits), a la plancha en España o en brocheta en el yakitori japonés (sunagimo). La cocción al vacío a baja temperatura se desarrolló en la cocina profesional francesa en los años setenta, con los trabajos de Georges Pralus y Bruno Goussault.",
+  "tradicional": {
+   "texto": "La referencia clásica de cocción larga es el gésier confit del suroeste de Francia: mollejas saladas y confitadas en grasa de pato a fuego muy bajo durante horas, que se conservan en esa grasa y luego se doran o se sirven templadas en ensalada.",
+   "diferencias": [
+    "Aquí la cocción larga se hace al vacío, a 75 °C 12 h (o 68 °C 24–36 h); el confit clásico las cuece sumergidas en grasa 2–3 h.",
+    "Aquí basta con 14 g de aceite o grasa de pato en la bolsa, en lugar de un baño de grasa.",
+    "Aquí se rematan en hierro muy caliente para buscar costra crujiente.",
+    "Aquí son mollejas de pollo; el gésier confit clásico es de pato."
+   ]
+  }
+ },
+ "nam-prik-noom": {
+  "intro": [
+   "Pasta de chiles verdes, chalota y ajo asados, en hebras, no en puré."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "6–8 chiles verdes largos de tienda asiática (si pican poco, añade 1–2 ojo de pájaro)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "4 chalotas, con piel",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "6 dientes de ajo, con piel",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "10–15 ml de salsa de pescado (o sal al gusto)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Cilantro picado, opcional",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Asa chiles, chalotas y ajos con piel —a la brasa, en sartén seca o bajo el grill— hasta que la piel tenga zonas negras y estén blandos (10–15 minutos, dándoles la vuelta)."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pélalos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "En el mortero, machaca primero ajo y chalota con una pizca de sal y después los chiles, solo hasta deshilacharlos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Ajusta con la salsa de pescado (la versión antigua va solo con sal) y prueba."
+   }
+  ],
+  "claves": [
+   "Tiene que quedar fibroso, ahumado y casi sin ácido.",
+   "Se come con verdura cruda o al vapor, huevo cocido, chicharrón y arroz glutinoso.",
+   "El de tarro, una vez abierto, 2–3 semanas en la nevera. El casero, 3–4 días."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Pasta de chiles verdes largos, chalota y ajo asados y machacados, típica de Chiang Mai y del norte de Tailandia (cocina lanna).",
+   "sabor": "Ahumada y picante, con el dulzor de la chalota y el ajo asados y casi sin ácido; textura fibrosa, en hebras.",
+   "con": "Se come con verdura cruda o al vapor, huevo cocido, chicharrón y arroz glutinoso."
+  },
+  "historia": "Es uno de los nam prik más representativos de la cocina del norte de Tailandia, y en los mercados de Chiang Mai se vende como producto típico. «Noom» (หนุ่ม) significa «joven» y se suele explicar por los chiles verdes, no maduros. No hay fecha de origen documentada.",
+  "tradicional": {
+   "texto": "Chiles verdes largos, chalotas y ajos asados a la brasa con piel, pelados y machacados en mortero con sal hasta deshilacharlos. Algunas versiones añaden salsa de pescado o pla ra.",
+   "diferencias": [
+    "Aquí se admite sartén seca o grill en lugar de brasa, con menos ahumado.",
+    "Aquí se sazona con salsa de pescado; la versión antigua lleva solo sal."
+   ]
+  }
+ },
+ "nam-tok-magret": {
+  "intro": [
+   "El larb y el nam tok de pato existen en Isan. El magret tiene la grasa que hace el papel del cuello de cerdo; el atún, no."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "1 magret de 350–400 g",
+    "nota": ""
+   },
+   {
+    "cant": "20 g",
+    "txt": "de arroz glutinoso crudo, para el khao khua",
+    "nota": ""
+   },
+   {
+    "cant": "25 ml",
+    "txt": "de lima",
+    "nota": ""
+   },
+   {
+    "cant": "10 ml",
+    "txt": "de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "10–15 ml de pla ra",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharadita de chile seco molido",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 pizca de azúcar",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2 chalotas en láminas finas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2 cebolletas picadas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Un buen puñado de menta y otro de cilantro (y culantro si lo encuentras)",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Haz el khao khua."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Cortes en rombo en la grasa, sin llegar a la carne; sala poco."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Grasa hacia abajo en sartén fría, fuego medio, 8–10 minutos hasta que la piel esté dorada y crujiente. Retira la grasa que suelte. 2–3 minutos por el lado de la carne (si hay brasa, unos segundos para el ahumado)."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Reposa 5 minutos. Láminas de 5 mm al bies, punto rosado."
+   },
+   {
+    "t": "En un bol",
+    "min": "",
+    "txt": "lima, salsa de pescado, pla ra, chile y azúcar. Echa la carne tibia con su jugo de la tabla. Mezcla, 1 cucharada de khao khua, la chalota, la cebolleta y las hierbas, y vuelve a mezclar con suavidad."
+   },
+   {
+    "t": "Prueba",
+    "min": "",
+    "txt": "ácido, salado y picante, en ese orden."
+   }
+  ],
+  "claves": [
+   "El pato es más graso: un poco más de lima y de hierba.",
+   "La grasa que suelta el magret sirve para un arroz frito.",
+   "Pasado de punto, el magret se vuelve correoso."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El nam tok («cascada», en tailandés) es un plato de Isan y Laos: carne a la brasa en láminas aliñada como un larb. El nombre se suele explicar por el jugo que gotea de la carne al asarla, aunque es una explicación popular. La versión clásica es de ternera o de cerdo; el pato es una variante.",
+  "tradicional": {
+   "texto": "El nam tok clásico se hace con cuello de cerdo o ternera a la brasa, en láminas, aliñado con lima, salsa de pescado, chile seco, khao khua, chalota y hierbas (menta, cilantro y culantro), y se come con arroz glutinoso y verdura cruda.",
+   "diferencias": [
+    "Aquí se usa magret de pato, marcado en sartén por el lado de la grasa; lo clásico es cerdo o ternera a la brasa.",
+    "Aquí la brasa es opcional, solo unos segundos para ahumar.",
+    "Aquí se añaden pla ra y una pizca de azúcar, que no siempre están en la versión básica."
+   ]
+  }
+ },
+ "tamarindo": {
+  "intro": [
+   "El ácido redondo y afrutado del jaew, del kaeng som, del phat thai. El de bloque da un resultado más fiable que los concentrados de bote, que varían mucho de acidez."
+  ],
+  "ing": [
+   {
+    "cant": "50 g",
+    "txt": "de tamarindo en bloque (makham piak)",
+    "nota": ""
+   },
+   {
+    "cant": "150 ml",
+    "txt": "de agua caliente",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pon el tamarindo en un bol con el agua caliente y déjalo 15 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Estrújalo con los dedos hasta que la pulpa se suelte de fibras y semillas."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Cuélalo apretando bien con una cuchara. Sale un líquido espeso, como un zumo con pulpa."
+   }
+  ],
+  "claves": [
+   "En la nevera, una semana. En cubitera y congelado, meses: un cubito ≈ 15 ml.",
+   "Si usas concentrado de bote, empieza por la mitad y prueba."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El tamarindo (Tamarindus indica) es originario del África tropical y llegó a la India y al sudeste asiático hace muchos siglos, sin fecha clara. En Tailandia se cultivan variedades ácidas y dulces; la pulpa ácida prensada en bloque, disuelta en agua, es la forma tradicional de usarlo en la cocina.",
+  "tradicional": {
+   "texto": "Así se prepara tradicionalmente: pulpa en bloque remojada en agua caliente, estrujada con los dedos y colada.",
+   "diferencias": [
+    "Esta receta es la tradicional; la proporción de pulpa y agua varía según el plato."
+   ]
+  }
+ },
+ "rodaballo-al-horno": {
+  "intro": [
+   "Tiempo y temperatura para un rodaballo entero de 1250 g: 190 °C y 22–28 minutos, hasta 55–58 °C en el centro."
+  ],
+  "ing": [
+   {
+    "cant": "1250 g",
+    "txt": "Rodaballo entero",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Patata panadera y cebolla, para la cama (opcional): al gusto",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Majado de ajo, perejil y aceite, para regar: al gusto",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "Vinagre o limón, al final: un chorro",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Si lo haces con cama",
+    "min": "",
+    "txt": "hornea la patata panadera con cebolla sola 20–25 min antes, porque la patata cruda no se hace en 25 min."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Precalienta bien el horno a 190 °C, calor arriba y abajo, sin ventilador si puedes."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Mete el rodaballo (sobre la cama, si la hay) y hornea 22–28 minutos; con la cama ya precocida, unos 25 minutos."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Riégalo a media cocción con su jugo o con el majado de ajo, perejil y aceite."
+   },
+   {
+    "t": "Revisa el punto",
+    "min": "",
+    "txt": "55–58 °C en la parte más gruesa pegada a la espina. Termina con un chorro de vinagre o limón."
+   }
+  ],
+  "claves": [
+   "El rango de tiempo existe porque el rodaballo no es de grosor uniforme: un pescado de 1250 g suele tener un lomo central de unos 3–4 cm, y esa es la zona que manda.",
+   "Lo que manda es el grosor máximo, no el peso total, porque el peso engaña: un pescado largo y plano pesa lo mismo que uno corto y grueso, pero se hacen en tiempos distintos. El criterio final es la temperatura: 55–58 °C en el centro.",
+   "No pases de 200 °C: la carne gelatinosa, casi tersa, es su gracia, y a 220 °C se reseca. 190 °C da margen para que el centro llegue sin que los bordes se acartonen.",
+   "A 55 °C la carne se separa limpia de la raspa pero sigue jugosa. Por encima de 62–63 °C empieza a apretarse y soltar agua.",
+   "Sin termómetro: cuando la carne junto a la cabeza se despega de la espina con facilidad al tocarla con la punta de un cuchillo, está.",
+   "El rodaballo agradece la grasa.",
+   "A 55–58 °C en el centro no se garantiza matar el anisakis. El rodaballo de piscifactoría, que es lo habitual, se considera sin riesgo; si es salvaje, congélalo antes a −20 °C al menos 5 días (AESAN)."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El rodaballo (Scophthalmus maximus) es un pescado plano del Atlántico nordeste y del Mediterráneo, muy apreciado en la cocina vasca y gallega. Desde los años ochenta se cría en piscifactoría, sobre todo en Galicia, y eso lo ha hecho habitual. El rodaballo al horno con patata es cocina casera sin un origen concreto.",
+  "tradicional": {
+   "texto": "En la cocina casera española se hornea entero sobre una cama de patata panadera y cebolla y se sirve con un refrito de ajo, aceite y vinagre o limón por encima, al estilo de la bilbaína.",
+   "diferencias": [
+    "Aquí la cama de patata es opcional.",
+    "Aquí el punto se controla con termómetro (55–58 °C en el centro); lo casero suele hacerse a ojo y más hecho.",
+    "Aquí se riega a media cocción con majado de ajo, perejil y aceite; en la bilbaína el refrito va al final."
+   ]
+  }
+ },
+ "nam-jim-kai": {
+  "intro": [
+   "Salsa suave. Acompaña el kai yang (en Isan se come sobre todo con jaew) y fritos."
+  ],
+  "ing": [
+   {
+    "cant": "100 ml",
+    "txt": "de vinagre blanco",
+    "nota": ""
+   },
+   {
+    "cant": "100 g",
+    "txt": "de azúcar",
+    "nota": ""
+   },
+   {
+    "cant": "50 ml",
+    "txt": "de agua",
+    "nota": ""
+   },
+   {
+    "cant": "4 g",
+    "txt": "de sal",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3 chiles rojos largos (o 1 largo + 2 ojo de pájaro), casi sin semillas",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "3 dientes de ajo",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Tritura o machaca el chile con el ajo, grueso."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Lleva a hervir el vinagre, el azúcar, el agua y la sal."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el chile y el ajo y deja a fuego suave 10–15 minutos, hasta un almíbar ligero."
+   },
+   {
+    "t": "Enfría",
+    "min": "",
+    "txt": "espesa al enfriarse."
+   }
+  ],
+  "claves": [
+   "Si queda líquida en frío, 3–5 minutos más la próxima vez; si queda como caramelo, menos.",
+   "En la nevera, en bote limpio, dura semanas."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa tailandesa de chile dulce: vinagre, azúcar, sal, chile rojo y ajo reducidos a almíbar. Su nombre significa «salsa para mojar de pollo».",
+   "sabor": "Dulce y ácida, con picor suave y ajo; textura de almíbar ligero con trocitos de chile.",
+   "con": "Acompaña el pollo a la brasa (kai yang; en Isan se come sobre todo con jaew) y fritos como rollitos o tortitas de pescado."
+  },
+  "historia": "Es una salsa de uso diario en Tailandia, que se hace en casa y se vende embotellada en todo el país. Se asocia a menudo con la ciudad de Si Racha, aunque el origen no está documentado.",
+  "tradicional": {
+   "texto": "Vinagre, azúcar, sal, chile rojo y ajo machacados, reducidos hasta un almíbar ligero; algunas versiones caseras y muchas industriales espesan con fécula.",
+   "diferencias": [
+    "Esta receta es la casera tradicional.",
+    "Aquí espesa solo por reducción, sin fécula."
+   ]
+  }
+ },
+ "salsa-verde-cruda": {
+  "intro": [
+   "Es la «Raw Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Mismas proporciones que la salsa verde asada, pero todo crudo: la acidez de manzana verde del tomatillo, el picor del chile sin tocar y el ajo por delante. Es la que mejor va con la lengua: el tomatillo crudo conserva toda su acidez, que limpia la boca después de un bocado tan meloso y graso, y el chile, la cebolla y el cilantro crudos le dan el frescor que le falta. También equilibra la macha, que es aceite y frutos secos tostados. Por eso en las taquerías la lengua va con salsa verde cruda, cebolla, cilantro y lima."
+  ],
+  "ing": [
+   {
+    "cant": "1 ×",
+    "txt": "diente de ajo",
+    "nota": "picado grueso"
+   },
+   {
+    "cant": "3 g",
+    "txt": "sal",
+    "nota": "1 cc de kosher Diamond Crystal, la del libro; de sal fina, ½ cc (conversión propia)"
+   },
+   {
+    "cant": "2 ×",
+    "txt": "chiles serranos",
+    "nota": "sin rabo, picados gruesos"
+   },
+   {
+    "cant": "½ ×",
+    "txt": "cebolla blanca",
+    "nota": "mediana, picada fina"
+   },
+   {
+    "cant": "140 g",
+    "txt": "tomatillos",
+    "nota": "3–4 medianos, sin la cáscara de papel, lavados, secos y en dados"
+   },
+   {
+    "cant": "1 cc",
+    "txt": "miel",
+    "nota": ""
+   },
+   {
+    "cant": "10 rama",
+    "txt": "cilantro",
+    "nota": "unas 40 hojas, picadas gruesas"
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Ajo",
+    "min": "",
+    "txt": "En el molcajete, machaca el ajo con la sal hasta hacer pasta."
+   },
+   {
+    "t": "Chiles y cebolla",
+    "min": "",
+    "txt": "Añade los chiles y la cebolla y machaca hasta que quede basta."
+   },
+   {
+    "t": "Tomatillos",
+    "min": "",
+    "txt": "Añade los tomatillos y sigue machacando hasta que quede pulposa."
+   },
+   {
+    "t": "Terminar",
+    "min": "",
+    "txt": "Sazona con la miel y mezcla con una cuchara. Por último, el cilantro picado, removiendo; si la vas a guardar, todavía no."
+   },
+   {
+    "t": "Guardar",
+    "min": "",
+    "txt": "A un recipiente tapado y a la nevera hasta usarla."
+   }
+  ],
+  "claves": [
+   "Mejor el mismo día. Sin el cilantro aguanta hasta 3 días en la nevera: échalo el día que la sirves.",
+   "Sin molcajete: todo menos el cilantro a la batidora, a golpes, y el cilantro después, removiendo.",
+   "El libro no lo dice: aquí el tomatillo va crudo, así que lo suyo es fresco. Los de lata vienen cocidos y no dan la textura ni el golpe de crudo.",
+   "Es una salsa cruda (no lo dice el libro): lava bien los chiles y el cilantro, tenla tapada en la nevera y no más de 2 horas fuera."
+  ],
+  "uso": [],
+  "explica": {
+   "que": "Salsa mexicana de tomatillo crudo machacado con chile serrano, cebolla, ajo y cilantro.",
+   "sabor": "Ácida y fresca, picante, con el ajo y la cebolla crudos por delante; textura pulposa y basta si se hace en molcajete.",
+   "con": "Para tacos, sobre todo de carnes grasas como la lengua, y para antojitos y totopos."
+  },
+  "historia": "Las salsas de chile machacadas en molcajete vienen de la cocina mesoamericana, donde el tomatillo y el chile se cultivaban antes de la conquista; la cebolla, el ajo y el cilantro llegaron con los españoles. La salsa verde cruda es una de las básicas de la taquería mexicana. Esta versión es de Alex Stupak, chef estadounidense del restaurante Empellón, en su libro «Tacos: Recipes and Provocations» (2015).",
+  "tradicional": {
+   "texto": "Tomatillos crudos con chile serrano o jalapeño, cebolla, ajo, cilantro y sal, machacados en molcajete o licuados. En algunas taquerías se le añade aguacate.",
+   "diferencias": [
+    "Aquí lleva miel para redondear la acidez; la tradicional no lleva endulzante.",
+    "Aquí se machaca en molcajete por pasos; en taquería es frecuente licuarla."
+   ]
+  }
+ },
+ "som-tum": {
+  "intro": [
+   "Todo som tum sale de dos bases: la Thai (dulce y ácida, con gamba seca) y la Lao/Isan (con pla ra, más funky). En el krok de madera."
+  ],
+  "ing": [
+   {
+    "cant": "150 g",
+    "txt": "de papaya verde en tiras finas (si no hay: pepino o zanahoria)",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 diente de ajo",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2–4 chiles ojo de pájaro",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "1 cucharada (10 g) de gamba seca",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "2 judías verdes en trozos de 3 cm",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "6 tomates cherry partidos",
+    "nota": ""
+   },
+   {
+    "cant": "20 ml",
+    "txt": "de lima",
+    "nota": ""
+   },
+   {
+    "cant": "",
+    "txt": "10–15 ml de salsa de pescado",
+    "nota": ""
+   },
+   {
+    "cant": "10 g",
+    "txt": "de azúcar de palma o moreno",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Machaca el ajo y los chiles, sin hacerlos pasta."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade la gamba y las judías y dales unos golpes."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Añade el azúcar, la lima y la salsa de pescado, y mezcla hasta que se disuelva el azúcar."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Echa los tomates y la papaya. Mezcla golpeando con el mazo y dando la vuelta con una cuchara: se magulla, no se tritura."
+   },
+   {
+    "t": "Prueba",
+    "min": "",
+    "txt": "ácido, salado y picante a la vez, con el dulce por debajo."
+   }
+  ],
+  "claves": [
+   "Tum Lao (Isan): quita el azúcar y la gamba, baja la salsa de pescado a 5 ml y añade 20 ml de pla ra. Se come con arroz glutinoso.",
+   "Término medio: gamba + 5 ml de pla ra.",
+   "Versión más cargada del tum Thai, más dulce y con tamarindo y cacahuete: 1 ajo, 1–4 chiles, 20 g de azúcar de palma, 20 ml de salsa de pescado, 25 ml de lima, 10 g de tamarindo, 150 g de papaya, 20 g de judía, 60 g de cherry, 8 g de gamba seca y 20 g de cacahuete. La fuente la da para 1 ración, aunque usa la misma papaya que la base, que es para 2.",
+   "Con nam poo: en el norte hacen som tum con nam poo (tam nam poo); prueba una cucharadita."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "La ensalada de papaya verde machacada en mortero es de origen lao e Isan (en Laos, tam mak hoong). La papaya es americana y llegó al sudeste asiático con el comercio colonial; no hay fecha clara de cuándo nació el plato. La versión dulce con gamba seca y cacahuete, el som tum Thai, se extendió por Bangkok y el centro del país a lo largo del siglo XX.",
+  "tradicional": {
+   "texto": "El tum Lao se hace con papaya verde, ajo, chile, pla ra, salsa de pescado, lima y tomate, a veces con berenjena tailandesa o cangrejo salado, sin azúcar ni cacahuete. El som tum Thai añade azúcar de palma, gamba seca y cacahuete tostado.",
+   "diferencias": [
+    "La base de esta receta no lleva cacahuete, habitual en el som tum Thai; solo aparece en la versión más cargada de las claves.",
+    "Aquí se admite pepino o zanahoria si no hay papaya verde.",
+    "Aquí el tum Lao lleva pla ra embotellado; en Isan se usa casero o embotellado."
+   ]
+  }
+ },
+ "thua-nao-tostado": {
+  "intro": [
+   "Umami de fondo del norte y de la cocina shan, como un miso seco. Así no se come: primero se tuesta y luego se machaca."
+  ],
+  "ing": [
+   {
+    "cant": "",
+    "txt": "1 disco de thua nao",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "",
+    "min": "",
+    "txt": "Pásalo por la llama del fuego o por sartén seca, 20–30 segundos por lado, hasta que huela a tostado y se vuelva quebradizo. Sin quemarlo."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Desmenúzalo y machácalo hasta hacerlo polvo."
+   }
+  ],
+  "claves": [
+   "Guárdalos al vacío en el congelador, en paquetes de 2–3, enteros y con el modo suave."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "El thua nao es soja fermentada de la cocina shan (tai yai) y del norte de Tailandia, emparentada con otros fermentados de soja de Asia como el natto japonés. Se vende en pasta o en discos secados al sol. No hay fecha conocida de su origen.",
+  "tradicional": {
+   "texto": "Así se usa tradicionalmente: los discos se tuestan sobre la llama o en sartén seca hasta que quedan quebradizos, se machacan y se añaden a nam prik, curries y sopas del norte, como el nam ngiao.",
+   "diferencias": [
+    "Esta receta es la tradicional; la conservación al vacío en el congelador es un añadido práctico."
+   ]
+  }
+ },
+ "tortillas-maiz": {
+  "intro": [
+   "Con harina de maíz nixtamalizado (tipo Maseca), no con harina de maíz normal: sin nixtamalizar la masa no liga."
+  ],
+  "ing": [
+   {
+    "cant": "250 g",
+    "txt": "harina de maíz nixtamalizado",
+    "nota": ""
+   },
+   {
+    "cant": "330–360 g",
+    "txt": "agua tibia, añadida poco a poco",
+    "nota": ""
+   },
+   {
+    "cant": "3 g",
+    "txt": "sal (opcional)",
+    "nota": ""
+   }
+  ],
+  "pasos": [
+   {
+    "t": "Masa",
+    "min": "2 min",
+    "txt": "Mezcla la harina con la sal y añade el agua poco a poco, amasando, hasta que quede como plastilina: suave, que no se pegue a las manos."
+   },
+   {
+    "t": "Reposo",
+    "min": "20–30 min",
+    "txt": "Tápala con un paño húmedo. Luego aplasta una bola: si los bordes se agrietan, le falta agua; añádela a cucharadas."
+   },
+   {
+    "t": "Bolas",
+    "min": "",
+    "txt": "Bolas de 30–35 g, siempre tapadas para que no se sequen."
+   },
+   {
+    "t": "Prensar",
+    "min": "",
+    "txt": "Entre dos plásticos (una bolsa de congelar abierta), con la prensa o el fondo de una sartén pesada, hasta unos 2 mm."
+   },
+   {
+    "t": "Comal",
+    "min": "1 min por tortilla",
+    "txt": "Comal o hierro a fuego medio-alto, sin grasa. Primera cara 15–20 s, hasta que se despegue sola. Vuelta: 30–45 s, hasta que salgan manchas tostadas. Vuelta otra vez y presiona suave con los dedos o un paño: ahí es cuando infla."
+   },
+   {
+    "t": "Guardar",
+    "min": "",
+    "txt": "Apiladas en un paño o tortillero: terminan de hacerse con su propio vapor."
+   }
+  ],
+  "claves": [
+   "Si no infla, casi siempre es la masa seca (bordes agrietados) o el comal poco caliente.",
+   "No le des la primera vuelta antes de que se despegue sola: se rompe.",
+   "Una tortilla que se quema por fuera y queda cruda dentro pide bajar un poco el fuego."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "La nixtamalización —cocer el maíz con cal para ablandar el grano y hacerlo más nutritivo— se practica en Mesoamérica desde hace unos 3.000 años, y la tortilla cocida en comal es la base de la cocina mexicana. La harina de maíz nixtamalizado deshidratada se industrializó en México a mediados del siglo XX; Maseca nació en 1949 con Molinos Azteca, origen del actual grupo Gruma.",
+  "tradicional": {
+   "texto": "Se hacen con masa fresca de maíz nixtamalizado, molida en metate o molino, torteada a mano o con prensa y cocida en comal de barro.",
+   "diferencias": [
+    "Aquí se usa harina de maíz nixtamalizado deshidratada (tipo Maseca); lo tradicional es masa fresca.",
+    "Aquí se prensan entre plásticos con prensa o con una sartén; tradicionalmente se tortean a mano.",
+    "Aquí se cuecen en comal o en hierro; lo clásico es el comal de barro."
+   ]
+  }
+ },
+ "yemas-curadas-soja": {
+  "intro": [
+   "Curado por ósmosis: la sal y el azúcar sacan agua de la yema y la dejan más densa. Con el sous vide a 63 °C antes de marinar sale lo más untuoso que se puede conseguir."
+  ],
+  "ing": [
+   {
+    "cant": "92 g",
+    "txt": "Salsa de soja",
+    "nota": "En el original: 80 ml (soja, 1,15 g/ml)."
+   },
+   {
+    "cant": "48 g",
+    "txt": "Mirin",
+    "nota": "En el original: 40 ml (mirin, 1,2 g/ml)."
+   },
+   {
+    "cant": "40 g",
+    "txt": "Sake",
+    "nota": "En el original: 40 ml (sake, 1 g/ml)."
+   },
+   {
+    "cant": "20 g",
+    "txt": "Vinagre de arroz",
+    "nota": "En el original: 20 ml (vinagre, 1 g/ml)."
+   },
+   {
+    "cant": "60 g",
+    "txt": "Dashi frío (opcional)",
+    "nota": "En el original: unos 60 ml (dashi, 1 g/ml). Para suavizar la marinada."
+   },
+   {
+    "cant": "",
+    "txt": "4–5 × Huevos muy frescos, de nevera",
+    "nota": "Talla L (yema de unos 18–20 g) o M (unos 15–16 g); camperos o ecológicos."
+   }
+  ],
+  "pasos": [
+   {
+    "t": "La marinada",
+    "min": "",
+    "txt": "mezcla la soja, el mirin, el sake, el vinagre y, si quieres suavizarla, el dashi. A la nevera: tiene que estar bien fría cuando entren las yemas."
+   },
+   {
+    "t": "El sous vide",
+    "min": "",
+    "txt": "63 °C, 45 minutos. Puedes meter los huevos enteros con cáscara, que es mucho más cómodo, y separar la yema después. Al sacarlos, un baño de agua con hielo para cortar la cocción."
+   },
+   {
+    "t": "",
+    "min": "",
+    "txt": "Separa las yemas con cuidado y retira la chalaza, el cordoncito blanco, que si no queda un hilo duro."
+   },
+   {
+    "t": "El curado",
+    "min": "",
+    "txt": "las yemas ya cuajadas al cuenco con la marinada fría, cubiertas, y a la nevera cuatro horas. Si las ves apretadas, la próxima vez tres."
+   },
+   {
+    "t": "Al sacarlas, escúrrelas con una cuchara",
+    "min": "mejor con agujeros",
+    "txt": "métela por debajo de la yema y sube en vertical, sin arrastrar por el fondo. Nada de lavarlas. Se comen ese mismo día, que es cuando están en su punto."
+   },
+   {
+    "t": "Cuela la marinada y guárdala",
+    "min": "",
+    "txt": "sirve para dos o tres tandas más."
+   }
+  ],
+  "claves": [
+   "Proporción de la marinada: cuatro partes de soja, dos de mirin, dos de sake y una de vinagre de arroz.",
+   "Sin sous vide (yema cruda, el método clásico): misma marinada; separa las yemas, ponlas en un táper pequeño, cúbrelas con la marinada fría y a la nevera 4 o 5 horas. Para untuosidad, no lo alargues.",
+   "Tiempos con yema cruda: de 4 a 6 horas queda líquida por dentro; de 12 a 24 horas, densa y untuosa, tipo caramelo salado; más de dos días se vuelve firme y se puede rallar como bottarga.",
+   "Para que quede untuosa: marinada fría y curado siempre en nevera, nunca a temperatura ambiente; diluir la mezcla un 30 % con dashi o agua; y bajar el tiempo, no subirlo.",
+   "Con huevo M se puede bajar el curado a tres horas y media.",
+   "Truco para gastar menos líquido: forra el fondo del táper con film, pon las yemas encima y píntalas con la marinada cada hora o así; gastas una cuarta parte de líquido y no se deforman.",
+   "La marinada concentrada aguanta dos o tres semanas en nevera, bien tapada. Cuélala siempre después de cada uso. Si huele agrio o raro, ha perdido el olor limpio a soja, tiene burbujas o espuma, o está turbia y espesa: a la basura. Hervirla un minuto tras colar le da otro par de semanas, pero pierde aroma de sake y mirin: rectifica con un chorrito de cada uno.",
+   "El dashi es lo que antes se estropea. Para llevar de viaje, la marinada sin dashi; en destino, 1 g de dashi en polvo disuelto en unos 60 g de agua fría (la proporción normal es 1 g de dashi en polvo por cada 80–100 g de líquido). Rebajada con agua ya no aguanta semanas: úsala en dos o tres días, en nevera, y no la reutilices más de una tanda. Mira la etiqueta: la mayoría de dashi en polvo ya lleva sal. Con la dilución al 30 % se puede estirar a cinco o seis horas.",
+   "Se puede hervir el mirin y el sake un minuto antes de mezclar para evaporar el alcohol: la marinada queda más redonda y aguanta mejor.",
+   "Conservación: escurridas en un táper cerrado, tres o cuatro días en nevera, pero se van apretando. Cubiertas de aceite (de oliva suave o girasol) aguantan una semana larga. Congeladas salen arenosas: valen para rallar.",
+   "Marinado corto más reposo: dos horas de marinada y uno o dos días de reposo escurridas en táper hermético en nevera (con film pegado a la superficie) dan una yema más homogénea y menos apretada, pero menos intensa. Lo mejor de ambos: tres horas de marinada y un día de reposo.",
+   "Añadir un poco de shio koji o shoyu koji a la marinada le mete enzimas y umami.",
+   "Acompañamientos: arroz blanco recién hecho (el destino natural), ramen, donburi, udon, pasta con mantequilla, tostada con shoyu koji, pimientos rojos asados templados con aceite y sal en escamas, fabes, patata asada, setas. La yema pide algo con dulzor (calabaza, cebolla, boniato, zanahoria) o con amargor (endibia, escarola, brócoli tostado, alcachofa).",
+   "Seguridad con yema cruda (método sin sous vide): huevos muy frescos y siempre en nevera; no es para embarazadas, niños pequeños, personas mayores ni inmunodeprimidas. La marinada que ha tenido yemas crudas no se reutiliza días después tal cual: hiérvela tras colarla."
+  ],
+  "uso": [],
+  "explica": null,
+  "historia": "Marinar huevo en soja es habitual en la cocina japonesa, como el ajitsuke tamago del ramen, un huevo cocido marinado en soja y mirin. La yema cruda curada en soja (ran'ō no shōyu-zuke) es una preparación casera y de izakaya sin autor ni fecha documentados.",
+  "tradicional": {
+   "texto": "La versión casera japonesa: yema cruda en soja, a veces con mirin, unas horas o un día en la nevera, y se sirve sobre arroz blanco.",
+   "diferencias": [
+    "Aquí la yema se precocina sous vide a 63 °C, 45 minutos; la tradicional es cruda (la receta incluye también el método crudo como alternativa).",
+    "Aquí la marinada lleva sake, vinagre de arroz y, si se quiere, dashi; la casera suele ser solo soja, o soja y mirin."
+   ]
+  }
+ }
+}
