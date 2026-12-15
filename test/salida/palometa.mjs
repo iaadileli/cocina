@@ -1,0 +1,10 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "chromium" }); const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const err = []; p.on("pageerror", e => err.push(e.message));
+await p.goto(process.argv[2]); await p.waitForTimeout(1200);
+console.log("aviso:", await p.locator(".aviso-b").innerText().catch(() => "-"));
+console.log((await p.locator(".plan").innerText().catch(() => "sin plan")).replace(/\n+/g, " | "));
+await p.screenshot({ path: "/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/palometa-cena.png", fullPage: true });
+await p.goto("https://iaadileli.github.io/cocina/#/recetas/palometa-sushi-cuatro-maneras"); await p.waitForTimeout(800);
+console.log("temporizadores:", await p.locator(".tmp").count());
+await p.screenshot({ path: "/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/palometa-receta.png" });
+console.log("errores:", err); await b.close();
