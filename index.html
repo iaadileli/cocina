@@ -1340,7 +1340,7 @@ function repintarNube() { const a = document.activeElement; clearTimeout(tNube);
 addEventListener("nube-cambio", deLaNube);
 addEventListener("hashchange", () => { if (!/^#\/(recetas|utensilios)$/.test(location.hash)) q = ""; ruta(); scrollTo(0, 0); });
 montarRelojes();
-guia = montarGuia({ datos: GUIA_COCINA, clave: "cocina" }); window.guia = guia; // (las pruebas miran guia.estado())
+guia = montarGuia({ datos: GUIA_COCINA, clave: "cocina", luz: () => getComputedStyle(document.body).getPropertyValue("--acento"), velos: "#paleta", oscuros: "#cocinar, #svver", encima: "#paleta:not([hidden])", buscarWeb: { t: "en toda la cocina", ir: t => paleta.abrir(t) } }); window.guia = guia; // (las pruebas miran guia.estado())
 ruta();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(new URL(r.scope).pathname==new URL("./",location).pathname)r.unregister()}));</script>

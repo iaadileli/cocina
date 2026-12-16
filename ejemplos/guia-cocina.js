@@ -1,7 +1,7 @@
 // Contenido del modo guía de esta web (el motor está en guia.js; el formato, en GUIA.md).
 // Selectores comprobados con Playwright en Mac (1440×900) y móvil (390×844). Si cambias la interfaz, corre test/salida/guia.mjs.
 export const GUIA_COCINA = {
- "intro": "La web se ha puesto en negativo: así sabes que estás en la guía. Todo sigue funcionando. Ve donde quieras, y si no sabes qué es algo o cómo se hace, búscalo aquí.",
+ "intro": "La web se ha puesto en negativo: así sabes que estás en la guía. Todo sigue funcionando y, cada vez que tocas algo, aquí al lado te digo qué es y qué opciones tiene. Si buscas cómo se hace algo, escríbelo aquí.",
  "piezas": {
   "cab.marca": {
    "sel": "#cab .m",

@@ -6,6 +6,12 @@ Debajo, la web sigue funcionando.
 
 ## Qué ofrece
 
+0. **Tocar es preguntar.** Con la guía abierta, todo funciona como siempre y, además, cada cosa que tocas se explica en una ficha al lado de la guía:
+   - qué es: si tocas algo de dentro, como el icono «Zanahoria», su nombre y de qué parte es («Es parte de Iconos»);
+   - **lo que hay dentro**: las piezas que se ven dentro de lo tocado, que se pueden pulsar para bajar un nivel más;
+   - **forma parte de**: la pieza que lo contiene, para subir un nivel.
+
+   En el ordenador, la ficha va a la izquierda del panel. En el móvil va en la mitad de la pantalla contraria a donde has tocado, y el panel se pliega para dejar sitio. No hace falta escribir nada más: la ficha sale de las mismas piezas (`sel`, `con`, `t`, `txt`).
 0. **¿Qué necesitas?** Un buscador arriba del panel. Busca a la vez en las tareas, en «Algo no va» y en las piezas de todas las páginas. Si lo que buscas está en otra página, te lleva y te lo señala.
 1. **Enséñame esta página.** Un recorrido por las piezas de la pantalla en la que estás, en orden, con «Atrás» y «Siguiente» (también con las flechas del teclado).
 2. **¿Qué es esto?** Tocas cualquier cosa y te dice qué es. Mientras está activo, los toques no llegan a la web, así que no se cambia nada por error; desplazarte sí funciona. En el ordenador, al pasar el ratón se marca con una línea discontinua lo que tiene explicación.
@@ -34,6 +40,12 @@ El motor es un solo fichero sin dependencias: `ejemplos/guia.js`. El contenido d
 - Cualquier elemento con `data-guia` enciende y apaga la guía. Pueden ser varios, por ejemplo uno en la cabecera y otro dentro de una ventana que tape la cabecera.
 - `colores.luz` es el color del negativo y de los marcos. Con fondo claro y letra oscura, el resultado es «letra del color de la guía sobre negro».
 - `clave` separa lo guardado (tareas hechas, panel plegado) si hay varias webs en el mismo dominio.
+- Opciones para que la guía conviva con la web:
+  - `luz: () => color`: el color de la guía en cada momento. En la cocina es el de la sección (Notas amarillo, Recetas rojo, Aprender verde…). Lo que era del color de la sección pasa a negro, y el fondo pasa a negro con letra de ese color. Si el color es oscuro, el motor lo aclara para que se lea sobre negro.
+  - `velos: "selector"`: los velos oscuros semitransparentes de la web, como el fondo del buscador. Con la guía se quitan; si no, el negativo los vuelve claros y se pierde el fondo negro.
+  - `oscuros: "selector"`: las partes de la web que ya son oscuras, como una pantalla de cocinar en negro. Se invierten antes, para que en el negativo también queden sobre negro.
+  - `encima: "selector"`: las ventanas de la web que, abiertas, tienen que verse, como el buscador. Mientras están abiertas, el panel se pliega solo a la pestaña «Guía» y vuelve al cerrarlas: **la guía nunca se va**.
+  - `buscarWeb: { t: "en toda la cocina", ir: texto => … }`: el buscador de la guía ofrece también buscar el texto con el buscador de la web, por ejemplo un plato.
 
 ### El contenido
 

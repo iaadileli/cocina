@@ -32,6 +32,39 @@ for (const [n, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { width
   ok(await p.evaluate(() => !document.querySelector(".gu").hidden && getComputedStyle(document.querySelector(".gu-n2")).mixBlendMode === "difference"), "se pone en negativo");
   ok(/Cenas/.test(await p.locator(".gu-panel .gu-pag").innerText()), "el panel sabe que estás en Cenas");
   ok(await dentroVista(p), "el panel cabe en la pantalla");
+  // el color de la guía es el de cada sección, y legible sobre negro
+  const luz = async h => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(400); return p.evaluate(() => getComputedStyle(document.querySelector(".gu")).getPropertyValue("--gu-luz").trim()); };
+  const lN = await luz("#/notas"), lR = await luz("#/recetas"), lA = await luz("#/aprender");
+  ok(lN !== lR && lR !== lA && lN !== lA, `cada sección con su color: ${lN} · ${lR} · ${lA}`);
+  // el buscador de la web, abierto: la guía se hace pestaña y no se va; al cerrarlo, vuelve
+  await c("#q")(p); await p.waitForTimeout(300); await p.keyboard.type("salsa de cacahuete"); await p.waitForTimeout(250);
+  ok(await p.evaluate(() => document.querySelector(".gu-panel").hidden && !document.querySelector(".gu-pill").hidden && window.guia.activa()), "con el buscador abierto, la guía queda como pestaña");
+  ok(await p.evaluate(() => { const r = document.querySelector("#paleta li[role='option']").getBoundingClientRect(), e = document.elementFromPoint(r.x + 20, r.y + r.height / 2); return !e.closest(".gu"); }), "la guía no tapa los resultados del buscador");
+  await p.keyboard.press("Enter"); await p.waitForTimeout(800);
+  ok(await p.evaluate(() => !document.querySelector(".gu-panel").hidden && window.guia.estado().pagina === "receta"), "al elegir, la guía vuelve con la receta");
+  // con la guía abierta, lo que tocas funciona y, al lado, sale qué es y qué tiene dentro
+  await p.evaluate(() => { location.hash = "#/notas"; }); await p.waitForTimeout(700);
+  if (n === "móvil") await c('.gu-panel [data-gu="plegar"]')(p);
+  await c("[data-h='lapiz']")(p); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.querySelector("[data-h='lapiz']").getAttribute("aria-pressed") === "true"), "con la guía, «Lápiz» funciona");
+  ok(await p.evaluate(() => !document.querySelector(".gu-ficha").hidden && document.querySelector(".gu-ficha h2").innerText === "Lápiz"), "y al lado sale la ficha de «Lápiz»");
+  ok(await p.evaluate(() => { const r = document.querySelector(".gu-ficha").getBoundingClientRect(), b = document.querySelector("[data-h='lapiz']").getBoundingClientRect(); return r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom; }), "la ficha no tapa lo tocado");
+  if (n === "móvil") await c("[data-h='iconos']")(p);
+  await c("[data-ic]")(p); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => { const f = document.querySelector(".gu-ficha"); return !f.hidden && /Iconos/.test(f.innerText) && f.querySelector("h2").innerText !== "Iconos"; }), "un icono: la ficha dice su nombre y que es de Iconos");
+  await c('.gu-ficha [data-gu="cfich"]')(p); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => document.querySelector(".gu-ficha").hidden), "la ficha se cierra con la ×");
+  if (n === "móvil") await c(".gu-pill")(p);
+  await p.evaluate(() => { location.hash = "#/compra"; }); await p.waitForTimeout(500);
+  await c("header nav a[href='#/recetas']")(p); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => location.hash === "#/recetas" && !document.querySelector(".gu-ficha").hidden && document.querySelector(".gu-ficha h2").innerText === "Recetas"), "tocar «Recetas» te lleva y te explica qué es");
+  await c('.gu-ficha [data-gu="cfich"]')(p); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => !document.querySelector(".gu-panel").hidden), "al cerrar la ficha, vuelve el panel");
+  // el buscador de la guía ofrece buscar en la web
+  await p.fill(".gu-q", "salsa de cacahuete"); await p.waitForTimeout(250); await c('.gu-panel [data-gu="web"]')(p); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !document.querySelector("#paleta").hidden && document.querySelector("#paleta input").value === "salsa de cacahuete" && window.guia.activa()), "«Buscar en toda la cocina» abre el buscador con el texto");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(400); await p.fill(".gu-q", ""); await p.evaluate(() => { location.hash = "#/compra"; }); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => window.guia.activa() && !document.querySelector(".gu-panel").hidden), "Esc en el buscador de la web no apaga la guía");
   // recorrido de cada página
   for (const [id, r] of Object.entries(RUTAS)) { if (!r) continue;
     await p.evaluate(h => { location.hash = h; }, r); await p.waitForTimeout(700);
