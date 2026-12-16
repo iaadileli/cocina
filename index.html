@@ -938,7 +938,10 @@ addEventListener("keydown", e => { if (e.key === "Escape" && $("#svver")) $("#sv
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let voz = null, oido = "", leido = "";
 const plano = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
-function decir(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = 1; const v = speechSynthesis.getVoices().find(v => /^es(-|_)ES/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+// La voz del dispositivo, eligiendo la mejor: Ximena (natural, en Microsoft Edge), luego las «naturales», «premium» o «mejoradas» que tenga instaladas.
+function mejorVoz() { const vs = speechSynthesis.getVoices(), es = vs.filter(v => /^es(-|_)ES/i.test(v.lang)), c = es.length ? es : vs.filter(v => /^es/i.test(v.lang));
+  return c.find(v => /ximena/i.test(v.name)) || c.find(v => /natural|neural|premium|mejorad|enhanced/i.test(v.name)) || c.find(v => /google/i.test(v.name)) || c.find(v => /m[oó]nica/i.test(v.name)) || c[0]; }
+function decir(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = 0.95; const v = mejorVoz(); if (v) u.voice = v; speechSynthesis.speak(u); }
 function leerPaso() { if (!ck) return; const x = rec(ck.ids[ck.r]), p = x.pasos[ck.n]; if (!p) return decir("Esta receta no tiene pasos.");
   decir(`Paso ${ck.n + 1} de ${x.pasos.length}. ${p.t ? plano(inl(p.t)) + ". " : ""}${plano(inl(p.txt))}`); }
 function leerIng() { if (!ck) return; const x = rec(ck.ids[ck.r]); decir("Ingredientes: " + x.ing.map(i => plano(`${i.cant || ""} ${inl(i.txt)}`)).join(". ")); }
