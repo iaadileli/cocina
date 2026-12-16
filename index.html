@@ -28,7 +28,9 @@ button,input{font:inherit;color:inherit}
 header{flex:none;position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:2px solid var(--tinta);padding-top:13px;padding-bottom:11px;align-items:baseline}
 header .m{grid-column:1/3;font-weight:800;font-size:16px;letter-spacing:-.01em}
 header nav{grid-column:3/10;display:flex;gap:6px 20px;flex-wrap:wrap}
-#nube{grid-column:12/13;justify-self:end;position:relative;align-self:center}
+.cab-d{grid-column:12/13;justify-self:end;align-self:center;display:flex;gap:6px;align-items:center}#nube{position:relative}
+.guia-b{width:28px;height:26px;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);font:800 15px/1 inherit;font-family:inherit;cursor:pointer;padding:0;flex:none}
+.guia-b:hover{background:#fff}
 @media (min-width:821px) and (max-width:1300px){header nav{gap:6px 13px}header nav a{font-size:15px;gap:5px}header nav a i{width:8px;height:8px}}
 .nube-b{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);font-weight:600;font-size:13px;line-height:1;font-family:inherit;padding:5px 8px;cursor:pointer;position:relative}
 .nube-b:hover{background:#fff}
@@ -288,7 +290,7 @@ header nav a[aria-current=true]{border-bottom-color:var(--acento)}
   .fgr{display:flex;overflow-x:auto;scrollbar-width:none}.fz{flex:none}
   .ap .ver{grid-column:1/-1}.aviso .k,.av-l{grid-column:1/-1}.desp li{flex-wrap:wrap}.sv-t,.sv-r{grid-column:1/-1}.sv-r{position:static;margin-top:24px}.svf summary{grid-template-columns:1fr auto;}.svf .ti{grid-column:1/-1;font-size:14px}.svf .gr{font-size:24px}.cmp .cena,.cmp .lista{grid-column:1/-1}.cmp .lista{position:static;max-height:none;margin-top:26px}.art{grid-template-columns:22px 78px 1fr}.ap .ints{grid-row:auto;margin-top:14px}
   .qu{grid-template-columns:1fr 1fr;gap:10px}.qu .tj{min-height:0}.qu .tj b{font-size:19px}
-  header{padding-top:8px;padding-bottom:6px}header .m{grid-column:1/5;grid-row:1}.buscar{grid-column:5/10;grid-row:1;font-size:14px;min-width:0}.buscar kbd{display:none}#nube{grid-column:10/13;grid-row:1}
+  header{padding-top:8px;padding-bottom:6px}header .m{grid-column:1/5;grid-row:1}.buscar{grid-column:5/9;grid-row:1;font-size:14px;min-width:0}.buscar kbd{display:none}.cab-d{grid-column:9/13;grid-row:1}
   header nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;gap:14px;margin:8px calc(-1 * max(2.4vw,14px)) 0;padding:0 max(2.4vw,14px)}header nav::-webkit-scrollbar{display:none}header nav a{flex:none}
   .tgr{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sv-b input{font-size:18px}.rec .cab .meta .tj{display:none}
   .notas{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -490,6 +492,9 @@ import { JAPON } from "./ejemplos/itinerario-japon.js";
 import { ARROCES } from "./ejemplos/itinerario-arroces.js";
 import { TAILANDIA } from "./ejemplos/itinerario-tailandia.js";
 import { DIBUJOS } from "./ejemplos/dibujos-sushi.js";
+import { montarGuia } from "./ejemplos/guia.js";
+import { GUIA_COCINA } from "./ejemplos/guia-cocina.js";
+let guia = null; // modo guía (botón «?» de la cabecera)
 const $ = s => document.querySelector(s);
 document.head.insertAdjacentHTML("beforeend", `<style>${CSS_RELOJ}${CSS_PALETA}</style>`);
 const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"], ["tecnica", "Técnica"], ["vacio", "Sous vide"], ["calc", "Calculadoras"], ["compra", "Cenas"], ["cocina", "Mi cocina"]];
@@ -498,7 +503,7 @@ const todas = [...recetas.map(r => ({ ...r, s: "recetas" })), ...utensilios.map(
 const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
 function cab(s) {
-  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${(s === "utensilios" ? "cocina" : s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><button id="q" class="buscar" data-buscar aria-label="Buscar en toda la cocina"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Buscar</span><kbd>⌘K</kbd></button><div id="nube"></div>`; window.nubeN?.pintar();
+  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.map(([k, n]) => `<a href="#/${k}" ${(s === "utensilios" ? "cocina" : s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><button id="q" class="buscar" data-buscar aria-label="Buscar en toda la cocina"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Buscar</span><kbd>⌘K</kbd></button><div class="cab-d"><button class="guia-b" data-guia aria-label="Modo guía: la web te explica cada cosa" aria-pressed="${!!guia?.activa()}" title="Modo guía (tecla ?)">?</button><div id="nube"></div></div>`; window.nubeN?.pintar();
   const nav = $("#cab nav"), a = $("#cab nav a[aria-current]"); if (nav && a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
 }
 const n2 = i => String(i + 1).padStart(2, "0");
@@ -635,7 +640,7 @@ function pintarCk() {
   let el = $("#cocinar"); if (!el) { el = document.createElement("div"); el.id = "cocinar"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Modo cocinar"); document.body.appendChild(el); }
   const x = rec(ck.ids[ck.r]), N = x.pasos.length, p = x.pasos[ck.n], m = marcasDe(x.id), base = C.racionesBase(x), f = escala[x.id] == null ? 1 : base ? escala[x.id] / base : escala[x.id];
   const t = p && tiempoDe(p.min);
-  el.innerHTML = `<div class="ck-a">${ck.ids.length > 1 ? `<div class="ck-tabs">${ck.ids.map((id, i) => `<button data-ckr="${i}" aria-pressed="${i === ck.r}">${esc(rec(id).titulo.split(/[:(]/)[0])}</button>`).join("")}</div>` : `<b class="ck-tit">${esc(x.titulo.split(/[:(]/)[0].trim())}</b>`}<span class="ck-der">${SR ? `<button data-ckvoz aria-pressed="${!!voz}" title="Te lee los pasos; dile «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»">${voz ? "● Escuchando" : "Voz"}</button>` : ""}<button data-ckfuera>Cerrar ✕</button></span></div>
+  el.innerHTML = `<div class="ck-a">${ck.ids.length > 1 ? `<div class="ck-tabs">${ck.ids.map((id, i) => `<button data-ckr="${i}" aria-pressed="${i === ck.r}">${esc(rec(id).titulo.split(/[:(]/)[0])}</button>`).join("")}</div>` : `<b class="ck-tit">${esc(x.titulo.split(/[:(]/)[0].trim())}</b>`}<span class="ck-der">${SR ? `<button data-ckvoz aria-pressed="${!!voz}" title="Te lee los pasos; dile «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»">${voz ? "● Escuchando" : "Voz"}</button>` : ""}<button data-guia aria-label="Modo guía: te explica cada cosa" title="Modo guía (tecla ?)">?</button><button data-ckfuera>Cerrar ✕</button></span></div>
     ${voz ? `<p class="ck-ayuda">${oido ? `He oído <b class="ck-oido">«${esc(oido)}»</b> · ` : ""}Di «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»${vocesEs().length > 1 ? ` · <label class="ck-vsel">Voz <select data-ckvozsel>${vocesEs().map(v => `<option ${v === mejorVoz() ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label>` : ""}</p>` : ""}
     <div class="ck-c"><details class="ck-ing" ${ckIngAbierto() ? "open" : ""}><summary><h3>Ingredientes${f !== 1 ? ` · ×${nd(f)}` : ""}</h3></summary><ul>${x.ing.map((i, k) => filaIng(x, i, f, k, m.ing.has(k))).join("")}</ul></details>
       <div class="ck-p">${p ? `<small>Paso ${ck.n + 1} de ${N}${p.t ? " · " + inl(p.t) : ""}</small><p class="ck-txt">${conTiempos(inl(p.txt), x.titulo.split(/[:(]/)[0] + " · paso " + (ck.n + 1))}</p>
@@ -1335,6 +1340,7 @@ function repintarNube() { const a = document.activeElement; clearTimeout(tNube);
 addEventListener("nube-cambio", deLaNube);
 addEventListener("hashchange", () => { if (!/^#\/(recetas|utensilios)$/.test(location.hash)) q = ""; ruta(); scrollTo(0, 0); });
 montarRelojes();
+guia = montarGuia({ datos: GUIA_COCINA, clave: "cocina" }); window.guia = guia; // (las pruebas miran guia.estado())
 ruta();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(new URL(r.scope).pathname==new URL("./",location).pathname)r.unregister()}));</script>

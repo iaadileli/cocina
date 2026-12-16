@@ -1,0 +1,93 @@
+# Modo guía
+
+La web se explica a sí misma. Un botón **?** (o la tecla `?`) la pone en **negativo**: lo claro pasa a oscuro y lo oscuro al color de la guía. Así se ve enseguida que estás en la guía. Lo que se explica en cada momento aparece **con sus colores de verdad**, recortado del negativo, y con un marco.
+
+Debajo, la web sigue funcionando.
+
+## Qué ofrece
+
+0. **¿Qué necesitas?** Un buscador arriba del panel. Busca a la vez en las tareas, en «Algo no va» y en las piezas de todas las páginas. Si lo que buscas está en otra página, te lleva y te lo señala.
+1. **Enséñame esta página.** Un recorrido por las piezas de la pantalla en la que estás, en orden, con «Atrás» y «Siguiente» (también con las flechas del teclado).
+2. **¿Qué es esto?** Tocas cualquier cosa y te dice qué es. Mientras está activo, los toques no llegan a la web, así que no se cambia nada por error; desplazarte sí funciona. En el ordenador, al pasar el ratón se marca con una línea discontinua lo que tiene explicación.
+3. **Quiero…** Tareas guiadas paso a paso, aunque crucen varias páginas. Si un paso pide que hagas algo (pulsar, escribir), la guía espera a que lo hagas y sigue sola. Las tareas terminadas quedan marcadas con ✓ en ese dispositivo.
+
+4. **Algo no va.** Problemas, no funciones: «No veo mis cosas en otro móvil», «He borrado algo sin querer», «El temporizador no suena»…
+5. **Seguir con…** Si dejas una tarea a medias, al volver a la guía te ofrece seguir por donde ibas. Si te vas de la página en mitad de un paso, la burbuja te dice dónde estaba y te ofrece «Llévame».
+
+Para salir: la ×, `Esc` o el mismo botón **?**. El panel se puede plegar (–) y se queda como una pestaña «Guía». La pestaña, y el aviso de «¿Qué es esto?», buscan solos un sitio donde no tapen botones de la web.
+
+El panel enseña primero lo de la página en la que estás («Aquí puedes»). El resto va plegado en «Todo lo que puedes hacer». El texto de bienvenida solo sale la primera vez.
+
+## Cómo se pone en otra web
+
+El motor es un solo fichero sin dependencias: `ejemplos/guia.js`. El contenido de cada web va aparte (aquí, `ejemplos/guia-cocina.js`).
+
+```html
+<button data-guia aria-label="Modo guía">?</button>
+<script type="module">
+  import { montarGuia } from "./guia.js";
+  import { GUIA } from "./guia-contenido.js";
+  montarGuia({ datos: GUIA, clave: "mi-web", colores: { luz: "#f2b705", tinta: "#111", papel: "#f7f7f4" } });
+</script>
+```
+
+- Cualquier elemento con `data-guia` enciende y apaga la guía. Pueden ser varios, por ejemplo uno en la cabecera y otro dentro de una ventana que tape la cabecera.
+- `colores.luz` es el color del negativo y de los marcos. Con fondo claro y letra oscura, el resultado es «letra del color de la guía sobre negro».
+- `clave` separa lo guardado (tareas hechas, panel plegado) si hay varias webs en el mismo dominio.
+
+### El contenido
+
+```js
+export const GUIA = {
+  intro: "Texto de arriba del panel (opcional).",
+  piezas: {
+    // clave libre; costumbre: «página.cosa». `sel` admite alternativas separadas por comas: vale la primera VISIBLE
+    "cab.buscar":  { sel: "#q", ruta: "*", t: "Buscar", txt: "Qué es y para qué sirve, en una o dos frases.", haz: "Pruébalo: …" },
+    "receta.ing":  { sel: "#ing", ruta: "receta", t: "Ingredientes", txt: "…", abrir: "details.ing" }, // `abrir`: lo que hay que pulsar/abrir antes para que se vea
+    "notas.iconos": { sel: "#iconos-l", ruta: "notas", t: "Iconos", txt: "…", txtMovil: "texto distinto en el móvil", con: ".pnl-ic" } // `con`: lo que se despliega y entra en el recorte
+  },
+  paginas: [ // la primera que case manda: van de lo más concreto a lo más general
+    { id: "cocinar", cuando: "#cocinar", nombre: "Modo cocinar", resumen: "…", recorrido: [ … ] }, // `cuando`: ventana sin ruta propia
+    { id: "receta", ruta: "^#/recetas/.+", url: "#/recetas/una-de-ejemplo", nombre: "Una receta", resumen: "…", recorrido: ["receta.ing", …] } // `url`: a dónde ir para enseñar sus piezas desde el buscador
+  ],
+  tareas: [
+    { id: "cena", t: "Planear una cena", para: "Una frase de para qué.", en: ["compra"], portada: false, // `en`: páginas donde sale en «Aquí puedes»; `portada`: sale en todas hasta que se hace
+      pasos: [
+        { ir: "#/compra" },                                                   // te lleva
+        { pieza: "compra.anadir", haz: "Escribe «curry» y elige uno.", espera: { existe: ".pl" } }, // espera a que lo hagas
+        { pieza: "compra.lista" },                                             // solo explica
+        { sel: ".otra", t: "Título", txt: "Texto suelto, sin pieza." }
+      ] }
+  ],
+  problemas: [
+    { t: "El temporizador no suena", txt: "Qué hacer.", claves: "palabras para el buscador", pieza: "cab.x", ir: "#/ruta" } // pieza e ir, opcionales
+  ]
+};
+```
+
+Si una espera ya se cumple al llegar al paso, la guía sigue sola. Ojo con las esperas que pueden cumplirse sin hacer nada (porque ya había datos de antes): elige un selector que solo aparezca con la acción.
+
+**Esperas:**
+- `{ ruta: "regex" }`: hasta que la dirección case.
+- `{ existe: "selector" }`: hasta que aparezca algo visible.
+- `{ clic: true }`: hasta que pulses lo señalado.
+
+**Reglas de escritura:**
+- `t` de 1 a 4 palabras; `txt` de 1 a 2 frases; `haz` es una acción concreta.
+- Se puede marcar en **negrita** con `**así**`.
+- Tono de manual: de tú, sin nombres de personas, sin halagos.
+- Si algo no está en pantalla, el recorrido se lo salta.
+
+## Detalles técnicos
+
+- **El negativo.** Son cuatro capas fijas encima de todo, con `mix-blend-mode`:
+  1. `saturation` con gris, que pasa la página a blanco y negro;
+  2. `difference` con blanco, que la invierte;
+  3. `color-dodge` con gris oscuro, que sube los grises para que el texto secundario se lea;
+  4. `multiply` con el color, que la convierte en duotono.
+
+  Las capas tienen que ser **hijas directas de `<body>`**. Si algo entre medias crea un contexto de apilamiento, la mezcla deja de ver la página.
+- **El hueco** es un `clip-path: path(evenodd, …)` que se recalcula en cada fotograma (`requestAnimationFrame`). Así sigue a lo señalado si haces scroll o si la web se repinta.
+- **Qué es «visible».** Ocupa sitio, no está oculto y no lo tapa una ventana fija grande de la web (como una pantalla de cocinar o un buscador encima de todo).
+- **Navegadores.** Probado en Chromium y en WebKit (Safari), en Mac y en móvil, con `test/salida/guia.mjs`.
+  - En macOS 14, el WebKit de Playwright necesita Playwright 1.59. Ruta: `PW_WEBKIT=…/playwright-core/index.mjs node test/salida/guia.mjs <url> webkit`.
