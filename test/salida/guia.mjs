@@ -98,7 +98,7 @@ for (const [n, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { width
   ok((await p.locator(".gu-burb h2").innerText()) === "Buscar" && await p.locator("#paleta").isHidden(), "«¿Qué es esto?» explica Buscar y no abre el buscador");
   await p.click("[data-cnueva]", { force: true }); await p.waitForTimeout(300);
   const nc = await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra") || "{}").cenas?.length);
-  ok((await p.locator(".gu-burb h2").innerText()) === "Otra cena", "explica «+ Otra cena»…"); ok(nc === undefined || nc === 1, "…sin crear una cena");
+  ok((await p.locator(".gu-burb h2").innerText()) === "+ Otra cena", "explica «+ Otra cena»…"); ok(nc === undefined || nc === 1, "…sin crear una cena");
   await p.keyboard.press("Escape"); await p.waitForTimeout(200);
   // tareas
   for (const t of ["vuelta", ...Object.keys(ACC)]) {

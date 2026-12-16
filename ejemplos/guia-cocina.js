@@ -1,1240 +1,1240 @@
 // Contenido del modo guía de esta web (el motor está en guia.js; el formato, en GUIA.md).
 // Selectores comprobados con Playwright en Mac (1440×900) y móvil (390×844). Si cambias la interfaz, corre test/salida/guia.mjs.
 export const GUIA_COCINA = {
- "intro": "La web se ha puesto en negativo: así sabes que estás en la guía. Todo sigue funcionando y, cada vez que tocas algo, aquí al lado te digo qué es y qué opciones tiene. Si buscas cómo se hace algo, escríbelo aquí.",
+ "intro": "Te doy la bienvenida a la guía. La web se ha puesto con el fondo negro, como un negativo de foto, para que se note que estás aquí. Todo sigue funcionando igual: toca lo que quieras y aquí al lado te cuento qué es y para qué sirve. Si quieres saber cómo se hace algo, escríbelo aquí y te lo busco.",
  "piezas": {
   "cab.marca": {
    "sel": "#cab .m",
    "ruta": "*",
-   "t": "Portada",
-   "txt": "La palabra «Cocina» lleva siempre a la portada, que es Notas."
+   "t": "Cocina",
+   "txt": "La palabra «Cocina», arriba del todo, te devuelve siempre al principio de la web, que son tus Notas."
   },
   "cab.secciones": {
    "sel": "#cab nav",
    "ruta": "*",
-   "t": "Secciones",
-   "txt": "Las ocho partes de la web. La que estás viendo sale subrayada. En el móvil la fila se desliza de lado para ver las que no caben.",
-   "haz": "Pruébalo: pulsa «Recetas»."
+   "t": "Las secciones de arriba",
+   "txt": "Las secciones son las partes de la web: Notas, Recetas, Aprender… Cada una guarda un tipo de cosa. La que estás viendo sale subrayada; en el móvil desliza la fila de lado para ver las que no caben.",
+   "haz": "Pruébalo: toca «Recetas» para ir a esa parte."
   },
   "cab.s-notas": {
    "sel": "#cab nav a[href='#/notas']",
    "ruta": "*",
    "t": "Notas",
-   "txt": "Lienzos en blanco para apuntar, dibujar y pegar fotos, audios e iconos."
+   "txt": "Tus **lienzos**: hojas en blanco sin bordes donde apuntar, dibujar y pegar fotos, audios o iconos, como un cuaderno de cocina."
   },
   "cab.s-recetas": {
    "sel": "#cab nav a[href='#/recetas']",
    "ruta": "*",
    "t": "Recetas",
-   "txt": "Todas las recetas, por orden alfabético y con filtros."
+   "txt": "Aquí están todas las recetas, ordenadas de la A a la Z. Puedes filtrarlas para ver solo las que te interesan."
   },
   "cab.s-aprender": {
    "sel": "#cab nav a[href='#/aprender']",
    "ruta": "*",
    "t": "Aprender",
-   "txt": "Platos que quieres que te salgan mejor, con tus intentos apuntados, e itinerarios para aprender poco a poco."
+   "txt": "Los platos que quieres que te salgan mejor, con lo que vas apuntando de cada intento. También hay **itinerarios**: caminos por etapas para aprender una cocina, con prácticas ordenadas de lo básico a lo más fino."
   },
   "cab.s-tecnica": {
    "sel": "#cab nav a[href='#/tecnica']",
    "ruta": "*",
    "t": "Técnica",
-   "txt": "Catálogo de técnicas: qué son, cómo se hacen y con qué receta practicarlas."
+   "txt": "Las técnicas de cocina explicadas una a una: qué son, cómo se hacen y con qué receta de la web puedes practicarlas."
   },
   "cab.s-vacio": {
    "sel": "#cab nav a[href='#/vacio']",
    "ruta": "*",
    "t": "Sous vide",
-   "txt": "Tabla de temperaturas y tiempos para cocinar al vacío, con sus fuentes."
+   "txt": "El **sous vide** es cocinar al vacío, en bolsa dentro de agua a temperatura exacta. Aquí tienes una tabla con la temperatura y el tiempo de cada alimento, y de dónde sale cada dato."
   },
   "cab.s-calc": {
    "sel": "#cab nav a[href='#/calc']",
    "ruta": "*",
    "t": "Calculadoras",
-   "txt": "Cuentas de cocina: sal, salmuera, masas, moldes, conversiones y tiempos de pasteurizado."
+   "txt": "Una **calculadora** es una cuenta de cocina ya hecha: pones tus cantidades y te da el resultado. Hay para sal, salmueras, masas, moldes, cambiar de medida y cuánto pasteurizar, es decir, cuánto tiempo hace falta para que sea seguro comerlo."
   },
   "cab.s-compra": {
    "sel": "#cab nav a[href='#/compra']",
    "ruta": "*",
    "t": "Cenas",
-   "txt": "Planea una cena con varios platos: la lista de la compra y el plan del día salen solos."
+   "txt": "Para preparar una cena de varios platos. Eliges los platos y la web te hace sola la lista de la compra y el plan del día."
   },
   "cab.s-cocina": {
    "sel": "#cab nav a[href='#/cocina']",
    "ruta": "*",
    "t": "Mi cocina",
-   "txt": "Fermentos en marcha con avisos, despensa y fichas de utensilios."
+   "txt": "Lo que pasa en tu cocina: los **fermentos** que tienes en marcha (cosas que reposan días, como un encurtido) con avisos, lo que tienes en la despensa y fichas de tus utensilios."
   },
   "cab.buscar": {
    "sel": "#q",
    "ruta": "*",
    "t": "Buscar",
-   "txt": "Busca en toda la web y, si escribes un tiempo como «10 min», ofrece un temporizador. En el ordenador también se abre con ⌘K o «/».",
-   "haz": "Pruébalo: púlsalo y escribe «curry»."
+   "txt": "Escribe lo que buscas y te lo encuentra en toda la web. Si escribes un tiempo, como «10 min», te ofrece poner un temporizador. En el ordenador también se abre con la tecla ⌘ (la de «cmd» del Mac) y la K a la vez, o con la tecla «/».",
+   "haz": "Pruébalo: tócalo y escribe «curry»."
   },
   "cab.nube": {
    "sel": "#nube .nube-b",
    "ruta": "*",
    "t": "Tu cuenta",
-   "txt": "Entra con tu cuenta de Google para guardar notas, cenas, Aprender, Mi cocina, favoritas y fotos, y verlas igual en todos tus dispositivos. Sin entrar, todo se queda solo en este navegador."
+   "txt": "Si entras con tu cuenta de Google, tus notas, cenas, favoritas, fotos y lo que apuntas en Aprender y Mi cocina se ven igual en todos tus aparatos. Si no, se queda solo en este navegador (el programa con el que abres la web, como Safari o Chrome)."
   },
   "global.aviso": {
    "sel": "#aviso:not([hidden])",
    "ruta": "*",
    "t": "Hoy toca",
-   "txt": "Aviso con lo que toca hoy de tus fermentos en marcha. Sale arriba en todas las páginas menos en Mi cocina."
+   "txt": "Este aviso te recuerda lo que hoy tienes que hacer con tus fermentos en marcha. Sale arriba en todas las páginas, menos en Mi cocina."
   },
   "global.aviso-hecho": {
    "sel": "#aviso [data-hecho]",
    "ruta": "*",
    "t": "Hecho",
-   "txt": "Marca ese paso del fermento como hecho y el aviso desaparece."
+   "txt": "Púlsalo cuando ya hayas hecho ese paso del fermento: queda apuntado y el aviso desaparece."
   },
   "reloj.caja": {
    "sel": "#relojes .rlj",
    "ruta": "*",
    "t": "Temporizador",
-   "txt": "Cuenta atrás que flota abajo a la derecha en todas las páginas, aunque recargues. Puedes tener varios; al acabar pita y parpadea."
+   "txt": "Una cuenta atrás que se queda abajo a la derecha, vayas a la página que vayas, aunque vuelvas a cargar la web. Puedes tener varios a la vez; cuando acaba, pita y parpadea."
   },
   "reloj.mas": {
    "sel": "#relojes [data-rmas]",
    "ruta": "*",
    "t": "Un minuto más",
-   "txt": "Añade un minuto a ese temporizador."
+   "txt": "Le suma un minuto a ese temporizador, por si a lo que tienes al fuego le falta un poco."
   },
   "reloj.pausa": {
    "sel": "#relojes [data-rpausa]",
    "ruta": "*",
    "t": "Pausa",
-   "txt": "Para la cuenta atrás; púlsalo otra vez para seguir."
+   "txt": "Detiene la cuenta atrás. Púlsalo otra vez y sigue donde la dejaste."
   },
   "reloj.quitar": {
    "sel": "#relojes [data-rfuera]",
    "ruta": "*",
    "t": "Quitar",
-   "txt": "Quita el temporizador. Cuando suena, vuelve a pitar cada 10 segundos durante un minuto o hasta que lo quites."
+   "txt": "Quita el temporizador. Cuando suena, vuelve a pitar cada 10 segundos durante un minuto, o hasta que lo quites con este botón."
   },
   "paleta.caja": {
    "sel": "#paleta .pal",
    "ruta": "*",
    "t": "Buscador",
-   "txt": "Escribe y elige un resultado para ir allí. Con el teclado: flechas para moverte, Intro para abrir y Esc para cerrar."
+   "txt": "Escribe lo que buscas y toca un resultado para ir allí. Con el teclado del ordenador: las flechas para moverte, Intro para abrir y Esc para cerrar."
   },
   "paleta.campo": {
    "sel": "#paleta input",
    "ruta": "*",
    "t": "Qué buscas",
-   "txt": "Busca por nombre, país, ingrediente o tipo. Con «10 min» te ofrece un temporizador; con una palabra, ver las recetas que la tienen en el título o añadirla a la despensa.",
+   "txt": "Escribe un nombre, un país, un ingrediente o un tipo de plato. Si pones «10 min», te ofrece un temporizador. Con una palabra, te deja ver las recetas que la llevan en el título o añadirla a tu despensa.",
    "haz": "Pruébalo: escribe «10 min»."
   },
   "paleta.extra": {
    "sel": "#paleta li [data-extra]",
    "ruta": "*",
    "t": "+ cena",
-   "txt": "Añade esa receta a la cena elegida en Cenas y te lleva allí. En el ordenador, ⌘ + Intro hace lo mismo."
+   "txt": "Mete esa receta en la cena que tengas abierta en Cenas y te lleva allí. En el ordenador también puedes pulsar ⌘ e Intro a la vez."
   },
   "notas.lienzos": {
    "sel": "#lz",
    "ruta": "notas",
-   "t": "Tus lienzos",
-   "txt": "La lista de lienzos, hojas infinitas para apuntar y dibujar. Pulsa uno para abrirlo (en el móvil salen como pestañas).",
-   "haz": "Pruébalo: pulsa «Ideas sueltas»."
+   "t": "La lista de tus lienzos",
+   "txt": "Un **lienzo** es una hoja en blanco sin bordes para apuntar, dibujar y pegar cosas. Aquí tienes todos los tuyos: toca uno para abrirlo. En el móvil salen arriba, uno al lado de otro.",
+   "haz": "Pruébalo: toca «Ideas sueltas»."
   },
   "notas.lienzo-actual": {
    "sel": "#lz a[aria-current='true']",
    "ruta": "notas",
-   "t": "Lienzo abierto",
-   "txt": "El lienzo que estás viendo sale marcado."
+   "t": "El lienzo que tienes abierto",
+   "txt": "Sale marcado en la lista para que sepas en qué hoja estás."
   },
   "notas.borrar": {
    "sel": "#lz .bz",
    "ruta": "notas",
-   "t": "Borrar lienzo",
-   "txt": "Borra el lienzo con todo lo que tiene. Antes pregunta en la misma fila; nada se borra sin confirmar."
+   "t": "Borrar este lienzo",
+   "txt": "Tira el lienzo entero, con todo lo que tenga dentro. Antes te pregunta en esa misma línea: no se borra nada hasta que lo confirmas."
   },
   "notas.nuevo": {
    "sel": "#nuevo",
    "ruta": "notas",
-   "t": "Lienzo nuevo",
-   "txt": "Crea un lienzo vacío y lo abre.",
-   "haz": "Pruébalo: pulsa «+ Lienzo nuevo»."
+   "t": "+ Lienzo nuevo",
+   "txt": "Te da una hoja en blanco nueva y te la abre para que empieces a apuntar.",
+   "haz": "Pruébalo: toca «+ Lienzo nuevo»."
   },
   "notas.lienzo": {
    "sel": ".pane.activo, .pane",
    "ruta": "notas",
    "t": "El lienzo",
-   "txt": "La hoja de puntos. Arrastra para moverte; para acercar, usa la rueda con ⌘ (Ctrl en Windows). En el ordenador se ven dos lienzos a la vez.",
-   "txtMovil": "La hoja de puntos. Arrastra para moverte y pellizca con dos dedos para acercar o alejar."
+   "txt": "Es la hoja donde apuntas y dibujas; el fondo lleva puntitos para guiarte. Arrastra para moverte por ella; para acercarte, gira la rueda del ratón con ⌘ pulsada (Ctrl en Windows). En el ordenador ves dos lienzos a la vez.",
+   "txtMovil": "Es el lienzo, la hoja donde apuntas y dibujas. Arrastra con el dedo para moverte y pellizca con dos dedos para acercarte o alejarte."
   },
   "notas.nombre": {
    "sel": ".pane.activo .nombre, .pane .nombre",
    "ruta": "notas",
-   "t": "Nombre del lienzo",
-   "txt": "Toca el nombre y cámbialo. Se guarda solo."
+   "t": "El nombre del lienzo",
+   "txt": "Toca el nombre y escribe el que quieras, por ejemplo «Cena del sábado». Se guarda solo, sin darle a nada."
   },
   "notas.herramientas": {
    "sel": "#barra-l, .nts .herr",
    "ruta": "notas",
-   "t": "Herramientas",
-   "txt": "Lo que hace el dedo o el ratón en el lienzo: mover, seleccionar, dibujar, borrar, escribir… La elegida sale marcada; en el ordenador, cada una tiene su letra de atajo."
+   "t": "Las herramientas",
+   "txt": "Eliges qué hace tu dedo o tu ratón sobre la hoja: mover, elegir cosas, dibujar, borrar, escribir… La que estás usando sale marcada. En el ordenador, cada una se elige también con una tecla."
   },
   "notas.mover": {
    "sel": "[data-h='mover']",
    "ruta": "notas",
    "t": "Mover",
-   "txt": "Arrastra para desplazarte por el lienzo y para mover lo que toques."
+   "txt": "Con esta elegida, arrastras para pasearte por la hoja, y si tocas algo, lo cambias de sitio."
   },
   "notas.selec": {
    "sel": "[data-h='selec']",
    "ruta": "notas",
    "t": "Seleccionar",
-   "txt": "Toca algo para elegirlo, o arrastra un recuadro para elegir varias cosas. Encima sale un menú negro con lo que puedes hacer."
+   "txt": "Toca algo para elegirlo, o arrastra un recuadro alrededor para coger varias cosas a la vez. Encima te sale un menú negro con lo que puedes hacer con ellas."
   },
   "notas.lapiz": {
    "sel": "[data-h='lapiz']",
    "ruta": "notas",
    "t": "Lápiz",
-   "txt": "Dibuja a mano alzada con el color elegido.",
-   "haz": "Pruébalo: pulsa «Lápiz» y dibuja algo en el lienzo."
+   "txt": "Para dibujar a mano, como con un boli, en el color que tengas elegido.",
+   "haz": "Pruébalo: toca «Lápiz» y dibuja algo en la hoja."
   },
   "notas.resaltar": {
    "sel": "[data-h='resaltar']",
    "ruta": "notas",
    "t": "Resaltador",
-   "txt": "Trazo grueso y transparente que queda debajo de lo demás, para subrayar."
+   "txt": "Como un rotulador fosforito: hace un trazo gordo y transparente que queda por debajo de lo demás, para subrayar lo importante."
   },
   "notas.goma": {
    "sel": "[data-h='borrar']",
    "ruta": "notas",
    "t": "Goma",
-   "txt": "De un dibujo borra solo el trozo que tocas; textos, notas, iconos, fotos y audios se borran enteros."
+   "txt": "Si borras un dibujo, solo quita el trozo que tocas. Los textos, notas, iconos, fotos y audios se van enteros de una vez."
   },
   "notas.texto": {
    "sel": "[data-h='texto']",
    "ruta": "notas",
    "t": "Texto",
-   "txt": "Toca el lienzo y escribe."
+   "txt": "Toca en cualquier sitio de la hoja y escribe lo que quieras."
   },
   "notas.nota": {
    "sel": "[data-h='nota']",
    "ruta": "notas",
    "t": "Nota",
-   "txt": "Pega una nota adhesiva de color en el sitio que toques, para escribir dentro."
+   "txt": "Pega un pósit de color donde toques, para escribir dentro, como en la puerta de la nevera."
   },
   "notas.formas": {
    "sel": "[data-h='forma'], .pop [data-forma='rect']",
    "ruta": "notas",
    "t": "Formas",
-   "txt": "Rectángulo, elipse o flecha: arrastra para dibujarla. Con la tecla Mayúsculas (⇧) sale un cuadrado, un círculo o una flecha recta, horizontal o en diagonal."
+   "txt": "Para dibujar un rectángulo, un óvalo o una flecha: arrastra sobre la hoja. Si mantienes pulsada la tecla de mayúsculas (⇧), sale un cuadrado, un círculo o una flecha bien recta, tumbada o en diagonal."
   },
   "notas.conector": {
    "sel": "[data-h='conector']",
    "ruta": "notas",
    "t": "Conector",
-   "txt": "Flecha que une dos cosas del lienzo y las sigue cuando las mueves. Arrastra de una a otra."
+   "txt": "Una flecha que une dos cosas de la hoja y las sigue si las mueves, por ejemplo de un ingrediente a su receta. Arrastra de una cosa a la otra."
   },
   "notas.colores": {
    "sel": ".herr [data-h='color'], #barra-l .lcol",
    "ruta": "notas",
    "t": "Color",
-   "txt": "Color de lo nuevo que dibujes o escribas: lápiz, resaltador, texto, formas, conectores e iconos.",
+   "txt": "El color de lo próximo que dibujes o escribas: lápiz, resaltador, texto, formas, conectores e iconos. Lo que ya está puesto no cambia: para eso, tócalo y usa el color de su menú negro.",
    "con": "#barra-l .lcol"
   },
   "notas.audio": {
    "sel": "[data-h='audio']",
    "ruta": "notas",
    "t": "Audio",
-   "txt": "Graba una nota de voz de hasta 10 minutos y, si el navegador puede, la pasa a texto. Púlsalo otra vez para parar."
+   "txt": "Graba una nota de voz de hasta 10 minutos y, si tu móvil u ordenador lo permite, la convierte en texto. Tócalo otra vez para dejar de grabar."
   },
   "notas.foto": {
    "sel": "[data-h='foto']",
    "ruta": "notas",
    "t": "Foto",
-   "txt": "Pone una foto de tu dispositivo (o hecha con la cámara) en el centro de lo que ves."
+   "txt": "Pone en el centro de lo que estás viendo una foto de tu móvil u ordenador, o una que hagas en ese momento con la cámara."
   },
   "notas.iconos": {
    "sel": "#iconos-l, [data-h='iconos']",
    "ruta": "notas",
    "t": "Iconos",
-   "txt": "Más de 400 dibujos de ingredientes y utensilios. Toca uno para ponerlo en el centro de lo que ves; en el ordenador también puedes arrastrarlo al lienzo.",
+   "txt": "Los **iconos** son más de 400 dibujitos de ingredientes y utensilios para decorar o explicar tus notas. Toca uno y aparece en el centro de lo que ves; en el ordenador también puedes arrastrarlo al lienzo.",
    "haz": "Pruébalo: busca «ajo» y toca el icono.",
    "con": ".pnl-ic"
   },
   "notas.iconos-buscar": {
    "sel": ".pnl-ic input",
    "ruta": "notas",
-   "t": "Buscar icono",
-   "txt": "Escribe un nombre (ajo, palillos, gamba…) y salen los iconos que coinciden."
+   "t": "Buscar un icono",
+   "txt": "Escribe lo que buscas (ajo, palillos, gamba…) y te salen los iconos que encajan."
   },
   "notas.iconos-estilo": {
    "sel": ".pnl-ic .estilo",
    "ruta": "notas",
    "t": "Dibujo o color",
-   "txt": "Cambia el estilo de todos los iconos: de línea, en el color elegido, o a todo color."
+   "txt": "Cambia cómo se ven todos los iconos: solo con línea, en el color que tengas elegido, o a todo color."
   },
   "notas.iconos-cats": {
    "sel": ".pnl-ic .cats select",
    "ruta": "notas",
-   "t": "Categorías",
-   "txt": "Muestra solo una categoría de iconos (verduras, pescados, utensilios…)."
+   "t": "Tipos de icono",
+   "txt": "Para ver solo un grupo de iconos: verduras, pescados, utensilios…"
   },
   "notas.deshacer": {
    "sel": "[data-h='deshacer']",
    "ruta": "notas",
    "t": "Deshacer",
-   "txt": "Deshace lo último que hiciste en el lienzo activo (⌘Z en el ordenador)."
+   "txt": "Quita lo último que hiciste en el lienzo en el que estás. En el ordenador, también con ⌘ y la tecla Z."
   },
   "notas.uno": {
    "sel": "[data-h='uno'], [data-h='dos']",
    "ruta": "notas",
    "t": "Uno o dos lienzos",
-   "txt": "Cambia entre ver un lienzo o dos lado a lado. En el ordenador, con dos abiertos puedes copiar de uno a otro con ⌘C y ⌘V."
+   "txt": "Para ver un solo lienzo o dos, uno al lado del otro. En el ordenador, con dos abiertos puedes copiar algo de uno (⌘ y C) y pegarlo en el otro (⌘ y V)."
   },
   "notas.mas": {
    "sel": "[data-h='mas']",
    "ruta": "notas",
    "t": "Más herramientas",
-   "txt": "En el móvil, abre lo que no cabe en la barra: resaltador, nota, conector, formas, foto y ver uno o dos lienzos."
+   "txt": "En el móvil no cabe todo abajo. Aquí está lo que falta: el Resaltador (como un fosforito), la Nota (un pósit), el Conector (flechas que unen cosas), las Formas, la Foto y ver uno o dos lienzos."
   },
   "notas.zoom": {
    "sel": ".pane.activo .zoom, .pane .zoom",
    "ruta": "notas",
-   "t": "Barra del lienzo",
-   "txt": "Vistas guardadas, zoom, ver todo y minimapa del lienzo."
+   "t": "Los botones para moverte por la hoja",
+   "txt": "Sirven para acercarte y alejarte, ver el lienzo entero de golpe, sacar un mapa pequeño de la hoja o guardar un sitio para volver a él."
   },
   "notas.marcador": {
    "sel": ".pane.activo [data-z='escenas'], .pane [data-z='escenas']",
    "ruta": "notas",
-   "t": "Vistas guardadas",
-   "txt": "Guarda el sitio y el zoom que estás viendo con un nombre, para volver ahí de un toque."
+   "t": "Sitios guardados",
+   "txt": "Guarda con un nombre el trozo del lienzo que estás viendo, tan cerca o tan lejos como lo ves, para volver ahí de un toque. Como un marcapáginas."
   },
   "notas.alejar": {
    "sel": ".pane.activo [data-z='menos'], .pane [data-z='menos']",
    "ruta": "notas",
    "t": "Alejar",
-   "txt": "Aleja la vista para ver más lienzo."
+   "txt": "Te aleja de la hoja para ver más cosas de una vez."
   },
   "notas.porcentaje": {
    "sel": ".pane.activo .zoom span, .pane .zoom span",
    "ruta": "notas",
-   "t": "Zoom",
-   "txt": "El zoom actual. Tócalo para volver al 100 %."
+   "t": "Lo cerca que estás",
+   "txt": "El número dice cuánto te has acercado a la hoja. Tócalo para volver al tamaño normal (100 %)."
   },
   "notas.acercar": {
    "sel": ".pane.activo [data-z='mas'], .pane [data-z='mas']",
    "ruta": "notas",
    "t": "Acercar",
-   "txt": "Acerca la vista. Se puede llegar muy cerca para escribir en pequeño."
+   "txt": "Te acerca a la hoja. Puedes acercarte mucho, para escribir en pequeño."
   },
   "notas.vertodo": {
    "sel": ".pane.activo [data-z='encajar'], .pane [data-z='encajar']",
    "ruta": "notas",
    "t": "Ver todo",
-   "txt": "Ajusta la vista para que quepa todo lo que hay en el lienzo. No es pantalla completa."
+   "txt": "Coloca la vista para que te quepa en la pantalla todo lo que hay en el lienzo. No pone la web a pantalla completa."
   },
   "notas.minimapa": {
    "sel": ".pane.activo [data-z='mapa'], .pane [data-z='mapa']",
    "ruta": "notas",
    "t": "Minimapa",
-   "txt": "Muestra u oculta un mapa pequeño del lienzo. Toca o arrastra en él para ir a otra zona."
+   "txt": "Saca o esconde un mapa pequeño de toda la hoja. Toca o arrastra en el mapa para ir a otra parte."
   },
   "notas.mapa": {
    "sel": ".pane .mapa:not([hidden])",
    "ruta": "notas",
-   "t": "El minimapa",
-   "txt": "Todo el lienzo en pequeño; el recuadro es lo que ves ahora."
+   "t": "El mapa pequeño",
+   "txt": "Es todo el lienzo en pequeño. El recuadro marca el trozo que estás viendo ahora."
   },
   "notas.flecha": {
    "sel": ".pane .flecha",
    "ruta": "notas",
-   "t": "Fuera de la vista",
-   "txt": "Avisa de que hay algo fuera de la pantalla en esa dirección. Tócala para ir hasta ello."
+   "t": "Hay algo por aquí",
+   "txt": "Esta flecha te avisa de que hay cosas fuera de la pantalla en esa dirección. Tócala y te lleva hasta ellas."
   },
   "notas.msel": {
    "sel": ".pane .msel",
    "ruta": "notas",
-   "t": "Menú de lo elegido",
-   "txt": "Duplicar, traer delante o mandar detrás, agrandar o achicar, color, bloquear y borrar lo que has seleccionado."
+   "t": "El menú de lo que has elegido",
+   "txt": "Lo que puedes hacer con lo que tienes elegido: duplicarlo, ponerlo encima o debajo de lo demás, agrandarlo o achicarlo, cambiarle el color, dejarlo fijo para no moverlo sin querer o borrarlo."
   },
   "recetas.letras": {
    "sel": ".letras",
    "ruta": "recetas",
-   "t": "Letras",
-   "txt": "Toca una letra para saltar a las recetas que empiezan por ella. Las grises no tienen ninguna."
+   "t": "Las letras",
+   "txt": "Toca una letra para ir a las recetas que empiezan por ella, como en una agenda. Las que salen en gris no tienen ninguna."
   },
   "recetas.contador": {
    "sel": ".letras > span",
    "ruta": "recetas",
-   "t": "Cuántas salen",
-   "txt": "Cuántas recetas cumplen los filtros que has puesto."
+   "t": "Cuántas recetas salen",
+   "txt": "Te dice cuántas recetas quedan con lo que has elegido para filtrar."
   },
   "recetas.indice": {
    "sel": ".indice",
    "ruta": "recetas",
-   "t": "Índice",
-   "txt": "Todas las recetas por orden alfabético, con su país. Las favoritas llevan ★. Toca una para abrirla."
+   "t": "La lista de recetas",
+   "txt": "Todas las recetas por orden alfabético, con su país. Las que tienes como favoritas llevan una ★. Toca una para abrirla."
   },
   "recetas.fila": {
    "sel": ".indice li a",
    "ruta": "recetas",
    "t": "Una receta",
-   "txt": "Tócala para abrir la receta completa.",
+   "txt": "Tócala para abrirla y ver la receta entera.",
    "haz": "Pruébalo: abre la primera."
   },
   "recetas.filtros": {
    "sel": "#filtros",
    "ruta": "recetas",
-   "t": "Filtrar",
-   "txt": "Tarjetas para quedarte solo con lo que buscas: origen, tipo, lo que lleva y cómo se hace. Si eliges varias, salen las recetas que cumplen todas (en el móvil, cada fila se desliza de lado)."
+   "t": "Filtrar recetas",
+   "txt": "Tarjetas para quedarte solo con lo que te apetece: de dónde es, qué tipo de plato, qué lleva y cómo se hace. Si eliges varias, salen las recetas que cumplen todas. En el móvil, cada fila se desliza de lado."
   },
   "recetas.filtro": {
    "sel": "#filtros .fz",
    "ruta": "recetas",
-   "t": "Un filtro",
-   "txt": "Cada tarjeta dice cuántas recetas quedarían. Tócala para activarla y otra vez para quitarla.",
+   "t": "Una tarjeta de filtro",
+   "txt": "Cada una dice cuántas recetas quedarían si la eliges. Tócala para elegirla y otra vez para quitarla.",
    "haz": "Pruébalo: toca «Tailandia»."
   },
   "recetas.quitar": {
    "sel": "[data-fz-limpiar]",
    "ruta": "recetas",
    "t": "Quitar filtros",
-   "txt": "Quita todos los filtros de golpe."
+   "txt": "Quita de golpe todo lo que habías elegido para filtrar y vuelven a salir todas las recetas."
   },
   "recetas.busqueda": {
    "sel": ".qchip",
    "ruta": "recetas",
-   "t": "Lo que buscaste",
-   "txt": "El índice solo muestra las recetas con esa palabra en el título. Tócalo para quitar la búsqueda."
+   "t": "Lo que has buscado",
+   "txt": "La lista solo enseña las recetas que llevan esa palabra en el nombre. Toca la ✕ para quitar la búsqueda y verlas todas."
   },
   "receta.volver": {
    "sel": ".rec .meta a[href='#/recetas']",
    "ruta": "receta",
    "t": "Volver",
-   "txt": "Vuelve al índice de recetas."
+   "txt": "Te devuelve a la lista de todas las recetas, para elegir otra."
   },
   "receta.titulo": {
    "sel": ".rec h1",
    "ruta": "receta",
-   "t": "La receta",
-   "txt": "Nombre del plato, con su país y cuánto sale."
+   "t": "El nombre del plato",
+   "txt": "Cómo se llama el plato. Al lado (en el móvil, encima) verás de qué país es y para cuántos sale la receta."
   },
   "receta.cocinar": {
    "sel": "[data-cocinar]",
    "ruta": "receta",
    "t": "Cocinar paso a paso",
-   "txt": "Abre la receta a pantalla entera, un paso cada vez, en letra grande y con la pantalla siempre encendida. Si el navegador lo permite, te lee los pasos en voz alta.",
-   "haz": "Pruébalo: pulsa «Cocinar paso a paso»."
+   "txt": "Pone la receta en grande, ocupando toda la pantalla, y te enseña un paso cada vez. La pantalla no se apaga mientras cocinas y, si tu móvil u ordenador lo permite, te lee los pasos en voz alta.",
+   "haz": "Pruébalo: toca «Cocinar paso a paso»."
   },
   "receta.favorita": {
    "sel": "[data-fav]",
    "ruta": "receta",
    "t": "Favorita",
-   "txt": "Márcala como favorita: sale con ★ en el índice y en los buscadores, y en el filtro «Favoritas»."
+   "txt": "Toca para guardar esta receta entre tus **favoritas**. Desde entonces lleva una ★ en la lista de recetas y al buscar, y te sale con las demás al elegir la tarjeta «Favoritas»."
   },
   "receta.cena": {
    "sel": "[data-acompra]",
    "ruta": "receta",
    "t": "Añadir a la cena",
-   "txt": "Añade la receta a la cena elegida en Cenas, para que entre en la lista de la compra. Si ya está, te lleva a la cena."
+   "txt": "Mete este plato en la cena que tengas abierta en Cenas, y así sus ingredientes van a tu lista de la compra. Si ya estaba en esa cena, el botón te lleva a ella."
   },
   "receta.aprender": {
    "sel": "[data-aaprender]",
    "ruta": "receta",
    "t": "Quiero aprenderla",
-   "txt": "La apunta en Aprender para llevar tus intentos con nota."
+   "txt": "Apunta este plato en Aprender, la parte de la web donde vas anotando cada vez que lo intentas y qué nota le pones, para ver cómo mejoras."
   },
   "receta.intro": {
    "sel": ".rec .intro",
    "ruta": "receta",
-   "t": "Qué es",
-   "txt": "Presentación del plato y de dónde sale la receta."
+   "t": "Qué es este plato",
+   "txt": "Unas líneas para presentarte el plato y contarte de dónde sale la receta."
   },
   "receta.para": {
    "sel": "#ing .pers",
    "ruta": "receta",
    "t": "Para cuántos",
-   "txt": "Cambia el número de personas (o de tandas) y las cantidades se recalculan. Lo que no lleva cantidad, a ojo.",
-   "haz": "Pruébalo: pulsa «+»."
+   "txt": "Cambia para cuántas personas (o cuántas tandas) cocinas y todas las cantidades se ajustan solas. Lo que no lleva cantidad se pone a ojo.",
+   "haz": "Pruébalo: toca «+»."
   },
   "receta.ingredientes": {
    "sel": "#ing ul",
    "ruta": "receta",
    "t": "Ingredientes",
-   "txt": "Lo que lleva, con cantidades en gramos y mililitros siempre que se puede."
+   "txt": "Todo lo que lleva el plato. Las cantidades van en gramos y mililitros siempre que se puede, para que lo peses y no tengas que adivinar."
   },
   "receta.ingrediente": {
    "sel": "#ing li[data-ingk]",
    "ruta": "receta",
-   "t": "Tachar ingrediente",
-   "txt": "Toca un ingrediente para tacharlo cuando lo tengas listo. Solo dura mientras tengas la página abierta.",
+   "t": "Tachar un ingrediente",
+   "txt": "Toca un ingrediente para tacharlo cuando ya lo tengas pesado o preparado. Las tachaduras solo duran mientras tengas abierta esta página.",
    "haz": "Pruébalo: toca el primero."
   },
   "receta.saber": {
    "sel": ".saber",
    "ruta": "receta",
-   "t": "Historia",
-   "txt": "De dónde viene el plato y en qué se parece esta receta a la versión tradicional. Toca cada título para abrirlo o cerrarlo."
+   "t": "La historia del plato",
+   "txt": "De dónde viene el plato y en qué se parece o se diferencia esta receta de la de toda la vida. Toca cada título para abrirlo o cerrarlo."
   },
   "receta.pasos": {
    "sel": ".pas ol",
    "ruta": "receta",
    "t": "Elaboración",
-   "txt": "Los pasos, en orden."
+   "txt": "Cómo se hace: los pasos, uno detrás de otro, en el orden en que los tienes que seguir."
   },
   "receta.paso": {
    "sel": "li[data-pasoh]",
    "ruta": "receta",
-   "t": "Marcar paso",
-   "txt": "Toca un paso para tacharlo cuando lo termines. Solo dura mientras tengas la página abierta."
+   "t": "Tachar un paso",
+   "txt": "Toca un paso para tacharlo cuando lo termines, y así no pierdes el hilo. Las tachaduras solo duran mientras tengas abierta esta página."
   },
   "receta.tiempo": {
    "sel": ".pas button.tmp",
    "ruta": "receta",
-   "t": "Tiempo",
-   "txt": "Los tiempos recuadrados ponen un temporizador al tocarlos. Aparece abajo a la derecha y sigue aunque cambies de página.",
+   "t": "Un tiempo de cocción",
+   "txt": "Cada tiempo que va dentro de un recuadro es un **temporizador**: tócalo y empieza a contar. Lo verás abajo a la derecha y sigue contando aunque te vayas a otra parte de la web.",
    "haz": "Pruébalo: toca uno."
   },
   "receta.claves": {
    "sel": ".claves",
    "ruta": "receta",
    "t": "Claves",
-   "txt": "Lo que hace que salga bien, y los avisos de seguridad."
+   "txt": "Los trucos que hacen que el plato salga bien y los avisos para cocinarlo sin peligro."
   },
   "receta.notas": {
    "sel": "[data-mnota]",
    "ruta": "receta",
    "t": "Tus notas",
-   "txt": "Apunta lo que cambiarías la próxima vez. Se guarda solo y puedes filtrar luego por «Con nota tuya»."
+   "txt": "Un hueco para escribir lo que cambiarías la próxima vez. Se guarda solo, sin darle a nada, y luego puedes ver todas las recetas que tienen nota tuya eligiendo «Con nota tuya»."
   },
   "receta.ultima": {
    "sel": ".ultima",
    "ruta": "receta",
    "t": "La última vez",
-   "txt": "Cuándo la hiciste, en qué cena, para cuántos y qué tal fue. Sale de las cenas marcadas como hechas."
+   "txt": "Te recuerda cuándo hiciste este plato, en qué cena, para cuántos y qué tal salió. Lo saca de las cenas que marcaste como hechas."
   },
   "ck.panel": {
    "sel": "#cocinar",
    "ruta": "cocinar",
    "t": "Modo cocinar",
-   "txt": "Un paso cada vez, en grande, con la pantalla siempre encendida. Para cambiar de paso también puedes deslizar el dedo o usar las flechas del teclado."
+   "txt": "La receta a pantalla completa, un paso cada vez y en letras grandes, y la pantalla no se apaga mientras cocinas. Para cambiar de paso puedes deslizar el dedo o, en el ordenador, usar las flechas."
   },
   "ck.paso": {
    "sel": "#cocinar .ck-p",
    "ruta": "cocinar",
-   "t": "Paso actual",
-   "txt": "El paso que toca, con su número. Desliza a izquierda o derecha para cambiar de paso."
+   "t": "El paso que toca",
+   "txt": "Lo que tienes que hacer ahora, con su número. Desliza el dedo a izquierda o derecha para ir al paso anterior o al siguiente."
   },
   "ck.siguiente": {
    "sel": "#cocinar .ck-b .sig",
    "ruta": "cocinar",
    "t": "Siguiente",
-   "txt": "Pasa al paso siguiente. En el último, «¡Hecho!» cierra el modo cocinar.",
-   "haz": "Pruébalo: pulsa «Siguiente»."
+   "txt": "Pasa al paso siguiente. En el último pone «¡Hecho!»: al tocarlo se cierra el modo cocinar y vuelves a la receta. En una cena, si quedan platos, pone «Siguiente plato →».",
+   "haz": "Pruébalo: toca «Siguiente» y mira cómo cambia el paso."
   },
   "ck.anterior": {
    "sel": "#cocinar [data-ckpaso='-1']",
    "ruta": "cocinar",
-   "t": "Anterior",
-   "txt": "Vuelve al paso anterior. En el primer paso sale apagado."
+   "t": "← Anterior",
+   "txt": "Vuelve al paso de antes, por si quieres releerlo. En el primer paso sale apagado porque no hay nada antes."
   },
   "ck.barra": {
    "sel": "#cocinar .ck-barra",
    "ruta": "cocinar",
    "t": "Por dónde vas",
-   "txt": "Una raya por paso: las de antes, la actual y las que faltan. Toca una raya para saltar a ese paso."
+   "txt": "Cada rayita es un paso de la receta: ves los que ya has hecho, el que toca ahora y los que faltan. Toca una rayita para saltar a ese paso."
   },
   "ck.ingredientes": {
    "sel": "#cocinar .ck-ing summary",
    "ruta": "cocinar",
    "t": "Ingredientes",
-   "txt": "La lista de ingredientes, con las cantidades que elegiste en la receta (en una cena, no cuenta los comensales de la cena). Toca un ingrediente para tacharlo."
+   "txt": "Los ingredientes de la receta, con las cantidades que pusiste en «Para cuántos». Ojo: si cocinas una cena entera, aquí no se ajustan a los comensales de esa cena. Toca un ingrediente para tacharlo cuando lo uses."
   },
   "ck.tmp": {
    "sel": "#cocinar .ck-tmp",
    "ruta": "cocinar",
-   "t": "Temporizador del paso",
-   "txt": "Pone un temporizador con el tiempo de este paso."
+   "t": "Temporizador",
+   "txt": "Pone en marcha un temporizador con el tiempo que pide este paso, para que no tengas que mirar el reloj."
   },
   "ck.voz": {
    "sel": "#cocinar [data-ckvoz]",
    "ruta": "cocinar",
    "t": "Voz",
-   "txt": "Te lee cada paso en voz alta y te escucha: di «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos». Solo sale si el navegador lo permite; pide permiso para el micrófono."
+   "txt": "La web te lee cada paso en voz alta y te escucha: dile «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos». Solo sale si tu móvil u ordenador lo permite, y te pide permiso para usar el micrófono."
   },
   "ck.vozsel": {
    "sel": "#cocinar [data-ckvozsel]",
    "ruta": "cocinar",
    "t": "Elegir voz",
-   "txt": "Cambia la voz que lee los pasos; al elegir una, dice una frase de prueba. Se recuerda para la próxima vez."
+   "txt": "Cambia la voz que te lee los pasos. Al elegir una, dice una frase para que la oigas. Se acuerda de tu elección para la próxima vez."
   },
   "ck.cerrar": {
    "sel": "#cocinar .ck-der [data-ckfuera]",
    "ruta": "cocinar",
-   "t": "Cerrar",
-   "txt": "Sale del modo cocinar y vuelve a donde estabas (también con Esc)."
+   "t": "Cerrar ✕",
+   "txt": "Sales del modo cocinar (la receta a pantalla completa) y vuelves a donde estabas. En el ordenador también puedes pulsar la tecla Esc."
   },
   "ck.platos": {
    "sel": "#cocinar .ck-tabs",
    "ruta": "cocinar",
-   "t": "Platos de la cena",
-   "txt": "Al cocinar una cena entera, cada plato tiene su pestaña. Al acabar uno, «Siguiente plato» pasa al otro."
+   "t": "Los platos de la cena",
+   "txt": "Cuando cocinas una cena entera, arriba sale un botón por plato para pasar de uno a otro. Al terminar un plato, «Siguiente plato» te lleva al que falta."
   },
   "ap.pestanas": {
    "sel": ".ap-tabs",
    "ruta": "aprender",
    "t": "Mis platos e Itinerarios",
-   "txt": "Dos maneras de aprender: tus platos sueltos con sus intentos, o itinerarios largos por etapas."
+   "txt": "Dos maneras de aprender. En «Mis platos» practicas platos sueltos y apuntas cada intento. En «Itinerarios» sigues caminos por etapas para aprender una cocina, con prácticas ordenadas de lo básico a lo más fino."
   },
   "ap.anadir": {
    "sel": "[data-pick='aprender'] input",
    "ruta": "aprender",
    "t": "Quiero aprender…",
-   "txt": "Escribe un plato y elígelo de la lista. Si no tiene receta, se apunta igual, sin receta."
+   "txt": "Escribe aquí el plato que quieres que te salga bien y elígelo de la lista que aparece. Si la web no tiene su receta, se apunta igual, solo con el nombre."
   },
   "ap.practicando": {
    "sel": "h3.est",
    "ruta": "aprender",
    "t": "Practicando",
-   "txt": "Los platos con algún intento apuntado. Al principio hay datos de ejemplo: puedes borrarlos o cambiarlos."
+   "txt": "Los platos que ya has intentado al menos una vez. Al principio hay unos de ejemplo para que veas cómo queda: puedes borrarlos o cambiarlos."
   },
   "ap.receta": {
    "sel": "section.ap .ver .tj",
    "ruta": "aprender",
    "t": "Su receta",
-   "txt": "Abre la receta del plato, si está en la web."
+   "txt": "Te lleva a la receta de este plato, si está en la web."
   },
   "ap.intentos": {
    "sel": "section.ap .ints",
    "ruta": "aprender",
-   "t": "Intentos",
-   "txt": "Cada vez que lo haces: fecha, nota del 1 al 5 y qué cambiaste. Así se ve si mejoras."
+   "t": "Tus intentos",
+   "txt": "Cada vez que haces el plato queda aquí: el día, la nota que te pones del 1 al 5 y qué cambiaste. Mirándolos de un vistazo ves si vas mejorando."
   },
   "ap.apuntar": {
    "sel": "section.ap [data-apint]",
    "ruta": "aprender",
    "t": "Apuntar intento",
-   "txt": "Abre una ficha para apuntar la nota, la fecha y qué hiciste.",
-   "haz": "Pruébalo: pulsa «+ Apuntar intento»."
+   "txt": "Acabas de hacer el plato: toca aquí y te sale una ficha para apuntar la nota, el día y qué hiciste.",
+   "haz": "Pruébalo: toca «+ Apuntar intento»."
   },
   "ap.ya": {
    "sel": "section.ap [data-apya]",
    "ruta": "aprender",
    "t": "Ya me sale",
-   "txt": "Pasa el plato a «Ya me sale». Puedes devolverlo a practicar cuando quieras."
+   "txt": "Cuando el plato ya te sale bien, tócalo y pasa al grupo «Ya me sale». Si quieres seguir practicándolo, lo puedes devolver cuando quieras."
   },
   "ap.quitar": {
    "sel": "section.ap [data-apquitar]",
    "ruta": "aprender",
    "t": "Quitar",
-   "txt": "Quita el plato de Aprender con sus intentos. Lo hace al momento, sin preguntar."
+   "txt": "Saca el plato de Aprender junto con todos sus intentos apuntados. Ojo: se quita en el acto, sin preguntarte antes."
   },
   "ap.estrenar": {
    "sel": ".qu",
    "ruta": "aprender",
    "t": "Por estrenar",
-   "txt": "Platos apuntados que aún no has intentado. Cuando guardas el primer intento, pasan a «Practicando»."
+   "txt": "Platos que te has apuntado pero todavía no has intentado. En cuanto guardes el primer intento, se mueven a «Practicando»."
   },
   "ap.form": {
    "sel": ".ap-form",
    "ruta": "aprender",
-   "t": "Nuevo intento",
-   "txt": "Elige una nota del 1 al 5 (es obligatoria), la fecha y escribe qué cambiaste. Luego, «Guardar intento»."
+   "t": "Apuntar un intento nuevo",
+   "txt": "Ponle una nota del 1 al 5 (sin nota no se puede guardar), elige el día y escribe qué cambiaste esta vez. Al terminar, toca «Guardar intento»."
   },
   "ap.nota": {
    "sel": ".ap-form .ap-n",
    "ruta": "aprender",
-   "t": "Nota",
-   "txt": "Del 1 (mal) al 5 (perfecto). Sin nota no se guarda."
+   "t": "La nota",
+   "txt": "Cómo te ha salido, del 1 (mal) al 5 (perfecto). Hay que elegir una: sin nota, el intento no se guarda."
   },
   "ap.guardar": {
    "sel": "[data-apguardar]",
    "ruta": "aprender",
    "t": "Guardar intento",
-   "txt": "Guarda el intento en la lista de ese plato."
+   "txt": "Guarda lo que has apuntado y lo añade a la lista de intentos de ese plato."
   },
   "itl.lista": {
    "sel": ".it-lista",
    "ruta": "itinerarios",
    "t": "Itinerarios",
-   "txt": "Caminos largos para aprender una cocina por etapas, de lo básico y barato a lo fino, practicando en casa."
+   "txt": "Un **itinerario** es un camino por etapas para aprender una cocina en casa: prácticas ordenadas (técnicas, utensilios y platos), de lo básico y barato a lo más fino."
   },
   "itl.tarjeta": {
    "sel": ".it-tj",
    "ruta": "itinerarios",
    "t": "Un itinerario",
-   "txt": "Cuántas etapas y prácticas tiene, cuántas te salen ya y cuál toca ahora. Tócalo para abrirlo.",
+   "txt": "Te dice cuántas etapas y prácticas tiene, cuántas te salen ya y cuál te toca ahora. Tócalo para abrirlo y empezar.",
    "haz": "Pruébalo: abre «Sushi»."
   },
   "it.volver": {
    "sel": ".it .volver",
    "ruta": "itinerario",
    "t": "Volver",
-   "txt": "Vuelve a la lista de itinerarios."
+   "txt": "Te devuelve a la lista de itinerarios: los caminos por etapas para aprender una cocina."
   },
   "it.progreso": {
    "sel": ".it-res",
    "ruta": "itinerario",
-   "t": "Tu progreso",
-   "txt": "Cuántas prácticas te salen ya y cuántas pruebas llevas apuntadas."
+   "t": "Cómo vas",
+   "txt": "Un resumen de tu avance en este itinerario: cuántas prácticas ya te salen y cuántas veces has apuntado una prueba."
   },
   "it.etapa": {
    "sel": ".it-e h2",
    "ruta": "itinerario",
-   "t": "Etapa",
-   "txt": "Cada etapa agrupa varias prácticas. A la derecha, cuántas ya te salen."
+   "t": "Una etapa",
+   "txt": "El itinerario se divide en etapas, y cada una reúne varias prácticas. El número de la derecha te dice cuántas de ellas ya te salen."
   },
   "it.objetivo": {
    "sel": ".it-obj",
    "ruta": "itinerario",
    "t": "Al acabar",
-   "txt": "Lo que sabrás hacer cuando termines la etapa."
+   "txt": "Lo que sabrás hacer cuando termines esta etapa."
   },
   "it.practica": {
    "sel": "details.it-p.sig > summary, details.it-p > summary",
    "ruta": "itinerario",
-   "t": "Práctica",
-   "txt": "Un ejercicio concreto. La que toca ahora sale abierta y marcada «Ahora». Toca el título para abrir o cerrar cualquiera."
+   "t": "Una práctica",
+   "txt": "Un ejercicio concreto para hacer en tu cocina: una técnica, un utensilio o un plato. La que te toca ahora aparece ya abierta y con la marca «Ahora». Toca el título de cualquiera para abrirla o cerrarla."
   },
   "it.enlaces": {
    "sel": "details.it-p[open] .it-ln",
    "ruta": "itinerario",
    "t": "Receta y técnica",
-   "txt": "Enlaces a la receta y a la técnica que se practican aquí."
+   "txt": "Te llevan a la receta y a la explicación de la técnica que practicas en este ejercicio."
   },
   "it.apuntar": {
    "sel": "details.it-p[open] [data-itint]",
    "ruta": "itinerario",
    "t": "Apuntar prueba",
-   "txt": "Apunta cómo te salió esta práctica: nota del 1 al 5, fecha y qué hiciste.",
-   "haz": "Pruébalo: pulsa «+ Apuntar prueba»."
+   "txt": "Cuando hagas esta práctica, apunta aquí cómo te ha salido: una nota del 1 al 5, el día y qué hiciste.",
+   "haz": "Pruébalo: toca «+ Apuntar prueba»."
   },
   "it.form": {
    "sel": ".it .ap-form",
    "ruta": "itinerario",
-   "t": "Nueva prueba",
-   "txt": "Elige la nota (obligatoria), la fecha y escribe qué hiciste. Luego, «Guardar prueba»."
+   "t": "Apuntar una prueba nueva",
+   "txt": "Ponle una nota (sin nota no se puede guardar), elige el día y escribe qué hiciste. Al terminar, toca «Guardar prueba»."
   },
   "it.ya": {
    "sel": "details.it-p[open] [data-itya]",
    "ruta": "itinerario",
    "t": "Ya me sale",
-   "txt": "Marca la práctica como superada (✓). La siguiente pasa a ser la que toca."
+   "txt": "Cuando esta práctica ya te sale bien, tócalo: queda marcada con ✓ y pasa a tocarte la siguiente."
   },
   "it.dibujo": {
    "sel": "details.it-p[open] .it-dib",
    "ruta": "itinerario",
    "t": "Dibujos",
-   "txt": "Viñetas paso a paso que enseñan el gesto o la forma."
+   "txt": "Viñetas paso a paso que te enseñan con dibujos cómo se mueven las manos o qué forma tiene que quedar."
   },
   "it.fuentes": {
    "sel": ".it-e .fu",
    "ruta": "itinerario",
    "t": "Fuentes",
-   "txt": "De dónde sale lo que se cuenta en la etapa."
+   "txt": "De dónde sale lo que se cuenta en esta etapa, por si quieres leer más."
   },
   "tec.buscar": {
    "sel": "[data-qt]",
    "ruta": "tecnica",
-   "t": "Buscar técnica",
-   "txt": "Escribe y la lista se filtra al momento."
+   "t": "Buscar una técnica",
+   "txt": "Escribe, por ejemplo, «confitar», y la lista se va quedando al momento con las técnicas que coinciden."
   },
   "tec.niveles": {
    "sel": ".tec-f [data-nivel='']",
    "ruta": "tecnica",
    "t": "Dificultad",
-   "txt": "Muestra solo las técnicas básicas, medias o avanzadas.",
+   "txt": "Para ver solo las técnicas básicas, las medias o las avanzadas.",
    "con": ".tec-f [data-nivel]"
   },
   "tec.categoria": {
    "sel": ".tcat h2",
    "ruta": "tecnica",
-   "t": "Categoría",
-   "txt": "Las técnicas van agrupadas (cortes, calor seco, salsas, fermentar…), con cuántas hay en cada grupo."
+   "t": "Un grupo de técnicas",
+   "txt": "Las técnicas van juntas por familias (cortes, calor seco como asar u hornear, salsas, fermentar…), y al lado pone cuántas hay en cada una."
   },
   "tec.tarjeta": {
    "sel": ".tt",
    "ruta": "tecnica",
    "t": "Una técnica",
-   "txt": "Arriba, su dificultad y cuántas recetas la usan. Tócala para ver cómo se hace."
+   "txt": "Arriba ves lo difícil que es y en cuántas recetas se usa. Tócala para ver cómo se hace paso a paso."
   },
   "ft.volver": {
    "sel": ".rec .meta a[href='#/tecnica']",
    "ruta": "tecnica-ficha",
    "t": "Volver",
-   "txt": "Vuelve al catálogo de técnicas."
+   "txt": "Te lleva de vuelta a la lista de todas las técnicas."
   },
   "ft.que": {
    "sel": ".rec .intro",
    "ruta": "tecnica-ficha",
    "t": "Qué es",
-   "txt": "Para qué sirve la técnica y otros nombres con los que se conoce."
+   "txt": "Para qué sirve esta técnica y otros nombres con los que la puedes encontrar."
   },
   "ft.practica": {
    "sel": ".rec .ing",
    "ruta": "tecnica-ficha",
    "t": "Practícala con",
-   "txt": "Recetas de la web que usan esta técnica, para practicarla."
+   "txt": "Recetas de la web en las que se usa esta técnica, para que la practiques cocinando algo de verdad."
   },
   "ft.quiero": {
    "sel": "[data-tecapr]",
    "ruta": "tecnica-ficha",
    "t": "Quiero practicarla",
-   "txt": "La apunta en Aprender para llevar tus intentos."
+   "txt": "La apunta en Aprender, donde puedes ir anotando cómo te sale cada vez que la intentas."
   },
   "ft.como": {
    "sel": ".rec .pas",
    "ruta": "tecnica-ficha",
    "t": "Cómo se hace",
-   "txt": "Los pasos de la técnica, en orden."
+   "txt": "Los pasos de la técnica, uno detrás de otro, en el orden en que se hacen."
   },
   "ft.clave": {
    "sel": ".rec .claves",
    "ruta": "tecnica-ficha",
    "t": "La clave",
-   "txt": "El detalle que más cuenta para que salga bien."
+   "txt": "El detalle que más importa para que te salga bien. Si te acuerdas de una sola cosa, que sea esta."
   },
   "sv.buscar": {
    "sel": "[data-qv]",
    "ruta": "vacio",
    "t": "Buscar",
-   "txt": "Escribe lo que vas a cocinar (lengua, presa, huevo…) y la tabla se filtra.",
-   "haz": "Pruébalo: escribe «huevo»."
+   "txt": "Escribe lo que vas a cocinar (lengua, presa, huevo…) y en la tabla solo quedan los alimentos que coinciden.",
+   "haz": "Pruébalo: escribe «huevo» y mira qué queda en la tabla."
   },
   "sv.grupos": {
    "sel": ".sv-g",
    "ruta": "vacio",
-   "t": "Grupos",
-   "txt": "Muestra solo vacuno, cerdo, pescado, huevos…"
+   "t": "Tipos de alimento",
+   "txt": "Botones para ver solo un tipo de alimento: vacuno, cerdo, pescado, huevos… «Todo» vuelve a enseñarlos todos."
   },
   "sv.fila": {
    "sel": "details.svf > summary",
    "ruta": "vacio",
-   "t": "Una entrada",
-   "txt": "Temperatura y tiempo de un vistazo. Tócala para ver cada punto, cómo prepararlo, cómo acabarlo y las fuentes."
+   "t": "Un alimento de la tabla",
+   "txt": "Cada línea es un alimento, como una presa o un huevo, con la temperatura del agua y el tiempo que necesita. Tócala para ver sus **puntos**, cómo prepararlo y cómo terminarlo."
   },
   "sv.puntos": {
    "sel": "details.svf[open] .pts",
    "ruta": "vacio",
-   "t": "Puntos",
-   "txt": "Cada punto de cocción con su temperatura y su tiempo."
+   "t": "Los puntos de este alimento",
+   "txt": "El **punto** es cómo queda hecho. Aquí están las distintas maneras de hacer este alimento (más rosado, más tierno, más rápido…), cada una con la temperatura del agua y el tiempo que necesita."
   },
   "sv.tmp": {
    "sel": "details.svf[open] .tmp",
    "ruta": "vacio",
    "t": "Temporizador",
-   "txt": "Pone un temporizador con el tiempo de ese punto."
+   "txt": "Pone en marcha un temporizador con el tiempo de ese punto, para que sepas cuándo sacarlo del agua."
   },
   "sv.foto": {
    "sel": "details.svf[open] .svadd",
    "ruta": "vacio",
    "t": "+ Foto",
-   "txt": "Guarda una foto de cómo te quedó, junto a esa temperatura, para comparar la próxima vez."
+   "txt": "Haz o elige una foto de cómo te quedó al cortarlo. Se guarda junto a esa temperatura, para comparar la próxima vez que lo cocines."
   },
   "sv.pasteurizar": {
    "sel": ".sv-r a.tj",
    "ruta": "vacio",
    "t": "¿Cuánto para pasteurizar?",
-   "txt": "Calculadora del tiempo según el grosor y la temperatura del baño."
+   "txt": "Una calculadora que te dice cuánto tiempo tiene que estar en el agua lo que cocinas para que sea seguro comerlo, según lo grueso que sea y la temperatura del agua."
   },
   "sv.reglas": {
    "sel": "details.regla",
    "ruta": "vacio",
-   "t": "Reglas",
-   "txt": "Normas de seguridad del cocinado al vacío. Toca cada una para leerla."
+   "t": "Reglas que no se saltan",
+   "txt": "Las normas de seguridad para cocinar al vacío sin riesgo. Toca cada una para leerla entera."
   },
   "calc.lista": {
    "sel": ".cnav",
    "ruta": "calc",
    "t": "Qué quieres saber",
-   "txt": "Las calculadoras, agrupadas por pregunta. Elige una. En el móvil la fila se desliza de lado."
+   "txt": "Una **calculadora** es una cuenta de cocina ya hecha. Aquí están todas, ordenadas por la pregunta que te resuelven: elige una. En el móvil, desliza la fila de lado para verlas todas."
   },
   "calc.caja": {
    "sel": ".cbox",
    "ruta": "calc",
    "t": "La calculadora",
-   "txt": "Cambia cualquier número y la respuesta se rehace sola."
+   "txt": "Aquí haces la cuenta. Cambia cualquier número y la respuesta se vuelve a calcular sola, sin tener que pulsar nada."
   },
   "calc.campo": {
    "sel": ".cbox .cf input",
    "ruta": "calc",
-   "t": "Datos",
-   "txt": "Escribe tus cantidades. Los números que vienen puestos son solo de ejemplo."
+   "t": "Tus cantidades",
+   "txt": "Escribe aquí tus números. Los que vienen puestos son solo un ejemplo para que veas cómo funciona."
   },
   "calc.chips": {
    "sel": ".cchips",
    "ruta": "calc",
-   "t": "Valores típicos",
-   "txt": "Pone de un toque un valor habitual."
+   "t": "Cantidades típicas",
+   "txt": "Botones con las cantidades más habituales: toca uno y se pone solo, sin tener que escribirlo."
   },
   "calc.resultado": {
    "sel": "#cr",
    "ruta": "calc",
    "t": "Respuesta",
-   "txt": "El resultado, en una frase."
+   "txt": "El resultado de la cuenta, dicho en una frase."
   },
   "calc.como": {
    "sel": ".cexp",
    "ruta": "calc",
    "t": "Cómo se calcula",
-   "txt": "Tócalo para ver la fórmula y lo que conviene saber."
+   "txt": "Tócalo para ver la cuenta que se hace por dentro y lo que conviene saber."
   },
   "calc.receta": {
    "sel": "[data-pick='calc'] input",
    "ruta": "calc",
-   "t": "Receta",
-   "txt": "Elige la receta, luego el ingrediente y cuánto tienes de él: te dice cuánto poner de lo demás."
+   "t": "Ajustar una receta a lo que tienes",
+   "txt": "Elige una receta, luego un ingrediente y cuánto tienes de él. Te dice cuánto tienes que poner de todo lo demás."
   },
   "calc.tmp": {
    "sel": ".cbox .ctmp",
    "ruta": "calc",
    "t": "Temporizador",
-   "txt": "Pone un temporizador con el tiempo que ha calculado."
+   "txt": "Pone una cuenta atrás con el tiempo que te acaba de calcular, para que no tengas que mirar el reloj."
   },
   "cn.cenas": {
    "sel": ".cenas:not(.pasadas)",
    "ruta": "compra",
-   "t": "Tus cenas",
-   "txt": "Las próximas cenas. La elegida sale marcada; toca otra para verla. Al empezar hay una de ejemplo."
+   "t": "Tus próximas cenas",
+   "txt": "Cada botón de esta fila es una cena que tienes planeada. La que estás viendo sale marcada; toca otra para verla. La primera vez hay una de ejemplo para que veas cómo funciona."
   },
   "cn.nueva": {
    "sel": "[data-cnueva]",
    "ruta": "compra",
-   "t": "Otra cena",
-   "txt": "Crea una cena nueva, vacía, para 4.",
-   "haz": "Pruébalo: pulsa «+ Otra cena»."
+   "t": "+ Otra cena",
+   "txt": "Empieza a planear una cena nueva, todavía sin platos y pensada para 4 personas. Luego cambias el nombre, la fecha y los comensales.",
+   "haz": "Pruébalo: toca «+ Otra cena» y verás una cena vacía."
   },
   "cn.nombre": {
    "sel": ".cn-nom",
    "ruta": "compra",
-   "t": "Nombre",
-   "txt": "El nombre de la cena, en grande. Tócalo para cambiarlo."
+   "t": "El nombre de la cena",
+   "txt": "Es el título de la cena, en letras grandes, por ejemplo «Cena del sábado». Tócalo y escribe encima para cambiarlo."
   },
   "cn.fecha": {
    "sel": "[data-cfecha]",
    "ruta": "compra",
    "t": "Fecha y hora",
-   "txt": "Con la hora, te dice a qué hora empezar cada plato. Con la fecha, puedes llevarla al calendario.",
+   "txt": "Pon cuándo es la cena. Con la hora, la web te dice a qué hora tienes que empezar cada plato; con la fecha, puedes apuntarla en el calendario de tu móvil.",
    "con": "[data-chora]"
   },
   "cn.hecha": {
    "sel": "[data-checha]",
    "ruta": "compra",
    "t": "¿Ya la hicisteis?",
-   "txt": "Márcala como hecha para apuntar qué tal fue cada plato y si sobró; pasa a «Ya hechas». Si no tenía fecha, se le pone la de hoy."
+   "txt": "Tócalo cuando la cena ya haya pasado. Así puedes apuntar qué tal salió cada plato y si sobró, y la cena pasa a «Ya hechas». Si no tenía fecha, se le pone la de hoy."
   },
   "cn.aporto": {
    "sel": ".aporto",
    "ruta": "compra",
    "t": "Qué haces tú",
-   "txt": "Elige si haces toda la cena, la mitad, un cuarto o solo llevas un plato. Las cantidades se ajustan a tu parte."
+   "txt": "Elige si cocinas tú toda la cena, la mitad, un cuarto o si solo llevas un plato. Las cantidades de la compra se ajustan a lo que te toca hacer a ti."
   },
   "cn.comensales": {
    "sel": ".pers.grande",
    "ruta": "compra",
    "t": "Comensales",
-   "txt": "Cuántos vais a ser. La lista de la compra se recalcula."
+   "txt": "Cuántas personas vais a cenar. Toca − o + y la lista de la compra cambia sola con las nuevas cantidades."
   },
   "cn.irlista": {
    "sel": "[data-irlista]",
    "ruta": "compra",
-   "t": "Ir a la lista",
-   "txt": "Baja hasta la lista de la compra."
+   "t": "Lista de la compra ↓",
+   "txt": "Te lleva más abajo, hasta la lista de la compra de esta cena. El número dice cuántas cosas te faltan por comprar."
   },
   "cn.anadir": {
    "sel": "[data-pick='cena'] input",
    "ruta": "compra",
    "t": "Añadir un plato",
-   "txt": "Escribe (curry, tacos, salsa…) y elige de la lista. Con el campo vacío salen primero tus favoritas.",
-   "haz": "Pruébalo: escribe «curry» y elige uno."
+   "txt": "Escribe aquí lo que quieres cocinar (curry, tacos, una salsa…) y elige la receta de las que salen. Si no escribes nada, salen primero tus recetas favoritas.",
+   "haz": "Pruébalo: escribe «curry» y elige uno de la lista."
   },
   "cn.plato": {
    "sel": "li.pl:not(.otro)",
    "ruta": "compra",
-   "t": "Un plato",
-   "txt": "Cada plato de la cena. Toca el nombre para ver la receta; la × lo quita de la cena."
+   "t": "Un plato de la cena",
+   "txt": "Cada plato que vais a comer esa noche. Toca su nombre para ver la receta, o la × para quitarlo de la cena."
   },
   "cn.partes": {
    "sel": "li.pl .partes",
    "ruta": "compra",
    "t": "Cada uno come",
-   "txt": "Cuánto de ese plato come cada persona: ración entera, media, un tercio o un cuarto. Debajo, cuántas veces se multiplica la receta."
+   "txt": "Cuánto de este plato le toca a cada persona: una ración entera, media, un tercio o un cuarto. Debajo verás cuántas veces tienes que hacer la receta para que llegue para todos."
   },
   "cn.yahecha": {
    "sel": "[data-yahecho]",
    "ruta": "compra",
    "t": "¿Ya está hecha?",
-   "txt": "Si ese plato ya lo tienes hecho, sale de la lista de la compra y del plan."
+   "txt": "Tócalo si este plato ya lo tienes hecho, por ejemplo de ayer. Deja de salir en la lista de la compra y en el plan del día."
   },
   "cn.otro": {
    "sel": "details.otro-d > summary",
    "ruta": "compra",
-   "t": "Plato de otra persona",
-   "txt": "Apunta un plato que trae alguien (postre, vino…). Cuenta para repartir raciones pero no entra en tu lista."
+   "t": "+ Un plato que trae otra persona",
+   "txt": "Apunta lo que trae otro invitado, como el postre o el vino. Se tiene en cuenta para repartir las raciones, pero no entra en tu lista de la compra."
   },
   "cn.reparto": {
    "sel": ".reparto",
    "ruta": "compra",
-   "t": "Reparto",
-   "txt": "Explica cómo se ha repartido la ración entre los platos."
+   "t": "Cómo se reparten las raciones",
+   "txt": "Esta frase te explica cuánto de cada plato le toca a cada persona, según lo que cocines tú y los platos que haya. Puedes cambiarlo plato a plato."
   },
   "cn.plan": {
    "sel": ".plan, .plan-h",
    "ruta": "compra",
    "t": "Plan del día",
-   "txt": "Con la hora de la cena, a qué hora empezar cada plato según los tiempos de sus pasos. Lo de más de 6 horas sale aparte, en «Antes»."
+   "txt": "Si pones la hora de la cena, aquí ves a qué hora empezar cada plato, según lo que tarda cada paso de la receta. Lo que necesita más de 6 horas sale aparte, en «Antes»."
   },
   "cn.cocinar": {
    "sel": "[data-ccocinar]",
    "ruta": "compra",
-   "t": "Cocinar la cena",
-   "txt": "Abre el modo cocinar con los platos que faltan por hacer, uno detrás de otro."
+   "t": "▶ Cocinar la cena",
+   "txt": "Abre el modo cocinar, a pantalla completa y un paso cada vez, con los platos que te quedan por hacer, uno detrás de otro."
   },
   "cn.repetir": {
    "sel": "[data-crepetir]",
    "ruta": "compra",
    "t": "Repetir esta cena",
-   "txt": "Crea una copia con los mismos platos para otro día."
+   "txt": "Hace una copia de esta cena con los mismos platos, para volver a prepararla otro día."
   },
   "cn.calendario": {
    "sel": "[data-cics]",
    "ruta": "compra",
    "t": "Al calendario",
-   "txt": "Descarga la cena como evento para tu calendario."
+   "txt": "Te descarga la cena para añadirla al calendario de tu móvil u ordenador, con su fecha y su hora. Solo sale si la cena tiene fecha."
   },
   "cn.borrar": {
    "sel": "[data-cborrar]",
    "ruta": "compra",
    "t": "Borrar esta cena",
-   "txt": "Borra la cena elegida. Lo hace al momento, sin preguntar."
+   "txt": "Borra la cena que estás viendo. Ojo: se borra al momento, sin preguntarte antes."
   },
   "cn.lista": {
    "sel": "#lista-c",
    "ruta": "compra",
    "t": "Lista de la compra",
-   "txt": "Todo lo que hace falta, sumado, por pasillos y con el plato de cada cosa. En el móvil está más abajo."
+   "txt": "Todo lo que necesitas para la cena, ya sumado y ordenado por pasillos del súper. Debajo de cada cosa pone para qué plato es. En el móvil la tienes más abajo."
   },
   "cn.articulo": {
    "sel": "#lista-c label.art",
    "ruta": "compra",
    "t": "Lo tengo",
-   "txt": "Marca lo que ya tienes en casa: baja al final de su grupo y deja de contar como «por comprar»."
+   "txt": "Marca lo que ya tienes en casa. Esa cosa baja al final de su grupo y deja de contar como algo que te falta por comprar."
   },
   "cn.ocultar": {
    "sel": "[data-cocultar]",
    "ruta": "compra",
-   "t": "Ocultar lo que tengo",
-   "txt": "Esconde de la lista lo que ya has marcado."
+   "t": "Ocultar lo que ya tengo",
+   "txt": "Esconde de la lista todo lo que ya has marcado como que lo tienes, para ver solo lo que te falta."
   },
   "cn.directo": {
    "sel": "[data-cdirecto]",
    "ruta": "compra",
    "t": "Compartir en directo",
-   "txt": "Crea una lista que se actualiza sola en el móvil de cada uno: lo que marca una persona lo ven las demás. Hace falta entrar con Google."
+   "txt": "Crea una lista de la compra compartida que cambia sola en el móvil de cada uno: si alguien marca algo, los demás lo ven al momento. Para usarla tienes que entrar con tu cuenta de Google."
   },
   "cn.compartir": {
    "sel": "[data-compartir]",
    "ruta": "compra",
    "t": "Compartir",
-   "txt": "Manda la lista como texto por WhatsApp, correo u otra aplicación."
+   "txt": "Manda la lista de la compra como un mensaje de texto, por WhatsApp, por correo o por otra aplicación del móvil."
   },
   "cn.copiar": {
    "sel": "[data-copiar]",
    "ruta": "compra",
    "t": "Copiar",
-   "txt": "Copia la lista como texto, para pegarla donde quieras."
+   "txt": "Copia la lista de la compra como texto, para pegarla donde quieras, por ejemplo en una nota."
   },
   "cn.valorar": {
    "sel": ".memo",
    "ruta": "compra",
    "t": "¿Qué tal?",
-   "txt": "En una cena hecha, apunta qué tal salió cada plato y si sobró. La próxima vez que lo pongas, la web te lo recuerda."
+   "txt": "Cuando la cena ya está hecha, apunta qué tal salió cada plato y si sobró. La próxima vez que pongas ese plato en una cena, la web te lo recuerda."
   },
   "cn.comofue": {
    "sel": ".como-fue",
    "ruta": "compra",
    "t": "Cómo fue",
-   "txt": "Quién vino y lo que quieras recordar de la cena."
+   "txt": "Un sitio para apuntar quién vino y cualquier cosa que quieras recordar de esa cena."
   },
   "cn.pendiente": {
    "sel": ".valora",
    "ruta": "compra",
    "t": "¿Qué tal fue?",
-   "txt": "Cenas con fecha pasada que no has marcado como hechas. «Apuntarlo» la marca y te lleva a valorarla."
+   "txt": "Aviso de una cena que ya pasó y no has marcado como hecha. «Apuntarlo» la marca como hecha y te lleva a decir qué tal salió."
   },
   "lv.entrar": {
    "sel": ".lv [data-nube='entrar']",
    "ruta": "lista",
    "t": "Entrar con Google",
-   "txt": "La lista en directo solo se ve con una cuenta de Google. Entra y aparece."
+   "txt": "Esta lista de la compra solo se puede ver si entras con una cuenta de Google. Toca aquí, entra y la lista aparece."
   },
   "lv.enlace": {
    "sel": "[data-lvcompartir]",
    "ruta": "lista",
    "t": "Mandar el enlace",
-   "txt": "Comparte el enlace de la lista. Quien lo abra y entre con su cuenta puede marcar y añadir."
+   "txt": "Manda el enlace de esta lista a quien vaya a comprar contigo. Si lo abre y entra con su cuenta de Google, puede tachar cosas y añadir otras."
   },
   "lv.anadir": {
    "sel": "[data-lvnuevo]",
    "ruta": "lista",
-   "t": "Añadir",
-   "txt": "Añade algo que no venía en la cena (pan, hielo…)."
+   "t": "Añadir: pan, limas, hielo…",
+   "txt": "Escribe aquí algo que quieras comprar y que no venía en los platos de la cena, como pan o hielo."
   },
   "lv.articulo": {
    "sel": ".lv .lista label.art",
    "ruta": "lista",
-   "t": "Comprado",
-   "txt": "Márcalo al cogerlo. Los demás lo ven al momento; sin cobertura se manda al volver la red."
+   "t": "Una cosa de la lista",
+   "txt": "Márcala en cuanto la eches al carro. Los demás ven al instante que ya está cogida. Si te quedas sin cobertura, se avisa a los demás cuando vuelvas a tenerla."
   },
   "lv.sync": {
    "sel": "[data-lvsync]",
    "ruta": "lista",
-   "t": "Añadir lo que falte",
-   "txt": "Si has cambiado la cena, añade a la lista lo nuevo."
+   "t": "Añadir lo que falte de la cena",
+   "txt": "Si has cambiado los platos de la cena después de hacer la lista, toca aquí y se añade a la lista lo que ahora falta."
   },
   "lv.despensa": {
    "sel": "[data-lvdesp]",
    "ruta": "lista",
-   "t": "A la despensa",
-   "txt": "Pasa lo comprado a tu despensa como «Hay»."
+   "t": "Lo comprado, a la despensa",
+   "txt": "Al volver de la compra, apunta en tu despensa como «Hay» todo lo que has marcado como comprado."
   },
   "mc.fermentos": {
    "sel": ".mc-f h2",
    "ruta": "cocina",
    "t": "Fermentos en marcha",
-   "txt": "Lo que tienes fermentando o curando, con el día en que va y lo que toca hacer."
+   "txt": "Lo que tienes ahora fermentando o curando, es decir, reposando días para que cambie de sabor. De cada uno ves en qué día va y qué toca hacerle."
   },
   "mc.empezar": {
    "sel": ".empezar",
    "ruta": "cocina",
    "t": "Empezar",
-   "txt": "Pulsa uno para ponerlo en marcha. Cada uno trae sus pasos y sus tiempos; cuando abras la web, arriba verás lo que toca."
+   "txt": "Toca el fermento que vas a empezar para ponerlo en marcha. Cada uno trae sus pasos y sus tiempos, y cuando abras la web verás arriba qué te toca hacer ese día."
   },
   "mc.desde": {
    "sel": "#f-inicio",
    "ruta": "cocina",
    "t": "Desde",
-   "txt": "Fecha y hora en que lo empezaste. Cámbiala antes de pulsar si lo empezaste otro día."
+   "txt": "El día y la hora en que lo empezaste. Si lo empezaste otro día, cámbialo antes de tocar el fermento, y los días se contarán bien."
   },
   "mc.fermento": {
    "sel": ".fer",
    "ruta": "cocina",
    "t": "Un fermento",
-   "txt": "Desde cuándo está, una barra con lo que lleva, lo que toca hoy y lo siguiente."
+   "txt": "Uno de tus fermentos: desde cuándo está, una barra que muestra cuánto lleva, lo que toca hoy y lo que viene después."
   },
   "mc.hecho": {
    "sel": ".fer [data-hecho]",
    "ruta": "cocina",
    "t": "Hecho",
-   "txt": "Marca ese paso como hecho."
+   "txt": "Púlsalo cuando hayas hecho ese paso, para que quede apuntado."
   },
   "mc.terminar": {
    "sel": "[data-fterminar]",
    "ruta": "cocina",
    "t": "Terminar",
-   "txt": "Lo da por acabado y pasa a «Terminados»."
+   "txt": "Púlsalo cuando el fermento esté listo: lo da por acabado y lo pasa a la lista de «Terminados»."
   },
   "mc.despensa": {
    "sel": ".mc-d h2",
    "ruta": "cocina",
    "t": "Despensa",
-   "txt": "Lo que tienes en casa. Lo que está como «Hay» sale ya marcado en la lista de la compra; lo de «Queda poco» o «Se acabó», en «Reponer»."
+   "txt": "Lo que tienes en casa. Lo que marques como «Hay» sale ya marcado en la lista de la compra; lo que esté en «Queda poco» o «Se acabó» te sale en «Reponer», lo que hay que volver a comprar."
   },
   "mc.anadir": {
    "sel": "[data-pick='desp'] input",
    "ruta": "cocina",
    "t": "Añadir a la despensa",
-   "txt": "Escribe un ingrediente y elígelo, o añádelo tal cual."
+   "txt": "Escribe un ingrediente y elígelo de la lista que sale, o añádelo tal como lo has escrito."
   },
   "mc.sugeridos": {
    "sel": ".sug",
    "ruta": "cocina",
    "t": "Lo más usado",
-   "txt": "Los ingredientes que más se repiten en las recetas. Toca uno para añadirlo como «Hay».",
+   "txt": "Los ingredientes que más salen en las recetas de la web. Toca uno y se añade a tu despensa como «Hay».",
    "haz": "Pruébalo: toca «+ Sal»."
   },
   "mc.estado": {
    "sel": "ul.desp .dst",
    "ruta": "cocina",
-   "t": "Estado en la despensa",
-   "txt": "Cambia el estado de cada cosa de la despensa; la × la quita."
+   "t": "Cuánto te queda",
+   "txt": "Elige cómo vas de cada cosa de la despensa: si hay, si queda poco o si se acabó. La × la quita de la despensa."
   },
   "mc.utensilios": {
    "sel": ".mc-u a.tj",
    "ruta": "cocina",
    "t": "Utensilios",
-   "txt": "Fichas de utensilios: cuchillos, piedras, morteros, hierro, brasa… y cómo usarlos."
+   "txt": "Fichas de tus herramientas de cocina, con cómo usarlas: cuchillos, piedras de afilar, morteros, sartenes de hierro, la brasa…"
   },
   "ut.indice": {
    "sel": ".indice",
    "ruta": "utensilios",
-   "t": "Utensilios",
-   "txt": "Todos los utensilios por orden alfabético. Toca uno para ver para qué sirve y cómo se usa."
+   "t": "La lista de utensilios",
+   "txt": "Todos los cacharros y herramientas de cocina por orden alfabético. Toca uno para ver para qué sirve y cómo se usa."
   },
   "ut.ficha": {
    "sel": "#ficha",
    "ruta": "utensilios",
-   "t": "Resumen",
-   "txt": "Al pasar el ratón por un utensilio, aquí sale su resumen."
+   "t": "Resumen rápido",
+   "txt": "En el ordenador, al pasar el ratón por encima de un utensilio, aquí te sale un resumen corto de lo que es."
   },
   "cab.guia": {
    "sel": "[data-guia]",
    "ruta": "*",
    "t": "La guía",
-   "txt": "Este botón (o la tecla ?) pone la web en negativo y te explica cada cosa. Púlsalo otra vez para salir."
+   "txt": "Este botón (o la tecla ?) pone la web con el fondo negro, como un negativo de foto, y te explica cada cosa que tocas. Es lo que estás usando ahora. Tócalo otra vez para salir."
   },
   "cn.quitar": {
    "sel": "li.pl .x",
    "ruta": "compra",
-   "t": "Quitar plato",
-   "txt": "Quita ese plato de la cena. Lo hace al momento, sin preguntar."
+   "t": "× Quitar el plato",
+   "txt": "Quita este plato de la cena. Ojo: lo quita al momento, sin preguntarte antes."
   },
   "mc.quitar": {
    "sel": "[data-fquitar]",
    "ruta": "cocina",
    "t": "Quitar",
-   "txt": "Quita el fermento de la lista. Lo hace al momento, sin preguntar."
+   "txt": "Borra el fermento de tu lista. Ojo: lo hace al momento, sin preguntarte antes."
   },
   "ap.borrarint": {
    "sel": "[data-apborrarint]",
    "ruta": "aprender",
-   "t": "Borrar intento",
-   "txt": "Borra ese intento. Lo hace al momento, sin preguntar."
+   "t": "Borrar un intento",
+   "txt": "La × borra ese intento de la lista. Ojo: se borra en el acto, sin preguntarte antes."
   },
   "lv.limpiar": {
    "sel": "[data-lvlimpiar]",
    "ruta": "lista",
    "t": "Quitar lo comprado",
-   "txt": "Borra de la lista lo que ya está marcado, para todos."
+   "txt": "Quita de la lista todo lo que ya está marcado como comprado. Se quita para todos los que comparten la lista."
   },
   "calc.modo": {
    "sel": ".cmodo",
    "ruta": "calc",
    "t": "Cómo cuenta el %",
-   "txt": "Si el porcentaje de tu receta es sobre el total (sal y agua) o solo sobre el agua. Cambia el resultado."
+   "txt": "Las recetas dan el porcentaje de sal de dos formas: sobre el total (sal y agua juntas) o solo sobre el agua. Elige la que usa tu receta, porque el resultado cambia."
   },
   "ut.titulo": {
    "sel": ".rec h1",
    "ruta": "utensilio",
-   "t": "Utensilio",
-   "txt": "Nombre del utensilio. Debajo, para qué sirve y cómo se usa."
+   "t": "El nombre del utensilio",
+   "txt": "Cómo se llama esta herramienta de cocina. Debajo tienes para qué sirve y cómo se usa."
   },
   "ut.letras": {
    "sel": ".letras",
    "ruta": "utensilios",
-   "t": "Letras",
-   "txt": "Toca una letra para saltar a los utensilios que empiezan por ella."
+   "t": "Las letras",
+   "txt": "Toca una letra para ir a los utensilios que empiezan por ella, como en una agenda."
   },
   "ut.contador": {
    "sel": ".letras > span",
    "ruta": "utensilios",
    "t": "Cuántos hay",
-   "txt": "Cuántos utensilios hay en la lista."
+   "txt": "Te dice cuántos utensilios hay en la lista."
   }
  },
  "paginas": [
   {
    "id": "cocinar",
    "nombre": "Modo cocinar",
-   "resumen": "La receta a pantalla entera, un paso cada vez, con temporizadores y voz.",
+   "resumen": "La receta a pantalla completa, un paso cada vez, con temporizadores y una voz que te la lee.",
    "recorrido": [
     "ck.paso",
     "ck.siguiente",
@@ -1249,7 +1249,7 @@ export const GUIA_COCINA = {
    "id": "notas",
    "ruta": "^(#/?|#/notas(/.*)?)?$",
    "nombre": "Notas",
-   "resumen": "Lienzos en blanco para apuntar ideas, dibujar y pegar fotos, audios e iconos; es la portada.",
+   "resumen": "Es lo primero que ves al entrar. Aquí tienes tus lienzos: hojas en blanco sin bordes para apuntar ideas, dibujar y pegar fotos, notas de voz y dibujitos.",
    "recorrido": [
     "cab.secciones",
     "notas.lienzos",
@@ -1267,7 +1267,7 @@ export const GUIA_COCINA = {
    "id": "recetas",
    "ruta": "^#/recetas$",
    "nombre": "Recetas",
-   "resumen": "Todas las recetas por orden alfabético, con filtros para encontrar lo que buscas.",
+   "resumen": "Todas las recetas por orden alfabético, con tarjetitas para filtrar y encontrar justo lo que te apetece.",
    "recorrido": [
     "cab.buscar",
     "recetas.letras",
@@ -1283,7 +1283,7 @@ export const GUIA_COCINA = {
    "id": "receta",
    "ruta": "^#/recetas/[^/]+$",
    "nombre": "Receta",
-   "resumen": "Una receta completa: ingredientes que se recalculan, pasos que se marcan y temporizadores.",
+   "resumen": "Una receta entera: las cantidades se ajustan a cuántos sois, puedes ir tachando pasos y los tiempos ponen un temporizador.",
    "recorrido": [
     "receta.titulo",
     "receta.cocinar",
@@ -1301,7 +1301,7 @@ export const GUIA_COCINA = {
    "id": "aprender",
    "ruta": "^#/(aprender|quiero)$",
    "nombre": "Aprender",
-   "resumen": "Los platos que quieres que te salgan mejor, con cada intento apuntado y su nota.",
+   "resumen": "Los platos que quieres que te salgan mejor. Cada vez que los haces apuntas cómo te ha salido, con una nota, y ves si mejoras.",
    "recorrido": [
     "ap.pestanas",
     "ap.anadir",
@@ -1317,7 +1317,7 @@ export const GUIA_COCINA = {
    "id": "itinerarios",
    "ruta": "^#/aprender/itinerarios$",
    "nombre": "Itinerarios",
-   "resumen": "Caminos largos para aprender una cocina por etapas, practicando en casa.",
+   "resumen": "Caminos por etapas para aprender una cocina en casa, con prácticas ordenadas de lo básico y barato a lo más fino.",
    "recorrido": [
     "ap.pestanas",
     "itl.lista",
@@ -1329,7 +1329,7 @@ export const GUIA_COCINA = {
    "id": "itinerario",
    "ruta": "^#/aprender/itinerarios/[^/]+$",
    "nombre": "Itinerario",
-   "resumen": "Las etapas y prácticas de un itinerario, con tus pruebas y lo que ya te sale.",
+   "resumen": "Un camino de platos ordenados para aprender una cocina, de más fácil a más difícil, por etapas. Aquí apuntas tus pruebas y marcas lo que ya te sale.",
    "recorrido": [
     "it.progreso",
     "it.etapa",
@@ -1345,7 +1345,7 @@ export const GUIA_COCINA = {
    "id": "tecnica",
    "ruta": "^#/tecnica$",
    "nombre": "Técnica",
-   "resumen": "Catálogo de técnicas de cocina, de lo básico a lo fino.",
+   "resumen": "Las formas de cocinar y preparar, explicadas: de lo más básico a lo más fino.",
    "recorrido": [
     "tec.buscar",
     "tec.niveles",
@@ -1357,8 +1357,8 @@ export const GUIA_COCINA = {
   {
    "id": "tecnica-ficha",
    "ruta": "^#/tecnica/[^/]+$",
-   "nombre": "Técnica",
-   "resumen": "Qué es una técnica, cómo se hace, la clave y con qué receta practicarla.",
+   "nombre": "Una técnica",
+   "resumen": "Una técnica de cocina explicada: qué es, cómo se hace paso a paso, el detalle clave y con qué receta practicarla.",
    "recorrido": [
     "ft.que",
     "ft.como",
@@ -1373,7 +1373,7 @@ export const GUIA_COCINA = {
    "id": "vacio",
    "ruta": "^#/vacio(/[^/]+)?$",
    "nombre": "Sous vide",
-   "resumen": "Temperaturas y tiempos para cocinar al vacío, con cómo acabar cada cosa.",
+   "resumen": "Temperaturas y tiempos para cocinar al vacío, en bolsa dentro de agua a temperatura exacta, y cómo terminar cada cosa.",
    "recorrido": [
     "sv.buscar",
     "sv.grupos",
@@ -1387,7 +1387,7 @@ export const GUIA_COCINA = {
    "id": "calc",
    "ruta": "^#/calc(/[^/]+)?$",
    "nombre": "Calculadoras",
-   "resumen": "Cuentas de cocina: una pregunta a la vez, con la respuesta en una frase.",
+   "resumen": "Cuentas de cocina ya hechas: eliges qué quieres saber, pones tus cantidades y te da la respuesta en una frase.",
    "recorrido": [
     "calc.lista",
     "calc.caja",
@@ -1402,7 +1402,7 @@ export const GUIA_COCINA = {
    "id": "compra",
    "ruta": "^#/(compra|cenas)$",
    "nombre": "Cenas",
-   "resumen": "Planea una cena: eliges platos y comensales, y salen la lista de la compra y el plan del día.",
+   "resumen": "Planea una cena: eliges los platos y cuántos vais a ser, y te salen la lista de la compra y a qué hora empezar cada plato.",
    "recorrido": [
     "cn.cenas",
     "cn.nueva",
@@ -1419,8 +1419,8 @@ export const GUIA_COCINA = {
   {
    "id": "lista",
    "ruta": "^#/lista/[^/]+$",
-   "nombre": "Lista compartida",
-   "resumen": "Una lista de la compra en directo: lo que marca una persona lo ven las demás.",
+   "nombre": "Lista de la compra compartida",
+   "resumen": "Una lista de la compra para varias personas a la vez: lo que tacha una, las demás lo ven al momento.",
    "recorrido": [
     "lv.entrar",
     "lv.articulo",
@@ -1432,7 +1432,7 @@ export const GUIA_COCINA = {
    "id": "cocina",
    "ruta": "^#/cocina$",
    "nombre": "Mi cocina",
-   "resumen": "Fermentos en marcha con avisos de lo que toca cada día, despensa y fichas de utensilios.",
+   "resumen": "Lo que pasa en tu cocina: fermentos en marcha con avisos de lo que toca cada día, tu despensa y fichas de utensilios.",
    "recorrido": [
     "mc.fermentos",
     "mc.empezar",
@@ -1448,7 +1448,7 @@ export const GUIA_COCINA = {
    "id": "utensilios",
    "ruta": "^#/utensilios$",
    "nombre": "Utensilios",
-   "resumen": "Fichas de los utensilios de cocina y cómo usarlos.",
+   "resumen": "Fichas de los cacharros y herramientas de cocina: para qué sirve cada uno y cómo usarlo.",
    "recorrido": [
     "ut.letras",
     "ut.indice",
@@ -1460,7 +1460,7 @@ export const GUIA_COCINA = {
    "id": "utensilio",
    "ruta": "^#/utensilios/[^/]+$",
    "nombre": "Utensilio",
-   "resumen": "La ficha de un utensilio: para qué sirve y cómo se usa.",
+   "resumen": "La ficha de una herramienta de cocina: para qué sirve y cómo se usa.",
    "recorrido": [
     "ut.titulo"
    ],
@@ -1472,13 +1472,13 @@ export const GUIA_COCINA = {
    "id": "vuelta",
    "portada": true,
    "t": "Vuelta rápida por toda la web",
-   "para": "Las ocho partes, una a una, en un minuto.",
+   "para": "Te enseño las ocho partes de la web, una detrás de otra. Se tarda un minuto.",
    "fin": "Esa es toda la web. Para cualquier duda, vuelve a la guía con el botón ? de arriba.",
    "pasos": [
     {
      "pieza": "cab.secciones",
-     "t": "Las secciones",
-     "txt": "La web tiene ocho partes. Te llevo por cada una; luego puedes volver a la que quieras desde esta fila."
+     "t": "Las partes de la web",
+     "txt": "La web tiene ocho partes, y sus nombres salen en esta fila de arriba: Notas, Recetas, Aprender… Te llevo por cada una y luego vuelves a la que quieras tocando su nombre."
     },
     {
      "ir": "#/notas"
@@ -1486,7 +1486,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "notas.lienzo",
      "t": "Notas",
-     "txt": "La portada. Lienzos en blanco para apuntar a mano, dibujar y pegar fotos, audios e iconos."
+     "txt": "Es lo primero que ves al entrar. Aquí tienes lienzos, que son hojas en blanco sin bordes, para apuntar a mano, dibujar y pegar fotos, audios o iconos de ingredientes."
     },
     {
      "ir": "#/recetas"
@@ -1494,7 +1494,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "recetas.indice",
      "t": "Recetas",
-     "txt": "Todas las recetas de la A a la Z. Con los filtros te quedas con las de un país, un tipo o que lleven algo."
+     "txt": "Todas las recetas, ordenadas de la A a la Z. Con las tarjetas de filtro te quedas solo con las de un país, las de un tipo o las que llevan un ingrediente."
     },
     {
      "ir": "#/aprender"
@@ -1502,7 +1502,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "ap.pestanas",
      "t": "Aprender",
-     "txt": "Los platos que quieres que te salgan mejor, con cada intento y su nota. En «Itinerarios», caminos largos por etapas."
+     "txt": "Aquí apuntas los platos que quieres que te salgan mejor, cada vez que los pruebas y qué nota te pones. En «Itinerarios» hay caminos por etapas, con prácticas ordenadas de lo básico a lo más fino."
     },
     {
      "ir": "#/tecnica"
@@ -1510,7 +1510,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "tec.categoria",
      "t": "Técnica",
-     "txt": "Catálogo de técnicas: qué son, cómo se hacen y con qué receta practicarlas."
+     "txt": "Las técnicas de cocina explicadas: qué es cada una, cómo se hace y con qué receta practicarla."
     },
     {
      "ir": "#/vacio"
@@ -1518,7 +1518,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "sv.fila",
      "t": "Sous vide",
-     "txt": "Temperaturas y tiempos para cocinar al vacío, con sus fuentes y cómo acabar cada cosa."
+     "txt": "Sous vide es cocinar al vacío, en agua a una temperatura exacta. Aquí tienes temperaturas y tiempos para cada cosa, de dónde salen y cómo terminarla."
     },
     {
      "ir": "#/calc"
@@ -1526,7 +1526,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "calc.caja",
      "t": "Calculadoras",
-     "txt": "Cuentas de cocina: sal, salmueras, masas, moldes, conversiones. Cambias un número y la respuesta se rehace."
+     "txt": "Cuentas de cocina ya hechas: la sal, las salmueras, las masas, el tamaño de los moldes o pasar de una medida a otra. Cambias un número y la respuesta cambia sola."
     },
     {
      "ir": "#/compra"
@@ -1534,7 +1534,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "cn.cenas",
      "t": "Cenas",
-     "txt": "Eliges platos y comensales y salen solos la lista de la compra y el plan del día."
+     "txt": "Eliges los platos de una cena y cuántos vais a ser, y la web te saca sola la lista de la compra y el plan del día."
     },
     {
      "ir": "#/cocina"
@@ -1542,17 +1542,17 @@ export const GUIA_COCINA = {
     {
      "pieza": "mc.fermentos",
      "t": "Mi cocina",
-     "txt": "Fermentos y curados en marcha, con aviso de lo que toca cada día, la despensa y los utensilios."
+     "txt": "Tus fermentos y curados en marcha (cosas que reposan días para cambiar de sabor, como un encurtido), con aviso de lo que toca cada día. También tu despensa y tus utensilios."
     },
     {
      "pieza": "cab.buscar",
      "t": "Buscar",
-     "txt": "Para ir directo a cualquier cosa, escribe aquí su nombre."
+     "txt": "Si quieres ir directo a algo, toca «Buscar» y escribe su nombre."
     },
     {
      "pieza": "cab.guia",
      "t": "La guía",
-     "txt": "Y aquí vuelves cuando tengas una duda. En cada página, «Enséñame esta página» o «¿Qué es esto?»."
+     "txt": "Y aquí vuelves cuando tengas una duda. En cada página tienes «Enséñame esta página» y «¿Qué es esto?»."
     }
    ]
   },
@@ -1563,7 +1563,7 @@ export const GUIA_COCINA = {
    "pasos": [
     {
      "pieza": "cab.buscar",
-     "txt": "Pulsa «Buscar».",
+     "txt": "Toca «Buscar», arriba.",
      "espera": {
       "existe": "#paleta:not([hidden])"
      }
@@ -1577,14 +1577,14 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "paleta.caja",
-     "txt": "Toca una de las recetas de la lista para abrirla.",
+     "txt": "Te salen las recetas que coinciden. Toca una para abrirla.",
      "espera": {
       "ruta": "^#/recetas/[^/]+$"
      }
     },
     {
      "pieza": "receta.titulo",
-     "txt": "Ya estás en la receta. Con «← Recetas» vuelves al índice."
+     "txt": "Ya estás dentro de la receta. Para volver a la lista de todas, toca «← Recetas»."
     }
    ],
    "portada": true,
@@ -1596,14 +1596,14 @@ export const GUIA_COCINA = {
   {
    "id": "filtrar",
    "t": "Encontrar recetas con filtros",
-   "para": "Ver solo las recetas de un país, de un tipo o que llevan algo.",
+   "para": "Ver solo las recetas de un país, de un tipo o que llevan un ingrediente.",
    "pasos": [
     {
      "ir": "#/recetas"
     },
     {
      "pieza": "recetas.filtros",
-     "txt": "Estas tarjetas filtran el índice. Cada una dice cuántas recetas quedarían."
+     "txt": "Estas tarjetas sirven para quedarte solo con las recetas que buscas. Cada una dice cuántas recetas quedarían si la eliges."
     },
     {
      "pieza": "recetas.filtro",
@@ -1614,7 +1614,7 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "recetas.contador",
-     "txt": "Ahora el índice solo muestra esas recetas. Puedes sumar más filtros."
+     "txt": "Ahora solo ves esas recetas. Si tocas más tarjetas, salen las que cumplen todas."
     },
     {
      "pieza": "recetas.fila",
@@ -1631,44 +1631,44 @@ export const GUIA_COCINA = {
   {
    "id": "cocinar",
    "t": "Cocinar una receta paso a paso",
-   "para": "Seguir una receta en grande, paso a paso, y si el navegador lo permite, con la voz.",
+   "para": "Seguir una receta en letra grande, un paso cada vez y, si tu móvil u ordenador lo permite, con la voz: te lee los pasos y tú le hablas.",
    "pasos": [
     {
      "ir": "#/recetas/curry-verde-tailandes"
     },
     {
      "pieza": "receta.para",
-     "txt": "Elige para cuántas personas; las cantidades se recalculan."
+     "txt": "Pon para cuántas personas vas a cocinar y las cantidades cambian solas."
     },
     {
      "pieza": "receta.cocinar",
-     "txt": "Pulsa «Cocinar paso a paso».",
+     "txt": "Toca «Cocinar paso a paso».",
      "espera": {
       "existe": "#cocinar"
      }
     },
     {
      "pieza": "ck.paso",
-     "txt": "Aquí está el paso que toca, en grande."
+     "txt": "La receta ocupa toda la pantalla y aquí ves, en grande, el paso que toca ahora."
     },
     {
      "pieza": "ck.siguiente",
-     "txt": "Pulsa «Siguiente» (o desliza el dedo) para avanzar.",
+     "txt": "Toca «Siguiente →» para pasar al próximo paso. También puedes deslizar el dedo.",
      "espera": {
       "existe": "#cocinar [data-ckpaso='-1']:not([disabled])"
      }
     },
     {
      "pieza": "ck.ingredientes",
-     "txt": "Aquí tienes los ingredientes sin salir de la pantalla."
+     "txt": "Aquí tienes los ingredientes a mano, sin salir de esta pantalla."
     },
     {
      "pieza": "ck.voz",
-     "txt": "Con «Voz», te lee los pasos y puedes decir «siguiente» o «temporizador 5 minutos». Pide permiso para el micrófono."
+     "txt": "Si tocas «Voz», te lee los pasos en voz alta y le puedes decir «siguiente» o «temporizador 5 minutos». Te pedirá permiso para usar el micrófono."
     },
     {
      "pieza": "ck.cerrar",
-     "txt": "Cuando acabes, cierra el modo cocinar.",
+     "txt": "Cuando acabes, toca «Cerrar ✕» para volver a la receta.",
      "espera": {
       "clic": true
      }
@@ -1683,29 +1683,29 @@ export const GUIA_COCINA = {
   {
    "id": "temporizador",
    "t": "Poner un temporizador",
-   "para": "Que la web te avise cuando pase un tiempo.",
+   "para": "Que la web te avise cuando pase un tiempo, por ejemplo el de una cocción.",
    "pasos": [
     {
      "ir": "#/recetas/curry-verde-tailandes"
     },
     {
      "pieza": "receta.tiempo",
-     "txt": "Los tiempos recuadrados ponen un temporizador. Toca uno.",
+     "txt": "En la receta, los tiempos que van dentro de un recuadro ponen un temporizador al tocarlos. Toca uno.",
      "espera": {
       "existe": "#relojes .rlj"
      }
     },
     {
      "pieza": "reloj.caja",
-     "txt": "Aquí cuenta atrás, en cualquier página. Al acabar pita y parpadea."
+     "txt": "Aquí va la cuenta atrás. Se queda a la vista aunque cambies de página, y al acabar pita y parpadea."
     },
     {
      "pieza": "reloj.pausa",
-     "txt": "Puedes pausarlo o sumarle un minuto."
+     "txt": "Con «❚❚» lo paras un momento y con «+1» le sumas un minuto."
     },
     {
      "pieza": "cab.buscar",
-     "txt": "Otra manera: pulsa «Buscar»…",
+     "txt": "Hay otra manera de ponerlo: toca «Buscar»…",
      "espera": {
       "existe": "#paleta:not([hidden])"
      }
@@ -1719,7 +1719,7 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "reloj.quitar",
-     "txt": "Con ✕ quitas un temporizador.",
+     "txt": "Para quitar un temporizador, toca su «✕».",
      "espera": {
       "clic": true
      }
@@ -1734,48 +1734,48 @@ export const GUIA_COCINA = {
   {
    "id": "cena",
    "t": "Planear una cena y sacar la lista de la compra",
-   "para": "Elegir platos y comensales y tener la compra hecha sola.",
+   "para": "Eliges los platos y cuántos vais a ser, y la lista de la compra se hace sola.",
    "pasos": [
     {
      "ir": "#/compra"
     },
     {
      "pieza": "cn.cenas",
-     "txt": "Aquí están tus cenas. La de ejemplo sirve para curiosear."
+     "txt": "Aquí están tus cenas. La que viene de ejemplo sirve para curiosear sin miedo."
     },
     {
      "pieza": "cn.nueva",
-     "txt": "Pulsa «+ Otra cena» para empezar una tuya.",
+     "txt": "Toca «+ Otra cena» para empezar una tuya.",
      "espera": {
       "existe": ".platos .vacia"
      }
     },
     {
      "pieza": "cn.nombre",
-     "txt": "Toca «Cena nueva» (en grande) y escribe el nombre que quieras."
+     "txt": "Toca donde pone «Cena nueva», en letra grande, y escribe el nombre que quieras."
     },
     {
      "pieza": "cn.comensales",
-     "txt": "Pon cuántos vais a ser con − y +."
+     "txt": "Pon cuántos vais a ser con los botones − y +."
     },
     {
      "pieza": "cn.anadir",
-     "txt": "Escribe «curry» y elige uno de la lista.",
+     "txt": "Escribe «curry» y elige uno de la lista que sale.",
      "espera": {
       "existe": "li.pl:not(.otro)"
      }
     },
     {
      "pieza": "cn.partes",
-     "txt": "Elige cuánto de este plato come cada persona: ración entera, media, un tercio o un cuarto."
+     "txt": "Elige cuánto come cada persona de este plato: una ración entera, media, un tercio o un cuarto."
     },
     {
      "pieza": "cn.fecha",
-     "txt": "Pon la hora y abajo saldrá el plan del día."
+     "txt": "Pon a qué hora es la cena y abajo te sale el plan del día: a qué hora empezar cada plato."
     },
     {
      "pieza": "cn.lista",
-     "txt": "Esta es la lista de la compra, por pasillos. Marca lo que ya tienes."
+     "txt": "Esta es la lista de la compra, ordenada por pasillos del súper. Marca lo que ya tienes en casa."
     }
    ],
    "portada": true,
@@ -1786,39 +1786,39 @@ export const GUIA_COCINA = {
   {
    "id": "compartir",
    "t": "Compartir la lista para comprar entre dos",
-   "para": "Que dos personas marquen la misma lista, cada una en su móvil.",
+   "para": "Que dos personas vayan marcando la misma lista de la compra, cada una en su móvil.",
    "pasos": [
     {
      "ir": "#/compra"
     },
     {
      "pieza": "cab.nube",
-     "txt": "Primero entra con tu cuenta de Google.",
+     "txt": "Primero toca «Entrar» y elige tu cuenta de Google.",
      "espera": {
       "existe": "#nube [data-nube='menu']"
      }
     },
     {
      "pieza": "cn.directo",
-     "txt": "Pulsa «Compartir en directo» (o «Lista en directo» si ya la creaste). Si no sale, añade antes algún plato a la cena.",
+     "txt": "Toca «Compartir en directo» (o «Lista en directo», si ya la habías creado). Si no te sale, añade antes algún plato a la cena.",
      "espera": {
       "ruta": "^#/lista/[^/]+$"
      }
     },
     {
      "pieza": "lv.enlace",
-     "txt": "Pulsa «Mandar el enlace» y envíaselo a la otra persona. Tendrá que entrar con su cuenta de Google."
+     "txt": "Toca «Mandar el enlace» y envíaselo a la otra persona. Ella también tendrá que entrar con su cuenta de Google."
     },
     {
      "pieza": "lv.articulo",
-     "txt": "Marca cada cosa al cogerla; la otra persona lo ve al momento."
+     "txt": "Marca cada cosa cuando la metas en el carro: la otra persona lo ve en su móvil al momento."
     },
     {
      "ir": "#/compra"
     },
     {
      "pieza": "cn.copiar",
-     "txt": "Sin cuenta: aquí, en Cenas, «Copiar» o «Compartir» sacan la lista como texto, pero no se actualiza sola."
+     "txt": "Si no quieres entrar con tu cuenta: aquí, en Cenas, «Copiar» o «Compartir» sacan la lista como texto para mandarla. Pero esa lista no se va poniendo al día sola."
     }
    ],
    "en": [
@@ -1829,31 +1829,31 @@ export const GUIA_COCINA = {
   {
    "id": "valorar",
    "t": "Apuntar qué tal salió una cena",
-   "para": "Recordar qué gustó y qué sobró para la próxima vez.",
+   "para": "Acordarte de qué gustó y qué sobró para la próxima vez.",
    "pasos": [
     {
      "ir": "#/compra"
     },
     {
      "pieza": "cn.hecha",
-     "txt": "Elige una cena con platos y pulsa «¿Ya la hicisteis?».",
+     "txt": "Elige una cena que tenga platos y toca «¿Ya la hicisteis?».",
      "espera": {
       "existe": ".memo"
      }
     },
     {
      "pieza": "cn.valorar",
-     "txt": "En cada plato, elige qué tal salió y si sobró.",
+     "txt": "En cada plato, elige qué tal salió y si sobró comida.",
      "espera": {
       "existe": ".memo button[aria-pressed='true']"
      }
     },
     {
      "pieza": "cn.comofue",
-     "txt": "Apunta quién vino y lo que quieras recordar. Se guarda solo."
+     "txt": "Apunta quién vino y lo que quieras recordar. Se guarda solo, sin darle a ningún botón."
     },
     {
-     "txt": "La cena pasa a «Ya hechas». En la receta saldrá cuándo la hiciste y qué tal fue.",
+     "txt": "La cena pasa a la lista «Ya hechas». Cuando abras la receta de cada plato, verás cuándo lo hiciste y qué tal te salió.",
      "sel": ".cenas.pasadas",
      "t": "Ya hechas"
     }
@@ -1865,46 +1865,46 @@ export const GUIA_COCINA = {
   {
    "id": "lienzo",
    "t": "Empezar un lienzo y dibujar o poner iconos",
-   "para": "Apuntar una idea a mano, con dibujos e iconos.",
+   "para": "Apuntar una idea a mano en un lienzo, que es una hoja en blanco sin bordes, dibujando y poniendo iconos de ingredientes.",
    "pasos": [
     {
      "ir": "#/notas"
     },
     {
      "pieza": "notas.nuevo",
-     "txt": "Pulsa «+ Lienzo nuevo».",
+     "txt": "Toca «+ Lienzo nuevo».",
      "espera": {
       "ruta": "^#/notas/(?!cena$|ideas$)[^/]+$"
      }
     },
     {
      "pieza": "notas.nombre",
-     "txt": "Toca «Lienzo nuevo» y escribe un nombre."
+     "txt": "Toca donde pone «Lienzo nuevo» y escribe un nombre para él."
     },
     {
      "pieza": "notas.lapiz",
-     "txt": "Elige el lápiz.",
+     "txt": "Toca el lápiz para elegirlo.",
      "espera": {
       "existe": "[data-h='lapiz'][aria-pressed='true']"
      }
     },
     {
      "pieza": "notas.lienzo",
-     "txt": "Dibuja algo arrastrando el dedo o el ratón.",
+     "txt": "Dibuja algo arrastrando el dedo o el ratón por la hoja.",
      "espera": {
       "existe": ".pane.activo svg g[data-id]"
      }
     },
     {
      "pieza": "notas.iconos",
-     "txt": "Abre los iconos (en el ordenador ya están a la izquierda), busca uno y tócalo.",
+     "txt": "Toca la zanahoria («Iconos»), busca uno y tócalo para ponerlo en el lienzo. En el ordenador ya salen a la izquierda.",
      "espera": {
       "existe": ".pane .it.ic"
      }
     },
     {
      "pieza": "notas.deshacer",
-     "txt": "Si algo no te gusta, deshazlo. Todo se guarda solo."
+     "txt": "Si algo no te gusta, toca la flecha de deshacer. No tienes que guardar nada: todo se guarda solo."
     }
    ],
    "en": [
@@ -1914,7 +1914,7 @@ export const GUIA_COCINA = {
   {
    "id": "itinerario",
    "t": "Aprender con un itinerario",
-   "para": "Practicar una cocina poco a poco y llevar la cuenta de cómo te sale.",
+   "para": "Un itinerario es un camino por etapas para aprender una cocina en casa: prácticas ordenadas (técnicas, utensilios y platos), de lo básico y barato a lo más fino. Vas practicando y apuntas qué tal te sale.",
    "pasos": [
     {
      "ir": "#/aprender/itinerarios"
@@ -1928,29 +1928,29 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "it.etapa",
-     "txt": "Va por etapas; cada una dice lo que sabrás hacer al acabarla."
+     "txt": "Está dividido en etapas, y cada una te dice qué sabrás hacer al terminarla."
     },
     {
      "pieza": "it.practica",
-     "txt": "La práctica que toca ahora está abierta. Léela y practícala en casa."
+     "txt": "La práctica que te toca ahora ya está abierta. Léela y hazla en casa."
     },
     {
      "pieza": "it.apuntar",
-     "txt": "Después, pulsa «+ Apuntar prueba».",
+     "txt": "Cuando lo hayas probado, toca «+ Apuntar prueba».",
      "espera": {
       "existe": ".it .ap-form"
      }
     },
     {
      "pieza": "it.form",
-     "txt": "Elige una nota del 1 al 5, escribe qué hiciste y pulsa «Guardar prueba».",
+     "txt": "Ponte una nota del 1 al 5, escribe qué hiciste y toca «Guardar prueba».",
      "espera": {
       "existe": "details.it-p[open] [data-itint]"
      }
     },
     {
      "pieza": "it.ya",
-     "txt": "Cuando te salga bien, marca «✓ Ya me sale» y pasa a la siguiente."
+     "txt": "Cuando te salga bien, toca «✓ Ya me sale» y pasas a la siguiente práctica."
     }
    ],
    "en": [
@@ -1962,14 +1962,14 @@ export const GUIA_COCINA = {
   {
    "id": "calcular",
    "t": "Calcular la sal de una salmuera",
-   "para": "Saber cuánta sal echar sin hacer cuentas.",
+   "para": "Saber cuánta sal echar al agua sin hacer tú las cuentas.",
    "pasos": [
     {
      "ir": "#/calc/salmuera"
     },
     {
      "pieza": "calc.lista",
-     "txt": "Aquí eliges qué quieres saber. Ahora está abierta «Salmuera»."
+     "txt": "En esta fila eliges qué quieres calcular. Ahora está abierta la de «Salmuera»."
     },
     {
      "pieza": "calc.campo",
@@ -1977,19 +1977,19 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "calc.chips",
-     "txt": "Elige un porcentaje o escríbelo."
+     "txt": "Toca uno de los porcentajes de sal más habituales o escribe el tuyo."
     },
     {
      "pieza": "calc.modo",
-     "txt": "Elige cómo cuenta tu receta el %: sobre el total o sobre el agua."
+     "txt": "Elige cómo cuenta tu receta el porcentaje: sobre el total de agua y sal, o solo sobre el agua. El resultado cambia."
     },
     {
      "pieza": "calc.resultado",
-     "txt": "Aquí está la sal que tienes que echar. Se rehace sola al cambiar un número."
+     "txt": "Aquí tienes la sal que tienes que echar. Si cambias un número, esto cambia solo."
     },
     {
      "pieza": "calc.como",
-     "txt": "Si quieres saber de dónde sale, ábrelo."
+     "txt": "Si quieres ver de dónde sale la cuenta, ábrelo aquí."
     }
    ],
    "en": [
@@ -1999,29 +1999,29 @@ export const GUIA_COCINA = {
   {
    "id": "fermento",
    "t": "Seguir un fermento con avisos",
-   "para": "Ver cada día, al abrir la web, qué toca hacer con un fermento o un curado.",
+   "para": "Un fermento es algo que reposa días para cambiar de sabor, como un encurtido. Cada vez que abras la web, verás qué te toca hacer con él ese día.",
    "pasos": [
     {
      "ir": "#/cocina"
     },
     {
      "pieza": "mc.desde",
-     "txt": "Si lo empezaste otro día, cambia aquí la fecha."
+     "txt": "Si lo empezaste otro día, cambia aquí la fecha y la hora antes de seguir."
     },
     {
      "pieza": "mc.empezar",
-     "txt": "Pulsa el que vas a hacer.",
+     "txt": "Toca el fermento o el curado que vas a hacer.",
      "espera": {
       "existe": ".fers .fer"
      }
     },
     {
      "pieza": "mc.fermento",
-     "txt": "Aquí ves en qué día va, lo que toca hoy y lo siguiente."
+     "txt": "Aquí ves cuántos días lleva, lo que toca hacer hoy y lo que viene después."
     },
     {
      "pieza": "cab.s-recetas",
-     "txt": "Pulsa «Recetas»: si hay algo pendiente, arriba sale «Hoy toca»."
+     "txt": "Toca «Recetas»: si tienes algo pendiente, arriba te sale «Hoy toca»."
     }
    ],
    "en": [
@@ -2031,18 +2031,18 @@ export const GUIA_COCINA = {
   {
    "id": "cuenta",
    "t": "Guardar todo en tu cuenta",
-   "para": "Tener tus notas, cenas, Aprender y Mi cocina en todos tus dispositivos.",
+   "para": "Ver tus notas, tus cenas, lo de Aprender y lo de Mi cocina igual en el móvil, la tableta y el ordenador.",
    "pasos": [
     {
      "pieza": "cab.nube",
-     "txt": "Pulsa «Entrar» y elige tu cuenta de Google.",
+     "txt": "Toca «Entrar» y elige tu cuenta de Google.",
      "espera": {
       "existe": "#nube [data-nube='menu']"
      }
     },
     {
      "pieza": "cab.nube",
-     "txt": "Ya está: se guarda solo. Entra con la misma cuenta en el móvil o la tableta y verás lo mismo. Púlsalo para ver el estado o salir."
+     "txt": "Ya está: a partir de ahora todo se guarda solo. Entra con la misma cuenta en el móvil o la tableta y verás lo mismo. Si vuelves a tocar este botón, ves cómo va el guardado o sales de tu cuenta."
     }
    ],
    "en": []
@@ -2052,52 +2052,52 @@ export const GUIA_COCINA = {
   {
    "t": "No veo mis cosas en otro móvil u ordenador",
    "pieza": "cab.nube",
-   "claves": "guardar sincronizar perdido cuenta google otro dispositivo tablet",
-   "txt": "Sin entrar con tu cuenta, todo se guarda solo en este navegador. Entra con la misma cuenta de Google en los dos sitios y verás lo mismo."
+   "claves": "guardar sincronizar perdido cuenta google otro dispositivo tablet movil ordenador portatil ipad desaparecido no aparece mis notas cenas entrar iniciar sesion",
+   "txt": "Si no entras con tu cuenta, todo se queda guardado solo en este navegador (el programa con el que abres la web, como Safari o Chrome). En otro aparato, o con otro navegador, no lo verás. Toca «Entrar» con la misma cuenta de Google en los dos sitios y verás lo mismo."
   },
   {
    "t": "He borrado algo sin querer",
-   "claves": "borrar recuperar deshacer quitar perdido",
-   "txt": "En un lienzo, «Deshacer» lo recupera (⌘Z en el ordenador). Las cenas, los platos de Aprender, sus intentos y los fermentos se borran al momento y no se pueden recuperar."
+   "claves": "borrar recuperar deshacer quitar perdido borrado eliminar sin querer error volver atras cena fermento lienzo",
+   "txt": "En un lienzo, «Deshacer» lo recupera (en el ordenador, también con ⌘ y la tecla Z). Pero las cenas, los platos de Aprender, sus intentos, las pruebas de los itinerarios y los fermentos se borran al momento y no hay forma de recuperarlos."
   },
   {
    "t": "El temporizador no suena",
-   "claves": "pitar sonido alarma reloj volumen",
-   "txt": "Sube el volumen. En el iPhone, con el modo silencio activado, puede no sonar. En el ordenador, si das permiso de notificaciones, te avisa aunque estés en otra pestaña."
+   "claves": "pitar sonido alarma reloj volumen temporizador no suena pita aviso silencio iphone notificaciones",
+   "txt": "Sube el volumen. En el iPhone, si tienes el modo silencio puesto, puede que no suene. En el ordenador, si le dejas mandarte avisos, te avisa aunque estés en otra pestaña o en otro programa."
   },
   {
    "t": "No sale «Voz» o no me oye",
-   "claves": "voz microfono hablar escuchar leer",
-   "txt": "«Voz» está dentro de «Cocinar paso a paso» y solo sale en navegadores que reconocen la voz (Chrome, Edge o Safari; no en Firefox). Pide permiso para el micrófono: si lo negaste, actívalo en los ajustes del navegador."
+   "claves": "voz microfono hablar escuchar leer micrófono no me oye entiende hablarle dictar manos libres permiso",
+   "txt": "«Voz» está dentro de «Cocinar paso a paso» y solo sale si abres la web con Chrome, Edge o Safari (en Firefox no). Te pide permiso para usar el micrófono: si le dijiste que no, tienes que permitirlo en los ajustes de ese programa."
   },
   {
    "t": "La pantalla se apaga mientras cocino",
-   "claves": "pantalla apagar bloquear dormir",
-   "txt": "Usa «Cocinar paso a paso» en la receta: mientras está abierto, mantiene la pantalla encendida (si el navegador lo permite)."
+   "claves": "pantalla apagar bloquear dormir se apaga bloquea apagarse mientras cocino encendida",
+   "txt": "Abre la receta con «Cocinar paso a paso». Mientras esté abierto, la pantalla se queda encendida, si tu móvil u ordenador lo permite."
   },
   {
    "t": "Las cantidades de la cena no me cuadran",
    "ir": "#/compra",
    "pieza": "cn.partes",
-   "claves": "cantidades raciones comensales cuanto lista compra mucho poco",
-   "txt": "Dependen de los comensales, de «Qué haces tú» (toda la cena, la mitad…) y de cuánto come cada persona de cada plato."
+   "claves": "cantidades raciones comensales cuanto lista compra mucho poco demasiado sobra falta gramos personas ingredientes cena",
+   "txt": "Las cantidades dependen de cuántos vais a ser, de lo que hayas elegido en «Qué haces tú» (toda la cena, la mitad…) y de cuánto come cada persona de cada plato."
   },
   {
    "t": "La lista compartida no se actualiza",
-   "claves": "lista directo compartir otra persona actualizar",
-   "txt": "Las dos personas tienen que entrar con su cuenta de Google en la lista. Sin cobertura, lo que marcas se manda al volver la red."
+   "claves": "lista directo compartir otra persona actualizar no cambia se ve pareja compra entre dos cobertura red sin internet",
+   "txt": "Las dos personas tienen que haber entrado con su cuenta de Google en la lista. Si te quedas sin cobertura, lo que marques se manda en cuanto vuelvas a tener red."
   },
   {
    "t": "No encuentro una receta",
    "pieza": "cab.buscar",
-   "claves": "buscar encontrar receta plato",
-   "txt": "Pulsa «Buscar» y escribe parte del nombre, un ingrediente o el país. En Recetas también puedes filtrar por origen o tipo."
+   "claves": "buscar encontrar receta plato donde esta busqueda ingrediente pais filtro no aparece",
+   "txt": "Toca «Buscar» y escribe parte del nombre, un ingrediente o el país. En Recetas también puedes usar las tarjetas de filtro para ver solo las de un origen o un tipo."
   },
   {
-   "t": "Todo se ha puesto negro y amarillo",
+   "t": "Todo se ha puesto negro",
    "pieza": "cab.guia",
-   "claves": "colores negativo raro amarillo negro salir",
-   "txt": "Es la guía. Para salir, pulsa la × del panel, la tecla Esc o este mismo botón ?."
+   "claves": "colores negativo raro amarillo negro salir guia ayuda quitar cerrar volver normal pantalla rara",
+   "txt": "Es la guía, que pone la web con el fondo negro, como un negativo de foto, para que sepas que estás en ella. Para salir, toca la × de esta ventana, pulsa la tecla Esc o vuelve a tocar el botón ?."
   }
  ]
 };

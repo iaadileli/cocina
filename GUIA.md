@@ -90,6 +90,19 @@ Si una espera ya se cumple al llegar al paso, la guía sigue sola. Ojo con las e
 - Tono de manual: de tú, sin nombres de personas, sin halagos.
 - Si algo no está en pantalla, el recorrido se lo salta.
 
+## Cómo escribir los textos: lenguaje humano
+
+La guía la lee alguien que no es técnico y no ha usado nunca la web. Si un texto suena a manual o a programador, no sirve.
+
+- **Título:** si en la pantalla hay una palabra escrita, el título es esa palabra tal cual («Lápiz», «+ Otra cena»). Si no la hay, nómbralo por lo que es para quien lo usa («Un alimento de la tabla»), nunca por cómo está hecho.
+- **Prohibido:** entrada, pieza, elemento, componente, panel, campo, selector, modal, estado, sincronizar, caché, URL…
+  - «Sección», «pestaña» o «navegador» solo si se explican en la misma frase. Por ejemplo: «este navegador (el programa con el que abres la web, como Safari o Chrome)».
+- **Texto:** 1–3 frases. Primero qué es, luego para qué te sirve y, si hace falta, un detalle práctico.
+  - Las ideas propias de la web se explican en llano la primera vez que salen. En la cocina: lienzo, itinerario, punto, calculadora, fermento.
+- **La misma cosa, siempre con el mismo nombre**, y ese nombre es el que se ve en pantalla. Por ejemplo, «Resaltador» y no «fosforito», aunque se puede decir «el Resaltador (como un fosforito)».
+- **No se pierden los avisos:** lo que se borra sin preguntar, lo que necesita cuenta o lo que no funciona en algún sitio.
+- Antes de publicar, dos revisiones independientes. Una comprueba cada texto contra el código, porque reescribir para que suene humano puede volver falso un dato. La otra lee como alguien nuevo y marca lo que no se entiende o tiene dos nombres.
+
 ## Detalles técnicos
 
 - **El negativo.** Son cuatro capas fijas encima de todo, con `mix-blend-mode`:

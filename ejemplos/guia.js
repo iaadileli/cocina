@@ -450,7 +450,7 @@ export function montarGuia(o) {
     ficha._opc = subs.map(s => s[2]); ficha._padre = padre?.m || null;
     ficha.innerHTML = `<div class="gu-k"><span>${v ? "Esto es" : "Has tocado"}</span><button class="gu-x" data-gu="cfich" aria-label="Cerrar esta explicación" title="Cerrar">×</button></div>
       ${v && toc && llano(toc) !== llano(v.t) && !llano(v.t).includes(llano(toc)) && !llano(toc).includes(llano(v.t))
-        ? `<h2>${esc(toc)}</h2><p class="gu-toc">Es parte de <b>${esc(v.t)}</b>:</p>` : `<h2>${esc(v ? v.t : toc)}</h2>`}
+        ? `<h2>${esc(toc)}</h2><p class="gu-toc">Es parte de <b>«${esc(v.t)}»</b>. Te cuento qué es:</p>` : `<h2>${esc(v ? v.t : toc)}</h2>`}
       ${v ? `<p>${fmt(texto(v))}</p>${v.haz ? `<p class="gu-haz">${fmt(v.haz)}</p>` : ""}` : `<p>No tengo una explicación propia para esto${pg ? `; está en ${esc(pg.nombre)}` : ""}.</p>`}
       ${subs.length ? `<h3>Lo que hay dentro (${subs.length})</h3><ul>${subs.map(([k, w], i) => `<li><button data-gu-opc="${i}"><b>${esc(w.t)}</b><span class="gu-sub">${esc(primera(texto(w)))}</span></button></li>`).join("")}</ul>` : ""}
       ${padre ? `<h3>Forma parte de</h3><ul><li><button data-gu="fpadre"><b>${esc(P[padre.k].t)}</b><span class="gu-sub">${esc(primera(texto(P[padre.k])))}</span></button></li></ul>` : ""}`;
