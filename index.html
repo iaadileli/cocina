@@ -424,7 +424,8 @@ body.cocinando #relojes{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px
 #relojes{z-index:75}
 .ck-der{display:flex;align-items:center;gap:10px;flex:none}.ck-a .ck-der>button{border:2px solid #fff;background:none;color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
 .ck-a [data-ckvoz][aria-pressed=true]{background:var(--rojo);border-color:var(--rojo)}.ck-oido{color:#fff}.ck-tit{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:820px){.ck-a{flex-wrap:wrap}.ck-a .ck-tit{flex:1 1 100%}.ck-der{margin-left:auto}.ck-a .ck-der>button{padding:8px 12px}}.ck-ayuda{margin:6px 0 0;color:#aaa;font-size:14px}
+@media (max-width:820px){.ck-a{flex-wrap:wrap}.ck-a .ck-tit{flex:1 1 100%}.ck-der{margin-left:auto}.ck-a .ck-der>button{padding:8px 12px}}.ck-vsel{white-space:nowrap}.ck-vsel select{font:inherit;max-width:180px;margin-left:4px}
+.ck-ayuda{margin:6px 0 0;color:#aaa;font-size:14px}
 .ret.lv>*{grid-column:1/-1}.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/span 7}.lv>.volver{font-weight:700;color:var(--acento);text-decoration:none;font-size:14px}.lv .art{grid-template-columns:28px 1fr;font-size:17px;padding:10px 0}.lv .art input{width:22px;height:22px}.lv .art b{display:none}.lv>.nueva{justify-self:start;width:auto}
 @media (max-width:820px){.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/-1}}
 .ap-tabs{grid-column:1/-1;display:flex;gap:0;margin:0 0 6px;border-bottom:2px solid var(--tinta);justify-self:start}.ap-tabs a{padding:10px 16px;font-weight:700;text-decoration:none;color:var(--tinta);border:2px solid var(--tinta);border-bottom:0;margin-right:-2px}.ap-tabs a[aria-current]{background:var(--tinta);color:#fff}
@@ -635,7 +636,7 @@ function pintarCk() {
   const x = rec(ck.ids[ck.r]), N = x.pasos.length, p = x.pasos[ck.n], m = marcasDe(x.id), base = C.racionesBase(x), f = escala[x.id] == null ? 1 : base ? escala[x.id] / base : escala[x.id];
   const t = p && tiempoDe(p.min);
   el.innerHTML = `<div class="ck-a">${ck.ids.length > 1 ? `<div class="ck-tabs">${ck.ids.map((id, i) => `<button data-ckr="${i}" aria-pressed="${i === ck.r}">${esc(rec(id).titulo.split(/[:(]/)[0])}</button>`).join("")}</div>` : `<b class="ck-tit">${esc(x.titulo.split(/[:(]/)[0].trim())}</b>`}<span class="ck-der">${SR ? `<button data-ckvoz aria-pressed="${!!voz}" title="Te lee los pasos; dile «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»">${voz ? "● Escuchando" : "Voz"}</button>` : ""}<button data-ckfuera>Cerrar ✕</button></span></div>
-    ${voz ? `<p class="ck-ayuda">${oido ? `He oído <b class="ck-oido">«${esc(oido)}»</b> · ` : ""}Di «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»</p>` : ""}
+    ${voz ? `<p class="ck-ayuda">${oido ? `He oído <b class="ck-oido">«${esc(oido)}»</b> · ` : ""}Di «siguiente», «atrás», «repite», «ingredientes» o «temporizador 5 minutos»${vocesEs().length > 1 ? ` · <label class="ck-vsel">Voz <select data-ckvozsel>${vocesEs().map(v => `<option ${v === mejorVoz() ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label>` : ""}</p>` : ""}
     <div class="ck-c"><details class="ck-ing" ${ckIngAbierto() ? "open" : ""}><summary><h3>Ingredientes${f !== 1 ? ` · ×${nd(f)}` : ""}</h3></summary><ul>${x.ing.map((i, k) => filaIng(x, i, f, k, m.ing.has(k))).join("")}</ul></details>
       <div class="ck-p">${p ? `<small>Paso ${ck.n + 1} de ${N}${p.t ? " · " + inl(p.t) : ""}</small><p class="ck-txt">${conTiempos(inl(p.txt), x.titulo.split(/[:(]/)[0] + " · paso " + (ck.n + 1))}</p>
         ${t && t.seg >= 20 ? `<button class="ck-tmp" data-tmp="${t.seg}|${esc(x.titulo.split(/[:(]/)[0] + " · " + (p.t || "paso " + (ck.n + 1)))}">Temporizador · ${esc(p.min)}</button>` : ""}` : `<p class="ck-txt">Esta receta no tiene pasos.</p>`}</div></div>
@@ -939,8 +940,10 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let voz = null, oido = "", leido = "";
 const plano = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
 // La voz del dispositivo, eligiendo la mejor: Ximena (natural, en Microsoft Edge), luego las «naturales», «premium» o «mejoradas» que tenga instaladas.
-function mejorVoz() { const vs = speechSynthesis.getVoices(), es = vs.filter(v => /^es(-|_)ES/i.test(v.lang)), c = es.length ? es : vs.filter(v => /^es/i.test(v.lang));
-  return c.find(v => /ximena/i.test(v.name)) || c.find(v => /natural|neural|premium|mejorad|enhanced/i.test(v.name)) || c.find(v => /google/i.test(v.name)) || c.find(v => /m[oó]nica/i.test(v.name)) || c[0]; }
+const vocesEs = () => { const vs = window.speechSynthesis?.getVoices() || [], es = vs.filter(v => /^es(-|_)ES/i.test(v.lang)); return (es.length ? es : vs.filter(v => /^es/i.test(v.lang))).filter(v => !/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)); };
+window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (ck && voz) pintarCk(); });
+function mejorVoz() { const c = vocesEs(), elegida = localStorage.getItem("voz-nombre");
+  return c.find(v => v.name === elegida) || c.find(v => /ximena/i.test(v.name)) || c.find(v => /natural|neural|premium|mejorad|enhanced/i.test(v.name)) || c.find(v => /google/i.test(v.name)) || c.find(v => /m[oó]nica/i.test(v.name)) || c[0]; }
 function decir(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = 0.95; const v = mejorVoz(); if (v) u.voice = v; speechSynthesis.speak(u); }
 function leerPaso() { if (!ck) return; const x = rec(ck.ids[ck.r]), p = x.pasos[ck.n]; if (!p) return decir("Esta receta no tiene pasos.");
   decir(`Paso ${ck.n + 1} de ${x.pasos.length}. ${p.t ? plano(inl(p.t)) + ". " : ""}${plano(inl(p.txt))}`); }
@@ -1300,6 +1303,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target;
+  if (t.dataset.ckvozsel != null) { localStorage.setItem("voz-nombre", t.value); decir("Así suena esta voz. Añade la cebolla y déjala hacerse hasta que esté tierna."); return; }
   if (t.dataset.tengo != null) { const c = cenaSel(), k = t.dataset.tengo; c.comprar ||= [];
     if (t.checked) { c.tengo = [...new Set([...c.tengo, k])]; c.comprar = c.comprar.filter(x => x !== k); } else { c.tengo = c.tengo.filter(x => x !== k); if (enDespensa(k)?.e === "hay") c.comprar.push(k); }
     guardarC(); compra(); }

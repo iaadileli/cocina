@@ -8,7 +8,7 @@ for (const [nombre, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { 
   await p.addInitScript(() => {
     window.__dicho = [];
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__sr = this; } stop() {} abort() {} };
-    Object.defineProperty(window, "speechSynthesis", { value: { speaking: false, cancel() {}, getVoices: () => [], speak: u => window.__dicho.push(u.text) } });
+    Object.defineProperty(window, "speechSynthesis", { value: { speaking: false, cancel() {}, getVoices: () => [{ name: "Mónica", lang: "es-ES" }, { name: "Mónica (mejorada)", lang: "es-ES" }, { name: "Jorge", lang: "es-ES" }, { name: "Samantha", lang: "en-US" }], addEventListener() {}, speak: u => { window.__dicho.push(u.text); window.__voz = u.voice?.name; } } });
     window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     window.__oir = t => window.__sr.onresult({ results: [[{ transcript: t }]] });
   });
@@ -17,7 +17,11 @@ for (const [nombre, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { 
   ok(await p.locator("[data-ckvoz]").isVisible(), "hay botón «Voz»");
   await p.click("[data-ckvoz]"); await p.waitForTimeout(200);
   ok(/Escuchando/.test(await p.locator("[data-ckvoz]").innerText()), "se pone «Escuchando»");
-  ok(/^Paso 1 de/.test((await p.evaluate(() => window.__dicho)).at(-1) || ""), "lee el paso 1 en voz alta");
+  ok(await p.evaluate(() => window.__voz) === "Mónica (mejorada)", "elige sola la voz mejorada: " + await p.evaluate(() => window.__voz));
+  const ops = await p.locator("[data-ckvozsel] option").allInnerTexts(); ok(ops.join("|") === "Mónica|Mónica (mejorada)|Jorge", "selector solo con voces en español: " + ops.join(", "));
+  await p.selectOption("[data-ckvozsel]", "Jorge"); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => window.__voz === "Jorge" && localStorage.getItem("voz-nombre") === "Jorge"), "al elegir Jorge, habla con Jorge y lo recuerda");
+  ok((await p.evaluate(() => window.__dicho)).some(x => /^Paso 1 de/.test(x)), "lee el paso 1 en voz alta");
   await p.evaluate(() => window.__oir("siguiente")); await p.waitForTimeout(150);
   ok(/Paso 2 de/.test(await p.locator(".ck-p small").innerText()), "«siguiente» pasa al paso 2");
   ok(/^Paso 2 de/.test((await p.evaluate(() => window.__dicho)).at(-1)), "y lo lee");
