@@ -30,7 +30,7 @@ for (const [n, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { width
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "la cabecera no desborda con el botón");
   await p.click("#cab [data-guia]"); await p.waitForTimeout(600);
   ok(await p.evaluate(() => !document.querySelector(".gu").hidden && getComputedStyle(document.querySelector(".gu-n2")).mixBlendMode === "difference"), "se pone en negativo");
-  ok(/Cenas/.test(await p.locator(".gu-panel .gu-pag").innerText()), "el panel sabe que estás en Cenas");
+  ok(/Comidas/.test(await p.locator(".gu-panel .gu-pag").innerText()), "el panel sabe que estás en Comidas");
   ok(await dentroVista(p), "el panel cabe en la pantalla");
   // el color de la guía es el de cada sección, y legible sobre negro
   const luz = async h => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(400); return p.evaluate(() => getComputedStyle(document.querySelector(".gu")).getPropertyValue("--gu-luz").trim()); };
@@ -92,13 +92,13 @@ for (const [n, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { width
   await p.fill(".gu-panel .gu-q", ""); await p.evaluate(() => { location.hash = "#/compra"; }); await p.waitForTimeout(600);
   // ¿Qué es esto?
   await p.evaluate(() => { location.hash = "#/compra"; }); await p.waitForTimeout(600);
-  await c('.gu-panel [data-gu="seguro"]')(p); await p.waitForTimeout(200);
-  ok(await p.locator('.gu-panel [data-gu="seguro"]').getAttribute("aria-checked") === "true", "el interruptor «Explícame sin que se active» se enciende");
+  await c('.gu-int')(p); await p.waitForTimeout(200);
+  ok(await p.locator('.gu-int').getAttribute("aria-checked") === "true", "el interruptor «Explícame sin que se active» se enciende");
   await p.click("#q", { force: true }); await p.waitForTimeout(400);
   ok((await p.locator(".gu-ficha h2").innerText()) === "Buscar" && await p.locator("#paleta").isHidden(), "con el interruptor encendido, explica Buscar y no abre el buscador");
   await p.click("[data-cnueva]", { force: true }); await p.waitForTimeout(300);
   const nc = await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra") || "{}").cenas?.length);
-  ok((await p.locator(".gu-ficha h2").innerText()) === "+ Otra cena", "explica «+ Otra cena»…"); ok(nc === undefined || nc === 1, "…sin crear una cena");
+  ok((await p.locator(".gu-ficha h2").innerText()) === "+ Otra comida", "explica «+ Otra comida»…"); ok(nc === undefined || nc === 1, "…sin crear una comida");
   await c('.gu-ficha [data-gu="seguro"]')(p); await p.waitForTimeout(200);
   await p.click("#q", { force: true }); await p.waitForTimeout(400);
   ok(await p.locator("#paleta").isVisible(), "con «Volver a usar la web», Buscar vuelve a abrir el buscador");
@@ -135,7 +135,7 @@ for (const [n, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { width
   await p.evaluate(() => { location.hash = "#/tecnica"; }); await p.waitForTimeout(900);
   ok(await p.locator('.gu-burb [data-gu="llevame"]').isVisible(), "si te vas de la página, ofrece «Llévame»");
   await c('.gu-burb [data-gu="llevame"]')(p); await p.waitForTimeout(1200);
-  ok((await est(p)).pagina === "compra" && await p.evaluate(() => !document.querySelector(".gu-marco").hidden), "…y te devuelve a Cenas con lo que tocaba señalado");
+  ok((await est(p)).pagina === "compra" && await p.evaluate(() => !document.querySelector(".gu-marco").hidden), "…y te devuelve a Comidas con lo que tocaba señalado");
   await c('.gu-burb [data-gu="terminar"]')(p); await p.waitForTimeout(300);
   ok(await p.locator('.gu-panel [data-gu="seguir"]').isVisible(), "ofrece «Seguir con…» la tarea a medias");
   // plegada, la pestaña no tapa botones de la web

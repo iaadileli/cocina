@@ -1,5 +1,5 @@
 // Lo tuyo en tu cuenta de Google (Firebase), para tenerlo igual en el iPad, el móvil y el ordenador:
-// las notas (lienzos, con sus fotos y audios), las cenas y Mi cocina (fermentos y despensa).
+// las notas (lienzos, con sus fotos y audios), las comidas y Mi cocina (fermentos y despensa).
 // Las recetas, técnicas, etc. son de la web y no se guardan: cada cuenta tiene solo lo suyo.
 //
 // Firestore: users/{uid}/n/{doc}, con doc = compra | cocina | lz-<lienzo>.
@@ -53,7 +53,7 @@ function poner(o) { B.poner(user.uid, o).catch(e => { error = "No se ha podido s
 
 // ── Unir lo de la cuenta con lo de aquí ──
 // Si este navegador ya tenía cosas de antes de entrar (marca 1) y en la cuenta hay otra versión, no se pisa nada:
-// las cenas, fermentos y despensa se juntan, y un lienzo distinto se queda como copia.
+// las comidas, fermentos y despensa se juntan, y un lienzo distinto se queda como copia.
 function unir(d, loc, rem) {
   const L = jp(loc, {}), R = jp(rem, {});
   if (d === "compra") { const ids = new Set((R.cenas || []).map(c => c.id)); R.cenas = [...(R.cenas || []), ...(L.cenas || []).filter(c => !ids.has(c.id))]; }
@@ -98,7 +98,7 @@ function fusionar(R) {
   for (const [d, t] of Object.entries(meta.tumbas)) { const r = remotos.get(d); if (!r || (r.borrado ? r.creado < t : r.creado <= t)) arriba.add(d); }
   // la lista de lienzos de este navegador: fuera los borrados, dentro los nuevos, con su nombre al día
   if ([...cambios].some(d => d.startsWith("lz-"))) {
-    let l = jp(localStorage.getItem(LK), null) || [{ id: "cena", nombre: "Cena mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }];
+    let l = jp(localStorage.getItem(LK), null) || [{ id: "cena", nombre: "Comida mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }];
     l = l.filter(x => !(meta.tumbas["lz-" + x.id] && localStorage.getItem(PL + x.id) == null));
     for (const d of cambios) { if (!d.startsWith("lz-")) continue; const id = d.slice(3), st = jp(localStorage.getItem(PL + id), null); if (!st) continue;
       const e = l.find(x => x.id === id); if (e) e.nombre = st.nombre || e.nombre; else l.unshift({ id, nombre: st.nombre || "Lienzo" }); }
@@ -145,10 +145,10 @@ function borrarMedio(id) { if (!user || !B) return; B.leerTrozo(user.uid, `${id}
 function pintar() {
   const el = document.getElementById("nube"); if (!el) return;
   if (!listo || !B) { el.innerHTML = ""; return; }
-  if (!user) { el.innerHTML = `<button type="button" class="nube-b" data-nube="entrar" title="Guarda tus notas, cenas y Mi cocina en tu cuenta de Google para tenerlas en todos tus dispositivos">${NUBE}<span>Entrar</span></button>${error ? `<div class="nube-m"><p class="aviso">${esc(error)}</p></div>` : ""}`; return; }
+  if (!user) { el.innerHTML = `<button type="button" class="nube-b" data-nube="entrar" title="Guarda tus notas, comidas y Mi cocina en tu cuenta de Google para tenerlas en todos tus dispositivos">${NUBE}<span>Entrar</span></button>${error ? `<div class="nube-m"><p class="aviso">${esc(error)}</p></div>` : ""}`; return; }
   const est = error ? "Hay un problema" : primera ? "Conectando…" : pendiente ? "Subiendo…" : "Guardado en tu cuenta";
   el.innerHTML = `<button type="button" class="nube-b ${error ? "mal" : pendiente || primera ? "va" : "ok"}" data-nube="menu" aria-expanded="${abierto}" title="${esc(est)}">${NUBE}<span>${esc(est)}</span></button>`
-    + (abierto ? `<div class="nube-m"><p><b>${esc(user.email || "")}</b></p><p>${esc(est)}. Tus notas, cenas y Mi cocina están en tu cuenta: entra con ella en el móvil, la tableta o el ordenador y verás lo mismo.</p>${error ? `<p class="aviso">${esc(error)}</p>` : ""}<button type="button" data-nube="salir">Salir de la cuenta</button></div>` : "");
+    + (abierto ? `<div class="nube-m"><p><b>${esc(user.email || "")}</b></p><p>${esc(est)}. Tus notas, comidas y Mi cocina están en tu cuenta: entra con ella en el móvil, la tableta o el ordenador y verás lo mismo.</p>${error ? `<p class="aviso">${esc(error)}</p>` : ""}<button type="button" data-nube="salir">Salir de la cuenta</button></div>` : "");
 }
 const NUBE = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></svg>`;
 

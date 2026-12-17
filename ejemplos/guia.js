@@ -63,7 +63,7 @@ const CSS = `
 .gu-ficha li button b{display:block;font-size:15px}.gu-ficha li button:hover b{text-decoration:underline}
 .gu-ficha .gu-sub{display:block;color:#55554f;font-size:13px}
 @keyframes gu-empuja{0%,100%{transform:none}30%{transform:translateY(-6px)}60%{transform:translateY(3px)}}
-.gu-panel{right:16px;bottom:16px;width:390px;max-height:calc(100svh - 110px);overflow:auto;padding:0 16px 14px;overscroll-behavior:contain}
+.gu-panel{right:16px;bottom:16px;width:390px;max-height:calc(100svh - 176px);overflow:auto;padding:0 16px 14px;overscroll-behavior:contain}
 .gu-panel>.gu-k{position:sticky;top:0;z-index:1;background:var(--gu-papel);padding:10px 0 4px;margin:0 -2px}
 .gu-panel h2{display:flex;align-items:center;gap:9px;font-size:30px;margin:0 0 6px}.gu-panel h2 i{width:13px;height:13px;background:var(--gu-luz);outline:2px solid var(--gu-tinta);flex:none}
 .gu-panel h3{margin:16px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5c5c57;border-top:2px solid var(--gu-tinta);padding-top:8px}
@@ -89,11 +89,17 @@ const CSS = `
 .gu-pie kbd{font:inherit;font-weight:700;border:1px solid #c9c9c3;padding:0 4px;background:#fff}
 .gu-pill{border-top-width:2px;padding:8px 14px;font-weight:800;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:42px}
 .gu-pill i{width:10px;height:10px;background:var(--gu-luz);outline:2px solid var(--gu-tinta)}
-.gu-sw i{margin-left:auto;flex:none;width:38px;height:22px;border:2px solid var(--gu-tinta);position:relative;background:#fff;box-sizing:border-box}
-.gu-sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--gu-tinta);transition:left .15s}
-.gu-sw[aria-checked=true]{background:var(--gu-luz)}.gu-sw[aria-checked=true] i::after{left:18px}
+.gu-int{display:flex;align-items:center;gap:14px;width:390px;min-height:56px;padding:8px 14px;border-top-width:2px;cursor:pointer;font-family:inherit}
+.gu-int[hidden]{display:none}
+.gu-int span{flex:1;min-width:0}.gu-int b{display:block;font-size:16px;font-weight:800;line-height:1.2}.gu-int small{display:block;font-size:12.5px;line-height:1.3;margin-top:2px}
+.gu-int i{flex:none;width:54px;height:30px;border:2px solid var(--gu-tinta);position:relative;background:#fff;box-sizing:border-box}
+.gu-int i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--gu-tinta);transition:left .15s}
+.gu-int[aria-checked=true]{background:var(--gu-luz)}.gu-int[aria-checked=true] i::after{left:27px}
+.gu-int.mini{width:auto;min-height:46px;gap:10px}.gu-int.mini small{display:none}.gu-int.mini b{font-size:14px}.gu-int.mini i{width:44px;height:26px}.gu-int.mini i::after{width:16px;height:16px}.gu-int.mini[aria-checked=true] i::after{left:21px}
+.gu-int:focus-visible{outline:3px solid var(--gu-luz);outline-offset:2px}
 @media (max-width:760px){
-  .gu-panel{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:66svh}
+  .gu-panel{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:60svh}
+  .gu-int:not(.mini){left:8px;width:auto}
   .gu-burb{left:8px!important;right:8px;width:auto}
   .gu-ficha{max-height:46svh}
 }
@@ -149,9 +155,9 @@ export function montarGuia(o) {
   const raiz = document.createElement("div"); raiz.className = "gu"; raiz.hidden = true;
   raiz.style.cssText = `--gu-luz:${col.luz};--gu-tinta:${col.tinta};--gu-papel:${col.papel}`;
   raiz.innerHTML = `<div class="gu-neg gu-n1"></div><div class="gu-neg gu-n2"></div><div class="gu-neg gu-n3"></div><div class="gu-neg gu-n4"></div><div class="gu-tapa" hidden></div><div class="gu-marco" hidden></div><div class="gu-ojo" hidden></div>
-    <section class="gu-card gu-burb" role="region" aria-label="Paso de la guía" hidden aria-live="polite"></section><section class="gu-card gu-panel" role="dialog" aria-label="Guía" tabindex="-1" hidden></section><button class="gu-card gu-pill" hidden aria-label="Abrir la guía"><i></i>Guía</button><section class="gu-card gu-ficha" role="region" aria-label="Explicación" hidden aria-live="polite"></section>`;
+    <section class="gu-card gu-burb" role="region" aria-label="Paso de la guía" hidden aria-live="polite"></section><section class="gu-card gu-panel" role="dialog" aria-label="Guía" tabindex="-1" hidden></section><button class="gu-card gu-pill" hidden aria-label="Abrir la guía"><i></i>Guía</button><button class="gu-card gu-int" role="switch" aria-checked="false" data-gu="seguro" hidden></button><section class="gu-card gu-ficha" role="region" aria-label="Explicación" hidden aria-live="polite"></section>`;
   document.body.append(raiz);
-  const $ = s => raiz.querySelector(s), negs = [...raiz.querySelectorAll(".gu-neg")], tapa = $(".gu-tapa"), marco = $(".gu-marco"), ojo = $(".gu-ojo"), burb = $(".gu-burb"), panel = $(".gu-panel"), pill = $(".gu-pill"), ficha = $(".gu-ficha");
+  const $ = s => raiz.querySelector(s), negs = [...raiz.querySelectorAll(".gu-neg")], tapa = $(".gu-tapa"), marco = $(".gu-marco"), ojo = $(".gu-ojo"), burb = $(".gu-burb"), panel = $(".gu-panel"), pill = $(".gu-pill"), intr = $(".gu-int"), ficha = $(".gu-ficha");
 
   // ── página actual y piezas ──
   // `cuando` (un selector visible) sirve para lo que no tiene ruta propia, como una ventana encima de todo
@@ -185,6 +191,7 @@ export function montarGuia(o) {
     raf = requestAnimationFrame(bucle);
     if (tgt && !tgt.isConnected && tgtSel) tgt = buscar(tgtSel); // la web repinta: se vuelve a buscar
     const r = zonaAct = zona(), k = r ? `${r.x},${r.y},${r.w},${r.h},${innerWidth},${innerHeight}` : `-,${innerWidth},${innerHeight}`;
+    ponerInt();
     if (k !== ultimo) { ultimo = k; recorte(r && r.h > 0 ? r : null); marco.hidden = !r || r.h <= 0; if (r) Object.assign(marco.style, { transform: `translate(${r.x}px,${r.y}px)`, width: r.w + "px", height: r.h + "px" }); colocar(); if (!pill.hidden) apartar(pill); }
     if (o.encima && modo === "panel") { // una ventana de la web se abre: la guía se hace pestaña, sin irse; al cerrarla, vuelve
       const hay = [...document.querySelectorAll(o.encima)].some(e => e.getClientRects().length);
@@ -259,12 +266,12 @@ export function montarGuia(o) {
     verPanel(); if (!plegado) panel.focus({ preventScroll: true });
   }
   function apagar() {
-    if (!on) return; cerrarFicha(); terminar(false); on = false; seguro = false; cancelAnimationFrame(raf); tgt = null; ojoEl = null;
+    if (!on) return; cerrarFicha(); terminar(false); on = false; seguro = false; pintaInt(); cancelAnimationFrame(raf); tgt = null; ojoEl = null;
     document.documentElement.classList.remove("guia");
     document.querySelectorAll("[data-guia]").forEach(b => b.setAttribute("aria-pressed", "false"));
     const b = document.querySelector("[data-guia]")?.getBoundingClientRect(), cx = b ? b.left + b.width / 2 : innerWidth - 40, cy = b ? b.top + b.height / 2 : 20;
     const foco = raiz.contains(document.activeElement) || document.activeElement === document.body;
-    [burb, panel, pill, marco, ojo, tapa].forEach(e => e.hidden = true);
+    [burb, panel, pill, intr, marco, ojo, tapa].forEach(e => e.hidden = true);
     if (foco) document.querySelector("[data-guia]")?.focus({ preventScroll: true });
     if (quieto()) { raiz.hidden = true; return; }
     const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 10;
@@ -273,6 +280,18 @@ export function montarGuia(o) {
     setTimeout(() => { raiz.classList.remove("gu-sale"); if (!on) raiz.hidden = true; }, 470);
   }
 
+  // ── el interruptor «Explícame sin que se active»: fuera del panel, pegado encima (o encima de la pestaña si está plegado) ──
+  function pintaInt() { intr.setAttribute("aria-checked", String(seguro)); intr.innerHTML = `<span><b>Explícame sin que se active</b><small>${seguro ? "Encendido: toca lo que quieras, no se activa nada" : "Apagado: lo que tocas funciona como siempre"}</small></span><i></i>`; }
+  function ponerInt() {
+    const ref = on && modo === "panel" ? (!panel.hidden ? panel : !pill.hidden ? pill : null) : null;
+    if (!ref) { if (!intr.hidden) intr.hidden = true; return; }
+    if (intr.hidden) { intr.hidden = false; if (!intr.firstChild) pintaInt(); }
+    const mini = ref === pill; if (intr.classList.contains("mini") !== mini) intr.classList.toggle("mini", mini);
+    const r = ref.getBoundingClientRect(), h = intr.offsetHeight, w = intr.offsetWidth;
+    const b = r.top - 8 - h >= 4 ? innerHeight - r.top + 8 : Math.max(8, innerHeight - r.bottom - 8 - h); // encima; si no cabe, debajo
+    const d = mov() && !mini ? 8 : Math.max(8, Math.min(innerWidth - r.right, innerWidth - w - 8)), k = b + "|" + d;
+    if (k !== intr._k) { intr._k = k; intr.style.bottom = b + "px"; intr.style.right = d + "px"; }
+  }
   // ── el panel ──
   const fila = t => `<li><button data-gu-tarea="${esc(t.id)}" class="${hechas.has(t.id) ? "hecha" : ""}"><i>${hechas.has(t.id) ? "✓" : "→"}</i><span>${esc(t.t)}${t.para ? `<small>${esc(t.para)}</small>` : ""}</span></button></li>`;
   const filaPb = (x, i) => `<li><button data-gu-problema="${i}"><i>?</i><span>${esc(x.t)}</span></button></li>`;
@@ -297,7 +316,6 @@ export function montarGuia(o) {
       ${pg ? `<h3>Estás en</h3><div class="gu-pag"><b>${esc(pg.nombre)}</b><p>${fmt(pg.resumen)}</p></div>` : ""}
       <div class="gu-acc">
         ${n ? `<button class="gu-b pri" data-gu="recorrido">${ICO.ver}<span>Enséñame esta página<small>${n === 1 ? "1 paso" : n + " pasos"}, a tu ritmo</small></span></button>` : ""}
-        <button class="gu-b gu-sw" data-gu="seguro" role="switch" aria-checked="${seguro}">${ICO.dedo}<span>Explícame sin que se active<small>${seguro ? "Encendido: lo que toques no hace nada; solo te digo qué es" : "Apagado: lo que toques funciona y, además, te digo qué es"}</small></span><i></i></button>
       </div>
       ${aqui.length ? `<h3>Aquí puedes</h3><ul class="gu-ts">${aqui.map(fila).join("")}</ul>` : ""}
       ${resto.length ? `<details class="gu-mas"${aqui.length ? "" : " open"}><summary>Todo lo que puedes hacer (${ts.length})</summary><ul class="gu-ts">${resto.map(fila).join("")}</ul></details>` : ""}
@@ -512,7 +530,7 @@ export function montarGuia(o) {
     if (a === "fpadre") return ficha._padre && verFicha(ficha._padre);
     if (a === "web") return o.buscarWeb.ir(q.trim());
     if (a === "seguir") { const sg = JSON.parse(sessionStorage.getItem(clave + "-seguir") || "null"), t = sg && (D.tareas || []).find(x => x.id === sg.id); if (t) { empezar({ tipo: "tarea", ...t, i: sg.i }); seq.volver = true; } return; }
-    if (a === "seguro") { seguro = !seguro; ficha.querySelector(".gu-seg")?.remove(); if (!seguro) { ojoEl = fichaEl; ojo.hidden = !ojoEl; } if (!panel.hidden) { const y = panel.scrollTop; verPanel0(); panel.scrollTop = y; panel.querySelector('[data-gu="seguro"]')?.focus({ preventScroll: true }); } return; }
+    if (a === "seguro") { seguro = !seguro; pintaInt(); ficha.querySelector(".gu-seg")?.remove(); if (!seguro) { ojoEl = fichaEl; ojo.hidden = !ojoEl; } return; }
     if (a === "terminar" || a === "fin") return terminar(true);
     if (a === "llevame") { const ir = irDe(seq.i); if (ir) location.hash = ir; setTimeout(() => paso(), 400); return; }
     if (a === "sig") { clearTimeout(fin); seq.i++; return paso(); }

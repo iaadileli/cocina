@@ -14,7 +14,7 @@ Debajo, la web sigue funcionando.
    En el ordenador, la ficha va a la izquierda del panel. En el móvil va en la mitad de la pantalla contraria a donde has tocado, y el panel se pliega para dejar sitio. No hace falta escribir nada más: la ficha sale de las mismas piezas (`sel`, `con`, `t`, `txt`).
 0. **¿Qué necesitas?** Un buscador arriba del panel. Busca a la vez en las tareas, en «Algo no va» y en las piezas de todas las páginas. Si lo que buscas está en otra página, te lleva y te lo señala.
 1. **Enséñame esta página.** Un recorrido por las piezas de la pantalla en la que estás, en orden, con «Atrás» y «Siguiente» (también con las flechas del teclado).
-2. **Tocar es preguntar.** Con la guía abierta, tocas cualquier cosa y al lado sale qué es; la web sigue funcionando. Si enciendes el interruptor **«Explícame sin que se active»**, los toques no llegan a la web, así que no se cambia nada por error (desplazarte sí funciona), y en el ordenador, al pasar el ratón, se marca con una línea discontinua lo que tiene explicación. Se apaga solo al salir de la guía.
+2. **Tocar es preguntar.** Con la guía abierta, tocas cualquier cosa y al lado sale qué es; la web sigue funcionando. Si enciendes el interruptor **«Explícame sin que se active»** (un botón grande, fuera del panel y pegado encima de él; si el panel está plegado, encima de la pestaña «Guía»), los toques no llegan a la web, así que no se cambia nada por error (desplazarte sí funciona), y en el ordenador, al pasar el ratón, se marca con una línea discontinua lo que tiene explicación. Se apaga solo al salir de la guía.
 3. **Quiero…** Tareas guiadas paso a paso, aunque crucen varias páginas. Si un paso pide que hagas algo (pulsar, escribir), la guía espera a que lo hagas y sigue sola. Las tareas terminadas quedan marcadas con ✓ en ese dispositivo.
 
 4. **Algo no va.** Problemas, no funciones: «No veo mis cosas en otro móvil», «He borrado algo sin querer», «El temporizador no suena»…
@@ -63,7 +63,7 @@ export const GUIA = {
     { id: "receta", ruta: "^#/recetas/.+", url: "#/recetas/una-de-ejemplo", nombre: "Una receta", resumen: "…", recorrido: ["receta.ing", …] } // `url`: a dónde ir para enseñar sus piezas desde el buscador
   ],
   tareas: [
-    { id: "cena", t: "Planear una cena", para: "Una frase de para qué.", en: ["compra"], portada: false, // `en`: páginas donde sale en «Aquí puedes»; `portada`: sale en todas hasta que se hace
+    { id: "cena", t: "Planear una comida", para: "Una frase de para qué.", en: ["compra"], portada: false, // `en`: páginas donde sale en «Aquí puedes»; `portada`: sale en todas hasta que se hace
       pasos: [
         { ir: "#/compra" },                                                   // te lleva
         { pieza: "compra.anadir", haz: "Escribe «curry» y elige uno.", espera: { existe: ".pl" } }, // espera a que lo hagas
@@ -94,7 +94,7 @@ Si una espera ya se cumple al llegar al paso, la guía sigue sola. Ojo con las e
 
 La guía la lee alguien que no es técnico y no ha usado nunca la web. Si un texto suena a manual o a programador, no sirve.
 
-- **Título:** si en la pantalla hay una palabra escrita, el título es esa palabra tal cual («Lápiz», «+ Otra cena»). Si no la hay, nómbralo por lo que es para quien lo usa («Un alimento de la tabla»), nunca por cómo está hecho.
+- **Título:** si en la pantalla hay una palabra escrita, el título es esa palabra tal cual («Lápiz», «+ Otra comida»). Si no la hay, nómbralo por lo que es para quien lo usa («Un alimento de la tabla»), nunca por cómo está hecho.
 - **Prohibido:** entrada, pieza, elemento, componente, panel, campo, selector, modal, estado, sincronizar, caché, URL…
   - «Sección», «pestaña» o «navegador» solo si se explican en la misma frase. Por ejemplo: «este navegador (el programa con el que abres la web, como Safari o Chrome)».
 - **Texto:** 1–3 frases. Primero qué es, luego para qué te sirve y, si hace falta, un detalle práctico.

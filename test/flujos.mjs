@@ -1,4 +1,4 @@
-// node test/flujos.mjs [URL] → recorre los flujos nuevos (buscador ⌘K, receta, modo cocinar, cenas, aprender, mi cocina, calculadoras)
+// node test/flujos.mjs [URL] → recorre los flujos nuevos (buscador ⌘K, receta, modo cocinar, comidas, aprender, mi cocina, calculadoras)
 import { chromium } from "playwright-core";
 const U = process.argv[2] || "http://localhost:8765/index.html";
 const b = await chromium.launch({ channel: "chromium" }); let fallos = 0;
@@ -30,7 +30,7 @@ for (const [nom, vp] of [["mac", { width: 1440, height: 900 }], ["móvil", { wid
   const t1 = await p.locator(".ck-p small").innerText(); await p.click('[data-ckpaso="1"]'); const t2 = await p.locator(".ck-p small").innerText(); ok(t1 !== t2 && /Paso 2/.test(t2), "siguiente paso: " + t2);
   await p.screenshot({ path: `/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/flujo-${nom}-cocinar.png` });
   await p.click("[data-ckfuera] >> nth=0"); ok(!(await p.locator("#cocinar").count()), "modo cocinar cerrado");
-  // cenas
+  // comidas
   await p.click("[data-acompra]"); await p.goto(U + "#/compra"); await p.waitForTimeout(400);
   const n0 = await p.locator(".platos .pl").count();
   await p.click('[data-pick="cena"] input'); await p.keyboard.type("tacos"); await p.waitForTimeout(150);
@@ -38,7 +38,7 @@ for (const [nom, vp] of [["mac", { width: 1440, height: 900 }], ["móvil", { wid
   await p.keyboard.press("Enter"); await p.waitForTimeout(300); ok(await p.locator(".platos .pl").count() === n0 + 1, "plato añadido con Intro");
   await p.fill("[data-chora]", "21:30"); await p.locator("[data-chora]").dispatchEvent("change"); await p.waitForTimeout(300);
   ok(await p.locator(".plan li").count() > 1, "plan del día con hora: " + (await p.locator(".plan li b").allInnerTexts()).join(" "));
-  const nc = (await ls("n-compra")).cenas.length; await p.click("[data-crepetir]"); ok((await ls("n-compra")).cenas.length === nc + 1, "repetir cena crea otra");
+  const nc = (await ls("n-compra")).cenas.length; await p.click("[data-crepetir]"); ok((await ls("n-compra")).cenas.length === nc + 1, "repetir comida crea otra");
   await p.click("[data-ccocinar]"); await p.waitForTimeout(200); ok(await p.locator(".ck-tabs button").count() > 1, "cocinar la cena: pestañas por plato (" + await p.locator(".ck-tabs button").count() + ")");
   await p.keyboard.press("Escape");
   // aprender

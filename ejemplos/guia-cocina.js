@@ -13,8 +13,14 @@ export const GUIA_COCINA = {
    "sel": "#cab nav",
    "ruta": "*",
    "t": "Las secciones de arriba",
-   "txt": "Las secciones son las partes de la web: Notas, Recetas, Aprender… Cada una guarda un tipo de cosa. La que estás viendo sale subrayada; en el móvil desliza la fila de lado para ver las que no caben.",
+   "txt": "Las secciones son las partes de la web: Notas, Recetas, Aprender… Cada una guarda un tipo de cosa. La que estás viendo sale subrayada. Dentro de Aprender están también Técnica y Sous vide, y dentro de Mi cocina, Calculadoras y Utensilios: salen en una fila pequeña justo debajo.",
    "haz": "Pruébalo: toca «Recetas» para ir a esa parte."
+  },
+  "cab.sub": {
+   "sel": "#cab .subm",
+   "ruta": "*",
+   "t": "Lo que hay dentro de esta parte",
+   "txt": "Aprender y Mi cocina tienen más de una página. En esta fila pequeña eliges cuál ver: en Aprender, tus platos e itinerarios, Técnica o Sous vide; en Mi cocina, tu cocina, Calculadoras o Utensilios."
   },
   "cab.s-notas": {
    "sel": "#cab nav a[href='#/notas']",
@@ -35,19 +41,19 @@ export const GUIA_COCINA = {
    "txt": "Los platos que quieres que te salgan mejor, con lo que vas apuntando de cada intento. También hay **itinerarios**: caminos por etapas para aprender una cocina, con prácticas ordenadas de lo básico a lo más fino."
   },
   "cab.s-tecnica": {
-   "sel": "#cab nav a[href='#/tecnica']",
+   "sel": "#cab a[href='#/tecnica']",
    "ruta": "*",
    "t": "Técnica",
    "txt": "Las técnicas de cocina explicadas una a una: qué son, cómo se hacen y con qué receta de la web puedes practicarlas."
   },
   "cab.s-vacio": {
-   "sel": "#cab nav a[href='#/vacio']",
+   "sel": "#cab a[href='#/vacio']",
    "ruta": "*",
    "t": "Sous vide",
    "txt": "El **sous vide** es cocinar al vacío, en bolsa dentro de agua a temperatura exacta. Aquí tienes una tabla con la temperatura y el tiempo de cada alimento, y de dónde sale cada dato."
   },
   "cab.s-calc": {
-   "sel": "#cab nav a[href='#/calc']",
+   "sel": "#cab a[href='#/calc']",
    "ruta": "*",
    "t": "Calculadoras",
    "txt": "Una **calculadora** es una cuenta de cocina ya hecha: pones tus cantidades y te da el resultado. Hay para sal, salmueras, masas, moldes, cambiar de medida y cuánto pasteurizar, es decir, cuánto tiempo hace falta para que sea seguro comerlo."
@@ -55,8 +61,8 @@ export const GUIA_COCINA = {
   "cab.s-compra": {
    "sel": "#cab nav a[href='#/compra']",
    "ruta": "*",
-   "t": "Cenas",
-   "txt": "Para preparar una cena de varios platos. Eliges los platos y la web te hace sola la lista de la compra y el plan del día."
+   "t": "Comidas",
+   "txt": "Para preparar una comida de varios platos. Eliges los platos y la web te hace sola la lista de la compra y el plan del día."
   },
   "cab.s-cocina": {
    "sel": "#cab nav a[href='#/cocina']",
@@ -75,7 +81,7 @@ export const GUIA_COCINA = {
    "sel": "#nube .nube-b",
    "ruta": "*",
    "t": "Tu cuenta",
-   "txt": "Si entras con tu cuenta de Google, tus notas, cenas, favoritas, fotos y lo que apuntas en Aprender y Mi cocina se ven igual en todos tus aparatos. Si no, se queda solo en este navegador (el programa con el que abres la web, como Safari o Chrome)."
+   "txt": "Si entras con tu cuenta de Google, tus notas, comidas, favoritas, fotos y lo que apuntas en Aprender y Mi cocina se ven igual en todos tus aparatos. Si no, se queda solo en este navegador (el programa con el que abres la web, como Safari o Chrome)."
   },
   "global.aviso": {
    "sel": "#aviso:not([hidden])",
@@ -129,8 +135,8 @@ export const GUIA_COCINA = {
   "paleta.extra": {
    "sel": "#paleta li [data-extra]",
    "ruta": "*",
-   "t": "+ A la cena",
-   "txt": "Mete esa receta en la cena que tengas abierta en Cenas y te lleva allí. En el ordenador también puedes pulsar ⌘ e Intro a la vez."
+   "t": "+ A la comida",
+   "txt": "Mete esa receta en la comida que tengas abierta en Comidas y te lleva allí. En el ordenador también puedes pulsar ⌘ e Intro a la vez."
   },
   "notas.lienzos": {
    "sel": "#lz",
@@ -169,7 +175,7 @@ export const GUIA_COCINA = {
    "sel": ".pane.activo .nombre, .pane .nombre",
    "ruta": "notas",
    "t": "El nombre del lienzo",
-   "txt": "Toca el nombre y escribe el que quieras, por ejemplo «Cena del sábado». Se guarda solo, sin darle a nada."
+   "txt": "Toca el nombre y escribe el que quieras, por ejemplo «Comida del sábado». Se guarda solo, sin darle a nada."
   },
   "notas.herramientas": {
    "sel": "#barra-l, .nts .herr",
@@ -433,8 +439,8 @@ export const GUIA_COCINA = {
   "receta.cena": {
    "sel": "[data-acompra]",
    "ruta": "receta",
-   "t": "Añadir a la cena",
-   "txt": "Mete este plato en la cena que tengas abierta en Cenas, y así sus ingredientes van a tu lista de la compra. Si ya estaba en esa cena, el botón te lleva a ella. Las cenas que ya marcaste como hechas no cuentan: si no hay ninguna abierta, crea una nueva."
+   "t": "Añadir a la comida",
+   "txt": "Mete este plato en la comida que tengas abierta en Comidas, y así sus ingredientes van a tu lista de la compra. Si ya estaba en esa comida, el botón te lleva a ella. Las comidas que ya marcaste como hechas no cuentan: si no hay ninguna abierta, crea una nueva."
   },
   "receta.aprender": {
    "sel": "[data-aaprender]",
@@ -515,7 +521,7 @@ export const GUIA_COCINA = {
    "sel": ".ultima",
    "ruta": "receta",
    "t": "La última vez",
-   "txt": "Te recuerda cuándo hiciste este plato, en qué cena, para cuántos y qué tal salió. Lo saca de las cenas que marcaste como hechas."
+   "txt": "Te recuerda cuándo hiciste este plato, en qué comida, para cuántos y qué tal salió. Lo saca de las comidas que marcaste como hechas."
   },
   "ck.panel": {
    "sel": "#cocinar",
@@ -533,7 +539,7 @@ export const GUIA_COCINA = {
    "sel": "#cocinar .ck-b .sig",
    "ruta": "cocinar",
    "t": "Siguiente",
-   "txt": "Pasa al paso siguiente. En el último pone «¡Hecho!»: al tocarlo se cierra el modo cocinar y vuelves a la receta. En una cena, si quedan platos, pone «Siguiente plato →».",
+   "txt": "Pasa al paso siguiente. En el último pone «¡Hecho!»: al tocarlo se cierra el modo cocinar y vuelves a la receta. En una comida, si quedan platos, pone «Siguiente plato →».",
    "haz": "Pruébalo: toca «Siguiente» y mira cómo cambia el paso."
   },
   "ck.anterior": {
@@ -552,7 +558,7 @@ export const GUIA_COCINA = {
    "sel": "#cocinar .ck-ing summary",
    "ruta": "cocinar",
    "t": "Ingredientes",
-   "txt": "Los ingredientes de la receta, con las cantidades que pusiste en «Para cuántos». Ojo: si cocinas una cena entera, aquí no se ajustan a los comensales de esa cena. Toca un ingrediente para tacharlo cuando lo uses."
+   "txt": "Los ingredientes de la receta, con las cantidades que pusiste en «Para cuántos». Ojo: si cocinas una comida entera, aquí no se ajustan a los comensales de esa comida. Toca un ingrediente para tacharlo cuando lo uses."
   },
   "ck.tmp": {
    "sel": "#cocinar .ck-tmp",
@@ -581,8 +587,8 @@ export const GUIA_COCINA = {
   "ck.platos": {
    "sel": "#cocinar .ck-tabs",
    "ruta": "cocinar",
-   "t": "Los platos de la cena",
-   "txt": "Cuando cocinas una cena entera, arriba sale un botón por plato para pasar de uno a otro. Al terminar un plato, «Siguiente plato» te lleva al que falta."
+   "t": "Los platos de la comida",
+   "txt": "Cuando cocinas una comida entera, arriba sale un botón por plato para pasar de uno a otro. Al terminar un plato, «Siguiente plato» te lleva al que falta."
   },
   "ap.pestanas": {
    "sel": ".ap-tabs",
@@ -898,40 +904,40 @@ export const GUIA_COCINA = {
   "cn.cenas": {
    "sel": ".cenas:not(.pasadas)",
    "ruta": "compra",
-   "t": "Tus próximas cenas",
-   "txt": "Cada botón de esta fila es una cena que tienes planeada. La que estás viendo sale marcada; toca otra para verla. La primera vez hay una de ejemplo para que veas cómo funciona."
+   "t": "Tus próximas comidas",
+   "txt": "Cada botón de esta fila es una comida que tienes planeada. La que estás viendo sale marcada; toca otra para verla. La primera vez hay una de ejemplo para que veas cómo funciona."
   },
   "cn.nueva": {
    "sel": "[data-cnueva]",
    "ruta": "compra",
-   "t": "+ Otra cena",
-   "txt": "Empieza a planear una cena nueva, todavía sin platos y pensada para 4 personas. Luego cambias el nombre, la fecha y los comensales.",
-   "haz": "Pruébalo: toca «+ Otra cena» y verás una cena vacía."
+   "t": "+ Otra comida",
+   "txt": "Empieza a planear una comida nueva, todavía sin platos y pensada para 4 personas. Luego cambias el nombre, la fecha y los comensales.",
+   "haz": "Pruébalo: toca «+ Otra comida» y verás una comida vacía."
   },
   "cn.nombre": {
    "sel": ".cn-nom",
    "ruta": "compra",
-   "t": "El nombre de la cena",
-   "txt": "Es el título de la cena, en letras grandes, por ejemplo «Cena del sábado». Tócalo y escribe encima para cambiarlo."
+   "t": "El nombre de la comida",
+   "txt": "Es el título de la comida, en letras grandes, por ejemplo «Comida del sábado». Tócalo y escribe encima para cambiarlo."
   },
   "cn.fecha": {
    "sel": "[data-cfecha]",
    "ruta": "compra",
    "t": "Fecha y hora",
-   "txt": "Pon cuándo es la cena. Con la hora, la web te dice a qué hora tienes que empezar cada plato; con la fecha, puedes apuntarla en el calendario de tu móvil.",
+   "txt": "Pon cuándo es la comida. Con la hora, la web te dice a qué hora tienes que empezar cada plato; con la fecha, puedes apuntarla en el calendario de tu móvil.",
    "con": "[data-chora]"
   },
   "cn.hecha": {
    "sel": "[data-checha]",
    "ruta": "compra",
    "t": "¿Ya la hicisteis?",
-   "txt": "Tócalo cuando la cena ya haya pasado. Así puedes apuntar qué tal salió cada plato y si sobró, y la cena pasa a «Ya hechas». Si no tenía fecha, se le pone la de hoy."
+   "txt": "Tócalo cuando la comida ya haya pasado. Así puedes apuntar qué tal salió cada plato y si sobró, y la comida pasa a «Ya hechas». Si no tenía fecha, se le pone la de hoy."
   },
   "cn.aporto": {
    "sel": ".aporto",
    "ruta": "compra",
    "t": "Qué haces tú",
-   "txt": "Elige si cocinas tú toda la cena, la mitad, un cuarto o si solo llevas un plato. Las cantidades de la compra se ajustan a lo que te toca hacer a ti."
+   "txt": "Elige si cocinas tú toda la comida, la mitad, un cuarto o si solo llevas un plato. Las cantidades de la compra se ajustan a lo que te toca hacer a ti."
   },
   "cn.comensales": {
    "sel": ".pers.grande",
@@ -943,7 +949,7 @@ export const GUIA_COCINA = {
    "sel": "[data-irlista]",
    "ruta": "compra",
    "t": "Lista de la compra ↓",
-   "txt": "Te lleva más abajo, hasta la lista de la compra de esta cena. El número dice cuántas cosas te faltan por comprar."
+   "txt": "Te lleva más abajo, hasta la lista de la compra de esta comida. El número dice cuántas cosas te faltan por comprar."
   },
   "cn.anadir": {
    "sel": "[data-pick='cena'] input",
@@ -955,8 +961,8 @@ export const GUIA_COCINA = {
   "cn.plato": {
    "sel": "li.pl:not(.otro)",
    "ruta": "compra",
-   "t": "Un plato de la cena",
-   "txt": "Cada plato que vais a comer esa noche. Toca su nombre para ver la receta, o la × para quitarlo de la cena."
+   "t": "Un plato de la comida",
+   "txt": "Cada plato que vais a comer esa noche. Toca su nombre para ver la receta, o la × para quitarlo de la comida."
   },
   "cn.partes": {
    "sel": "li.pl .partes",
@@ -986,37 +992,37 @@ export const GUIA_COCINA = {
    "sel": ".plan, .plan-h",
    "ruta": "compra",
    "t": "Plan del día",
-   "txt": "Si pones la hora de la cena, aquí ves a qué hora empezar cada plato, según lo que tarda cada paso de la receta. Lo que necesita más de 6 horas sale aparte, en «Antes»."
+   "txt": "Si pones la hora de la comida, aquí ves a qué hora empezar cada plato, según lo que tarda cada paso de la receta. Lo que necesita más de 6 horas sale aparte, en «Antes»."
   },
   "cn.cocinar": {
    "sel": "[data-ccocinar]",
    "ruta": "compra",
-   "t": "▶ Cocinar la cena",
+   "t": "▶ Cocinar la comida",
    "txt": "Abre el modo cocinar, a pantalla completa y un paso cada vez, con los platos que te quedan por hacer, uno detrás de otro."
   },
   "cn.repetir": {
    "sel": "[data-crepetir]",
    "ruta": "compra",
-   "t": "Repetir esta cena",
-   "txt": "Hace una copia de esta cena con los mismos platos, para volver a prepararla otro día."
+   "t": "Repetir esta comida",
+   "txt": "Hace una copia de esta comida con los mismos platos, para volver a prepararla otro día."
   },
   "cn.calendario": {
    "sel": "[data-cics]",
    "ruta": "compra",
    "t": "Añadir al calendario",
-   "txt": "Te descarga la cena para añadirla al calendario de tu móvil u ordenador, con su fecha y su hora. Solo sale si la cena tiene fecha."
+   "txt": "Te descarga la comida para añadirla al calendario de tu móvil u ordenador, con su fecha y su hora. Solo sale si la comida tiene fecha."
   },
   "cn.borrar": {
    "sel": "[data-cborrar]",
    "ruta": "compra",
-   "t": "Borrar esta cena",
-   "txt": "Borra la cena que estás viendo. Ojo: se borra al momento, sin preguntarte antes."
+   "t": "Borrar esta comida",
+   "txt": "Borra la comida que estás viendo. Ojo: se borra al momento, sin preguntarte antes."
   },
   "cn.lista": {
    "sel": "#lista-c",
    "ruta": "compra",
    "t": "Lista de la compra",
-   "txt": "Todo lo que necesitas para la cena, ya sumado y ordenado por pasillos del súper. Debajo de cada cosa pone para qué plato es. En el móvil la tienes más abajo."
+   "txt": "Todo lo que necesitas para la comida, ya sumado y ordenado por pasillos del súper. Debajo de cada cosa pone para qué plato es. En el móvil la tienes más abajo."
   },
   "cn.articulo": {
    "sel": "#lista-c label.art",
@@ -1052,19 +1058,19 @@ export const GUIA_COCINA = {
    "sel": ".memo",
    "ruta": "compra",
    "t": "¿Qué tal?",
-   "txt": "Cuando la cena ya está hecha, apunta qué tal salió cada plato y si sobró. La próxima vez que pongas ese plato en una cena, la web te lo recuerda."
+   "txt": "Cuando la comida ya está hecha, apunta qué tal salió cada plato y si sobró. La próxima vez que pongas ese plato en una comida, la web te lo recuerda."
   },
   "cn.comofue": {
    "sel": ".como-fue",
    "ruta": "compra",
    "t": "Cómo fue",
-   "txt": "Un sitio para apuntar quién vino y cualquier cosa que quieras recordar de esa cena."
+   "txt": "Un sitio para apuntar quién vino y cualquier cosa que quieras recordar de esa comida."
   },
   "cn.pendiente": {
    "sel": ".valora",
    "ruta": "compra",
    "t": "¿Qué tal fue?",
-   "txt": "Aviso de una cena que ya pasó y no has marcado como hecha. «Apuntarlo» la marca como hecha y te lleva a decir qué tal salió."
+   "txt": "Aviso de una comida que ya pasó y no has marcado como hecha. «Apuntarlo» la marca como hecha y te lleva a decir qué tal salió."
   },
   "lv.entrar": {
    "sel": ".lv [data-nube='entrar']",
@@ -1082,7 +1088,7 @@ export const GUIA_COCINA = {
    "sel": "[data-lvnuevo]",
    "ruta": "lista",
    "t": "Añadir: pan, limas, hielo…",
-   "txt": "Escribe aquí algo que quieras comprar y que no venía en los platos de la cena, como pan o hielo."
+   "txt": "Escribe aquí algo que quieras comprar y que no venía en los platos de la comida, como pan o hielo."
   },
   "lv.articulo": {
    "sel": ".lv .lista label.art",
@@ -1093,8 +1099,8 @@ export const GUIA_COCINA = {
   "lv.sync": {
    "sel": "[data-lvsync]",
    "ruta": "lista",
-   "t": "Añadir lo que falte de la cena",
-   "txt": "Si has cambiado los platos de la cena después de hacer la lista, toca aquí y se añade a la lista lo que ahora falta."
+   "t": "Añadir lo que falte de la comida",
+   "txt": "Si has cambiado los platos de la comida después de hacer la lista, toca aquí y se añade a la lista lo que ahora falta."
   },
   "lv.despensa": {
    "sel": "[data-lvdesp]",
@@ -1191,7 +1197,7 @@ export const GUIA_COCINA = {
    "sel": "li.pl .x",
    "ruta": "compra",
    "t": "× Quitar el plato",
-   "txt": "Quita este plato de la cena. Ojo: lo quita al momento, sin preguntarte antes."
+   "txt": "Quita este plato de la comida. Ojo: lo quita al momento, sin preguntarte antes."
   },
   "mc.quitar": {
    "sel": "[data-fquitar]",
@@ -1430,9 +1436,9 @@ export const GUIA_COCINA = {
   },
   {
    "id": "compra",
-   "ruta": "^#/(compra|cenas)$",
-   "nombre": "Cenas",
-   "resumen": "Planea una cena: eliges los platos y cuántos vais a ser, y te salen la lista de la compra y a qué hora empezar cada plato.",
+   "ruta": "^#/(compra|comidas)$",
+   "nombre": "Comidas",
+   "resumen": "Planea una comida: eliges los platos y cuántos vais a ser, y te salen la lista de la compra y a qué hora empezar cada plato.",
    "recorrido": [
     "cn.cenas",
     "cn.nueva",
@@ -1502,13 +1508,13 @@ export const GUIA_COCINA = {
    "id": "vuelta",
    "portada": true,
    "t": "Vuelta rápida por toda la web",
-   "para": "Te enseño las ocho partes de la web, una detrás de otra. Se tarda un minuto.",
+   "para": "Te enseño todas las partes de la web, una detrás de otra. Se tarda un minuto.",
    "fin": "Esa es toda la web. Para cualquier duda, vuelve a la guía con el botón ? de arriba.",
    "pasos": [
     {
      "pieza": "cab.secciones",
      "t": "Las partes de la web",
-     "txt": "La web tiene ocho partes, y sus nombres salen en esta fila de arriba: Notas, Recetas, Aprender… Te llevo por cada una y luego vuelves a la que quieras tocando su nombre."
+     "txt": "La web tiene cinco partes, y sus nombres salen en esta fila de arriba: Notas, Recetas, Aprender, Comidas y Mi cocina. Dentro de Aprender y de Mi cocina hay alguna más. Te llevo por todas y luego vuelves a la que quieras tocando su nombre."
     },
     {
      "ir": "#/notas"
@@ -1563,8 +1569,8 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "cn.cenas",
-     "t": "Cenas",
-     "txt": "Eliges los platos de una cena y cuántos vais a ser, y la web te saca sola la lista de la compra y el plan del día."
+     "t": "Comidas",
+     "txt": "Eliges los platos de una comida y cuántos vais a ser, y la web te saca sola la lista de la compra y el plan del día."
     },
     {
      "ir": "#/cocina"
@@ -1763,7 +1769,7 @@ export const GUIA_COCINA = {
   },
   {
    "id": "cena",
-   "t": "Planear una cena y sacar la lista de la compra",
+   "t": "Planear una comida y sacar la lista de la compra",
    "para": "Eliges los platos y cuántos vais a ser, y la lista de la compra se hace sola.",
    "pasos": [
     {
@@ -1771,18 +1777,18 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "cn.cenas",
-     "txt": "Aquí están tus cenas. La que viene de ejemplo sirve para curiosear sin miedo."
+     "txt": "Aquí están tus comidas. La que viene de ejemplo sirve para curiosear sin miedo."
     },
     {
      "pieza": "cn.nueva",
-     "txt": "Toca «+ Otra cena» para empezar una tuya.",
+     "txt": "Toca «+ Otra comida» para empezar una tuya.",
      "espera": {
       "existe": ".platos .vacia"
      }
     },
     {
      "pieza": "cn.nombre",
-     "txt": "Toca donde pone «Cena nueva», en letra grande, y escribe el nombre que quieras."
+     "txt": "Toca donde pone «Comida nueva», en letra grande, y escribe el nombre que quieras."
     },
     {
      "pieza": "cn.comensales",
@@ -1801,7 +1807,7 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "cn.fecha",
-     "txt": "Pon a qué hora es la cena y abajo te sale el plan del día: a qué hora empezar cada plato."
+     "txt": "Pon a qué hora es la comida y abajo te sale el plan del día: a qué hora empezar cada plato."
     },
     {
      "pieza": "cn.lista",
@@ -1830,7 +1836,7 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "cn.directo",
-     "txt": "Toca «Compartir en directo» (o «Lista en directo», si ya la habías creado). Si no te sale, añade antes algún plato a la cena.",
+     "txt": "Toca «Compartir en directo» (o «Lista en directo», si ya la habías creado). Si no te sale, añade antes algún plato a la comida.",
      "espera": {
       "ruta": "^#/lista/[^/]+$"
      }
@@ -1849,7 +1855,7 @@ export const GUIA_COCINA = {
     {
      "sel": "[data-compartir], [data-copiar]",
      "t": "Mandarla como texto",
-     "txt": "Si no quieres entrar con tu cuenta: aquí, en Cenas, este botón saca la lista como texto para mandarla o pegarla donde quieras. Esa lista no se va poniendo al día sola."
+     "txt": "Si no quieres entrar con tu cuenta: aquí, en Comidas, este botón saca la lista como texto para mandarla o pegarla donde quieras. Esa lista no se va poniendo al día sola."
     }
    ],
    "en": [
@@ -1859,7 +1865,7 @@ export const GUIA_COCINA = {
   },
   {
    "id": "valorar",
-   "t": "Apuntar qué tal salió una cena",
+   "t": "Apuntar qué tal salió una comida",
    "para": "Acordarte de qué gustó y qué sobró para la próxima vez.",
    "pasos": [
     {
@@ -1867,7 +1873,7 @@ export const GUIA_COCINA = {
     },
     {
      "pieza": "cn.hecha",
-     "txt": "Elige una cena que tenga platos y toca «¿Ya la hicisteis?».",
+     "txt": "Elige una comida que tenga platos y toca «¿Ya la hicisteis?».",
      "espera": {
       "existe": ".memo"
      }
@@ -1884,8 +1890,8 @@ export const GUIA_COCINA = {
      "txt": "Apunta quién vino y lo que quieras recordar. Se guarda solo, sin darle a ningún botón."
     },
     {
-     "txt": "La cena pasa a la lista «Ya hechas». Cuando abras la receta de cada plato, verás cuándo lo hiciste y qué tal te salió.",
-     "sel": ".cenas.pasadas",
+     "txt": "La comida pasa a la lista «Ya hechas». Cuando abras la receta de cada plato, verás cuándo lo hiciste y qué tal te salió.",
+     "sel": ".pasadas-d",
      "t": "Ya hechas"
     }
    ],
@@ -1905,7 +1911,7 @@ export const GUIA_COCINA = {
      "pieza": "notas.nuevo",
      "txt": "Toca «+ Lienzo nuevo».",
      "espera": {
-      "ruta": "^#/notas/(?!cena$|ideas$)[^/]+$"
+      "ruta": "^#/notas/(?!comida$|ideas$)[^/]+$"
      }
     },
     {
@@ -2062,7 +2068,7 @@ export const GUIA_COCINA = {
   {
    "id": "cuenta",
    "t": "Guardar todo en tu cuenta",
-   "para": "Ver tus notas, tus cenas, lo de Aprender y lo de Mi cocina igual en el móvil, la tableta y el ordenador.",
+   "para": "Ver tus notas, tus comidas, lo de Aprender y lo de Mi cocina igual en el móvil, la tableta y el ordenador.",
    "pasos": [
     {
      "pieza": "cab.nube",
@@ -2083,13 +2089,13 @@ export const GUIA_COCINA = {
   {
    "t": "No veo mis cosas en otro móvil u ordenador",
    "pieza": "cab.nube",
-   "claves": "guardar sincronizar perdido cuenta google otro dispositivo tablet movil ordenador portatil ipad desaparecido no aparece mis notas cenas entrar iniciar sesion",
+   "claves": "guardar sincronizar perdido cuenta google otro dispositivo tablet movil ordenador portatil ipad desaparecido no aparece mis notas comidas entrar iniciar sesion",
    "txt": "Si no entras con tu cuenta, todo se queda guardado solo en este navegador (el programa con el que abres la web, como Safari o Chrome). En otro aparato, o con otro navegador, no lo verás. Toca «Entrar» con la misma cuenta de Google en los dos sitios y verás lo mismo."
   },
   {
    "t": "He borrado algo sin querer",
-   "claves": "borrar recuperar deshacer quitar perdido borrado eliminar sin querer error volver atras cena fermento lienzo",
-   "txt": "En un lienzo, «Deshacer» lo recupera (en el ordenador, también con ⌘ y la tecla Z). Pero las cenas, los platos de Aprender, sus intentos, las pruebas de los itinerarios y los fermentos se borran al momento y no hay forma de recuperarlos."
+   "claves": "borrar recuperar deshacer quitar perdido borrado eliminar sin querer error volver atras comida fermento lienzo",
+   "txt": "En un lienzo, «Deshacer» lo recupera (en el ordenador, también con ⌘ y la tecla Z). Pero las comidas, los platos de Aprender, sus intentos, las pruebas de los itinerarios y los fermentos se borran al momento y no hay forma de recuperarlos."
   },
   {
    "t": "El temporizador no suena",
@@ -2107,11 +2113,11 @@ export const GUIA_COCINA = {
    "txt": "Abre la receta con «Cocinar paso a paso». Mientras esté abierto, la pantalla se queda encendida, si tu móvil u ordenador lo permite."
   },
   {
-   "t": "Las cantidades de la cena no me cuadran",
+   "t": "Las cantidades de la comida no me cuadran",
    "ir": "#/compra",
    "pieza": "cn.partes",
-   "claves": "cantidades raciones comensales cuanto lista compra mucho poco demasiado sobra falta gramos personas ingredientes cena",
-   "txt": "Las cantidades dependen de cuántos vais a ser, de lo que hayas elegido en «Qué haces tú» (toda la cena, la mitad…) y de cuánto come cada persona de cada plato."
+   "claves": "cantidades raciones comensales cuanto lista compra mucho poco demasiado sobra falta gramos personas ingredientes comida",
+   "txt": "Las cantidades dependen de cuántos vais a ser, de lo que hayas elegido en «Qué haces tú» (toda la comida, la mitad…) y de cuánto come cada persona de cada plato."
   },
   {
    "t": "La lista compartida no se actualiza",

@@ -38,22 +38,22 @@ async function dispositivo(nombre, local, ancho = 1180) {
   await p.goto(URL0 + "#/notas"); await p.waitForTimeout(700); pags.push(p); return p;
 }
 const ls = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), k);
-const cena = n => JSON.stringify({ sel: n, cenas: [{ id: n, nombre: "Cena " + n, comensales: 2, tengo: [], platos: [] }] });
-const lzCena = txt => JSON.stringify({ nombre: "Cena mexicana", x: 30, y: 60, s: 1, items: [{ id: "s1", t: "tx", x: 20, y: 0, k: 1, c: "#1c1a17", txt }] });
+const cena = n => JSON.stringify({ sel: n, cenas: [{ id: n, nombre: "Comida " + n, comensales: 2, tengo: [], platos: [] }] });
+const lzCena = txt => JSON.stringify({ nombre: "Comida mexicana", x: 30, y: 60, s: 1, items: [{ id: "s1", t: "tx", x: 20, y: 0, k: 1, c: "#1c1a17", txt }] });
 
 console.log("1. El Mac ya tenía cosas antes de entrar");
 const A = await dispositivo("Mac", { "n-compra": cena("A"), "ejemplos-lienzo-cena": lzCena("Texto del Mac") });
 ok(await A.locator('#nube [data-nube="entrar"]').isVisible(), "sin entrar se ve el botón «Entrar»");
 await A.click('#nube [data-nube="entrar"]'); await A.waitForTimeout(1500);
-ok(docs.has("compra") && docs.has("lz-cena"), "al entrar sube cenas y el lienzo tocado: " + [...docs.keys()].join(", "));
+ok(docs.has("compra") && docs.has("lz-cena"), "al entrar sube comidas y el lienzo tocado: " + [...docs.keys()].join(", "));
 ok(await A.locator("#nube .nube-b.ok").count() === 1, "el botón queda en verde (guardado)");
 
 console.log("2. El iPad también tenía cosas: se juntan sin pisar nada");
 const I = await dispositivo("iPad", { "n-compra": cena("B"), "ejemplos-lienzo-cena": lzCena("Texto del iPad") });
 await I.click('#nube [data-nube="entrar"]'); await I.waitForTimeout(2000);
 const cI = await ls(I, "n-compra"), cA = await ls(A, "n-compra");
-ok(cI.cenas.map(c => c.id).sort().join() === "A,B", "iPad: las dos cenas, " + cI.cenas.map(c => c.nombre).join(" + "));
-ok(cA.cenas.map(c => c.id).sort().join() === "A,B", "Mac: le llegan las dos cenas");
+ok(cI.cenas.map(c => c.id).sort().join() === "A,B", "iPad: las dos comidas, " + cI.cenas.map(c => c.nombre).join(" + "));
+ok(cA.cenas.map(c => c.id).sort().join() === "A,B", "Mac: le llegan las dos comidas");
 const lI = await ls(I, "ejemplos-lienzos");
 ok(lI.some(l => /copia/.test(l.nombre)), "iPad: su lienzo distinto queda como copia: " + lI.map(l => l.nombre).join(" | "));
 ok((await ls(I, "ejemplos-lienzo-cena")).items[0].txt === "Texto del Mac", "iPad: el original es el de la cuenta");
@@ -64,7 +64,7 @@ console.log("3. Borrar en el Mac → desaparece en el iPad");
 await A.goto(URL0 + "#/notas/cena"); await A.waitForTimeout(600);
 await A.locator('[data-h="selec"]').first().click(); await A.locator(".pane.activo").first().click({ position: { x: 300, y: 500 } }); // el lienzo pedido queda en el panel activo (ya no se duplica en los dos)
 await A.keyboard.press("Meta+a"); await A.keyboard.press("Delete"); await A.waitForTimeout(1800);
-ok((await ls(I, "ejemplos-lienzo-cena")).items.length === 0, "iPad: el lienzo «Cena mexicana» queda vacío");
+ok((await ls(I, "ejemplos-lienzo-cena")).items.length === 0, "iPad: el lienzo «Comida mexicana» queda vacío");
 ok(await I.locator('.pane .it[data-id="s1"]').count() === 0, "iPad: y se ve vacío sin recargar");
 
 console.log("4. Foto en el iPad → se ve en el Mac");
@@ -99,7 +99,7 @@ await A.waitForTimeout(1200); await A.goto(URL0 + "#/notas"); await A.reload(); 
 await A.click("[data-cdirecto]"); await A.waitForTimeout(700);
 const cod = (await A.evaluate(() => location.hash)).split("/")[2];
 ok(cod && cod.length >= 16 && listas.has(cod), "se crea la lista compartida con su código: " + cod);
-const nArt = Object.keys(listas.get(cod)?.it || {}).length; ok(nArt > 3, `con los artículos de la cena (${nArt})`);
+const nArt = Object.keys(listas.get(cod)?.it || {}).length; ok(nArt > 3, `con los artículos de la comida (${nArt})`);
 ok(/En directo/.test(await A.locator("main").innerText()), "Mac: se ve «En directo»");
 await I.goto(URL0 + "#/lista/" + cod); await I.waitForTimeout(700);
 ok(await I.locator("[data-lvok]").count() === nArt, "iPad: abre el enlace y ve los mismos artículos");
@@ -117,7 +117,7 @@ await I.click("[data-lvdesp]"); await I.waitForTimeout(300);
 ok((await ls(I, "n-cocina")).despensa.some(d => d.e === "hay"), "iPad: lo comprado pasa a la despensa como «Hay»");
 await I.click("[data-lvlimpiar]"); await I.waitForTimeout(500);
 ok(await A.locator("[data-lvok]").count() === nArt, "Mac: «Quitar lo comprado» lo quita en los dos (queda " + (await A.locator("[data-lvok]").count()) + ")");
-await A.goto(URL0 + "#/compra"); await A.waitForTimeout(300); ok(/Lista en directo/.test(await A.locator("[data-cdirecto]").innerText()), "Cenas recuerda que esa cena ya tiene lista en directo");
+await A.goto(URL0 + "#/compra"); await A.waitForTimeout(300); ok(/Lista en directo/.test(await A.locator("[data-cdirecto]").innerText()), "Comidas recuerda que esa comida ya tiene lista en directo");
 
 console.log("6d. Foto del punto en sous vide: del Mac al iPad");
 await A.goto(URL0 + "#/vacio/lengua-de-ternera"); await A.waitForTimeout(400);
@@ -134,7 +134,7 @@ const e0 = escrituras; await espera(4000); ok(escrituras === e0, `escrituras en 
 
 console.log("8. Salir deja el iPad limpio");
 await I.click('#nube [data-nube="menu"]'); await I.click('#nube [data-nube="salir"]'); await I.waitForTimeout(800);
-ok(await I.evaluate(() => localStorage.getItem("n-compra") === null && localStorage.getItem("n-cocina") === null), "iPad: sin cenas ni Mi cocina en el navegador");
+ok(await I.evaluate(() => localStorage.getItem("n-compra") === null && localStorage.getItem("n-cocina") === null), "iPad: sin comidas ni Mi cocina en el navegador");
 ok(docs.get("compra") && JSON.parse(docs.get("compra").datos).cenas.length === 2, "la cuenta lo sigue teniendo");
 await I.click('#nube [data-nube="entrar"]'); await I.waitForTimeout(1500);
 ok((await ls(I, "n-compra"))?.cenas?.length === 2, "al volver a entrar, todo vuelve");

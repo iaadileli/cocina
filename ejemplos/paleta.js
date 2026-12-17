@@ -1,5 +1,5 @@
-// Buscador de todo (⌘K, «/» o el botón «Buscar» de arriba): recetas, técnicas, sous vide, utensilios, lienzos, cenas,
-// calculadoras y acciones («Cena nueva», «Temporizador de 10 min»…). Flechas para moverse, Intro para abrir, Esc para cerrar.
+// Buscador de todo (⌘K, «/» o el botón «Buscar» de arriba): recetas, técnicas, sous vide, utensilios, lienzos, comidas,
+// calculadoras y acciones («Comida nueva», «Temporizador de 10 min»…). Flechas para moverse, Intro para abrir, Esc para cerrar.
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -26,7 +26,7 @@ export const CSS_PALETA = `
 // dinamicas(q): acciones que dependen de lo escrito
 export function montarPaleta({ fuente, dinamicas = () => [], orden = [] }) {
   const caja = document.createElement("div"); caja.id = "paleta"; caja.hidden = true;
-  caja.innerHTML = `<div class="pal" role="dialog" aria-label="Buscar en la cocina"><input type="search" placeholder="Busca una receta, técnica, carne, cena… o escribe «10 min»" aria-label="Buscar" autocomplete="off"><ul role="listbox"></ul>
+  caja.innerHTML = `<div class="pal" role="dialog" aria-label="Buscar en la cocina"><input type="search" placeholder="Busca una receta, técnica, carne, comida… o escribe «10 min»" aria-label="Buscar" autocomplete="off"><ul role="listbox"></ul>
     <div class="pie-p"><span><kbd>↑</kbd> <kbd>↓</kbd> moverse</span><span><kbd>Intro</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div></div>`;
   document.body.appendChild(caja);
   const inp = caja.querySelector("input"), ul = caja.querySelector("ul"); let res = [], sel = 0, base = null;

@@ -1,4 +1,4 @@
-// Lista de la compra: escalar recetas por comensales y sumar los ingredientes de varios platos («cenas»).
+// Lista de la compra: escalar recetas por comensales y sumar los ingredientes de varios platos («comidas»).
 // Funciones puras (sin DOM), para poder probarlas aparte.
 import { sinTilde } from "./datos.js";
 
@@ -92,26 +92,26 @@ export function fmt(c, f = 1, compra = false) {
   return n + " " + u + (b > 1 ? (/[aeiou]$/.test(u) ? "s" : "es") : "");
 }
 
-// ── Cenas ──
-// Cada plato de una cena lleva cuánto come cada comensal de ese plato: 1 (ración entera), ½ o ⅓.
+// ── Comidas ──
+// Cada plato de una comida lleva cuánto come cada comensal de ese plato: 1 (ración entera), ½ o ⅓.
 // Los que no van por raciones (salsas de bote, bases, fermentos) van por tandas.
 export const PARTES = [[1, "Ración entera"], [1 / 2, "Media"], [1 / 3, "Un tercio"], [1 / 4, "Un cuarto"]];
 // Propuesta al añadir: un solo plato fuerte → entero; con más platos para compartir, se reparten.
 export function parteSugerida(platosPorRacion) { return platosPorRacion <= 1 ? 1 : platosPorRacion <= 3 ? 1 / 2 : platosPorRacion === 4 ? 1 / 3 : 1 / 4; }
 
-// factor por el que se multiplica la receta en esta cena
+// factor por el que se multiplica la receta en esta comida
 export function factor(r, plato, comensales) {
   const base = racionesBase(r);
   return base ? comensales * (plato.parte ?? 1) / base : (plato.tandas ?? 1);
 }
 
 // Suma los ingredientes de todos los platos → {lineas: [{clave, nombre, pasillo, cant, de:[títulos]}], sueltos: [...]}
-export function listaCompra(cena, buscar) {
+export function listaCompra(comida, buscar) {
   const por = new Map();
-  for (const p of cena.platos) {
+  for (const p of comida.platos) {
     if (p.otro || p.hecho) continue; // lo trae otra persona o ya lo tienes hecho: no se compra
     const r = buscar(p.id); if (!r) continue;
-    const f = factor(r, p, cena.comensales);
+    const f = factor(r, p, comida.comensales);
     for (const i of r.ing) {
       const x = leerIng(i), k = x.entera ? sinTilde(x.nombre) : clave(x.nombre);
       if (!k || /^agua\b(?! de coco)/.test(k)) continue; // el agua del grifo no se compra
