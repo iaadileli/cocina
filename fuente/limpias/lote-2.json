@@ -1020,13 +1020,38 @@
     "nota": ""
    },
    {
-    "cant": "",
-    "txt": "Para el ajat: 50 ml de vinagre blanco, 30 g de azúcar, 50 ml de agua, 2 g de sal",
+    "cant": "50 ml",
+    "txt": "de vinagre blanco, para el ajat",
     "nota": ""
    },
    {
-    "cant": "",
-    "txt": "½ pepino en cuartos de rodaja finos, 1 chalota en láminas, 1 chile rojo en rodajas",
+    "cant": "30 g",
+    "txt": "de azúcar, para el ajat",
+    "nota": ""
+   },
+   {
+    "cant": "50 ml",
+    "txt": "de agua, para el ajat",
+    "nota": ""
+   },
+   {
+    "cant": "2 g",
+    "txt": "de sal, para el ajat",
+    "nota": ""
+   },
+   {
+    "cant": "½",
+    "txt": "pepino en cuartos de rodaja finos",
+    "nota": ""
+   },
+   {
+    "cant": "1",
+    "txt": "chalota en láminas",
+    "nota": ""
+   },
+   {
+    "cant": "1",
+    "txt": "chile rojo en rodajas",
     "nota": ""
    }
   ],
