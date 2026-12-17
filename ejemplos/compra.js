@@ -59,9 +59,47 @@ export function leerIng(i) {
 // Clave para sumar el mismo ingrediente de recetas distintas: sin tildes, sin lo que va tras coma o paréntesis,
 // y sin la forma de cortarlo. Prudente a propósito: mejor dos líneas parecidas que juntar cosas distintas.
 const CORTE = /\b(picad[oa]s?|en (?:rodajas|laminas|tiras|dados|juliana|cuartos|trozos)(?: finas?| grandes?| pequenos?)?|machacad[oa]s?|rallad[oa]s?|fresc[oa]s?|recien \w+|enter[oa]s?|limpi[oa]s?|pelad[oa]s?|troceado?s?|desgranad[oa]s?|escurrid[oa]s?|bien|muy)\b/g;
-export function clave(nombre) {
+function clave0(nombre) {
   return sinTilde(nombre).replace(/^de /, "").replace(/\(.*?\)/g, " ").split(/[,;—]| o | u /)[0].replace(CORTE, " ").replace(/\s+/g, " ").trim().replace(/s$/, "")
     .replace(/^(\S{3,}?)s(?= |$)/, "$1"); // también la primera palabra: «dientes de ajo» = «diente de ajo»
+}
+
+// El mismo ingrediente escrito de varias maneras en recetas distintas: en la lista va en una sola línea.
+// [clave común, nombre que se enseña, cómo sale la clave de cada variante]; `crudo` mira el nombre entero, antes de recortarlo.
+const IGUAL = [
+  ["salsa de soja usukuchi", "Salsa de soja clara japonesa (usukuchi)", null, /^salsa de soja clara\b.*usukuchi/],
+  ["salsa de soja", "Salsa de soja", /^salsa de soja( japonesa)?$/],
+  ["kombu", "Kombu", /^(alga )?kombu$/],
+  ["katsuobushi", "Katsuobushi", /^katsuobushi( para rematar)?$/],
+  ["katakuriko", "Katakuriko (fécula de patata)", /^katakuriko\b/],
+  ["arroz jazmin", "Arroz jazmín", /^arroz jazmin\b/],
+  ["arroz glutinoso", "Arroz glutinoso", /^arroz glutinoso\b/], // el khao khua ya hecho va aparte: es otro ingrediente
+  ["pimenton dulce", "Pimentón dulce", /^pimenton dulce\b/],
+  ["mirin tipo", "Mirin tipo mirin-fū", /^mirin tipo\b/],
+  ["hoja de lima kaffir", "Hojas de lima kaffir", /^hoja de lima kaffir\b/],
+  ["disco de thua nao", "Disco de thua nao", /^disco de thua nao\b/],
+  ["cerdo picado", "Cerdo picado", /^(carne de )?cerdo$/],
+  ["huevo", "Huevos", /^huevo( para cocer| para la mayonesa| a temperatura ambiente)?$/],
+  ["pimienta negra", "Pimienta negra", /^pimienta( negra( molida)?)?$/],
+  ["pimienta negra en grano", "Pimienta negra en grano", /^(grano de pimienta negra|pimienta negra en grano)$/],
+  ["chile seco molido", "Chile seco molido (prik pon)", /^(prik pon|chile seco (molido|en polvo)|chile en polvo)$/],
+  ["aceite de oliva virgen extra", "Aceite de oliva virgen extra", /^(aove|aceite de oliva virgen extra)( suave)?( para emulsionar)?$/],
+  ["aceite de oliva", "Aceite de oliva suave", /^aceite de oliva( suave)?$/],
+  ["aceite neutro", "Aceite neutro (girasol o parecido)", /^((mucho |un poco de )?aceite|aceite (neutro|vegetal|de girasol|para freir))$/],
+  ["sal", "Sal", /^sal( fina)?$|^sal para (el caldo|el escaldado|el remojo|la coccion|el agua de cocer las patata)$/],
+  ["sal gruesa", "Sal gruesa", /^sal (gruesa|gorda|marina gruesa)\b/],
+  ["sal en escamas", "Sal en escamas", /^(sal en escama|escama de sal)$/], // las sales con nombre propio (escamas, de cura, sin refinar) no se juntan con la sal
+  ["diente de ajo", "Dientes de ajo", /^(diente de ajo|ajo fino)\b/],
+  ["cebolleta china", "Cebolleta china (o cebolleta tierna)", /^(cebolleta( china)?|cebolleta japonesa negi|cebollin)$/], // negi, ton hom, «cebollín»: la larga y fina; el cebollino es otra cosa
+];
+function igual(nombre, k) { const crudo = sinTilde(nombre); return IGUAL.find(([, , re, reCrudo]) => (reCrudo && reCrudo.test(crudo)) || (re && re.test(k))) || null; }
+export function clave(nombre) { const k = clave0(nombre); return igual(nombre, k)?.[0] ?? k; }
+// para la lista: líquidos siempre en ml (unas recetas los traen en gramos) y el ajo siempre en dientes
+const DENS = [[/^(salsa de soja|soja oscura)/, 1.15], [/^mirin/, 1.2], [/^salsa de pescado$/, 1.2], [/^(aceite|aove)\b/, 0.92], [/^(sake|dashi|vinagre|vino |leche de coco|caldo)\b/, 1]];
+function aMedida(k, c) {
+  if (c.u !== "g") return c;
+  if (k === "diente de ajo") return { a: c.a / 5, b: c.b / 5, u: "×" }; // unos 5 g por diente
+  const d = DENS.find(([re]) => re.test(k)); return d ? { a: c.a / d[1], b: c.b / d[1], u: "ml" } : c;
 }
 
 // ── Pasillos, para ir ordenada por la tienda ──
@@ -115,7 +153,8 @@ export function listaCompra(comida, buscar) {
     for (const i of r.ing) {
       const x = leerIng(i), k = x.entera ? sinTilde(x.nombre) : clave(x.nombre);
       if (!k || /^agua\b(?! de coco)/.test(k)) continue; // el agua del grifo no se compra
-      const o = por.get(k) || { clave: k, nombre: x.nombre.split(/[,(—]/)[0].trim(), pasillo: x.entera ? "Despensa" : pasillo(k), cants: {}, notas: [], de: [], opcional: true };
+      const ig = x.entera ? null : igual(x.nombre, clave0(x.nombre)); if (x.cant && !x.entera) x.cant = aMedida(k, x.cant);
+      const o = por.get(k) || { clave: k, nombre: ig ? ig[1] : x.nombre.split(/[,(—]/)[0].trim(), pasillo: x.entera ? "Despensa" : pasillo(k), cants: {}, notas: [], de: [], opcional: true };
       if (x.cant) { const c = o.cants[x.cant.u] ||= { a: 0, b: 0, u: x.cant.u }; c.a += x.cant.a * f; c.b += x.cant.b * f; }
       else if (x.resto && !o.notas.includes(x.resto)) o.notas.push(x.resto);
       if (!o.de.includes(r.titulo)) o.de.push(r.titulo);
