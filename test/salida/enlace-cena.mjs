@@ -6,7 +6,7 @@ const c = await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra")));
 const x = c.cenas.find(y => y.nombre === "Cena de palometa"); let f = 0; const ok = (v, m) => { console.log((v ? "  ✓ " : "  ✗ ") + m); if (!v) f++; };
 ok(x && x.platos.length === 2 && x.comensales === 6 && x.fecha === "2026-12-19" && x.hora === "21:30", "cena creada: " + JSON.stringify(x && { p: x.platos.map(q => q.id), c: x.comensales, f: x.fecha, h: x.hora }));
 ok(await p.evaluate(() => location.hash) === "#/compra", "queda en Cenas");
-ok(/no encuentro: no-existe/.test(await p.locator(".aviso-b").innerText().catch(() => "")), "avisa del plato que no existe");
+ok(/No está la receta «no-existe»/.test(await p.locator(".aviso-b").innerText().catch(() => "")), "avisa del plato que no existe");
 ok(/Lista de la compra/.test(await p.locator("main").innerText()), "se ve su lista de la compra");
 await p.goto("about:blank"); await p.goto(U); await p.waitForTimeout(700);
 ok((await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra")))).cenas.filter(y => y.nombre === "Cena de palometa").length === 1, "abrir el enlace otra vez no la duplica");

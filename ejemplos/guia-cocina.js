@@ -129,7 +129,7 @@ export const GUIA_COCINA = {
   "paleta.extra": {
    "sel": "#paleta li [data-extra]",
    "ruta": "*",
-   "t": "+ cena",
+   "t": "+ A la cena",
    "txt": "Mete esa receta en la cena que tengas abierta en Cenas y te lleva allí. En el ordenador también puedes pulsar ⌘ e Intro a la vez."
   },
   "notas.lienzos": {
@@ -304,7 +304,7 @@ export const GUIA_COCINA = {
   "notas.marcador": {
    "sel": ".pane.activo [data-z='escenas'], .pane [data-z='escenas']",
    "ruta": "notas",
-   "t": "Sitios guardados",
+   "t": "Vistas guardadas",
    "txt": "Guarda con un nombre el trozo del lienzo que estás viendo, tan cerca o tan lejos como lo ves, para volver ahí de un toque. Como un marcapáginas."
   },
   "notas.alejar": {
@@ -434,13 +434,19 @@ export const GUIA_COCINA = {
    "sel": "[data-acompra]",
    "ruta": "receta",
    "t": "Añadir a la cena",
-   "txt": "Mete este plato en la cena que tengas abierta en Cenas, y así sus ingredientes van a tu lista de la compra. Si ya estaba en esa cena, el botón te lleva a ella."
+   "txt": "Mete este plato en la cena que tengas abierta en Cenas, y así sus ingredientes van a tu lista de la compra. Si ya estaba en esa cena, el botón te lleva a ella. Las cenas que ya marcaste como hechas no cuentan: si no hay ninguna abierta, crea una nueva."
   },
   "receta.aprender": {
    "sel": "[data-aaprender]",
    "ruta": "receta",
    "t": "Quiero aprenderla",
    "txt": "Apunta este plato en Aprender, la parte de la web donde vas anotando cada vez que lo intentas y qué nota le pones, para ver cómo mejoras."
+  },
+  "receta.enmarcha": {
+   "sel": "[data-enmarcha], .acc-r .bt-a",
+   "ruta": "receta",
+   "t": "Ponerla en marcha",
+   "txt": "Sale en las recetas que tardan días u horas largas, como un fermento o un curado. Al tocarlo, la receta pasa a Mi cocina, que lleva la cuenta de los días y te avisa de lo que toca. Si ya está en marcha, el botón te lleva a verla."
   },
   "receta.intro": {
    "sel": ".rec .intro",
@@ -961,7 +967,7 @@ export const GUIA_COCINA = {
   "cn.yahecha": {
    "sel": "[data-yahecho]",
    "ruta": "compra",
-   "t": "¿Ya está hecha?",
+   "t": "Ya lo tengo hecho",
    "txt": "Tócalo si este plato ya lo tienes hecho, por ejemplo de ayer. Deja de salir en la lista de la compra y en el plan del día."
   },
   "cn.otro": {
@@ -997,7 +1003,7 @@ export const GUIA_COCINA = {
   "cn.calendario": {
    "sel": "[data-cics]",
    "ruta": "compra",
-   "t": "Al calendario",
+   "t": "Añadir al calendario",
    "txt": "Te descarga la cena para añadirla al calendario de tu móvil u ordenador, con su fecha y su hora. Solo sale si la cena tiene fecha."
   },
   "cn.borrar": {
@@ -1033,14 +1039,14 @@ export const GUIA_COCINA = {
   "cn.compartir": {
    "sel": "[data-compartir]",
    "ruta": "compra",
-   "t": "Compartir",
+   "t": "Enviar como texto",
    "txt": "Manda la lista de la compra como un mensaje de texto, por WhatsApp, por correo o por otra aplicación del móvil."
   },
   "cn.copiar": {
    "sel": "[data-copiar]",
    "ruta": "compra",
-   "t": "Copiar",
-   "txt": "Copia la lista de la compra como texto, para pegarla donde quieras, por ejemplo en una nota."
+   "t": "Copiar como texto",
+   "txt": "Sale en los navegadores que no saben enviar. Copia la lista de la compra como texto, para pegarla donde quieras, por ejemplo en una nota."
   },
   "cn.valorar": {
    "sel": ".memo",
@@ -1099,14 +1105,14 @@ export const GUIA_COCINA = {
   "mc.fermentos": {
    "sel": ".mc-f h2",
    "ruta": "cocina",
-   "t": "Fermentos en marcha",
-   "txt": "Lo que tienes ahora fermentando o curando, es decir, reposando días para que cambie de sabor. De cada uno ves en qué día va y qué toca hacerle."
+   "t": "En marcha",
+   "txt": "Lo que tienes ahora fermentando, curando o esperando, es decir, reposando horas o días hasta que esté. De cada cosa ves en qué día va y qué toca hacerle."
   },
   "mc.empezar": {
    "sel": ".empezar",
    "ruta": "cocina",
-   "t": "Empezar",
-   "txt": "Toca el fermento que vas a empezar para ponerlo en marcha. Cada uno trae sus pasos y sus tiempos, y cuando abras la web verás arriba qué te toca hacer ese día."
+   "t": "Poner en marcha",
+   "txt": "Toca lo que vas a empezar. Cada uno trae sus pasos y sus tiempos, y cuando abras la web verás arriba qué te toca hacer ese día. Si lo tuyo no está, escríbelo en «Otra cosa» con los días que dura, o ponlo en marcha desde su receta."
   },
   "mc.desde": {
    "sel": "#f-inicio",
@@ -1117,8 +1123,8 @@ export const GUIA_COCINA = {
   "mc.fermento": {
    "sel": ".fer",
    "ruta": "cocina",
-   "t": "Un fermento",
-   "txt": "Uno de tus fermentos: desde cuándo está, una barra que muestra cuánto lleva, lo que toca hoy y lo que viene después."
+   "t": "Algo en marcha",
+   "txt": "Una de las cosas que tienes en marcha: desde cuándo está, una barra que muestra cuánto lleva, lo que toca hoy y lo que viene después."
   },
   "mc.hecho": {
    "sel": ".fer [data-hecho]",
@@ -1130,7 +1136,7 @@ export const GUIA_COCINA = {
    "sel": "[data-fterminar]",
    "ruta": "cocina",
    "t": "Terminar",
-   "txt": "Púlsalo cuando el fermento esté listo: lo da por acabado y lo pasa a la lista de «Terminados»."
+   "txt": "Púlsalo cuando esté listo: lo da por acabado y lo pasa a la lista de «Terminados»."
   },
   "mc.despensa": {
    "sel": ".mc-d h2",
@@ -1267,7 +1273,7 @@ export const GUIA_COCINA = {
    "id": "recetas",
    "ruta": "^#/recetas$",
    "nombre": "Recetas",
-   "resumen": "Todas las recetas por orden alfabético, con tarjetitas para filtrar y encontrar justo lo que te apetece.",
+   "resumen": "Todas las recetas por orden alfabético, con tarjetas para filtrar y encontrar justo lo que te apetece.",
    "recorrido": [
     "cab.buscar",
     "recetas.letras",

@@ -17,6 +17,7 @@ export const CSS_PALETA = `
 .pal li[aria-selected=true]{background:#111;color:#fff}.pal li[aria-selected=true] small{color:#ccc}
 .pal li button{border:1.5px solid currentColor;background:none;color:inherit;font:700 12px inherit;padding:2px 8px;cursor:pointer;flex:none}
 .pal .nada{padding:14px 18px;color:#8c8c8c}
+@media (pointer:coarse){.pal .pie-p{display:none!important}}
 .pal .pie-p{flex:none;border-top:1px solid #d6d6d2;padding:7px 18px;font-size:12px;color:#8c8c8c;display:flex;gap:14px;flex-wrap:wrap}
 .pal kbd{font:600 11px inherit;border:1px solid #bbb;padding:0 4px;background:#fff;color:#111}
 `;
@@ -42,9 +43,12 @@ export function montarPaleta({ fuente, dinamicas = () => [], orden = [] }) {
     let i = 0; ul.innerHTML = gs.map(g => `<h5>${esc(g.g)}</h5>` + g.xs.map(x => `<li role="option" data-i="${i}" aria-selected="${i++ === sel}" style="--c:${x.c || "#111"}"><i></i><b>${esc(x.t)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}${x.extra ? `<button data-extra>${esc(x.extra.txt)}</button>` : ""}</li>`).join("")).join("") || `<p class="nada">Nada con «${esc(inp.value)}». Prueba con otra palabra.</p>`;
   };
   const mover = d => { if (!res.length) return; sel = (sel + d + res.length) % res.length; ul.querySelectorAll("li").forEach(li => li.setAttribute("aria-selected", +li.dataset.i === sel)); ul.querySelector(`li[data-i="${sel}"]`)?.scrollIntoView({ block: "nearest" }); };
-  const elegir = (x, extra) => { if (!x) return; cerrar(); if (extra && x.extra) return x.extra.run(); if (x.run) return x.run(); if (x.ir) location.hash = x.ir; };
-  function abrir(txt = "") { base = null; caja.hidden = false; inp.value = txt; sel = 0; buscar(); inp.focus(); inp.setSelectionRange(txt.length, txt.length); }
-  function cerrar() { caja.hidden = true; }
+  const elegir = (x, extra) => { if (!x) return; cerrar(() => { if (extra && x.extra) return x.extra.run(); if (x.run) return x.run(); if (x.ir) location.hash = x.ir; }); };
+  function abrir(txt = "") { base = null; if (caja.hidden) { try { history.pushState({ ...(history.state || {}), pal: 1 }, ""); } catch (e) {} } caja.hidden = false; inp.value = txt; sel = 0; buscar(); inp.focus(); inp.setSelectionRange(txt.length, txt.length); }
+  // «atrás» cierra el buscador (se apunta una página al abrir y se quita al cerrar, antes de ir a ningún sitio)
+  function cerrar(luego) { if (typeof luego !== "function") luego = null; caja.hidden = true;
+    if (history.state?.pal) { let hecho = false; const sigue = () => { if (hecho) return; hecho = true; removeEventListener("popstate", sigue); luego?.(); }; addEventListener("popstate", sigue); setTimeout(sigue, 250); try { history.back(); } catch (e) { sigue(); } } else luego?.(); }
+  addEventListener("popstate", () => { if (!caja.hidden && !history.state?.pal) caja.hidden = true; });
   inp.addEventListener("input", () => { sel = 0; buscar(); });
   inp.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { e.preventDefault(); mover(1); } else if (e.key === "ArrowUp") { e.preventDefault(); mover(-1); }

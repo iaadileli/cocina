@@ -37,9 +37,12 @@ function delante(txt) {
   if (g) { cant = leerCant(g[1] + (g[2] ? "–" + g[2] : "") + " " + g[3]); txt = txt.slice(g[0].length); }
   return cant && { cant, txt };
 }
+export const varias = t => (String(t || "").match(/\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)\b/gi) || []).length > 1 && /^[^:\d]{2,40}:\s/.test(String(t));
 export function leerIng(i) {
   let cant = leerCant(i.cant), txt = String(i.txt || "").replace(/\*+/g, "");
   if (!cant) { const d = delante(txt); if (d) ({ cant, txt } = d); }
+  // «Salsa: 100 g de cacahuete, 50 ml de…»: varias cantidades en una línea sin cantidad propia → va entera, sin sumar ni escalar
+  if (!leerCant(i.cant) && varias(i.txt)) return { cant: null, nombre: txt, resto: "", opcional: false, entera: true };
   const opcional = /^opcional\b|\(opcional\)/i.test(txt);
   txt = txt.replace(/^opcional:\s*/i, "");
   // «Sal: una pizca» → nombre «Sal», resto «una pizca»

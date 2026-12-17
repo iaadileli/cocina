@@ -40,7 +40,7 @@ const SEG_HUEVO = "Si lo ligas con yema cruda: a la nevera nada más hacerlo y s
 
 export const ARROCES = {
   id: "arroces", nombre: "Arroces valencianos", lema: "La paella y sus arroces: fuego, caldo, punto y socarrat",
-  intro: "Un recorrido para hacer una buena paella valenciana y, desde ella, los arroces del mar, la fideuà y el arroz al horno. Primero el recipiente, el fuego y el grano; después la paella completa, el punto y el socarrat; al final, las variantes con fumet y horno. Cada práctica es una prueba que se repite, en casa o en la paella del domingo, anotando cantidades, tiempos y resultado.",
+  intro: "Un recorrido para hacer una buena paella valenciana y, desde ella, los arroces del mar, la fideuà y el arroz al horno. Primero el recipiente, el fuego y el grano; después la paella completa, el punto y el socarrat; al final, las variantes con fumet y horno. Cada práctica es una prueba que se repite, en casa, anotando cantidades, tiempos y resultado.",
   etapas: [
     {
       id: "ar-1", titulo: "La paellera y el fuego",
@@ -244,7 +244,7 @@ export const ARROCES = {
         {
           id: "ar-6-4", t: "Los dos platos del pescador",
           que: "Sacar de un mismo fumet un guiso de patata y pescado y un arroz a banda.",
-          como: "Según Wikipedia, en el caldo de morralla con sofrito de ajo y ñora se cuecen patatas y se sirven en plato sopero con allioli (caldero marinero), y con el resto del caldo se hace el arroz. Haz el fumet de ar-6-1 a doble (2 kg de morralla y 4 l de agua, la misma proporción). Al colarlo, aparta primero 1.200 ml para el arroz a banda de la práctica anterior; en el resto, cuece 500 g de patata y, al final, 300 g de pescado de roca limpio.",
+          como: "Según Wikipedia, en el caldo de morralla con sofrito de ajo y ñora se cuecen patatas y se sirven en plato sopero con allioli (caldero marinero), y con el resto del caldo se hace el arroz. Haz el doble de fumet de pescado de roca (etapa 6) (2 kg de morralla y 4 l de agua, la misma proporción). Al colarlo, aparta primero 1.200 ml para el arroz a banda de la práctica anterior; en el resto, cuece 500 g de patata y, al final, 300 g de pescado de roca limpio.",
           fijate: ["Que la patata absorba el caldo sin deshacerse", "Que el pescado no se pase", "Cuánto caldo sale del doble de receta: anótalo"],
           receta: null, tecnicas: ["fondo"], coste: "€€", seguridad: SEG_ARROZ
         }
@@ -331,7 +331,7 @@ export const ARROCES = {
         {
           id: "ar-9-2", t: "Arròs al forn para 4",
           que: "Montar la cazuela y cocer el arroz en el horno hasta que no quede caldo.",
-          como: "Receta de la Generalitat: precalienta el horno a 250 °C; sofríe 100 g de tomate rallado con 250 g de garbanzos ya cocidos (cocidos en el caldo de ar-9-1) y un ajo; sofríe 4 tiras de panceta y 16 trozos de costilla. En la cazuela, el sofrito de garbanzos y 80 g de arroz por persona (320 g); caldo caliente en proporción 2 a 1 (640 ml); coloca encima panceta, costilla, 4 morcillas, 4 rodajas de tomate, 4 láminas de patata y una cabeza de ajos, prueba la sal y hornea 20–30 minutos hasta que no quede caldo. Nota: el PDF de la Generalitat pone los garbanzos solo remojados desde la noche anterior, pero así no se hacen en 20–30 minutos de horno; por eso aquí van ya cocidos, como en el origen del plato, que aprovechaba los restos del cocido (Wikipedia).",
+          como: "Receta de la Generalitat: precalienta el horno a 250 °C; sofríe 100 g de tomate rallado con 250 g de garbanzos ya cocidos (cocidos en el caldo de cocido de esta etapa) y un ajo; sofríe 4 tiras de panceta y 16 trozos de costilla. En la cazuela, el sofrito de garbanzos y 80 g de arroz por persona (320 g); caldo caliente en proporción 2 a 1 (640 ml); coloca encima panceta, costilla, 4 morcillas, 4 rodajas de tomate, 4 láminas de patata y una cabeza de ajos, prueba la sal y hornea 20–30 minutos hasta que no quede caldo. Nota: el PDF de la Generalitat pone los garbanzos solo remojados desde la noche anterior, pero así no se hacen en 20–30 minutos de horno; por eso aquí van ya cocidos, como en el origen del plato, que aprovechaba los restos del cocido (Wikipedia).",
           fijate: ["Que no quede caldo y el grano esté hecho", "Superficie dorada; Wikipaella lo describe como el más seco de los arroces secos", "Que la morcilla no se rompa"],
           receta: null, tecnicas: ["sofrito", "legumbres"], coste: "€€", seguridad: SEG_ARROZ
         },
@@ -382,7 +382,7 @@ export const ARROCES = {
         {
           id: "ar-11-1", t: "Arroz caldoso",
           que: "Cocer el arroz con mucho caldo y servirlo enseguida, de cuchara.",
-          como: "Mide el arroz en volumen (un vaso, por ejemplo) y usa el caldo de cocido de ar-9-1 o el fumet de ar-6-1. ¡Hola! da 4 partes de líquido por 1 de arroz, sin remover, 15–18 minutos y a la mesa sin reposo; Directo al Paladar pide como mínimo 4 veces de líquido, unos 18 minutos desde que se echa el arroz y remover al echarlo y cuando vuelva a hervir. Prueba un día cada manera de remover. Arroz redondo: Ángel León recomienda Senia o Bomba (¡Hola!).",
+          como: "Mide el arroz en volumen (un vaso, por ejemplo) y usa el caldo de cocido (etapa 9) o el fumet de pescado de roca (etapa 6). ¡Hola! da 4 partes de líquido por 1 de arroz, sin remover, 15–18 minutos y a la mesa sin reposo; Directo al Paladar pide como mínimo 4 veces de líquido, unos 18 minutos desde que se echa el arroz y remover al echarlo y cuando vuelva a hervir. Prueba un día cada manera de remover. Arroz redondo: Ángel León recomienda Senia o Bomba (¡Hola!).",
           fijate: ["Que quede caldo en el plato, no una sopa espesa", "El grano entero, sin abrirse", "Directo al Paladar avisa de que a los 10 minutos ya está pasado: haz la cantidad justa"],
           receta: null, tecnicas: ["arroz-absorcion"], coste: "€", seguridad: SEG_ARROZ
         },

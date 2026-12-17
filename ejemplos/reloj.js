@@ -34,7 +34,7 @@ function pintar() {
   caja.hidden = !rs.length; document.body.classList.toggle("con-relojes", !!rs.length);
   caja.innerHTML = rs.map(r => { const queda = r.pausa != null ? r.pausa : (r.fin - ya) / 1000, listo = queda <= 0;
     return `<div class="rlj ${listo ? "listo" : ""} ${r.pausa != null ? "pausa" : ""}" data-rid="${r.id}"><div class="rlj-t"><small>${esc(r.nombre)}</small><b>${listo ? "¡Listo!" : durTxt(queda)}</b></div>
-      ${listo ? "" : `<button data-rmas="${r.id}" aria-label="Un minuto más" title="+1 min">+1</button><button data-rpausa="${r.id}" aria-label="${r.pausa != null ? "Seguir" : "Pausa"}">${r.pausa != null ? "▶" : "❚❚"}</button>`}<button data-rfuera="${r.id}" aria-label="Quitar">✕</button>
+      ${listo ? "" : `<button data-rmas="${r.id}" aria-label="Un minuto más" title="+1 min">+1</button><button data-rpausa="${r.id}" aria-label="${r.pausa != null ? "Seguir" : "Pausa"}">${r.pausa != null ? "▶" : "❚❚"}</button>`}<button data-rfuera="${r.id}" aria-label="Quitar">×</button>
       <i style="width:${listo ? 100 : Math.min(100, 100 - queda * 1000 / r.dur * 100)}%"></i></div>`; }).join("");
 }
 function latido() {
@@ -63,7 +63,7 @@ export async function despierta(si) {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && document.body.classList.contains("cocinando")) despierta(true); });
 
 export const CSS_RELOJ = `
-#relojes{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:8px;width:min(300px,calc(100vw - 28px))}
+#relojes{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:75;display:flex;flex-direction:column;gap:8px;width:min(300px,calc(100vw - 28px))}
 body[data-s=notas] #relojes{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px)}
 .rlj{position:relative;overflow:hidden;display:flex;align-items:center;gap:4px;background:#111;color:#fff;border:2px solid #111;padding:8px 8px 10px 12px}
 .rlj-t{flex:1;min-width:0}.rlj small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -14,6 +14,7 @@ function trocear(b) {
   let sec = "intro";
   for (const l0 of ls) {
     const l = l0.trim(); if (!l) continue; let m;
+    if (/^>?\s*De:\s/.test(l)) continue; // de dónde salió la ficha: apunte interno, no se pinta
     if (/^(#[\p{L}][\p{L}\p{N}_-]*\s*)+$/u.test(l)) { o.tags.push(...l.match(/#[\p{L}\p{N}_-]+/gu).map(t => t.slice(1))); continue; }
     if ((m = l.match(/^#\s+(.*)/))) { o.titulo = m[1]; continue; }
     if ((m = l.match(/^##\s+(.*)/))) { const h = sinTilde(m[1]); sec = h.startsWith("ingred") ? "ing" : h.startsWith("paso") ? "pasos" : h.startsWith("clave") ? "claves" : "uso"; continue; }

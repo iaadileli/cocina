@@ -108,25 +108,25 @@ const CSS = `
 .mundo>svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
 .mundo .hit{stroke:transparent;fill:none;pointer-events:stroke}
 .mundo path.tr{pointer-events:none}
-.it{position:absolute;transform-origin:0 0;font:18px/1.4 var(--l-letra,system-ui);color:#1c1a17;white-space:pre-wrap;max-width:22em}
-.it.tx{width:max-content;min-width:1em;padding:2px 4px;border-radius:4px}
-.it.tx[contenteditable=true]{outline:2px solid var(--l-activo,#111);background:#fff;cursor:text;user-select:text;-webkit-user-select:text}
-.it.nt{width:200px;min-height:200px;padding:16px 16px 18px;background:var(--bg,#fff1a8);box-shadow:5px 5px 0 rgba(17,17,17,.18);line-height:1.35;overflow-wrap:anywhere}
-.it.nt .nt-t{min-height:164px;outline:0}
-.it.nt .nt-t[contenteditable=true]{cursor:text;user-select:text;-webkit-user-select:text}
-.it.nt.editando{outline:2px solid var(--l-activo,#111);outline-offset:2px}
-.it.au{display:flex;gap:12px;align-items:flex-start;width:300px;background:#fff;border:1.5px solid #1c1a17;border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 #1c1a17;white-space:normal}
-.it.au button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#e2412d;color:#fff;display:grid;place-items:center;cursor:pointer}
-.it.au button svg{fill:currentColor}
-.it.au b{display:block;font-size:14px}.it.au p{margin:4px 0 0;font-size:15px;line-height:1.4;color:#33302b}
-.it.au .sin{color:#8a857c;font-style:italic}
-.it.ft{background:#fff;padding:8px 8px 10px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4);width:260px}
-.it.ft img{display:block;width:100%;height:auto;pointer-events:none}
-.it.ft.mal{width:260px;height:120px;display:grid;place-items:center;font-size:14px;color:#8a857c}
-.it.ic{width:72px;height:72px}.it.ic svg{display:block;width:100%;height:100%}
-.it.sel{outline:2px solid #2340a8;outline-offset:3px}
-.it.gsel{background:rgba(35,64,168,.1);box-shadow:0 0 0 4px rgba(35,64,168,.1)}
-.it.nt.gsel{background:var(--bg,#fff1a8);box-shadow:5px 5px 0 rgba(17,17,17,.18),0 0 0 4px rgba(35,64,168,.35)}
+.pane .it{position:absolute;transform-origin:0 0;font:18px/1.4 var(--l-letra,system-ui);color:#1c1a17;white-space:pre-wrap;max-width:22em}
+.pane .it.tx{width:max-content;min-width:1em;padding:2px 4px;border-radius:4px}
+.pane .it.tx[contenteditable=true]{outline:2px solid var(--l-activo,#111);background:#fff;cursor:text;user-select:text;-webkit-user-select:text}
+.pane .it.nt{width:200px;min-height:200px;padding:16px 16px 18px;background:var(--bg,#fff1a8);box-shadow:5px 5px 0 rgba(17,17,17,.18);line-height:1.35;overflow-wrap:anywhere}
+.pane .it.nt .nt-t{min-height:164px;outline:0}
+.pane .it.nt .nt-t[contenteditable=true]{cursor:text;user-select:text;-webkit-user-select:text}
+.pane .it.nt.editando{outline:2px solid var(--l-activo,#111);outline-offset:2px}
+.pane .it.au{display:flex;gap:12px;align-items:flex-start;width:300px;background:#fff;border:1.5px solid #1c1a17;border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 #1c1a17;white-space:normal}
+.pane .it.au button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#e2412d;color:#fff;display:grid;place-items:center;cursor:pointer}
+.pane .it.au button svg{fill:currentColor}
+.pane .it.au b{display:block;font-size:14px}.pane .it.au p{margin:4px 0 0;font-size:15px;line-height:1.4;color:#33302b}
+.pane .it.au .sin{color:#8a857c;font-style:italic}
+.pane .it.ft{background:#fff;padding:8px 8px 10px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4);width:260px}
+.pane .it.ft img{display:block;width:100%;height:auto;pointer-events:none}
+.pane .it.ft.mal{width:260px;height:120px;display:grid;place-items:center;font-size:14px;color:#8a857c}
+.pane .it.ic{width:72px;height:72px}.pane .it.ic svg{display:block;width:100%;height:100%}
+.pane .it.sel{outline:2px solid #2340a8;outline-offset:3px}
+.pane .it.gsel{background:rgba(35,64,168,.1);box-shadow:0 0 0 4px rgba(35,64,168,.1)}
+.pane .it.nt.gsel{background:var(--bg,#fff1a8);box-shadow:5px 5px 0 rgba(17,17,17,.18),0 0 0 4px rgba(35,64,168,.35)}
 .mundo g.gsel .hit{stroke:rgba(35,64,168,.16)}
 .marco{position:absolute;z-index:2;border:1.5px dashed #2340a8;pointer-events:none;display:none}
 .zona{position:absolute;z-index:3;border:1px solid #2340a8;background:rgba(35,64,168,.08);pointer-events:none;display:none}
@@ -135,7 +135,7 @@ const CSS = `
 .pane[data-modo=conector],.pane[data-modo=conector] .it,.pane[data-modo=conector] g[data-id]{cursor:crosshair}
 .mundo path.cxl{pointer-events:none}
 .mundo g.cx.gsel .hit{stroke:rgba(35,64,168,.28)}
-.it.cx-dest{outline:2px solid #2340a8;outline-offset:3px}
+.pane .it.cx-dest{outline:2px solid #2340a8;outline-offset:3px}
 .mundo g.cx-dest .hit{stroke:rgba(35,64,168,.3)}
 .mapa{position:absolute;right:10px;bottom:10px;z-index:3;width:180px;height:120px;background:var(--l-papel,#fbfaf7);border:2px solid #111;cursor:crosshair;touch-action:none}
 .mapa[hidden]{display:none}
@@ -241,7 +241,7 @@ const SEMILLAS = {
     { id: "s3", t: "tr", d: chile(1.5, 330, 60), w: 3, c: "#e2412d" },
     { id: "s4", t: "tx", x: 300, y: 230, k: .85, c: "#2340a8", txt: "Pedir chiles secos:\nancho y guajillo" },
     { id: "s5", t: "tr", d: "M255 128 C285 120 300 150 318 182", w: 2, c: "#2340a8" },
-    { id: "s6", t: "tx", x: 152, y: 262, k: .035, c: "#0e5a3c", txt: "Si haces zoom hasta aquí verás que el detalle pequeño también cabe: puedes escribir en miniatura dentro de un dibujo." }
+    { id: "s6", t: "tx", x: 152, y: 262, k: .035, c: "#0e5a3c", txt: "Si te acercas hasta aquí verás que el detalle pequeño también cabe: puedes escribir en miniatura dentro de un dibujo." }
   ] },
   ideas: { nombre: "Ideas sueltas", x: 30, y: 60, s: 1, items: [
     { id: "i1", t: "tx", x: 20, y: 0, k: 2.4, c: "#1c1a17", txt: "Ideas" },
@@ -338,7 +338,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     let html = marcas.map(({ g, a, px, py }) => { g.sort((a, b) => a.d - b.d); const c = g[0].c;
       const tipos = [...new Set(g.map(q => NOMT[q.c.t]))];
       return `<button class="flecha" data-lir="${c.id}" style="left:${px}px;top:${py}px" title="Ir a ${g.length > 1 ? g.length + " cosas" : "este " + NOMT[c.t]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${a}rad)"><path d="${I.flecha}"/></svg>${g.length > 1 ? g.length : NOMT[c.t]}${g.length > 1 && tipos.length === 1 ? " " + tipos[0] + "s" : ""}</button>`; }).join("");
-    if (!visibles && P.cajas.some(c => c.t !== "cx")) html += `<button class="vacio-l">Aquí no hay nada · ver todo lo tuyo</button>`;
+    if (!visibles && P.cajas.some(c => c.t !== "cx")) html += `<button class="vacio-l">Aquí no hay nada · Ver todo</button>`;
     if (cap.innerHTML !== html) cap.innerHTML = html;
     asa(P); pintarMapa(P);
   }
@@ -524,7 +524,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       const st = `left:${t.x}px;top:${t.y}px;transform:scale(${t.k});--k:${t.k}`, cl = `it ${t.t}${t.lk ? " lk" : ""}`;
       if (t.t === "tx") return `<div class="${cl}" data-id="${t.id}" style="${st};color:${tinte(t.c)}">${esc(t.txt)}</div>`;
       if (t.t === "nt") return `<div class="${cl}" data-id="${t.id}" style="${st};--bg:${esc(t.bg || NOTA_BG[0])}"><div class="nt-t">${esc(t.txt)}</div></div>`;
-      if (t.t === "au") return `<div class="${cl}" data-id="${t.id}" style="${st}"><button data-play="${t.id}" aria-label="Escuchar">${ico("play")}</button><div><b>Audio · ${Math.floor(t.dur / 60)}:${String(Math.round(t.dur % 60)).padStart(2, "0")}</b>${t.txt ? `<p>${esc(t.txt)}</p>` : `<p class="sin">Sin transcripción en este navegador</p>`}</div></div>`;
+      if (t.t === "au") return `<div class="${cl}" data-id="${t.id}" style="${st}"><button data-play="${t.id}" aria-label="Escuchar">${ico("play")}</button><div><b>Audio · ${Math.floor(t.dur / 60)}:${String(Math.round(t.dur % 60)).padStart(2, "0")}</b>${t.txt ? `<p>${esc(t.txt)}</p>` : `<p class="sin">Este navegador no pasa la voz a texto</p>`}</div></div>`;
       if (t.t === "ft") return `<div class="${cl}" data-id="${t.id}" style="${st}"><img alt=""></div>`;
       if (t.t === "ic") return `<div class="${cl}" data-id="${t.id}" style="${st};color:${tinte(t.c)}">${ICO.svgIcono(t.n, 72)}</div>`;
       return "";
@@ -755,7 +755,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     m = document.createElement("div"); m.className = "esc-m"; P.el.appendChild(m); bt.setAttribute("aria-pressed", "true");
     m.addEventListener("pointerdown", e => e.stopPropagation());
     const pinta = () => { const es = P.st.escenas || [];
-      m.innerHTML = `<b>Vistas guardadas</b>${es.length ? es.map((v, i) => `<div class="e"><button data-ir="${i}" title="Ir a esta vista">${esc(v.n)}</button><button data-quita="${i}" aria-label="Borrar la vista ${esc(v.n)}" title="Borrar">✕</button></div>`).join("") : `<p>Guarda lo que estás viendo (sitio y zoom) para volver de un toque.</p>`}<form><input placeholder="Nombre" aria-label="Nombre de la vista"><button>Guardar</button></form>`; };
+      m.innerHTML = `<b>Vistas guardadas</b>${es.length ? es.map((v, i) => `<div class="e"><button data-ir="${i}" title="Ir a esta vista">${esc(v.n)}</button><button data-quita="${i}" aria-label="Borrar la vista ${esc(v.n)}" title="Borrar">×</button></div>`).join("") : `<p>Guarda lo que estás viendo (sitio y zoom) para volver de un toque.</p>`}<form><input placeholder="Nombre" aria-label="Nombre de la vista"><button>Guardar</button></form>`; };
     m.addEventListener("submit", e => { e.preventDefault(); const n = m.querySelector("input").value.trim() || `Vista ${(P.st.escenas?.length || 0) + 1}`; (P.st.escenas ||= []).push({ n, x: P.st.x, y: P.st.y, s: P.st.s }); guardar(P); pinta(); });
     m.addEventListener("click", e => { const i = e.target.closest("[data-ir]")?.dataset.ir, q = e.target.closest("[data-quita]")?.dataset.quita;
       if (i != null) { const v = P.st.escenas[i]; m.remove(); bt.setAttribute("aria-pressed", "false"); volar(P, v.x, v.y, v.s); }
@@ -829,7 +829,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   function panelIconos() {
     const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";
     const conEstilo = typeof ICO.ponerEstilo === "function";
-    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">✕</button>`}</div>${conEstilo ? `<div class="estilo" role="group" aria-label="Estilo de los iconos"><button data-est="dibujo">Dibujo</button><button data-est="color">Color</button></div>` : ""}<div class="cats"></div><div class="rej"></div>`;
+    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">×</button>`}</div>${conEstilo ? `<div class="estilo" role="group" aria-label="Estilo de los iconos"><button data-est="dibujo">Dibujo</button><button data-est="color">Color</button></div>` : ""}<div class="cats"></div><div class="rej"></div>`;
     const marcaEst = () => pn.querySelectorAll("[data-est]").forEach(b => b.setAttribute("aria-pressed", String((ICO.estiloIconos?.() || "dibujo") === b.dataset.est)));
     // categorías en un desplegable: con 23 no caben en una fila y la fila no se podía recorrer con ratón
     pn.querySelector(".cats").innerHTML = `<select aria-label="Categoría"><option value="">Todas las categorías (${ICO.CATEGORIAS.reduce((a, [, xs]) => a + xs.length, 0)})</option>${ICO.CATEGORIAS.map(([c, xs]) => `<option value="${esc(c)}">${esc(c)} (${xs.length})</option>`).join("")}</select>`;
@@ -855,7 +855,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
 
   // audio: se graba con el micro y, a la vez, se transcribe (si el navegador tiene reconocimiento de voz)
   async function grabar() {
-    let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { aviso("No puedo usar el micrófono: revisa el permiso."); return; }
+    let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { aviso("Sin permiso para el micrófono: dalo en los ajustes del navegador."); return; }
     const mr = new MediaRecorder(st), trozos = []; mr.ondataavailable = e => e.data.size && trozos.push(e.data);
     rec = { mr, st, trozos, t0: Date.now(), seg: 0, txt: "", prov: "" }; mr.start();
     rec.tick = setInterval(() => { rec.seg = Math.round((Date.now() - rec.t0) / 1000); barra(); if (rec.seg >= 600) pararGrab(); }, 1000);

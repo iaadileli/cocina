@@ -5,7 +5,7 @@ export const PLANTILLAS = [
   { id: "nukadoko", nombre: "Nukadoko (arranque)", receta: "nukadoko", fin: 28 * D, pasos: [
     { en: 0, cada: D, hasta: 28 * D, t: "Remover a fondo, desde el fondo hacia arriba, y alisar (una o dos veces al día)." },
     { en: 2 * D, cada: 2 * D, hasta: 28 * D, t: "Cada 2–3 días: sacar las verduras de descarte, tirarlas, remover y meter verduras nuevas." },
-    { en: 14 * D, t: "Oler y probar una pizca: ¿huele a yogur y sabe salado y ácido? Si sí, ya está listo." },
+    { en: 14 * D, t: "Oler y probar una pizca: ¿huele a yogur y sabe salado y ácido? Si es así, ya está listo." },
     { en: 28 * D, t: "Cuatro semanas: debería estar listo. Empieza a encurtir de verdad." }] },
   { id: "shio-koji", nombre: "Shio koji", receta: "shio-koji", fin: 10 * D, pasos: [
     { en: D, cada: D, hasta: 10 * D, t: "Remover con una cuchara limpia." },
@@ -13,7 +13,7 @@ export const PLANTILLAS = [
     { en: 10 * D, t: "Diez días: a la nevera." }] },
   { id: "misozuke", nombre: "Misozuke de pepino", receta: "misozuke-pepino", fin: 24, pasos: [
     { en: 12, t: "Primera prueba: a las 12–13 h ya salen muy crujientes." },
-    { en: 18, t: "Punto bueno, sobre las 18 h: sácalos, quita el miso, enjuague rápido y seca." },
+    { en: 18, t: "Punto bueno, sobre las 18 h: sácalos, quítales el miso, enjuágalos rápido y sécalos." },
     { en: 24, t: "24 h: final del punto bueno; a partir de aquí se salan y pierden frescor. Sácalos." }] },
   { id: "yemas", nombre: "Yemas curadas en soja", receta: "yemas-curadas-soja", fin: 4, pasos: [
     { en: 4, t: "Cuatro horas: escurrirlas con la cuchara y comer hoy. Si te salieron apretadas, la próxima vez 3 h. Cuela la marinada y a la nevera: sirve para 2–3 tandas." }] },
