@@ -1,0 +1,10 @@
+import { webkit } from "playwright-core";
+const b = await webkit.launch(); const ctx = await b.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: false }); const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message));
+p.setDefaultTimeout(15000); console.log("a"); await p.goto("http://localhost:8765/#/notas/cena", { waitUntil: "domcontentloaded" }); console.log("b"); await p.waitForTimeout(1200);
+await p.locator(".pane >> nth=0 >> .zoom >> [data-z=encajar]").click(); await p.waitForTimeout(800);
+const tx = p.locator('.pane >> nth=0 >> .it.tx[data-id="s1"]'), bb = await tx.boundingBox(), x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
+await p.touchscreen.tap(x, y); await p.waitForTimeout(120); await p.touchscreen.tap(x, y); await p.waitForTimeout(300);
+console.log("editable tras doble toque:", await tx.getAttribute("contenteditable"));
+await p.keyboard.type(" WK"); await p.waitForTimeout(400);
+console.log("guardado:", await p.evaluate(() => JSON.parse(localStorage["ejemplos-lienzo-cena"] || "null")?.items.find(t => t.id === "s1")?.txt));
+console.log("textos:", await p.locator(".pane >> nth=0 >> .it.tx").count(), "errores:", errs.length ? errs : "ninguno"); await b.close();

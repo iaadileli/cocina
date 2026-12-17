@@ -48,7 +48,7 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
 - **Ingredientes que suman bien:** el mismo ingrediente, escrito exactamente igual en todas las recetas (por ejemplo `"palometa roja"`, con el tamaño en la nota). Así, en una cena, la lista de la compra lo suma en una sola línea. No pongas comas en `txt`: la lista corta el nombre en la primera coma.
 - **No inventes.** Tiempos, temperaturas, proporciones y técnicas sacados de fuentes fiables y nombradas en `intro` (libros, Serious Eats, Just One Cookbook, Rocook, Baldwin para sous vide…). Si no lo sabes, dilo.
 - **Seguridad alimentaria siempre:**
-  - Pescado crudo o poco hecho: congelarlo antes por el anisakis. En casa, la AESAN recomienda −20 °C al menos 5 días (congelador de 3 estrellas o más), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. El soplete o un escaldado rápido no bastan: hace falta llegar a 60 °C en el centro durante 1 min. Que salga en `claves`.
+  - Pescado crudo o poco hecho: congelarlo antes por el anisakis. En casa, la AESAN recomienda −15 °C o menos al menos 4 días (contando 5 desde que entra en el congelador), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. El soplete o un escaldado rápido no bastan: hace falta llegar a 60 °C en el centro durante 1 min. Que salga en `claves`.
   - Lo mismo con huevos crudos, curados y fermentos: lo que digan las fuentes oficiales.
 - **Revisión doble:** cuando la receta esté escrita, pide a dos subagentes independientes que la revisen (datos, seguridad, que los pasos se entiendan y el orden de cocina) y comprueba tú lo que encuentren antes de aplicarlo.
 - **Tono objetivo, como un libro de cocina.** Nada que hable de quien la pide:

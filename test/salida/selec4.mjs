@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "chromium" });
+const p = await b.newPage({ viewport: { width: 1180, height: 820 } });
+await p.goto("http://localhost:8765/index.html#/notas"); await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+const pane = p.locator(".pane").first(), bb = await pane.boundingBox();
+await p.locator('[data-h="selec"]').first().click();
+await p.mouse.move(bb.x + 20, bb.y + 60); await p.mouse.down(); await p.mouse.move(bb.x + bb.width*.55, bb.y + 200, { steps: 8 }); await p.mouse.up();
+const m = () => p.evaluate(() => { const m = document.querySelector(".pane .marco"); return [m.style.display, m.style.left, m.style.top, m.style.width, m.style.height]; });
+console.log("tras zona", await m());
+const tb = await pane.locator('.it[data-id="s1"]').boundingBox();
+await p.mouse.move(tb.x+20, tb.y+20); await p.mouse.down(); await p.mouse.move(tb.x+80, tb.y+70, {steps:6}); console.log("moviendo", await m()); await p.mouse.up(); await p.waitForTimeout(300);
+console.log("tras mover", await m());
+console.log(await p.evaluate(()=>{const n=document.querySelector(".pane .it[data-id=s1]"),c=getComputedStyle(n);return [n.className,c.outlineWidth,c.outlineStyle,c.borderRadius,c.borderWidth,c.borderStyle,c.boxShadow]}));
+await b.close();

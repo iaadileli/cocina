@@ -62,7 +62,7 @@ ok((await ls(A, "ejemplos-lienzos")).some(l => /copia/.test(l.nombre)), "Mac: ta
 
 console.log("3. Borrar en el Mac → desaparece en el iPad");
 await A.goto(URL0 + "#/notas/cena"); await A.waitForTimeout(600);
-await A.locator('[data-h="selec"]').first().click(); await A.locator(".pane").first().click({ position: { x: 300, y: 500 } });
+await A.locator('[data-h="selec"]').first().click(); await A.locator(".pane.activo").first().click({ position: { x: 300, y: 500 } }); // el lienzo pedido queda en el panel activo (ya no se duplica en los dos)
 await A.keyboard.press("Meta+a"); await A.keyboard.press("Delete"); await A.waitForTimeout(1800);
 ok((await ls(I, "ejemplos-lienzo-cena")).items.length === 0, "iPad: el lienzo «Cena mexicana» queda vacío");
 ok(await I.locator('.pane .it[data-id="s1"]').count() === 0, "iPad: y se ve vacío sin recargar");

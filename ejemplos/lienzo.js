@@ -252,7 +252,8 @@ const SEMILLAS = {
 };
 export function lienzos() { try { const l = JSON.parse(localStorage.getItem(LK)); if (Array.isArray(l) && l.length) return l; } catch (e) {}
   // si se han borrado todos no vuelven los de muestra: queda uno en blanco
-  if (localStorage.getItem(LK + "-tocados")) { const l = [{ id: uid(), nombre: "Lienzo nuevo" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; } const l = [{ id: "cena", nombre: "Cena mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }]; localStorage.setItem(LK, JSON.stringify(l)); return l; }
+  const l = localStorage.getItem(LK + "-tocados") ? [{ id: uid(), nombre: "Lienzo nuevo" }] : [{ id: "cena", nombre: "Cena mexicana" }, { id: "ideas", nombre: "Ideas sueltas" }];
+  try { localStorage.setItem(LK, JSON.stringify(l)); } catch (e) { dispatchEvent(new CustomEvent("sin-sitio")); } return l; }
 // Borra un lienzo con todo lo suyo (trazos, textos, y las fotos y audios guardados aparte). Devuelve el que queda a mano.
 export function borrarLienzo(id) {
   try { const st = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); st?.items?.filter(t => t.t === "ft" || t.t === "au").forEach(t => { medios.borrar(t.id); window.nubeN?.borrarMedio(t.id); }); } catch (e) {}
@@ -263,8 +264,8 @@ export function borrarLienzo(id) {
 export function nuevoLienzo(nombre = "Lienzo nuevo") { const l = lienzos(), id = uid(); l.unshift({ id, nombre }); localStorage.setItem(LK, JSON.stringify(l)); return id; }
 // foto o audio: de este navegador o, si no está, de tu cuenta (nube.js)
 const leerM = id => medios.leer(id).then(b => b || window.nubeN?.bajar(id) || null);
-const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) { s.items.forEach(t => { t.id ||= uid(); }); return s; } } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };
-const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); window.nubeN?.marcar("ejemplos-lienzo-" + id); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) {} };
+const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) { s.items.forEach(t => { t.id ||= uid(); }); if (!(s.s > 0) || !isFinite(s.s)) s.s = 1; if (!isFinite(s.x)) s.x = 40; if (!isFinite(s.y)) s.y = 60; return s; } } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };
+const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); window.nubeN?.marcar("ejemplos-lienzo-" + id); const l = lienzos(), e = l.find(x => x.id === id); if (e && e.nombre !== st.nombre) { e.nombre = st.nombre; localStorage.setItem(LK, JSON.stringify(l)); } } catch (e) { dispatchEvent(new CustomEvent("sin-sitio")); } };
 
 
 // ── Montar ──
@@ -533,7 +534,8 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (urls[t.id]) { im.onload = () => medir(P); im.src = urls[t.id]; } else { n.classList.add("mal"); n.textContent = "Esta foto no está en este navegador"; medir(P); } });
     medir(P);
   }
-  const guardar = P => { guardarL(P.id, P.st); };
+  // si el mismo lienzo está en los dos paneles, lo que se hace en uno pasa al otro (cada panel conserva su sitio y su zoom)
+  const guardar = P => { guardarL(P.id, P.st); panes.forEach(Q => { if (Q !== P && Q.id === P.id) { Q.st.items = structuredClone(P.st.items); Q.st.nombre = P.st.nombre; Q.sel = null; Q.grupo.clear(); pintarItems(Q); } }); };
   const antes = P => { P.hist.push(JSON.stringify(P.st.items)); if (P.hist.length > 60) P.hist.shift(); };
   const aMundo = (P, cx, cy) => { const r = P.el.getBoundingClientRect(); return { x: (cx - r.left - P.st.x) / P.st.s, y: (cy - r.top - P.st.y) / P.st.s, px: cx - r.left, py: cy - r.top }; };
   // zoom suave: se fija un objetivo y la vista se acerca a él poco a poco, siempre hacia el punto indicado (el puntero)
@@ -545,7 +547,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     P.z.raf = requestAnimationFrame(paso);
   }
   function parar(P) { if (P.inercia) { cancelAnimationFrame(P.inercia); P.inercia = 0; } }
-  function zoomEn(P, px, py, f) { const s = Math.min(ZMAX, Math.max(ZMIN, P.st.s * f)), wx = (px - P.st.x) / P.st.s, wy = (py - P.st.y) / P.st.s; P.st.s = s; P.st.x = px - wx * s; P.st.y = py - wy * s; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); }
+  function zoomEn(P, px, py, f) { if (!isFinite(f) || f <= 0) return; const s = Math.min(ZMAX, Math.max(ZMIN, P.st.s * f)), wx = (px - P.st.x) / P.st.s, wy = (py - P.st.y) / P.st.s; P.st.s = s; P.st.x = px - wx * s; P.st.y = py - wy * s; vista(P); clearTimeout(P.tg); P.tg = setTimeout(() => guardar(P), 300); }
   // encajar en la vista todo (⇧1) o solo unas cajas (⇧2: lo seleccionado)
   function encajar(P, cajas = P.cajas || []) {
     const r = P.el.getBoundingClientRect();
@@ -662,7 +664,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     el.addEventListener("pointermove", e => {
       if (!dedos.has(e.pointerId)) return; dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (!gesto) return;
       if (gesto.tipo === "pellizco" && dedos.size >= 2) { const [a, b] = [...dedos.values()].slice(-2), d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, r = el.getBoundingClientRect();
-        const s = Math.min(ZMAX, Math.max(ZMIN, gesto.s0 * d / gesto.d0)), wx = (gesto.m0.x - r.left - gesto.x0) / gesto.s0, wy = (gesto.m0.y - r.top - gesto.y0) / gesto.s0;
+        const s = Math.min(ZMAX, Math.max(ZMIN, gesto.s0 * d / (gesto.d0 || 1))), wx = (gesto.m0.x - r.left - gesto.x0) / gesto.s0, wy = (gesto.m0.y - r.top - gesto.y0) / gesto.s0;
         P.st.s = s; P.st.x = m.x - r.left - wx * s; P.st.y = m.y - r.top - wy * s; vista(P); return; }
       if (gesto.tipo === "pan") { P.st.x = gesto.x0 + e.clientX - gesto.cx; P.st.y = gesto.y0 + e.clientY - gesto.cy; vista(P); gesto.v.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (gesto.v.length > 6) gesto.v.shift(); return; }
       if (gesto.tipo === "trazo") { const w = aMundo(P, e.clientX, e.clientY), u = gesto.ult; if (Math.hypot(w.x - u.x, w.y - u.y) * P.st.s < 1.5) return;
@@ -888,7 +890,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   const escribiendo = e => e.target.closest?.("input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]");
   const tecla = e => { if (!raiz.isConnected) return; if (escribiendo(e)) return; const P = panes[activo], cmd = e.metaKey || e.ctrlKey, k = e.key.toLowerCase(), hay = P.grupo.size > 0;
     if (e.code === "Space") { if (!espacio) { espacio = true; panes.forEach(p => p.el.classList.add("espacio")); } e.preventDefault(); return; }
-    if (cmd && k === "z") { e.preventDefault(); deshacer(P); return; }
+    if (cmd && k === "z") { e.preventDefault(); if (!e.shiftKey) deshacer(P); return; } // ⌘⇧Z es «rehacer», que no hay: al menos, que no deshaga otra vez
     if (cmd && k === "a") { e.preventDefault(); if (modo !== "mover" && modo !== "selec") ponerModo("selec"); P.grupo = new Set(P.st.items.map(t => t.id)); unaSola(P); asa(P); return; }
     if (cmd && k === "d") { e.preventDefault(); duplicarSel(P); return; }
     if (cmd && k === "l") { if (hay) { e.preventDefault(); bloquearSel(P); } return; }
@@ -919,5 +921,5 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   marcarActivo(); barra(); if (op.iconos) panelIconos();
   const ro = new ResizeObserver(() => { if (estrecho() !== fueEst) { fueEst = !fueEst; pop = null; barra(); } panes.forEach(p => { vista(p); medir(p); }); }); ro.observe(raiz);
   document.fonts?.ready.then(() => panes.forEach(medir));
-  return { abrir: (id, i = activo) => abrir(i, id), activo: () => panes[activo].id, abiertos: () => panes.map(p => p.id), destruir: () => { ro.disconnect(); if (rec) pararGrab(); removeEventListener("keydown", tecla); removeEventListener("keyup", suelta); removeEventListener("paste", pega); removeEventListener("copy", copia); removeEventListener("cut", copia); if (op.barra) op.barra.innerHTML = ""; if (op.iconos) op.iconos.innerHTML = ""; } };
+  return { abrir: (id, i = activo) => { const j = panes.findIndex(p => p.id === id); if (j >= 0 && j !== i && !raiz.classList.contains("uno")) { activo = j; marcarActivo(); barra(); return; } abrir(i, id); }, activo: () => panes[activo].id, abiertos: () => panes.map(p => p.id), destruir: () => { ro.disconnect(); if (rec) pararGrab(); removeEventListener("keydown", tecla); removeEventListener("keyup", suelta); removeEventListener("paste", pega); removeEventListener("copy", copia); removeEventListener("cut", copia); if (op.barra) op.barra.innerHTML = ""; if (op.iconos) op.iconos.innerHTML = ""; } };
 }

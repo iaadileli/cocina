@@ -325,8 +325,8 @@
    },
    {
     "cant": "30 ml",
-    "txt": "de leche de coco (opcional: más jugosa y dora mejor)",
-    "nota": ""
+    "txt": "de leche de coco (opcional)",
+    "nota": "más jugosa y dora mejor"
    },
    {
     "cant": "",
@@ -506,7 +506,8 @@
    "Cómo ganar sabor sin compango: el caldo se queda plano sin la grasa y el curado del cerdo, así que el peso lo llevan tres cosas: las verduras trituradas, que además espesan y dan cremosidad; el pimentón de la Vera, sobre todo si metes algo de ahumado (recuerda al chorizo sin serlo); y la kombu, opcional pero merece la pena: aporta glutamato, es decir, profundidad de sabor, sin que se note a mar si la sacas a tiempo.",
    "Para rematar, un buen chorro de AOVE crudo en el plato.",
    "Lo de asustar y no remover no es folclore. Si las fabes hierven fuerte o las remueves con cuchara, se rompen las pieles y acabas con puré con pellejos.",
-   "Si después de 3,5 horas siguen duras aun con el bicarbonato, no insistas: esas fabes ya están demasiado viejas para quedar bien."
+   "Si después de 3,5 horas siguen duras aun con el bicarbonato, no insistas: esas fabes ya están demasiado viejas para quedar bien.",
+   "La alubia cruda o mal cocida lleva una lectina (fitohemaglutinina) que sienta mal. Por eso se tira el agua de remojo y la olla tiene que romper a hervir de verdad antes de bajar el fuego; no es un guiso para olla lenta. La FDA recomienda al menos 5 horas de remojo y 30 minutos de hervor en agua nueva; aquí, tras el primer hervor, pasan más de dos horas a punto de hervor."
   ],
   "uso": [],
   "explica": null,
@@ -779,7 +780,7 @@
    },
    {
     "cant": "",
-    "txt": "Para acompañar: 2 caballas pequeñas enharinadas y fritas hasta que crujan; pepino, col y judía verde crudos o al vapor; una tortilla francesa; arroz jazmín",
+    "txt": "Para acompañar: 2 caballas pequeñas enharinadas y fritas hasta que crujan; pepino y col crudos o al vapor, y judía verde cocida; una tortilla francesa; arroz jazmín",
     "nota": ""
    }
   ],
@@ -925,8 +926,8 @@
     "nota": ""
    },
    {
-    "cant": "",
-    "txt": "2–3 × Dientes de ajo",
+    "cant": "2–3 ×",
+    "txt": "Dientes de ajo",
     "nota": ""
    },
    {
@@ -967,8 +968,8 @@
     "txt": "un táper de plástico alimentario, barro esmaltado o cristal, ancho y bajo en vez de alto y estrecho, porque vas a meter la mano todos los días. Nada de metal. Entierra dentro el kombu, las guindillas y el ajo."
    },
    {
-    "t": "El arranque",
-    "min": "sutezuke, 捨て漬け",
+    "t": "El arranque (sutezuke, 捨て漬け)",
+    "min": "",
     "txt": "entierra las verduras de descarte, bien hundidas, y alisa la superficie limpiando las paredes del recipiente. Cada 2-3 días sacas esas verduras, las tiras, remueves y metes verduras nuevas. Esto es lo que alimenta a las bacterias lácticas y arranca la fermentación."
    },
    {
@@ -1126,9 +1127,9 @@
     "nota": ""
    },
    {
-    "cant": "",
-    "txt": "0,5 × Pepino rallado y escurrido",
-    "nota": "Exprime bien el agua."
+    "cant": "0,5 ×",
+    "txt": "Pepino",
+    "nota": "Rallado y escurrido: exprime bien el agua."
    },
    {
     "cant": "1 ×",
@@ -1256,7 +1257,7 @@
    "Diferencia con la otra versión: allí la salsa se hierve primero 2 minutos para evaporar el alcohol del sake y el mirin, antes de la cebolla; según esa versión, si se echa la cebolla antes de que rompa a hervir, queda un punto alcohólico crudo que no se va luego. En esta versión principal la salsa solo se lleva a ebullición suave sobre la cebolla.",
    "Proporción fácil de recordar: soja, mirin y sake casi a partes iguales, dashi como base líquida (3–4 veces), y azúcar al gusto. Más golosa (estilo Yoshinoya/Sukiya): sube el azúcar a 25–30 g (en la versión de 2–3 boles).",
    "Sobre el dashi: el hondashi granulado es perfectamente válido aquí. Pero no lo sustituyas por agua a secas: pierdes toda la profundidad umami.",
-   "Para servir: arroz japonés caliente, la ternera con cebolla y un buen chorro de la salsa por encima; corona con cebolleta picada, shichimi togarashi y, si quieres, un huevo (onsen tamago o yema cruda). El beni shoga por encima es el remate habitual.",
+   "Para servir: arroz japonés caliente, la ternera con cebolla y un buen chorro de la salsa por encima; corona con cebolleta picada, shichimi togarashi y, si quieres, un huevo (onsen tamago o, con huevo muy fresco, yema cruda; la cruda no es para embarazadas, niños pequeños, personas mayores ni inmunodeprimidas). El beni shoga por encima es el remate habitual.",
    "Se puede hacer solo la salsa (sin cebolla ni carne) y guardarla en bote como base concentrada.",
    "Con tallarines frescos chinos de trigo en lugar de arroz: agua hirviendo con un poco de sal, échalos cuando hierva a borbotones, 2–3 minutos (prueba uno antes de sacarlos), escúrrelos y enjuágalos con agua fría para cortar la cocción y que no se apelmacen. Encima, la cebolla y la ternera con toda la salsa."
   ],
@@ -1375,7 +1376,7 @@
    },
    {
     "t": "Enfriar y añadir el nitrito",
-    "min": "2 h",
+    "min": "",
     "txt": "retira del fuego, añade los 3000 g restantes de agua bien fría y deja enfriar hasta menos de 5 °C. Solo entonces disuelve la sal de cura #1. La carne NO entra hasta que la salmuera esté fría: si la metes tibia, tienes horas de carne cruda en zona de peligro."
    },
    {
@@ -1410,7 +1411,7 @@
    }
   ],
   "claves": [
-   "La sal de cura #1 (6,25 % de nitrito sódico, se vende como Prague Powder #1; no es la sal rosa del Himalaya) no es prescindible si quieres el color rosa y el sabor característico. Sin ella tendrás carne cocida gris, buena pero otra cosa. Nunca la sustituyas por más sal común ni la uses a ojo. No está en el súper: la venden tiendas de despiece y charcutería casera, y online. Es tóxica en cantidades pequeñas y va teñida de rosa precisamente para que nadie la confunda con sal común.",
+   "La sal de cura #1 (6,25 % de nitrito sódico, se vende como Prague Powder #1; no es la sal rosa del Himalaya) no es prescindible si quieres el color rosa y el sabor característico. Sin ella tendrás carne cocida gris, buena pero otra cosa. Nunca la sustituyas por más sal común ni la uses a ojo. No está en el súper: la venden tiendas de despiece y charcutería casera, y online. Es tóxica en cantidades pequeñas y va teñida de rosa precisamente para que nadie la confunda con sal común. Pésala en báscula de precisión y guárdala etiquetada, fuera del alcance de los niños.",
    "Versión sous vide: tras desalar, envasa la pieza con un par de cucharones del caldo y ponla a 70 °C durante 24–30 horas. Sale más jugosa y con cero riesgo de pasarte, porque no hay pérdida de agua ni ventana de cocción que vigilar. Es mejor que la olla.",
    "La temperatura de cocción es donde falla casi todo el mundo: hierven el brisket y sacan hebras secas.",
    "Corte: el pecho entero con grasa. La parte magra sola (flat) se queda seca en un curado tan largo; la punta grasa es la que da la textura de Beigel Bake. A contrahílo y grueso: el salt beef fino es sándwich de deli americano; en el beigel de Brick Lane la loncha tiene cuerpo y la mostaza inglesa tiene contra qué pelear.",
@@ -1435,7 +1436,7 @@
  },
  "tacos-lengua": {
   "intro": [
-   "Temperatura y tiempos de Amazing Food Made Easy (70 °C), limpieza abreviada de Rocook y alternativa de Anova, como en la ficha de lengua de Sous vide; el montaje es el de taquería: lengua en dados dorada, cebolla, cilantro, lima y salsa. Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, 4 tacos por persona para 4–5. Para más gente, otra lengua."
+   "70 °C como en los «Sous Vide Beef Tongue Tacos» de Anova (36 h); los tiempos de 24 y 40 h son de cocineros del foro de Amazing Food Made Easy, donde las 24 h se atribuyen a Thomas Keller; limpieza abreviada de Rocook, como en la ficha de lengua de Sous vide; el montaje es el de taquería: lengua en dados dorada, cebolla, cilantro, lima y salsa. Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, 4 tacos por persona para 4–5. Para más gente, otra lengua."
   ],
   "ing": [
    {
@@ -1498,7 +1499,7 @@
    {
     "t": "Baño",
     "min": "24–40 h",
-    "txt": "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. La receta de Anova para tacos usa 76,7 °C, 24–48 h. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida."
+    "txt": "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. La receta de tacos de Anova va a 70 °C, 36 h; su otra receta, «Beef Tongue (Lengua)», a 76,7 °C, 24–48 h. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida."
    },
    {
     "t": "Pelar",
@@ -1617,8 +1618,8 @@
     "txt": "Apaga el fuego y añade el nam prik pao, la salsa de pescado y la lima."
    },
    {
-    "t": "Versión cremosa",
-    "min": "nam khon",
+    "t": "Versión cremosa (nam khon)",
+    "min": "",
     "txt": "añade la leche evaporada o de coco."
    }
   ],

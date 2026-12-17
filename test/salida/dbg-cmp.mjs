@@ -1,0 +1,26 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "chromium" }); const errs=[];
+const p = await b.newPage({ viewport:{width:1400,height:950} }); p.on("pageerror",e=>errs.push(e.message)); p.on("console",m=>m.type()==="error"&&errs.push(m.text()));
+await p.goto("http://localhost:8765/ejemplos/n/#/compra"); await p.waitForTimeout(600);
+const estado = async () => ({ pers: await p.$eval(".pers.grande b",e=>e.textContent), calc: await p.$$eval(".calc",a=>a.map(x=>x.textContent)), n: await p.$eval(".cab-l span",e=>e.textContent) });
+console.log("inicio", await estado());
+await p.screenshot({path:process.argv[2]+"/cmp-1.png", fullPage:true});
+await p.click('[data-pers="1"]'); await p.click('[data-pers="1"]'); console.log("6 pers", (await estado()).calc[0]);
+await p.click('[data-parte="0:1"]'); console.log("curry entero", (await estado()).calc[0]);
+const leche = () => p.$$eval(".art", a=>a.map(x=>x.textContent).find(t=>/Leche de coco/.test(t)));
+console.log("leche:", await leche());
+await p.click(".art input"); console.log("tras marcar 1:", (await estado()).n);
+await p.fill("[data-anadir]", "Cuello de cerdo a la brasa"); await p.waitForTimeout(200); console.log("platos:", await p.$$eval(".pl-c a",a=>a.map(x=>x.textContent).join(" | ")), "| calc nuevo:", (await estado()).calc.at(-1));
+await p.click("[data-cnueva]"); await p.keyboard.type("Cena mexicana"); await p.keyboard.press("Tab"); await p.waitForTimeout(200);
+console.log("cenas:", await p.$$eval(".cenas button",a=>a.map(x=>x.textContent).join(" | ")));
+// desde una receta
+await p.goto("http://localhost:8765/ejemplos/n/#/recetas/tortillas-maiz"); await p.waitForTimeout(400);
+await p.click('[data-rp="1"]'); console.log("tortillas tandas 2:", await p.$$eval("#ing li b",a=>a.map(x=>x.textContent).join(" / ")));
+await p.goto("http://localhost:8765/ejemplos/n/#/recetas/curry-verde-tailandes"); await p.waitForTimeout(400);
+for (let i=0;i<2;i++) await p.click('[data-rp="1"]'); console.log("curry para 6:", await p.$$eval("#ing li",a=>a.slice(0,4).map(x=>x.textContent).join(" / ")));
+await p.screenshot({path:process.argv[2]+"/cmp-rec.png", clip:{x:0,y:0,width:1400,height:950}});
+await p.click("[data-acompra]"); console.log("añadir:", await p.$eval("#a-cmp-ok",e=>e.textContent));
+await p.click("#a-cmp-ok a"); await p.waitForTimeout(300); console.log("en compra:", await p.$$eval(".pl-c a",a=>a.map(x=>x.textContent).join(" | ")), (await estado()).pers);
+await p.screenshot({path:process.argv[2]+"/cmp-2.png", fullPage:true});
+const m = await b.newPage({ viewport:{width:390,height:844} }); await m.goto("http://localhost:8765/ejemplos/n/#/compra"); await m.waitForTimeout(500); await m.screenshot({path:process.argv[2]+"/cmp-movil.png", fullPage:true});
+console.log("errores:", errs.length?errs:"ninguno"); await b.close();

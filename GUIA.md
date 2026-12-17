@@ -20,7 +20,7 @@ Debajo, la web sigue funcionando.
 4. **Algo no va.** Problemas, no funciones: «No veo mis cosas en otro móvil», «He borrado algo sin querer», «El temporizador no suena»…
 5. **Seguir con…** Si dejas una tarea a medias, al volver a la guía te ofrece seguir por donde ibas. Si te vas de la página en mitad de un paso, la burbuja te dice dónde estaba y te ofrece «Llévame».
 
-Para salir: la ×, `Esc` o el mismo botón **?**. El panel se puede plegar (–) y se queda como una pestaña «Guía». La pestaña, y el aviso de «¿Qué es esto?», buscan solos un sitio donde no tapen botones de la web.
+Para salir: la ×, `Esc` o el mismo botón **?**. `Esc` va por capas: primero cierra la explicación abierta, después sale de la guía; si la web tiene una ventana propia encima (un buscador), el `Esc` es para ella. El panel se puede plegar (–) y se queda como una pestaña «Guía». La pestaña, y el aviso de «¿Qué es esto?», buscan solos un sitio donde no tapen botones de la web.
 
 El panel enseña primero lo de la página en la que estás («Aquí puedes»). El resto va plegado en «Todo lo que puedes hacer». El texto de bienvenida solo sale la primera vez.
 
@@ -114,5 +114,10 @@ La guía la lee alguien que no es técnico y no ha usado nunca la web. Si un tex
   Las capas tienen que ser **hijas directas de `<body>`**. Si algo entre medias crea un contexto de apilamiento, la mezcla deja de ver la página.
 - **El hueco** es un `clip-path: path(evenodd, …)` que se recalcula en cada fotograma (`requestAnimationFrame`). Así sigue a lo señalado si haces scroll o si la web se repinta.
 - **Qué es «visible».** Ocupa sitio, no está oculto y no lo tapa una ventana fija grande de la web (como una pantalla de cocinar o un buscador encima de todo).
+- **Teclado y lectores.** Al encender, el foco pasa al panel; al apagar, vuelve al botón **?**. Panel, burbuja y explicación llevan rol y nombre. En un recorrido, las flechas ← → solo mueven la guía (no llegan a la web).
+- **El buscador de la guía** ignora las palabras vacías («cómo», «para», «una»…) y mira también el campo opcional `claves` de tareas, problemas y piezas: palabras con las que alguien lo buscaría y que no están en el título.
+- **«N pasos».** El botón «Enséñame esta página» cuenta solo las piezas que se ven ahora. Si una pieza buscada no está en pantalla, la guía lo dice en vez de terminar sin enseñar nada.
+- **Lo fijo no se desplaza.** Si lo señalado es un elemento fijo (una cabecera), la guía no mueve la página.
+- **Convivir con cosas flotantes de la web.** La web puede subir el panel con CSS (`.gu-panel{bottom:…}`) para que no tape algo suyo que haya que poder tocar; aquí, los temporizadores.
 - **Navegadores.** Probado en Chromium y en WebKit (Safari), en Mac y en móvil, con `test/salida/guia.mjs`.
   - En macOS 14, el WebKit de Playwright necesita Playwright 1.59. Ruta: `PW_WEBKIT=…/playwright-core/index.mjs node test/salida/guia.mjs <url> webkit`.

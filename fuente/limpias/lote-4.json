@@ -33,8 +33,8 @@
    },
    {
     "t": "Congela antes del desangrado",
-    "min": "recomendación de la AESAN para salazones caseras",
-    "txt": "a -20 °C, al menos 5 días, en un congelador de tres o cuatro estrellas."
+    "min": "",
+    "txt": "a −15 °C o menos durante al menos 4 días; cuenta 5 desde que lo metes en el congelador. Es la recomendación de la AESAN para el pescado que se come crudo, en salmuera o poco salado; si dudas de tu congelador, compra el bocarte ya congelado."
    },
    {
     "t": "Descabezado y eviscerado",
@@ -152,9 +152,9 @@
     "nota": ""
    },
    {
-    "cant": "",
-    "txt": "Opcional: 200 g de panceta en dados, dorada y cocida con 30 g de azúcar y 15 ml de salsa de pescado hasta que espese",
-    "nota": ""
+    "cant": "200 g",
+    "txt": "de panceta en dados (opcional)",
+    "nota": "dorada y cocida con 30 g de azúcar y 15 ml de salsa de pescado hasta que espese"
    }
   ],
   "pasos": [
@@ -700,7 +700,7 @@
   "ing": [
    {
     "cant": "",
-    "txt": "Pasta: 8 chiles secos remojados y sin semillas, 4 chalotas, 3 dientes de ajo, 20 g de cúrcuma fresca (o 1 cucharadita molida), 15 g de kapi de curry tostado, 10 g de gamba seca",
+    "txt": "Para la pasta: 8 chiles secos remojados y sin semillas, 4 chalotas, 3 dientes de ajo, 20 g de cúrcuma fresca (o 1 cucharadita molida), 15 g de kapi de curry tostado, 10 g de gamba seca",
     "nota": ""
    },
    {
@@ -1116,8 +1116,8 @@
     "txt": "corta el muslo en trozos de bocado y añádelos. Cuece a fuego medio hasta que esté hecho por dentro, unos 5 minutos, dándole la vuelta a media cocción."
    },
    {
-    "t": "Batir el huevo",
-    "min": "poco",
+    "t": "Batir el huevo, poco",
+    "min": "",
     "txt": "casca los huevos en un bol y bátelos MUY poco, solo unos golpes con los palillos. Tienen que quedar vetas de clara y yema sin integrar del todo: ese es el secreto de la textura."
    },
    {
@@ -1141,7 +1141,8 @@
    "De uno en uno: se hace ración a ración en sartén pequeña. Es la única forma de controlar el punto del huevo: el margen entre perfecto y pasado son 15–20 segundos. Para varias raciones, repite el proceso entero, no lo multipliques en una sartén grande (se apelmaza el huevo).",
    "Dashi de verdad: kombu en agua fría, calienta sin que llegue a hervir, retíralo justo antes de que rompa el hervor, echa el katsuobushi, apaga, deja 1–2 minutos y cuela. Con dashi instantáneo, baja un poco la soja porque suele venir ya salado.",
    "Kanto vs Kansai: esta es la versión de Tokio (Kanto), más oscura por la soja. En Kansai usan soja clara (usukuchi) y queda más pálido y suave.",
-   "«Oyako» significa «padre e hijo»: el pollo y el huevo. «Don» viene de donburi, el bol de arroz. Nació de las sobras del nabe (olla) de pollo shamo del Tamahide, en Ningyocho."
+   "«Oyako» significa «padre e hijo»: el pollo y el huevo. «Don» viene de donburi, el bol de arroz. Nació de las sobras del nabe (olla) de pollo shamo del Tamahide, en Ningyocho.",
+   "El huevo queda poco cuajado: usa huevos frescos y de nevera, o huevo pasteurizado. No es para embarazadas (la AESAN pide evitar el huevo crudo en el embarazo), niños pequeños, personas mayores ni inmunodeprimidas: para ellos, déjalo cuajar del todo."
   ],
   "uso": [],
   "explica": null,
@@ -1250,8 +1251,8 @@
    },
    {
     "cant": "",
-    "txt": "3–5 chiles ojo de pájaro picados (o chile verde largo: con menos de la mitad ya pica bastante)",
-    "nota": ""
+    "txt": "3–5 chiles ojo de pájaro picados",
+    "nota": "o chile verde largo: con menos de la mitad ya pica bastante"
    },
    {
     "cant": "15 ml",
@@ -1693,7 +1694,8 @@
    "Si pica la boca al comerlo, es el oxalato; el miso y la soja lo atenúan bastante.",
    "La textura es el plato: no hay cocción que enmascare un mal majado.",
    "Variantes: el mugi-toro (sobre arroz con cebada) es la versión clásica de Mariko y la más rústica; en Kioto lo aligeran más con dashi y lo sirven como sopa; hay quien lo monta con yema cruda batida dentro. El mismo tororo crudo se usa como aglutinante en el okonomiyaki y en la yamakake soba.",
-   "Advertencia médica: con tendencia a cálculos renales de oxalato, el nagaimo crudo en cantidad no conviene. Puntualmente no pasa nada, pero no es plato para comer a diario."
+   "Advertencia médica: con tendencia a cálculos renales de oxalato, el nagaimo crudo en cantidad no conviene. Puntualmente no pasa nada, pero no es plato para comer a diario.",
+   "La yema va cruda: huevo muy fresco y de nevera, o pasteurizado. No es para embarazadas, niños pequeños, personas mayores ni inmunodeprimidas (AESAN); para ellos, sin yema o con un huevo onsen (ver «Huevos onsen como los de Matsuya y Sukiya»)."
   ],
   "uso": [],
   "explica": null,
@@ -1851,7 +1853,7 @@
    "Solomillo con horno: sellar 8-10 min y al horno a 200 °C hasta ~52 °C de centro; para 5-6 cm de grueso, 10-15 min. Reposa 10 min y enfría del todo en nevera. Con sous vide: 54 °C, 1-2 h, sellado rápido y a enfriar.",
    "Solomillo en sartén tapada (más costra): sellas igual, bajas el fuego al mínimo, tapas y lo giras cada 2-3 min hasta ~52 °C de centro (8-15 min según grosor). Reposa 10 min. El punto queda menos uniforme: más riesgo de un anillo gris cerca de la superficie.",
    "Ternera o vaca: tiempos y temperaturas idénticos; la vaca o el buey madurado tiene más gusto y algo más de grasa infiltrada.",
-   "Comerlo poco hecho es seguro: en una pieza entera de músculo las bacterias están solo en la superficie, y esa se sella."
+   "Poco hecho, el riesgo es bajo en una pieza entera y sin pinchar: las bacterias están en la superficie, y esa se sella. No es para embarazadas (la AESAN pide evitar la carne poco hecha) ni para personas inmunodeprimidas."
   ],
   "uso": [],
   "explica": null,

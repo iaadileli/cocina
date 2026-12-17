@@ -75,8 +75,9 @@ const PASILLOS = [
 export function pasillo(k) { for (const [n, re] of PASILLOS) if (re.test(k)) return n; return "Despensa"; }
 
 // ── Formato ──
-const redondo = (x, u) => u === "×" ? (x >= 3 ? Math.round(x) : Math.round(x * 2) / 2) : x >= 100 ? Math.round(x / 5) * 5 : x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
-const num = x => String(x).replace(".", ",").replace(/^0,5$/, "½").replace(/,5$/, "½");
+// nunca redondea a cero: de una pieza queda al menos ¼, y de un peso, 0,1
+const redondo = (x, u) => { const r = u === "×" ? (x >= 3 ? Math.round(x) : x < .375 ? .25 : Math.round(x * 2) / 2) : x >= 100 ? Math.round(x / 5) * 5 : x >= 10 ? Math.round(x) : Math.round(x * 10) / 10; return r || (x > 0 ? (u === "×" ? .25 : .1) : 0); };
+const num = x => String(x).replace(".", ",").replace(/^0,25$/, "¼").replace(/^0,5$/, "½").replace(/,5$/, "½");
 export function fmt(c, f = 1, compra = false) {
   if (!c) return "";
   let a = c.a * f, b = c.b * f, u = c.u;

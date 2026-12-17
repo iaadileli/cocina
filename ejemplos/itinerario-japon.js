@@ -215,7 +215,7 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€",
-          "seguridad": "Si lleva pescado crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Si lleva pescado crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-11-3",
@@ -231,7 +231,7 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€",
-          "seguridad": "Si lleva pescado crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
+          "seguridad": "Si lleva pescado crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
           "dibujo": "gunkan"
         },
         {
@@ -356,13 +356,13 @@ export const JAPON = {
             "escamar-eviscerar"
           ],
           "coste": "€",
-          "seguridad": "Si es para crudo o curado: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
+          "seguridad": "Si es para crudo o curado: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
         },
         {
           "id": "jp-3-2",
           "t": "Nigiri de sardina curada",
           "que": "El curado largo de sal y vinagre del *Iwashi-zushi* de Mie (MAFF), adaptado a nigiri: la ficha lo prensa en un molde de madera, aunque dice que cada vez se hace más en nigiri.",
-          "como": "Con 4 sardinas abiertas: cúbrelas de sal por las dos caras y déjalas en la nevera toda la noche. Enjuágalas en agua fría, sécalas y ponlas en vinagre; la ficha del MAFF no fija el tiempo de vinagre, así que se prueban tiempos distintos y se anotan. Dos opciones para el anisakis: curarlas frescas y congelar después las sardinas ya curadas (−20 °C, al menos 5 días, congelador de 3 estrellas o más), descongeladas en la nevera antes de formar; o partir de sardinas ya congeladas y descongeladas. Córtalas a la medida del arroz y forma 8 nigiris con una lámina fina de jengibre encima, como en la ficha, en lugar de wasabi.",
+          "como": "Con 4 sardinas abiertas: cúbrelas de sal por las dos caras y déjalas en la nevera toda la noche. Enjuágalas en agua fría, sécalas y ponlas en vinagre; la ficha del MAFF no fija el tiempo de vinagre, así que se prueban tiempos distintos y se anotan. Dos opciones para el anisakis: curarlas frescas y congelar después las sardinas ya curadas (−15 °C o menos, al menos 4 días, contando 5 desde que entra en el congelador), descongeladas en la nevera antes de formar; o partir de sardinas ya congeladas y descongeladas. Córtalas a la medida del arroz y forma 8 nigiris con una lámina fina de jengibre encima, como en la ficha, en lugar de wasabi.",
           "fijate": [
             "Carne firme y sin sabor a crudo-lavado.",
             "Sal y vinagre que no tapan la sardina: anota tiempos y prueba otra vez.",
@@ -374,13 +374,13 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
         },
         {
           "id": "jp-3-3",
           "t": "Boquerones en sal y vinagre",
           "que": "El mismo curado con un pescado más delicado.",
-          "como": "Compra 250 g de boquerones. Ábrelos a mano como las sardinas. Sálalos, enjuágalos y cúbrelos de vinagre; prueba a distintos tiempos y anótalos. Congela los boquerones ya curados (−20 °C, al menos 5 días, congelador de 3 estrellas o más) y descongélalos en la nevera; la AESAN admite congelar antes o después de la elaboración, así que también vale congelarlos crudos y curarlos después. Haz 4 nigiris y compara con la sardina.",
+          "como": "Compra 250 g de boquerones. Ábrelos a mano como las sardinas. Sálalos, enjuágalos y cúbrelos de vinagre; prueba a distintos tiempos y anótalos. Congela los boquerones ya curados (−15 °C o menos, al menos 4 días, contando 5 desde que entra en el congelador) y descongélalos en la nevera; la AESAN admite congelar antes o después de la elaboración, así que también vale congelarlos crudos y curarlos después. Haz 4 nigiris y compara con la sardina.",
           "fijate": [
             "Carne blanca y firme, no harinosa.",
             "La piel plateada intacta."
@@ -391,7 +391,7 @@ export const JAPON = {
             "congelar-anisakis"
           ],
           "coste": "€",
-          "seguridad": "Los boquerones en vinagre están en la lista de la AESAN de preparaciones que hay que congelar antes. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
+          "seguridad": "Los boquerones en vinagre están en la lista de la AESAN de preparaciones que hay que congelar antes. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
         },
         {
           "id": "jp-3-4",
@@ -410,7 +410,7 @@ export const JAPON = {
             "escamar-eviscerar"
           ],
           "coste": "€",
-          "seguridad": "Si es para crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
+          "seguridad": "Si es para crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
           "dibujo": "sanmai-oroshi"
         },
         {
@@ -429,7 +429,7 @@ export const JAPON = {
             "congelar-anisakis"
           ],
           "coste": "€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         }
       ],
       "fuentes": [
@@ -472,7 +472,7 @@ export const JAPON = {
           "id": "jp-4-2",
           "t": "*Shime saba*",
           "que": "Curar los lomos en sal y luego en vinagre de arroz.",
-          "como": "Con los dos lomos frescos, sin congelar (unos 180 g): cúbrelos de sal por las dos caras, una capa generosa (RecipeTin Japan usó unos 19 g para 180 g), sobre una rejilla y 1 hora a la nevera. Enjuágalos rápido, sécalos y cúbrelos de vinagre de arroz (unos 250 ml) en la nevera: RecipeTin Japan los deja 2 horas; el mínimo que encontró son 15 minutos y algunas recetas llegan a 3 horas. Con más tiempo se blanquean y se ponen más firmes. Saca las espinas del centro con pinzas y pela la piel fina de la cabeza a la cola. Después, congela el *shime saba* ya hecho (−20 °C, al menos 5 días, congelador de 3 estrellas o más) y descongélalo en la nevera antes de cortarlo. Otros tiempos de los libros: Tsuji (*Japanese Cooking: A Simple Art*) sala 3–4 horas y la deja solo 10 minutos en vinagre con algo de agua, azúcar y soja clara, tapada con kombu; Anderson (*JapanEasy*) sala 2–4 horas y deja en vinagre de 2 a 8; Hachisu (*Japan: The Cookbook*) usa menos sal y 12 horas de vinagre con mirin; Bjerrum (*Robata*), 20 minutos de sal y, de vinagre, 20 min a temperatura ambiente o 30 en la nevera según Bjerrum; aquí, siempre en la nevera.",
+          "como": "Con los dos lomos frescos, sin congelar (unos 180 g): cúbrelos de sal por las dos caras, una capa generosa (RecipeTin Japan usó unos 19 g para 180 g), sobre una rejilla y 1 hora a la nevera. Enjuágalos rápido, sécalos y cúbrelos de vinagre de arroz (unos 250 ml) en la nevera: RecipeTin Japan los deja 2 horas; el mínimo que encontró son 15 minutos y algunas recetas llegan a 3 horas. Con más tiempo se blanquean y se ponen más firmes. Saca las espinas del centro con pinzas y pela la piel fina de la cabeza a la cola. Después, congela el *shime saba* ya hecho (−15 °C o menos, al menos 4 días, contando 5 desde que entra en el congelador) y descongélalo en la nevera antes de cortarlo. Otros tiempos de los libros: Tsuji (*Japanese Cooking: A Simple Art*) sala 3–4 horas y la deja solo 10 minutos en vinagre con algo de agua, azúcar y soja clara, tapada con kombu; Anderson (*JapanEasy*) sala 2–4 horas y deja en vinagre de 2 a 8; Hachisu (*Japan: The Cookbook*) usa menos sal y 12 horas de vinagre con mirin; Bjerrum (*Robata*), 20 minutos de sal y, de vinagre, 20 min a temperatura ambiente o 30 en la nevera según Bjerrum; aquí, siempre en la nevera.",
           "fijate": [
             "Corte transversal: borde blanco y centro rosado; cuánto blanco, según el tiempo de vinagre.",
             "La piel fina sale entera y deja el dibujo plateado.",
@@ -485,7 +485,7 @@ export const JAPON = {
             "desespinar-despellejar"
           ],
           "coste": "€",
-          "seguridad": "RecipeTin Japan dice que no se use caballa descongelada, pero que vale curarla fresca y congelarla después; la AESAN admite congelar «antes o después de su elaboración». Por eso se congela el *shime saba* ya curado. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
+          "seguridad": "RecipeTin Japan dice que no se use caballa descongelada, pero que vale curarla fresca y congelarla después; la AESAN admite congelar «antes o después de su elaboración». Por eso se congela el *shime saba* ya curado. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
         },
         {
           "id": "jp-4-3",
@@ -502,7 +502,7 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-4-4",
@@ -516,7 +516,7 @@ export const JAPON = {
           "receta": null,
           "tecnicas": [],
           "coste": "€",
-          "seguridad": "El soplete solo dora la superficie. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "El soplete solo dora la superficie. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-4-5",
@@ -534,7 +534,7 @@ export const JAPON = {
             "curar-acido"
           ],
           "coste": "€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. El arroz de sushi, como mucho 2 horas a temperatura ambiente (AESAN, *Bacillus cereus*); lo que sobre, se tira. La *battera* se come en las 2 horas siguientes a montarla. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. El arroz de sushi, como mucho 2 horas a temperatura ambiente (AESAN, *Bacillus cereus*); lo que sobre, se tira. La *battera* se come en las 2 horas siguientes a montarla. Histamina (AESAN): el pescado azul (sardina, boquerón, caballa) tiene que estar siempre por debajo de 4 °C desde la compra; la histamina ya formada no se elimina ni cocinando ni congelando."
         }
       ],
       "fuentes": [
@@ -544,7 +544,7 @@ export const JAPON = {
         "RecipeTin Japan (Yumiko), «Shime Saba (Cured Mackerel)» (sal 1 h, vinagre 2 h; 19 g de sal para 180 g; en los comentarios: no usar caballa descongelada, sí congelar el shime saba ya hecho): https://japan.recipetineats.com/shime-saba-cured-mackerel/",
         "AESAN, campaña «Anisakis» (congelar «antes o después de su elaboración»): https://www.aesan.gob.es/es/actualidad/campanyas-seguridad-alimentaria/anisakis",
         "RecipeTin Japan (Yumiko), «Seared Salmon Nigiri (Aburi Salmon)» (15 g de arroz por pieza, formado paso a paso, soplete): https://japan.recipetineats.com/seared-salmon-nigiri-aburi-salmon/",
-        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: 3 estrellas o más, −20 °C al menos 5 días): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
+        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: −15 °C o menos al menos 4 días, contando 5 desde que entra en el congelador): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
         "AESAN, «Intoxicación por histamina en los alimentos» (mantener por debajo de 4 °C): https://www.aesan.gob.es/dam/jcr:cc7bfc22-0882-4155-a610-b7eda189f400/250917_Intoxicaci%C3%B3n%20por%20histamina%20en%20los%20alimentos.pdf",
         "MAFF (Ministerio de Agricultura de Japón), «Battera», Osaka (shiroita kombu humedecido en vinagre sobre la caballa): https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/1896/index.html",
         "Shizuo Tsuji, Japanese Cooking: A Simple Art (Kodansha)",
@@ -574,7 +574,7 @@ export const JAPON = {
             "sanmai-oroshi"
           ],
           "coste": "€€",
-          "seguridad": "Si es para crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
+          "seguridad": "Si es para crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
           "dibujo": "sanmai-oroshi"
         },
         {
@@ -592,7 +592,7 @@ export const JAPON = {
             "desespinar-despellejar"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
           "dibujo": "sakudori"
         },
         {
@@ -611,7 +611,7 @@ export const JAPON = {
             "empujar-tirar"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
           "dibujo": "hira-sogi"
         },
         {
@@ -629,7 +629,7 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis.",
           "dibujo": "nigiri"
         },
         {
@@ -648,7 +648,7 @@ export const JAPON = {
             "empujar-tirar"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-11-4",
@@ -669,7 +669,7 @@ export const JAPON = {
         "RecipeTin Japan (Yumiko), «Sashimi» (hirazukuri 7–10 mm, sogigiri a 45°, usuzukuri, tsuma de daikon): https://japan.recipetineats.com/sashimi-sliced-raw-fish/",
         "Sushi Walker, diccionario: *saku* y *sakudori*: https://sushiwalker.com/en/dictionary/91010/",
         "Escuela Tsuji, «Mackerel – Three Piece Filleting (Sanmai-oroshi) and Salting»: https://www.tsuji.ac.jp/hp/gihou/Basic_Techniques/japan/fish/mackerel/saba3.htm",
-        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: 3 estrellas o más, −20 °C al menos 5 días): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
+        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: −15 °C o menos al menos 4 días, contando 5 desde que entra en el congelador): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
         "Kikkoman Food Forum, «Fundamentals 101: Grating» (wasabi en piel de tiburón, en círculos): https://www.kikkoman.com/en/culture/foodforum/fundamentals-101/38-2_grating.html",
         "Técnicas de esta web: «Filetear pescado redondo», «Desespinar y quitar la piel», «Cortes de sashimi».",
         "Shizuo Tsuji, Japanese Cooking: A Simple Art (Kodansha)"
@@ -748,7 +748,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         }
       ],
       "fuentes": [
@@ -783,7 +783,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "El agua hirviendo solo toca la piel. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "El agua hirviendo solo toca la piel. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-7-2",
@@ -799,7 +799,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "El soplete solo dora la superficie. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "El soplete solo dora la superficie. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-7-3",
@@ -816,7 +816,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€€",
-          "seguridad": "El agua hirviendo solo toca la piel. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "El agua hirviendo solo toca la piel. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-7-4",
@@ -832,7 +832,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€€",
-          "seguridad": "El soplete solo dora la superficie. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "El soplete solo dora la superficie. Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         }
       ],
       "fuentes": [
@@ -840,7 +840,7 @@ export const JAPON = {
         "Sushi Walker, diccionario: *kawashimo-zukuri*: https://sushiwalker.com/en/dictionary/90596/",
         "Kikkoman Food Forum, «Fundamentals 101: Shimofuri» (escaldar la piel del kinmedai y cortar en hielo): https://www.kikkoman.com/en/culture/foodforum/fundamentals-101/36-4.html",
         "RecipeTin Japan (Yumiko), «Seared Salmon Nigiri (Aburi Salmon)» (15 g de arroz por pieza, formado paso a paso, soplete): https://japan.recipetineats.com/seared-salmon-nigiri-aburi-salmon/",
-        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: 3 estrellas o más, −20 °C al menos 5 días): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
+        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: −15 °C o menos al menos 4 días, contando 5 desde que entra en el congelador): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
         "Shizuo Tsuji, Japanese Cooking: A Simple Art (Kodansha)"
       ]
     },
@@ -865,7 +865,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-8-2",
@@ -882,7 +882,7 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-8-3",
@@ -899,7 +899,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu, la soja y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu, la soja y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-8-4",
@@ -917,7 +917,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-8-5",
@@ -934,7 +934,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         }
       ],
       "fuentes": [
@@ -944,7 +944,7 @@ export const JAPON = {
         "RecipeTin Japan (Yumiko), «Maguro no Zuke-don (Marinated Tuna on Rice)» (soja, sake y mirin; 10–15 min, no más de 30): https://japan.recipetineats.com/maguro-no-zuke-don-marinated-tuna-on-rice/",
         "Ficha de esta web: «Nigiris de palometa roja, kobujime» (MAFF y Cooking with Dog).",
         "Técnica de esta web: «Curar en miso o en soja».",
-        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: 3 estrellas o más, −20 °C al menos 5 días): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
+        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: −15 °C o menos al menos 4 días, contando 5 desde que entra en el congelador): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
         "Shizuo Tsuji, Japanese Cooking: A Simple Art (Kodansha)",
         "Sonoko Sakai, Japanese Home Cooking (Roost Books)"
       ]
@@ -969,7 +969,7 @@ export const JAPON = {
             "limpiar-calamar"
           ],
           "coste": "€€",
-          "seguridad": "Si es para crudo: Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Si es para crudo: Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-9-2",
@@ -985,7 +985,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-9-3",
@@ -1002,7 +1002,7 @@ export const JAPON = {
             "sashimi-zukuri"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-9-4",
@@ -1022,7 +1022,7 @@ export const JAPON = {
             "dashi"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. El escaldado de 10–30 segundos no basta: la sepia tiene que haber estado congelada. El arroz de sushi, como mucho 2 horas a temperatura ambiente (AESAN, *Bacillus cereus*); lo que sobre, se tira."
+          "seguridad": "Anisakis (AESAN): el calamar y la sepia también pueden llevarlo. Para comerlos crudos, en casa, congélalos a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralos ya congelados; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis. El escaldado de 10–30 segundos no basta: la sepia tiene que haber estado congelada. El arroz de sushi, como mucho 2 horas a temperatura ambiente (AESAN, *Bacillus cereus*); lo que sobre, se tira."
         },
         {
           "id": "jp-11-7",
@@ -1041,7 +1041,7 @@ export const JAPON = {
             "congelar-anisakis"
           ],
           "coste": "€€",
-          "seguridad": "Anisakis (AESAN): el pulpo también puede llevarlo. Este cocido es corto y no asegura 60 °C durante 1 minuto en toda la pieza, así que el pulpo tiene que haber estado congelado: a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o comprado ya congelado; descongela en la nevera."
+          "seguridad": "Anisakis (AESAN): el pulpo también puede llevarlo. Este cocido es corto y no asegura 60 °C durante 1 minuto en toda la pieza, así que el pulpo tiene que haber estado congelado: a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o comprado ya congelado; descongela en la nevera."
         }
       ],
       "fuentes": [
@@ -1075,7 +1075,7 @@ export const JAPON = {
             "escamar-eviscerar"
           ],
           "coste": "€€",
-          "seguridad": "Siempre por debajo de 4 °C. Si es para crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Siempre por debajo de 4 °C. Si es para crudo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-10-2",
@@ -1092,7 +1092,7 @@ export const JAPON = {
             "congelar-anisakis"
           ],
           "coste": "€€",
-          "seguridad": "No hay una guía oficial para madurar pescado en casa: no se ha encontrado ni en la AESAN ni en otras fuentes serias. El límite de 2 días es el de la FDA para guardar pescado fresco en la nevera desde la compra; pasado ese plazo, se congela. Siempre a 4 °C o menos. Y aunque repose, hay que congelarlo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "No hay una guía oficial para madurar pescado en casa: no se ha encontrado ni en la AESAN ni en otras fuentes serias. El límite de 2 días es el de la FDA para guardar pescado fresco en la nevera desde la compra; pasado ese plazo, se congela. Siempre a 4 °C o menos. Y aunque repose, hay que congelarlo: Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-10-3",
@@ -1109,7 +1109,7 @@ export const JAPON = {
             "arroz-sushi"
           ],
           "coste": "€€€",
-          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −20 °C o menos al menos 5 días en un congelador de 3 estrellas o más, o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
+          "seguridad": "Anisakis (AESAN): es pescado crudo. En casa, congélalo a −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador), o cómpralo ya congelado; descongela en la nevera. El vinagre, la sal, el kombu y el soplete NO eliminan el anisakis."
         },
         {
           "id": "jp-10-4",
@@ -1131,7 +1131,7 @@ export const JAPON = {
         "Tsukamasa, Y. (Universidad de Kindai), informe KAKEN 21K05477, «Efecto y mecanismo de la maduración corta del pescado fresco» (2024): https://kaken.nii.ac.jp/en/file/KAKENHI-PROJECT-21K05477/21K05477seika.pdf",
         "FDA, «Selecting and Serving Fresh and Frozen Seafood Safely» («If seafood will be used within 2 days after purchase, store it in a clean refrigerator at a temperature of 40°F or below… Otherwise… store it in the freezer»): https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
         "AESAN, «Intoxicación por histamina en los alimentos» (por debajo de 4 °C; la histamina «no altera sus características organolépticas»): https://www.aesan.gob.es/dam/jcr:cc7bfc22-0882-4155-a610-b7eda189f400/250917_Intoxicaci%C3%B3n%20por%20histamina%20en%20los%20alimentos.pdf",
-        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: 3 estrellas o más, −20 °C al menos 5 días): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
+        "AESAN, «Anisakiasis» (sept. 2025; congelación en casa: −15 °C o menos al menos 4 días, contando 5 desde que entra en el congelador): https://www.aesan.gob.es/dam/jcr:109a8d44-7248-4c62-837f-5b99b798b751/250917_Anisakiasis.pdf",
         "Comunidad de Madrid, «Anisakiasis, una zoonosis fácil de prevenir»: https://www.comunidad.madrid/salud/anisakiasis-zoonosis-facil-prevenir"
       ]
     }

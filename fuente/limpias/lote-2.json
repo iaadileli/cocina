@@ -34,7 +34,7 @@
   ],
   "claves": [
    "Si lo dejas llegar a marrón en el aceite, amarga.",
-   "Bote hermético: el crujiente aguanta varios días. El aceite, en un frasco aparte y en la nevera; gástalo en una semana (aceite de ajo a temperatura ambiente = riesgo de botulismo)."
+   "Bote hermético: el crujiente aguanta varios días. El aceite, en un frasco aparte y en la nevera; gástalo en 4 días o congélalo: es el plazo que dan los servicios de extensión universitarios de EE. UU. (Oregon State, UC Davis) para los aceites caseros con ajo; a temperatura ambiente hay riesgo de botulismo."
   ],
   "uso": [],
   "explica": null,
@@ -507,7 +507,7 @@
    },
    {
     "cant": "",
-    "txt": "4 dientes de ajo y 2 chalotas: una parte frita aparte para coronar (ver «Ajo frito y chalota frita»), el resto crudo como guarnición",
+    "txt": "Para coronar y acompañar: 4 dientes de ajo y 2 chalotas (una parte frita aparte, ver «Ajo frito y chalota frita»; el resto crudo como guarnición)",
     "nota": ""
    },
    {
@@ -527,12 +527,12 @@
    },
    {
     "cant": "",
-    "txt": "Recomendable: menta, phak paew si lo encuentras, 50 ml de caldo de cerdo",
+    "txt": "Para completar (recomendable): menta, phak paew si lo encuentras, 50 ml de caldo de cerdo",
     "nota": ""
    },
    {
     "cant": "",
-    "txt": "Más auténtico, opcional: hígado, tripa o piel de cerdo cocidos y picados",
+    "txt": "Para hacerlo más auténtico (opcional): hígado, tripa o piel de cerdo cocidos y picados",
     "nota": ""
    }
   ],
@@ -583,7 +583,7 @@
   "ing": [
    {
     "cant": "",
-    "txt": "Pasta: 6 chiles secos remojados, 4 chalotas, 4 dientes de ajo, 1 tallo de hierba limón, 1 disco de thua nao tostado, 10 g de kapi de curry",
+    "txt": "Para la pasta: 6 chiles secos remojados, 4 chalotas, 4 dientes de ajo, 1 tallo de hierba limón, 1 disco de thua nao tostado, 10 g de kapi de curry",
     "nota": ""
    },
    {
@@ -660,7 +660,8 @@
    }
   ],
   "claves": [
-   "En la mesa, los cuatro botes (ver «Los cuatro botes de las sopas de fideos»)."
+   "En la mesa, los cuatro botes (ver «Los cuatro botes de las sopas de fideos»).",
+   "Los brotes de soja crudos están en la lista de alimentos a evitar en el embarazo de la AESAN: para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, cuécelos un par de minutos en el caldo."
   ],
   "uso": [],
   "explica": null,
@@ -956,7 +957,7 @@
    {
     "t": "Asar al horno",
     "min": "35–40 min",
-    "txt": "pasa los picantones a una fuente y hornea 35–40 minutos, hasta que el interior alcance 72 °C y los jugos salgan claros."
+    "txt": "pasa los picantones a una fuente y hornea 35–40 minutos, hasta que el centro del relleno alcance 74 °C y los jugos salgan claros."
    },
    {
     "t": "Reposar",
@@ -965,7 +966,7 @@
    }
   ],
   "claves": [
-   "En freidora de aire salen mejor: piel más crujiente y dorada, y más rápida. Para dos picantones rellenos: unos 180 °C durante 22–28 min, dándoles la vuelta a media cocción. Deben caber sin amontonarse. Séllalos antes igualmente (o píntalos con aceite) y comprueba que llegan a 72 °C en el interior con un termómetro: al ir rellenos tardan algo más en hacerse por dentro.",
+   "En freidora de aire salen mejor: piel más crujiente y dorada, y más rápida. Para dos picantones rellenos: unos 180 °C durante 22–28 min, dándoles la vuelta a media cocción. Deben caber sin amontonarse. Séllalos antes igualmente (o píntalos con aceite) y comprueba con un termómetro que el centro del relleno llega a 74 °C (la temperatura que da el USDA para las aves y su relleno): al ir rellenos tardan algo más en hacerse por dentro.",
    "El horno es mejor si se quiere hacer salsa en la propia fuente o acompañarlos con patatas debajo.",
    "Escurrir bien las espinacas es clave: si queda agua, el relleno queda aguado y se desmonta. No te pases con la cantidad de relleno o costará cerrarlos.",
    "El queso de cabra puede soltar grasa al hornear; para salsa, desglasa la fuente con un chorrito de vino blanco o caldo.",
@@ -989,9 +990,9 @@
   ],
   "ing": [
    {
-    "cant": "",
-    "txt": "Salsa: 100 g de cacahuete tostado molido grueso",
-    "nota": ""
+    "cant": "100 g",
+    "txt": "de cacahuete tostado molido grueso",
+    "nota": "para la salsa"
    },
    {
     "cant": "20 g",
@@ -1020,7 +1021,7 @@
    },
    {
     "cant": "",
-    "txt": "Ajat: 50 ml de vinagre blanco, 30 g de azúcar, 50 ml de agua, 2 g de sal",
+    "txt": "Para el ajat: 50 ml de vinagre blanco, 30 g de azúcar, 50 ml de agua, 2 g de sal",
     "nota": ""
    },
    {
@@ -1305,7 +1306,7 @@
    },
    {
     "t": "Cocer la pasta",
-    "min": "tiempo del paquete menos 2 min",
+    "min": "",
     "txt": "pon abundante agua con sal gruesa a hervir. Cuece los spaghetti unos 2 minutos menos del tiempo que diga el paquete: se terminan en la sartén. Antes de escurrir, reserva un vaso del agua de cocción."
    },
    {

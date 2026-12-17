@@ -34,8 +34,9 @@ const cola = new Set(); let tCola = 0;
 
 // ── Lo llama la web cada vez que guarda algo (o lo borra) ──
 function marcar(clave, borrado = false) {
-  const d = aDoc(clave); if (!d) return; const t = Date.now();
-  if (borrado) { delete meta.ts[d]; meta.tumbas[d] = t; } else { meta.ts[d] = t; delete meta.tumbas[d]; }
+  // sin cuenta en este navegador, lo que se toca queda como «de antes de entrar» (1): al entrar se UNE con la cuenta, no la pisa
+  const d = aDoc(clave); if (!d) return; const t = meta.uid ? Date.now() : 1;
+  if (borrado) { delete meta.ts[d]; if (meta.uid) meta.tumbas[d] = t; } else { meta.ts[d] = t; delete meta.tumbas[d]; }
   guardarMeta(); cola.add(d); clearTimeout(tCola); tCola = setTimeout(vaciarCola, 700);
 }
 function vaciarCola() { if (!user || primera) return; for (const d of cola) subir(d); cola.clear(); subirMedios(); }
@@ -44,7 +45,7 @@ function subir(d) {
   if (!user) return;
   if (meta.tumbas[d]) return poner({ id: d, borrado: true, creado: meta.tumbas[d] });
   const v = localStorage.getItem(aClave(d)); if (v == null) return;
-  if (v.length > MAX) { error = "Un lienzo es demasiado grande para la cuenta (quita alguna foto o divídelo)."; return pintar(); }
+  if (v.length > MAX) { error = "Un lienzo tiene demasiado dibujo para guardarlo en tu cuenta. Pártelo en dos lienzos."; return pintar(); }
   if (!(meta.ts[d] > 1)) { meta.ts[d] = Date.now(); guardarMeta(); }
   poner({ id: d, creado: meta.ts[d], datos: v });
 }
@@ -147,16 +148,21 @@ function pintar() {
   if (!user) { el.innerHTML = `<button type="button" class="nube-b" data-nube="entrar" title="Guarda tus notas, cenas y Mi cocina en tu cuenta de Google para tenerlas en todos tus dispositivos">${NUBE}<span>Entrar</span></button>${error ? `<div class="nube-m"><p class="aviso">${esc(error)}</p></div>` : ""}`; return; }
   const est = error ? "Hay un problema" : primera ? "Conectando…" : pendiente ? "Subiendo…" : "Guardado en tu cuenta";
   el.innerHTML = `<button type="button" class="nube-b ${error ? "mal" : pendiente || primera ? "va" : "ok"}" data-nube="menu" aria-expanded="${abierto}" title="${esc(est)}">${NUBE}<span>${esc(est)}</span></button>`
-    + (abierto ? `<div class="nube-m"><p><b>${esc(user.email || "")}</b></p><p>${esc(est)}. Tus notas, cenas y Mi cocina están en tu cuenta: entra con ella en el iPad o en el móvil y verás lo mismo.</p>${error ? `<p class="aviso">${esc(error)}</p>` : ""}<button type="button" data-nube="salir">Salir de la cuenta</button></div>` : "");
+    + (abierto ? `<div class="nube-m"><p><b>${esc(user.email || "")}</b></p><p>${esc(est)}. Tus notas, cenas y Mi cocina están en tu cuenta: entra con ella en el móvil, la tableta o el ordenador y verás lo mismo.</p>${error ? `<p class="aviso">${esc(error)}</p>` : ""}<button type="button" data-nube="salir">Salir de la cuenta</button></div>` : "");
 }
 const NUBE = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></svg>`;
 
 async function entrar() { error = ""; pintar(); try { await B.entrar(); } catch (e) { if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") { error = "No se ha podido entrar: " + (e.code || e.message); pintar(); } } }
+let saleIgual = false;
 async function salir() {
   if (!navigator.onLine) { error = "Sin conexión: conéctate antes de salir para no perder nada."; return pintar(); }
   try { await Promise.race([B.esperar(), new Promise((_, no) => setTimeout(() => no(new Error("tarda")), 15000))]); }
   catch (e) { error = "Aún hay cambios sin subir. Inténtalo en un momento."; return pintar(); }
-  abierto = false; await B.salir();
+  // lo que no ha cabido en la cuenta se perdería al salir: se avisa una vez y, si se insiste, se sale
+  clearTimeout(tCola); vaciarCola();
+  const sinSubir = Object.keys(localStorage).filter(k => aDoc(k) && (localStorage.getItem(k) || "").length > MAX);
+  if (sinSubir.length && !saleIgual) { saleIgual = true; error = "Hay un lienzo que no cabe en la cuenta: si sales, se borra de aquí y se pierde. Pártelo en dos antes de salir, o vuelve a pulsar «Salir de la cuenta» para salir igualmente."; return pintar(); }
+  saleIgual = false; abierto = false; await B.salir();
   // ya está todo en la cuenta: este navegador se queda limpio para que otra persona no vea lo tuyo
   vaciarLocal(); dispatchEvent(new CustomEvent("nube-cambio", { detail: ["todo"] }));
 }

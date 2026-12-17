@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "chromium" }); const errs=[];
+const p = await b.newPage({ viewport:{width:1400,height:950} }); p.on("pageerror",e=>errs.push(e.message));
+await p.goto("http://localhost:8765/ejemplos/n/#/tecnica"); await p.waitForTimeout(600);
+console.log("tarjetas:", await p.$$eval(".tt",a=>a.length), "categorías:", await p.$$eval(".tcat h2",a=>a.map(x=>x.textContent).join(" | ")));
+await p.screenshot({path:process.argv[2]+"/tec-1.png"});
+await p.click('[data-nivel="avanzada"]'); console.log("avanzadas:", await p.$$eval(".tt",a=>a.length));
+await p.click('[data-nivel=""]'); await p.fill("[data-qt]","sanmai"); console.log("buscar sanmai:", await p.$$eval(".tt b",a=>a.map(x=>x.textContent).join(" | ")));
+await p.click(".tt"); await p.waitForTimeout(300); console.log("ficha:", await p.$eval("h1",e=>e.textContent), "| practicar:", await p.$$eval(".ing .tj b",a=>a.map(x=>x.textContent).join(" | ")));
+await p.screenshot({path:process.argv[2]+"/tec-2.png"});
+console.log("errores:", errs.length?errs:"ninguno"); await b.close();

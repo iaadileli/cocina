@@ -361,9 +361,9 @@
   ],
   "pasos": [
    {
-    "t": "Congelar antes el pescado",
-    "min": "anisakis",
-    "txt": "cómpralo ya congelado o congélalo tú a −20 °C durante al menos 5 días, en un congelador de tres estrellas o más (recomendación de la AESAN). Descongélalo en la nevera. La lima no mata el parásito, por mucho que se diga que «cocina» el pescado."
+    "t": "Congelar antes el pescado (anisakis)",
+    "min": "",
+    "txt": "cómpralo ya congelado o congélalo tú a −15 °C o menos durante al menos 4 días, contando 5 desde que lo metes en el congelador (recomendación de la AESAN). Descongélalo en la nevera. La lima no mata el parásito, por mucho que se diga que «cocina» el pescado."
    },
    {
     "t": "Preparar el pescado",
@@ -386,8 +386,8 @@
     "txt": "exprime las limas directamente sobre el pescado, evitando exprimir hasta el final para que no amargue. El jugo debe cubrir el pescado. Mezcla con cuidado."
    },
    {
-    "t": "Marinar",
-    "min": "cocción en frío",
+    "t": "Marinar (cocción en frío)",
+    "min": "2–5 min",
     "txt": "deja reposar de 2 a 5 minutos. El pescado se «cocinará» con el ácido de la lima y se tornará blanco opaco por fuera. Tradicionalmente se prefiere poco tiempo para que quede jugoso por dentro."
    },
    {
@@ -647,7 +647,7 @@
    "Alternativa: asar la patata entera con piel en el horno a unos 180 °C, una hora aproximadamente según el tamaño. Concentra más el sabor y no hay riesgo de que se aguache. No es lo que hace Elkano.",
    "Variante con yema curada (rallable): mezcla 200 g de sal fina con 150 g de azúcar (da para 4–6 yemas). Pon la mitad en un recipiente, haz huecos con la base de un huevo, coloca las yemas sin romperlas y cúbrelas con el resto. Nevera 5–7 días, dándoles la vuelta a mitad. Quita la sal con un pincel, pásalas rápido por agua fría y sécalas. Para que queden rallables: horno 1,5–2 h a 60–65 °C (puerta entreabierta si no baja tanto) o nevera envueltas en gasa unos 7 días más. Con 24–48 h quedan cremosas por dentro; con 4–7 días, firmes para láminas.",
    "La yema curada sigue estando cruda: la sal la deshidrata, pero no la cocina. Usa huevos muy frescos y de confianza, o pasteurizados, sobre todo si va a comer alguien embarazada, mayor o inmunodeprimido. Curadas aguantan varias semanas en la nevera en recipiente cerrado; rállalas con un Microplane justo al servir.",
-   "La mayonesa casera lleva huevo crudo: usa huevos muy frescos, hazla en el día y guarda la ensaladilla en la nevera; o usa huevo pasteurizado."
+   "La mayonesa casera lleva huevo crudo: usa huevos muy frescos, hazla en el día, guarda la ensaladilla en la nevera y cómela en 24 horas (el plazo que el Real Decreto 1021/2022 da a la hostelería para los platos con huevo); o usa huevo pasteurizado."
   ],
   "uso": [],
   "explica": null,
@@ -700,8 +700,8 @@
   ],
   "pasos": [
    {
-    "t": "El remojo",
-    "min": "la noche antes, 8-12 h",
+    "t": "El remojo, la noche antes",
+    "min": "8–12 h",
     "txt": "ponlos en abundante agua, que los cubra de sobra porque doblan volumen. Échale sal al agua de remojo, alrededor de 10-15 g por litro, más un pellizco de bicarbonato (media cucharadita por litro). No te pases con el bicarbonato o sabrán a jabón y quedarán pastosos."
    },
    {
@@ -1163,7 +1163,8 @@
   "claves": [
    "El pato es más graso: un poco más de lima y de hierba.",
    "La grasa que suelta el magret sirve para un arroz frito.",
-   "Pasado de punto, el magret se vuelve correoso."
+   "Pasado de punto, el magret se vuelve correoso.",
+   "El magret rosado no llega a los 74 °C en el centro que las guías oficiales piden para las aves, pato incluido (USDA): servirlo así es decisión de quien cocina. Para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, hazlo del todo."
   ],
   "uso": [],
   "explica": null,
@@ -1284,7 +1285,7 @@
    "A 55 °C la carne se separa limpia de la raspa pero sigue jugosa. Por encima de 62–63 °C empieza a apretarse y soltar agua.",
    "Sin termómetro: cuando la carne junto a la cabeza se despega de la espina con facilidad al tocarla con la punta de un cuchillo, está.",
    "El rodaballo agradece la grasa.",
-   "A 55–58 °C en el centro no se garantiza matar el anisakis. El rodaballo de piscifactoría, que es lo habitual, se considera sin riesgo; si es salvaje, congélalo antes a −20 °C al menos 5 días (AESAN)."
+   "A 55–58 °C en el centro no se llega a los 60 °C durante 1 minuto que, según la AESAN, matan el anisakis. El rodaballo de piscifactoría, que es lo habitual, puede estar exento de congelación si el productor acredita que está libre de anisakis; si es salvaje, congélalo antes (en casa, −15 °C o menos al menos 4 días, contando 5 desde que entra en el congelador) o llévalo a 60 °C."
   ],
   "uso": [],
   "explica": null,
@@ -1471,8 +1472,8 @@
   "ing": [
    {
     "cant": "150 g",
-    "txt": "de papaya verde en tiras finas (si no hay: pepino o zanahoria)",
-    "nota": ""
+    "txt": "de papaya verde en tiras finas",
+    "nota": "si no hay: pepino o zanahoria"
    },
    {
     "cant": "",
@@ -1546,7 +1547,8 @@
    "Tum Lao (Isan): quita el azúcar y la gamba, baja la salsa de pescado a 5 ml y añade 20 ml de pla ra. Se come con arroz glutinoso.",
    "Término medio: gamba + 5 ml de pla ra.",
    "Versión más cargada del tum Thai, más dulce y con tamarindo y cacahuete: 1 ajo, 1–4 chiles, 20 g de azúcar de palma, 20 ml de salsa de pescado, 25 ml de lima, 10 g de tamarindo, 150 g de papaya, 20 g de judía, 60 g de cherry, 8 g de gamba seca y 20 g de cacahuete. La fuente la da para 1 ración, aunque usa la misma papaya que la base, que es para 2.",
-   "Con nam poo: en el norte hacen som tum con nam poo (tam nam poo); prueba una cucharadita."
+   "Con nam poo: en el norte hacen som tum con nam poo (tam nam poo); prueba una cucharadita.",
+   "La judía del som tum es la judía larga tailandesa (thua fak yao), que allí se come cruda. La judía verde común no se come cruda: lleva fasina, una lectina que solo se destruye al cocerla (BfR, el instituto alemán de evaluación de riesgos). Si es la que tienes, cuécela antes."
   ],
   "uso": [],
   "explica": null,
@@ -1697,8 +1699,8 @@
     "nota": "En el original: unos 60 ml (dashi, 1 g/ml). Para suavizar la marinada."
    },
    {
-    "cant": "",
-    "txt": "4–5 × Huevos muy frescos, de nevera",
+    "cant": "4–5 ×",
+    "txt": "Huevos muy frescos, de nevera",
     "nota": "Talla L (yema de unos 18–20 g) o M (unos 15–16 g); camperos o ecológicos."
    }
   ],
@@ -1744,7 +1746,7 @@
    "La marinada concentrada aguanta dos o tres semanas en nevera, bien tapada. Cuélala siempre después de cada uso. Si huele agrio o raro, ha perdido el olor limpio a soja, tiene burbujas o espuma, o está turbia y espesa: a la basura. Hervirla un minuto tras colar le da otro par de semanas, pero pierde aroma de sake y mirin: rectifica con un chorrito de cada uno.",
    "El dashi es lo que antes se estropea. Para llevar de viaje, la marinada sin dashi; en destino, 1 g de dashi en polvo disuelto en unos 60 g de agua fría (la proporción normal es 1 g de dashi en polvo por cada 80–100 g de líquido). Rebajada con agua ya no aguanta semanas: úsala en dos o tres días, en nevera, y no la reutilices más de una tanda. Mira la etiqueta: la mayoría de dashi en polvo ya lleva sal. Con la dilución al 30 % se puede estirar a cinco o seis horas.",
    "Se puede hervir el mirin y el sake un minuto antes de mezclar para evaporar el alcohol: la marinada queda más redonda y aguanta mejor.",
-   "Conservación: escurridas en un táper cerrado, tres o cuatro días en nevera, pero se van apretando. Cubiertas de aceite (de oliva suave o girasol) aguantan una semana larga. Congeladas salen arenosas: valen para rallar.",
+   "Conservación: escurridas en un táper cerrado, tres o cuatro días en nevera, pero se van apretando. Si son de yema cruda, no pases de ahí: el USDA da de 2 a 4 días a la yema cruda en nevera. Congeladas salen arenosas: valen para rallar.",
    "Marinado corto más reposo: dos horas de marinada y uno o dos días de reposo escurridas en táper hermético en nevera (con film pegado a la superficie) dan una yema más homogénea y menos apretada, pero menos intensa. Lo mejor de ambos: tres horas de marinada y un día de reposo.",
    "Añadir un poco de shio koji o shoyu koji a la marinada le mete enzimas y umami.",
    "Acompañamientos: arroz blanco recién hecho (el destino natural), ramen, donburi, udon, pasta con mantequilla, tostada con shoyu koji, pimientos rojos asados templados con aceite y sal en escamas, fabes, patata asada, setas. La yema pide algo con dulzor (calabaza, cebolla, boniato, zanahoria) o con amargor (endibia, escarola, brócoli tostado, alcachofa).",

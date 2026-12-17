@@ -2,8 +2,9 @@
 // Los temporizadores viven en este navegador (sobreviven a recargar la página) y flotan abajo a la derecha en todas las secciones.
 const RK = "n-relojes";
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let rs = []; try { rs = JSON.parse(localStorage.getItem(RK)) || []; } catch (e) {}
-const guardar = () => { try { localStorage.setItem(RK, JSON.stringify(rs)); } catch (e) {} };
+let rs = []; const leerRs = v => { try { const x = JSON.parse(v); return (Array.isArray(x) ? x : []).filter(r => r && r.id && isFinite(r.fin ?? r.pausa ?? NaN)); } catch (e) { return []; } };
+rs = leerRs(localStorage.getItem(RK));
+const guardar = () => { try { localStorage.setItem(RK, JSON.stringify(rs)); } catch (e) { dispatchEvent(new CustomEvent("sin-sitio")); } };
 
 // «10 min», «3–4 min», «1,5 h», «30 s», «unos 40 minutos» → segundos (del primer número; con rango, el menor) y el texto tal cual
 const RE = /(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*(horas?|h|minutos?|min|segundos?|seg|s)\b/i;
@@ -33,19 +34,24 @@ function pintar() {
   if (!caja) return; const ya = Date.now();
   caja.hidden = !rs.length; document.body.classList.toggle("con-relojes", !!rs.length);
   caja.innerHTML = rs.map(r => { const queda = r.pausa != null ? r.pausa : (r.fin - ya) / 1000, listo = queda <= 0;
-    return `<div class="rlj ${listo ? "listo" : ""} ${r.pausa != null ? "pausa" : ""}" data-rid="${r.id}"><div class="rlj-t"><small>${esc(r.nombre)}</small><b>${listo ? "¡Listo!" : durTxt(queda)}</b></div>
-      ${listo ? "" : `<button data-rmas="${r.id}" aria-label="Un minuto más" title="+1 min">+1</button><button data-rpausa="${r.id}" aria-label="${r.pausa != null ? "Seguir" : "Pausa"}">${r.pausa != null ? "▶" : "❚❚"}</button>`}<button data-rfuera="${r.id}" aria-label="Quitar">×</button>
-      <i style="width:${listo ? 100 : Math.min(100, 100 - queda * 1000 / r.dur * 100)}%"></i></div>`; }).join("");
+    return `<div class="rlj ${listo ? "listo" : ""} ${r.pausa != null ? "pausa" : ""}" data-rid="${r.id}"><div class="rlj-t"><small>${esc(r.nombre)}</small><b data-rt="${r.id}"${listo ? ' role="status"' : ""}>${listo ? "¡Listo!" : durTxt(queda)}</b></div>
+      ${listo ? "" : `<button data-rmas="${r.id}" aria-label="+1 minuto" title="+1 min">+1</button><button data-rpausa="${r.id}" aria-label="${r.pausa != null ? "Seguir" : "Pausa"}">${r.pausa != null ? "▶" : "❚❚"}</button>`}<button data-rfuera="${r.id}" aria-label="Quitar">×</button>
+      <i data-rb="${r.id}" style="width:${listo ? 100 : Math.min(100, 100 - queda * 1000 / r.dur * 100)}%"></i></div>`; }).join("");
+  nListos = rs.filter(r => r.pausa == null && r.fin <= ya).length; document.documentElement.style.setProperty("--relojes-h", (rs.length ? caja.offsetHeight : 0) + "px");
 }
 function latido() {
   const ya = Date.now();
   for (const r of rs) if (r.pausa == null && !r.avisado && r.fin <= ya) { r.avisado = true; guardar(); pitido();
     try { if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification("¡Listo!", { body: r.nombre }); } catch (e) {} }
   if (rs.some(r => r.avisado && r.fin > ya - 60000 && (ya - r.fin) % 10000 < 1000)) pitido(); // si nadie lo quita, insiste cada 10 s durante un minuto
-  pintar();
+  // solo se repinta entero cuando cambia algo (uno termina, se pausa…); cada segundo solo cambian el tiempo y la barra, para no robar el foco del teclado
+  const listos = rs.filter(r => r.pausa == null && r.fin <= ya).length;
+  if (!caja || listos !== nListos || caja.querySelectorAll(".rlj").length !== rs.length) { nListos = listos; return pintar(); }
+  for (const r of rs) { if (r.pausa != null || r.fin <= ya) continue; const q = (r.fin - ya) / 1000, b = caja.querySelector(`[data-rt="${r.id}"]`), i = caja.querySelector(`[data-rb="${r.id}"]`); if (b) b.textContent = durTxt(q); if (i) i.style.width = Math.min(100, 100 - q * 1000 / r.dur * 100) + "%"; }
 }
+let nListos = -1;
 export function montarRelojes() {
-  if (caja) return; caja = document.createElement("div"); caja.id = "relojes"; caja.setAttribute("aria-live", "polite"); document.body.appendChild(caja);
+  if (caja) return; caja = document.createElement("div"); caja.id = "relojes"; caja.setAttribute("role", "region"); caja.setAttribute("aria-label", "Temporizadores"); document.body.appendChild(caja);
   caja.addEventListener("click", e => { const d = k => e.target.closest(`[data-${k}]`)?.dataset[k]; let id;
     if ((id = d("rfuera"))) { rs = rs.filter(r => r.id !== id); }
     else if ((id = d("rmas"))) { const r = rs.find(r => r.id === id); if (r.pausa != null) r.pausa += 60; else r.fin += 60000; r.dur += 60000; }
@@ -78,3 +84,8 @@ body[data-s=notas] #relojes{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 
 .tmp::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;flex:none}
 .tmp:hover{background:var(--acento);color:#fff}
 `;
+
+// El navegador solo deja sonar tras un toque en esta carga: al primer toque se despierta el audio (por si hay un reloj de antes de recargar)
+if (typeof addEventListener === "function") addEventListener("pointerdown", () => { if (!rs.length) return; try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.(); } catch (e) {} }, { capture: true, passive: true });
+// Otra pestaña de la web ha tocado los relojes: se releen, para no pisarse
+if (typeof addEventListener === "function") addEventListener("storage", e => { if (e.key === RK) { rs = leerRs(e.newValue); pintar(); } });

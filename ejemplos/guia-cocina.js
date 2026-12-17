@@ -1,7 +1,7 @@
 // Contenido del modo guía de esta web (el motor está en guia.js; el formato, en GUIA.md).
 // Selectores comprobados con Playwright en Mac (1440×900) y móvil (390×844). Si cambias la interfaz, corre test/salida/guia.mjs.
 export const GUIA_COCINA = {
- "intro": "Te doy la bienvenida a la guía. La web se ha puesto con el fondo negro, como un negativo de foto, para que se note que estás aquí. Todo sigue funcionando igual: toca lo que quieras y aquí al lado te cuento qué es y para qué sirve. Si quieres saber cómo se hace algo, escríbelo aquí y te lo busco.",
+ "intro": "Te doy la bienvenida a la guía. La web se ha puesto con el fondo negro, como un negativo de foto, para que se note que estás aquí. Todo sigue funcionando igual: toca lo que quieras y te cuento qué es y para qué sirve. Si quieres saber cómo se hace algo, escríbelo aquí y te lo busco.",
  "piezas": {
   "cab.marca": {
    "sel": "#cab .m",
@@ -1217,6 +1217,30 @@ export const GUIA_COCINA = {
    "t": "Cómo cuenta el %",
    "txt": "Las recetas dan el porcentaje de sal de dos formas: sobre el total (sal y agua juntas) o solo sobre el agua. Elige la que usa tu receta, porque el resultado cambia."
   },
+  "ut.fila": {
+   "sel": ".indice li a",
+   "ruta": "utensilios",
+   "t": "Un utensilio",
+   "txt": "Tócalo para abrir su ficha: para qué sirve y cómo se usa."
+  },
+  "ut.intro": {
+   "sel": ".rec .intro",
+   "ruta": "utensilio",
+   "t": "Qué es",
+   "txt": "Unas líneas sobre este utensilio: qué es y para qué sirve."
+  },
+  "ft.titulo": {
+   "sel": ".rec h1",
+   "ruta": "tecnica-ficha",
+   "t": "El nombre de la técnica",
+   "txt": "Cómo se llama esta técnica. Al lado (en el móvil, encima) verás de qué tipo es y su dificultad."
+  },
+  "ft.pasos": {
+   "sel": ".pas ol",
+   "ruta": "tecnica-ficha",
+   "t": "Cómo se hace",
+   "txt": "Los pasos de la técnica, en orden."
+  },
   "ut.titulo": {
    "sel": ".rec h1",
    "ruta": "utensilio",
@@ -1823,8 +1847,9 @@ export const GUIA_COCINA = {
      "ir": "#/compra"
     },
     {
-     "pieza": "cn.copiar",
-     "txt": "Si no quieres entrar con tu cuenta: aquí, en Cenas, «Copiar» o «Compartir» sacan la lista como texto para mandarla. Pero esa lista no se va poniendo al día sola."
+     "sel": "[data-compartir], [data-copiar]",
+     "t": "Mandarla como texto",
+     "txt": "Si no quieres entrar con tu cuenta: aquí, en Cenas, este botón saca la lista como texto para mandarla o pegarla donde quieras. Esa lista no se va poniendo al día sola."
     }
    ],
    "en": [
