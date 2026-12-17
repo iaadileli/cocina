@@ -824,7 +824,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   function hueco(P, c) { const paso = 84 / P.st.s, ocupado = (x, y) => P.st.items.some(t => t.t !== "tr" && t.t !== "cx" && Math.abs(t.x - x) < paso * .8 && Math.abs(t.y - y) < paso * .8);
     for (let r = 0; r < 8; r++) for (const i of [0, ...Array.from({ length: 2 * r }, (_, k) => (k % 2 ? -1 : 1) * Math.ceil((k + 1) / 2))]) for (const [dx, dy] of r ? [[r, i], [-r, i], [i, r], [i, -r]] : [[0, 0]]) { const x = c.x - 36 / P.st.s + dx * paso, y = c.y - 36 / P.st.s + dy * paso * .9; if (!ocupado(x, y)) return { x: x + 36 / P.st.s, y: y + 36 / P.st.s }; }
     return c; }
-  function ponerIcono(P, n, c) { c ??= hueco(P, centro(P)); const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: color, x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); selUno(P, id); pintarItems(P); guardar(P); }
+  function ponerIcono(P, n, c) { c ??= hueco(P, centro(P)); const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: PALETA[0], x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); selUno(P, id); pintarItems(P); guardar(P); }
   // panel de iconos: buscar por nombre o por categoría; tocar uno lo pega en el centro de lo que ves; arriba, el estilo (dibujo o color)
   function panelIconos() {
     const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";

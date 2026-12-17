@@ -63,3 +63,22 @@ export function cuandoTxt(ms, ahora = Date.now()) {
   if (h < 36) { const n = Math.round(h); return s + n + (n === 1 ? " hora" : " horas"); }
   const n = Math.round(h / 24); return s + n + " días";
 }
+
+// ── Cualquier receta con esperas largas se puede poner en marcha (aunque no tenga plantilla), y también algo propio ──
+const RE_LARGO = /(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(meses|mes|semanas?|días?|horas?|h|minutos?|min)\b/i;
+const horasDe = txt => { const m = String(txt || "").match(RE_LARGO); if (!m) return 0; const u = m[2].toLowerCase(), n = parseFloat(m[1].replace(",", "."));
+  return n * (u.startsWith("mes") ? 720 : u.startsWith("sem") ? 168 : u.startsWith("d") ? 24 : u.startsWith("h") ? 1 : 1 / 60); };
+// la espera más larga de una receta, en horas (de los tiempos de sus pasos)
+export const esperaDe = r => Math.max(0, ...(r?.pasos || []).map(p => horasDe(p.min)));
+// ¿merece seguirla en Mi cocina? Tiene plantilla, es un fermento o un curado, o algún paso dura 8 h o más
+export const esLarga = r => !!r && (PLANTILLAS.some(p => p.receta === r.id) || ["fermentos", "conservas-y-curados"].includes(r.tipo) || esperaDe(r) >= 8);
+// la plantilla de una receta: la escrita a mano si existe; si no, un aviso al acabar cada paso de una hora o más, en orden
+export function deReceta(r) {
+  const pl = PLANTILLAS.find(p => p.receta === r.id); if (pl) return pl;
+  let h = 0; const pasos = [];
+  for (const p of r.pasos || []) { const d = horasDe(p.min); h += d; if (d >= 1) pasos.push({ en: h, t: `Fin de «${p.t}» (${p.min}). Sigue con la receta.` }); }
+  if (!pasos.length) { h = 24; pasos.push({ en: 24, t: "Se cumple un día: mira la receta para ver cómo va." }); }
+  return { id: "r-" + r.id, nombre: r.titulo, receta: r.id, fin: h, pasos };
+}
+// algo propio, sin receta: un nombre y cuántos días dura
+export const propio = (nombre, dias) => ({ id: "propio", nombre, receta: "", fin: dias * D, pasos: [{ en: dias * D, t: dias === 1 ? "Se cumple el día: míralo." : `Se cumplen los ${dias} días: míralo.` }] });
