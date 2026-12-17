@@ -23,7 +23,7 @@ const Z = 2147482000;
 const CSS = `
 .gu{display:contents}
 .gu-neg{position:fixed;inset:0;pointer-events:none;z-index:${Z}}
-.gu-n1{background:#808080;mix-blend-mode:saturation}.gu-n2{background:#fff;mix-blend-mode:difference}.gu-n3{background:#4d4d4d;mix-blend-mode:color-dodge}.gu-n4{background:var(--gu-luz);mix-blend-mode:multiply}
+.gu-n1{background:#808080;mix-blend-mode:saturation}.gu-n2{background:#fff;mix-blend-mode:difference}.gu-n3{background:#4d4d4d;mix-blend-mode:color-dodge}.gu-n4{background:var(--gu-neg,var(--gu-luz));mix-blend-mode:multiply}
 .gu-entra .gu-neg,.gu-sale .gu-neg{transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
 .gu-tapa{position:fixed;inset:0;z-index:${Z + 1};background:transparent}
 .gu-marco,.gu-ojo{position:fixed;left:0;top:0;pointer-events:none;z-index:${Z + 2};box-sizing:border-box}
@@ -89,9 +89,9 @@ const CSS = `
 .gu-pie kbd{font:inherit;font-weight:700;border:1px solid #c9c9c3;padding:0 4px;background:#fff}
 .gu-pill{border-top-width:2px;padding:8px 14px;font-weight:800;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:42px}
 .gu-pill i{width:10px;height:10px;background:var(--gu-luz);outline:2px solid var(--gu-tinta)}
-.gu-senal{position:fixed;z-index:${Z + 3};background:var(--gu-tinta);color:var(--gu-luz);border:2px solid var(--gu-luz);padding:6px 6px 6px 14px;font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;display:flex;gap:12px;align-items:center;box-shadow:4px 4px 0 rgba(0,0,0,.5);box-sizing:border-box;max-width:calc(100vw - 16px)}
-.gu-senal span{flex:1}
-.gu-senal button{border:2px solid var(--gu-luz);background:var(--gu-luz);color:var(--gu-tinta);font:inherit;padding:8px 12px;cursor:pointer;white-space:nowrap;min-height:38px}
+.gu-sw i{margin-left:auto;flex:none;width:38px;height:22px;border:2px solid var(--gu-tinta);position:relative;background:#fff;box-sizing:border-box}
+.gu-sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--gu-tinta);transition:left .15s}
+.gu-sw[aria-checked=true]{background:var(--gu-luz)}.gu-sw[aria-checked=true] i::after{left:18px}
 @media (max-width:760px){
   .gu-panel{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:66svh}
   .gu-burb{left:8px!important;right:8px;width:auto}
@@ -128,17 +128,17 @@ export function montarGuia(o) {
   const D = o.datos, P = D.piezas || {}, col = { luz: "#f2b705", tinta: "#111", papel: "#f7f7f4", ...o.colores };
   // el color de la guía, legible sobre negro: si es oscuro, se mezcla con blanco hasta que se lee
   const prueba = document.createElement("i");
-  function claro(c) {
+  function claro(c, min = 0.2) {
     prueba.style.color = ""; prueba.style.color = c; if (!prueba.style.color) return col.luz;
     document.body.append(prueba); let [r, g, b] = getComputedStyle(prueba).color.match(/[\d.]+/g).map(Number); prueba.remove();
     const L = () => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-    for (let k = 0; k < 12 && L() < 0.2; k++) [r, g, b] = [r, g, b].map(v => v + (255 - v) * 0.15);
+    for (let k = 0; k < 14 && L() < min; k++) [r, g, b] = [r, g, b].map(v => v + (255 - v) * 0.15);
     return `rgb(${[r, g, b].map(Math.round).join(",")})`;
   }
   let luzVista = "";
-  function ponerLuz() { const c = claro((o.luz && o.luz()) || col.luz); if (c !== luzVista) { luzVista = c; raiz.style.setProperty("--gu-luz", c); } }
+  function ponerLuz() { const c0 = (o.luz && o.luz()) || col.luz, c = claro(c0); if (c !== luzVista) { luzVista = c; raiz.style.setProperty("--gu-luz", c); raiz.style.setProperty("--gu-neg", claro(c0, o.contraste ?? 0.36)); } } // el negativo, algo más claro que el color: el texto gris de la web se sigue leyendo
   const clave = "guia-" + (o.clave || "web"), mov = () => innerWidth <= 760, quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let on = false, modo = "panel", seq = null, tgt = null, tgtSel = "", tgtCon = "", zonaAct = null, plegado = false, auto = false, ojoEl = null, raf = 0, ultimo = "~", espera = null, hechoClic = false, tPoll = 0, fin = null, q = "";
+  let on = false, modo = "panel", seq = null, tgt = null, tgtSel = "", tgtCon = "", zonaAct = null, plegado = false, auto = false, ojoEl = null, raf = 0, ultimo = "~", espera = null, hechoClic = false, tPoll = 0, fin = null, q = "", seguro = false;
   const hechas = new Set(JSON.parse(localStorage.getItem(clave + "-hechas") || "[]"));
   const guardaHecha = id => { hechas.add(id); localStorage.setItem(clave + "-hechas", JSON.stringify([...hechas])); };
 
@@ -149,9 +149,9 @@ export function montarGuia(o) {
   const raiz = document.createElement("div"); raiz.className = "gu"; raiz.hidden = true;
   raiz.style.cssText = `--gu-luz:${col.luz};--gu-tinta:${col.tinta};--gu-papel:${col.papel}`;
   raiz.innerHTML = `<div class="gu-neg gu-n1"></div><div class="gu-neg gu-n2"></div><div class="gu-neg gu-n3"></div><div class="gu-neg gu-n4"></div><div class="gu-tapa" hidden></div><div class="gu-marco" hidden></div><div class="gu-ojo" hidden></div>
-    <section class="gu-card gu-burb" role="region" aria-label="Paso de la guía" hidden aria-live="polite"></section><section class="gu-card gu-panel" role="dialog" aria-label="Guía" tabindex="-1" hidden></section><button class="gu-card gu-pill" hidden aria-label="Abrir la guía"><i></i>Guía</button><div class="gu-senal" hidden></div><section class="gu-card gu-ficha" role="region" aria-label="Explicación" hidden aria-live="polite"></section>`;
+    <section class="gu-card gu-burb" role="region" aria-label="Paso de la guía" hidden aria-live="polite"></section><section class="gu-card gu-panel" role="dialog" aria-label="Guía" tabindex="-1" hidden></section><button class="gu-card gu-pill" hidden aria-label="Abrir la guía"><i></i>Guía</button><section class="gu-card gu-ficha" role="region" aria-label="Explicación" hidden aria-live="polite"></section>`;
   document.body.append(raiz);
-  const $ = s => raiz.querySelector(s), negs = [...raiz.querySelectorAll(".gu-neg")], tapa = $(".gu-tapa"), marco = $(".gu-marco"), ojo = $(".gu-ojo"), burb = $(".gu-burb"), panel = $(".gu-panel"), pill = $(".gu-pill"), senal = $(".gu-senal"), ficha = $(".gu-ficha");
+  const $ = s => raiz.querySelector(s), negs = [...raiz.querySelectorAll(".gu-neg")], tapa = $(".gu-tapa"), marco = $(".gu-marco"), ojo = $(".gu-ojo"), burb = $(".gu-burb"), panel = $(".gu-panel"), pill = $(".gu-pill"), ficha = $(".gu-ficha");
 
   // ── página actual y piezas ──
   // `cuando` (un selector visible) sirve para lo que no tiene ruta propia, como una ventana encima de todo
@@ -185,7 +185,7 @@ export function montarGuia(o) {
     raf = requestAnimationFrame(bucle);
     if (tgt && !tgt.isConnected && tgtSel) tgt = buscar(tgtSel); // la web repinta: se vuelve a buscar
     const r = zonaAct = zona(), k = r ? `${r.x},${r.y},${r.w},${r.h},${innerWidth},${innerHeight}` : `-,${innerWidth},${innerHeight}`;
-    if (k !== ultimo) { ultimo = k; recorte(r && r.h > 0 ? r : null); marco.hidden = !r || r.h <= 0; if (r) Object.assign(marco.style, { transform: `translate(${r.x}px,${r.y}px)`, width: r.w + "px", height: r.h + "px" }); colocar(); if (!pill.hidden) apartar(pill); if (!senal.hidden && burb.hidden) apartar(senal, true); }
+    if (k !== ultimo) { ultimo = k; recorte(r && r.h > 0 ? r : null); marco.hidden = !r || r.h <= 0; if (r) Object.assign(marco.style, { transform: `translate(${r.x}px,${r.y}px)`, width: r.w + "px", height: r.h + "px" }); colocar(); if (!pill.hidden) apartar(pill); }
     if (o.encima && modo === "panel") { // una ventana de la web se abre: la guía se hace pestaña, sin irse; al cerrarla, vuelve
       const hay = [...document.querySelectorAll(o.encima)].some(e => e.getClientRects().length);
       if (hay && !ficha.hidden) cerrarFicha();
@@ -207,7 +207,7 @@ export function montarGuia(o) {
     }
     return n;
   }
-  // coloca la pestaña «Guía» o el aviso de «¿Qué es esto?» en el primer sitio libre
+  // coloca la pestaña «Guía» en el primer sitio libre
   function apartar(el, ancho) {
     const W = innerWidth, H = innerHeight, m = 8, w = ancho ? Math.min(W - 2 * m, 460) : el.offsetWidth, h = el.offsetHeight;
     const sitios = ancho ? [[(W - w) / 2, H - h - 16], [(W - w) / 2, mov() ? 120 : 70], [(W - w) / 2, H / 2 - h / 2]]
@@ -259,12 +259,12 @@ export function montarGuia(o) {
     verPanel(); if (!plegado) panel.focus({ preventScroll: true });
   }
   function apagar() {
-    if (!on) return; cerrarFicha(); terminar(false); on = false; cancelAnimationFrame(raf); tgt = null; ojoEl = null;
+    if (!on) return; cerrarFicha(); terminar(false); on = false; seguro = false; cancelAnimationFrame(raf); tgt = null; ojoEl = null;
     document.documentElement.classList.remove("guia");
     document.querySelectorAll("[data-guia]").forEach(b => b.setAttribute("aria-pressed", "false"));
     const b = document.querySelector("[data-guia]")?.getBoundingClientRect(), cx = b ? b.left + b.width / 2 : innerWidth - 40, cy = b ? b.top + b.height / 2 : 20;
     const foco = raiz.contains(document.activeElement) || document.activeElement === document.body;
-    [burb, panel, pill, senal, marco, ojo, tapa].forEach(e => e.hidden = true);
+    [burb, panel, pill, marco, ojo, tapa].forEach(e => e.hidden = true);
     if (foco) document.querySelector("[data-guia]")?.focus({ preventScroll: true });
     if (quieto()) { raiz.hidden = true; return; }
     const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 10;
@@ -278,7 +278,7 @@ export function montarGuia(o) {
   const filaPb = (x, i) => `<li><button data-gu-problema="${i}"><i>?</i><span>${esc(x.t)}</span></button></li>`;
   function verPanel() { verPanel0(); if (!ficha.hidden) { if (mov() && !panel.hidden) { panelAntes = true; panel.hidden = true; pill.hidden = false; apartar(pill); } ponerFicha(); } }
   function verPanel0() {
-    modo = "panel"; burb.hidden = true; tapa.hidden = true; senal.hidden = true; ojoEl = fichaEl; ojo.hidden = !fichaEl; señalar(null);
+    modo = "panel"; burb.hidden = true; tapa.hidden = true; ojoEl = fichaEl; ojo.hidden = !fichaEl; señalar(null);
     if (plegado) { panel.hidden = true; pill.hidden = false; apartar(pill); return; }
     pill.hidden = true; panel.hidden = false;
     const pg = pagina(); pgVista = pg?.id || ""; const n = pg ? (pg.recorrido || []).filter(k => P[k] && (buscar(P[k].sel) || (P[k].abrir && buscar(P[k].abrir)))).length : 0;
@@ -297,7 +297,7 @@ export function montarGuia(o) {
       ${pg ? `<h3>Estás en</h3><div class="gu-pag"><b>${esc(pg.nombre)}</b><p>${fmt(pg.resumen)}</p></div>` : ""}
       <div class="gu-acc">
         ${n ? `<button class="gu-b pri" data-gu="recorrido">${ICO.ver}<span>Enséñame esta página<small>${n === 1 ? "1 paso" : n + " pasos"}, a tu ritmo</small></span></button>` : ""}
-        <button class="gu-b" data-gu="senalar">${ICO.dedo}<span>¿Qué es esto?<small>Te lo explico sin que se active</small></span></button>
+        <button class="gu-b gu-sw" data-gu="seguro" role="switch" aria-checked="${seguro}">${ICO.dedo}<span>Explícame sin que se active<small>${seguro ? "Encendido: lo que toques no hace nada; solo te digo qué es" : "Apagado: lo que toques funciona y, además, te digo qué es"}</small></span><i></i></button>
       </div>
       ${aqui.length ? `<h3>Aquí puedes</h3><ul class="gu-ts">${aqui.map(fila).join("")}</ul>` : ""}
       ${resto.length ? `<details class="gu-mas"${aqui.length ? "" : " open"}><summary>Todo lo que puedes hacer (${ts.length})</summary><ul class="gu-ts">${resto.map(fila).join("")}</ul></details>` : ""}
@@ -315,14 +315,14 @@ export function montarGuia(o) {
     const pb = (D.problemas || []).map((x, i) => [x, i, da(x.t, x.txt, x.claves)]).filter(x => x[2]).sort((a, b) => b[2] - a[2]);
     const pz = Object.entries(P).map(([k, v]) => [k, v, da(v.t, v.txt, v.claves) * 2 + da(v.t) + (v.ruta === pg ? 1 : 0)]).filter(x => x[2] > 1).sort((a, b) => b[2] - a[2]).slice(0, 8);
     const web = o.buscarWeb ? `<ul class="gu-ts"><li><button data-gu="web"><i>⌕</i><span>Buscar «${esc(txt.trim())}» ${esc(o.buscarWeb.t)}<small>Con el buscador de la web; la guía se queda aquí</small></span></button></li></ul>` : "";
-    if (!ts.length && !pb.length && !pz.length) return web + `<p class="gu-nada">En la guía no hay nada con «${esc(txt)}». ${web ? "Arriba puedes buscarlo en la web. " : ""}Prueba con otra palabra, o usa «¿Qué es esto?» y toca lo que no entiendas.</p>`;
+    if (!ts.length && !pb.length && !pz.length) return web + `<p class="gu-nada">En la guía no hay nada con «${esc(txt)}». ${web ? "Arriba puedes buscarlo en la web. " : ""}Prueba con otra palabra, o toca en la web lo que no entiendas: te digo qué es.</p>`;
     return web + `${ts.length ? `<h3>Paso a paso</h3><ul class="gu-ts">${ts.map(fila).join("")}</ul>` : ""}
       ${pb.length ? `<h3>Algo no va</h3><ul class="gu-ts">${pb.map(([x, i]) => filaPb(x, i)).join("")}</ul>` : ""}
       ${pz.length ? `<h3>Dónde está</h3><ul class="gu-ts">${pz.map(([k, v]) => `<li><button data-gu-pieza="${esc(k)}"><i>◎</i><span>${esc(v.t)}<small>${esc(v.ruta === "*" ? "Arriba, en todas las páginas" : pagPorId(v.ruta)?.nombre || "")}</small></span></button></li>`).join("")}</ul>` : ""}`;
   }
 
   // ── secuencias: recorrido de una página o tarea guiada ──
-  function empezar(s) { cerrarFicha(); seq = { ...s, i: s.i || 0, donde: {} }; modo = "paso"; panel.hidden = true; pill.hidden = true; senal.hidden = true; ojo.hidden = true; ojoEl = null; q = ""; paso(); }
+  function empezar(s) { cerrarFicha(); seq = { ...s, i: s.i || 0, donde: {} }; modo = "paso"; panel.hidden = true; pill.hidden = true; ojo.hidden = true; ojoEl = null; q = ""; paso(); }
   function terminar(alPanel = true) {
     clearInterval(tPoll); espera = null; clearTimeout(fin);
     seq = null; señalar(null); burb.hidden = true; tapa.hidden = true;
@@ -387,7 +387,7 @@ export function montarGuia(o) {
     const t = seq.tipo === "tarea"; señalar(null); tapa.hidden = true; burb.hidden = false;
     if (t) { guardaHecha(seq.id); sessionStorage.removeItem(clave + "-seguir"); }
     burb.innerHTML = `<div class="gu-k"><span class="gu-kt">${esc(seq.t)}</span><button class="gu-x" data-gu="terminar" aria-label="Cerrar">×</button></div>
-      <h2>${t ? "Hecho" : "Ya está"}</h2><p>${fmt(seq.fin || (t ? "Ya sabes hacerlo. Puedes repetirlo cuando quieras desde la guía." : "Eso es todo lo de esta página. Si algo no te queda claro, usa «¿Qué es esto?» y tócalo."))}</p>
+      <h2>${t ? "Hecho" : "Ya está"}</h2><p>${fmt(seq.fin || (t ? "Ya sabes hacerlo. Puedes repetirlo cuando quieras desde la guía." : "Eso es todo lo de esta página. Si algo no te queda claro, tócalo: te digo qué es."))}</p>
       <div class="gu-bs"><button class="gu-b" data-gu="salir">Salir de la guía</button><button class="gu-b pri" data-gu="fin">Volver a la guía</button></div>`;
     ultimo = "~"; colocar(); if (!mov()) burb.querySelector('[data-gu="fin"]').focus({ preventScroll: true });
   }
@@ -395,16 +395,14 @@ export function montarGuia(o) {
   function irAPieza(k) {
     const v = P[k]; if (!v) return;
     const url = v.ruta && v.ruta !== "*" && pagina()?.id !== v.ruta ? pagPorId(v.ruta)?.url : "";
-    empezar({ tipo: "pieza", id: k, t: v.t, fin: "Si quieres saber más, usa «¿Qué es esto?» y toca lo que no entiendas.", pasos: [...(url ? [{ ir: url }] : []), { pieza: k }] });
+    empezar({ tipo: "pieza", id: k, t: v.t, fin: "Si quieres saber más, toca lo que no entiendas: te digo qué es.", pasos: [...(url ? [{ ir: url }] : []), { pieza: k }] });
   }
   function problema(i) {
     const x = D.problemas[i]; if (!x) return;
     empezar({ tipo: "problema", id: "pb" + i, t: "Algo no va", pasos: [...(x.ir ? [{ ir: x.ir }] : []), x.pieza ? { pieza: x.pieza, t: x.t, txt: x.txt } : { t: x.t, txt: x.txt }] });
   }
 
-  // ── ¿Qué es esto? ──
-  function avisoSeñal() { senal.hidden = false; senal.innerHTML = `<span>${mov() ? "Toca" : "Pulsa"} cualquier cosa y te digo qué es</span><button data-gu="fin">Listo</button>`; apartar(senal, true); }
-  function modoSeñalar() { cerrarFicha(); modo = "senalar"; panel.hidden = true; pill.hidden = true; burb.hidden = true; tapa.hidden = true; señalar(null); avisoSeñal(); }
+  // ── qué pieza es lo que se ha tocado ──
   // la pieza más concreta que contiene el elemento tocado (si dos casan con el mismo, gana la de esta página)
   function piezaDe(el) {
     const pg = pagina()?.id; let mejor = null;
@@ -415,16 +413,6 @@ export function montarGuia(o) {
       break;
     }
     return mejor;
-  }
-  function explicar(el) {
-    const x = piezaDe(el), pg = pagina();
-    señalar(x?.m || el); burb.hidden = false; senal.hidden = true;
-    const v = x ? P[x.k] : null;
-    burb.innerHTML = `<div class="gu-k"><span>¿Qué es esto?</span><button class="gu-x" data-gu="ocultar" aria-label="Cerrar esta explicación" title="Cerrar">×</button></div>
-      ${v ? `<h2>${esc(v.t)}</h2><p>${fmt(texto(v))}</p>${v.haz ? `<p class="gu-haz">${fmt(v.haz)}</p>` : ""}`
-          : `<h2>${pg ? esc(pg.nombre) : "Esta parte"}</h2><p>Esto no tiene una explicación propia. ${pg ? fmt(pg.resumen) : ""}</p>`}
-      <div class="gu-bs"><span class="gu-intro">Toca otra cosa para seguir.</span><button class="gu-b pri" data-gu="fin">Listo</button></div>`;
-    ultimo = "~"; colocar();
   }
 
   // ── la ficha: con la guía abierta, todo funciona y, al tocar algo, al lado de la guía sale qué es y qué tiene dentro ──
@@ -450,16 +438,17 @@ export function montarGuia(o) {
   }
   function verFicha(el, x = piezaDe(el), tocado = false) {
     const v = x ? P[x.k] : null, pg = pagina(), m = x?.m || el, toc = rotulo(el, x?.m);
-    if (!v && !toc) return cerrarFicha();
+    if (!v && !toc && !seguro) return cerrarFicha();
     if (!ficha.hidden && fichaEl === m && ficha._toc === toc) return; ficha._toc = toc; const haz = v?.haz && !(tocado && m === el.closest("button,a,summary,input,select,textarea,[role=button]")); // mismo sitio (p. ej., dibujando): no se repinta
     const padre = m.parentElement ? piezaDe(m.parentElement) : null, subs = v ? piezasDentro(m, x.k) : [];
     ficha._opc = subs.map(s => s[2]); ficha._padre = padre?.m || null;
     ficha.innerHTML = `<div class="gu-k"><span>${v ? "Esto es" : "Has tocado"}</span><button class="gu-x" data-gu="cfich" aria-label="Cerrar esta explicación" title="Cerrar">×</button></div>
       ${v && toc && llano(toc) !== llano(v.t) && !llano(v.t).includes(llano(toc)) && !llano(toc).includes(llano(v.t))
-        ? `<h2>${esc(toc)}</h2><p class="gu-toc">Es parte de <b>«${esc(v.t)}»</b>. Te cuento qué es:</p>` : `<h2>${esc(v ? v.t : toc)}</h2>`}
+        ? `<h2>${esc(toc)}</h2><p class="gu-toc">Es parte de <b>«${esc(v.t)}»</b>. Te cuento qué es:</p>` : `<h2>${esc(v ? v.t : toc || pg?.nombre || "Esta parte")}</h2>`}
       ${v ? `<p>${fmt(texto(v))}</p>${haz ? `<p class="gu-haz">${fmt(v.haz)}</p>` : ""}` : `<p>No tengo una explicación propia para esto${pg ? `; está en ${esc(pg.nombre)}` : ""}.</p>`}
       ${subs.length ? `<h3>Lo que hay dentro (${subs.length})</h3><ul>${subs.map(([k, w], i) => `<li><button data-gu-opc="${i}"><b>${esc(w.t)}</b><span class="gu-sub">${esc(primera(texto(w)))}</span></button></li>`).join("")}</ul>` : ""}
-      ${padre ? `<h3>Forma parte de</h3><ul><li><button data-gu="fpadre"><b>${esc(P[padre.k].t)}</b><span class="gu-sub">${esc(primera(texto(P[padre.k])))}</span></button></li></ul>` : ""}`;
+      ${padre ? `<h3>Forma parte de</h3><ul><li><button data-gu="fpadre"><b>${esc(P[padre.k].t)}</b><span class="gu-sub">${esc(primera(texto(P[padre.k])))}</span></button></li></ul>` : ""}
+      ${seguro ? `<p class="gu-nota gu-seg">No se ha activado: solo te lo explico.<br><button class="gu-b" data-gu="seguro">Volver a usar la web</button></p>` : ""}`;
     ficha._k = x?.k || null; ficha._txt = (m.innerText || "").trim().slice(0, 60); // para volver a encontrarlo si la web lo repinta
     ficha.hidden = false; ficha.scrollTop = 0; fichaEl = m; ojoEl = m; ojo.hidden = false;
     if (mov() && !panel.hidden) { panelAntes = true; panel.hidden = true; pill.hidden = false; } // en el móvil, el panel deja sitio
@@ -485,19 +474,20 @@ export function montarGuia(o) {
 
   // ── eventos ──
   const dentro = e => e.target.closest?.(".gu");
-  // en «¿Qué es esto?» los toques no llegan a la web: se explican (el desplazamiento sí funciona)
+  // con «Explícame sin que se active» encendido, los toques no llegan a la web: solo se explican (el desplazamiento sí funciona)
+  const quieta = e => on && modo === "panel" && seguro && !dentro(e) && !e.target.closest?.("[data-guia]");
   for (const ev of ["pointerdown", "mousedown", "touchstart"]) addEventListener(ev, e => {
-    if (!on || modo !== "senalar" || dentro(e)) return; e.stopPropagation(); if (ev === "mousedown") e.preventDefault();
+    if (!quieta(e)) return; e.stopPropagation(); if (ev === "mousedown") e.preventDefault();
   }, { capture: true, passive: false });
   addEventListener("click", e => {
     if (!on) return;
-    if (modo === "senalar" && !dentro(e)) { e.preventDefault(); e.stopPropagation(); explicar(e.target); return; }
+    if (quieta(e)) { e.preventDefault(); e.stopPropagation(); ficha._y = e.clientY || e.target.getBoundingClientRect?.().top || 0; verFicha(e.target); return; }
     if (modo === "panel" && !dentro(e) && !e.target.closest("[data-guia]")) { const el = e.target, x = piezaDe(el); ficha._y = e.clientY || el.getBoundingClientRect?.().top || 0; setTimeout(() => on && modo === "panel" && verFicha(el, x, true), 60); } // la web hace lo suyo; la guía, además, lo explica
     if (tgt && espera?.clic && tgt.contains(e.target)) hechoClic = true;
   }, true);
   addEventListener("pointermove", e => {
-    if (!on || modo !== "senalar" || e.pointerType !== "mouse" || dentro(e)) { if (ojoEl && modo !== "senalar" && ojoEl !== fichaEl) { ojoEl = null; ojo.hidden = true; } return; }
-    const x = piezaDe(e.target); ojoEl = x ? x.m : null; ojo.hidden = !ojoEl || ojoEl === tgt;
+    if (!quieta(e) || e.pointerType !== "mouse") { if (ojoEl && ojoEl !== fichaEl && modo === "panel") { ojoEl = fichaEl; ojo.hidden = !ojoEl; } return; }
+    const x = piezaDe(e.target); ojoEl = x ? x.m : fichaEl; ojo.hidden = !ojoEl || ojoEl === tgt;
   }, true);
   // en un recorrido, tocar fuera no hace nada: se avisa
   tapa.addEventListener("click", () => {
@@ -522,8 +512,7 @@ export function montarGuia(o) {
     if (a === "fpadre") return ficha._padre && verFicha(ficha._padre);
     if (a === "web") return o.buscarWeb.ir(q.trim());
     if (a === "seguir") { const sg = JSON.parse(sessionStorage.getItem(clave + "-seguir") || "null"), t = sg && (D.tareas || []).find(x => x.id === sg.id); if (t) { empezar({ tipo: "tarea", ...t, i: sg.i }); seq.volver = true; } return; }
-    if (a === "senalar") return modoSeñalar();
-    if (a === "ocultar") { burb.hidden = true; señalar(null); avisoSeñal(); return; }
+    if (a === "seguro") { seguro = !seguro; ficha.querySelector(".gu-seg")?.remove(); if (!seguro) { ojoEl = fichaEl; ojo.hidden = !ojoEl; } if (!panel.hidden) { const y = panel.scrollTop; verPanel0(); panel.scrollTop = y; panel.querySelector('[data-gu="seguro"]')?.focus({ preventScroll: true }); } return; }
     if (a === "terminar" || a === "fin") return terminar(true);
     if (a === "llevame") { const ir = irDe(seq.i); if (ir) location.hash = ir; setTimeout(() => paso(), 400); return; }
     if (a === "sig") { clearTimeout(fin); seq.i++; return paso(); }
@@ -545,7 +534,6 @@ export function montarGuia(o) {
     if (modo === "panel") return verPanel();
     if (modo === "paso" && seq?.tipo === "recorrido" && pagina()?.id !== seq.id) return terminar(true); // te has ido a otra página
     if (modo === "paso" && (seq?.tipo === "pieza" || seq?.tipo === "problema") && performance.now() - tHash > 1500) return terminar(true);
-    if (modo === "senalar" && !burb.hidden) { burb.hidden = true; señalar(null); avisoSeñal(); }
     if (modo === "paso" && seq?.tipo === "tarea" && espera && (!tgt || !visible(tgt))) paso(); // te has ido de donde había que hacerlo: se avisa
   }, 400));
   addEventListener("resize", () => { ultimo = "~"; if (on && !ficha.hidden) ponerFicha(); });

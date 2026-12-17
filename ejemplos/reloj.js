@@ -76,9 +76,9 @@ body[data-s=notas] #relojes{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 
 .rlj b{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
 .rlj button{flex:none;min-width:36px;height:36px;border:1.5px solid #fff;background:none;color:#fff;font:700 13px/1 inherit;cursor:pointer;padding:0 6px}
 .rlj button:hover{background:#fff;color:#111}
-.rlj i{position:absolute;left:0;bottom:0;height:4px;background:var(--acento,#e2412d)}
+.rlj i{position:absolute;left:0;bottom:0;height:4px;background:var(--acento,#c8321f)}
 .rlj.pausa b{opacity:.5}
-.rlj.listo{background:#e2412d;border-color:#e2412d;animation:rlj 1s steps(2) infinite}
+.rlj.listo{background:#c8321f;border-color:#c8321f;animation:rlj 1s steps(2) infinite}
 @keyframes rlj{50%{background:#111}}
 .tmp{display:inline-flex;align-items:center;gap:3px;border:1.5px solid currentColor;background:none;font:inherit;font-weight:700;padding:0 5px;margin:0 1px;cursor:pointer;color:var(--acento);line-height:1.35}
 .tmp::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;flex:none}

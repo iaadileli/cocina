@@ -92,14 +92,18 @@ for (const [n, vp] of [["Mac", { width: 1440, height: 900 }], ["móvil", { width
   await p.fill(".gu-panel .gu-q", ""); await p.evaluate(() => { location.hash = "#/compra"; }); await p.waitForTimeout(600);
   // ¿Qué es esto?
   await p.evaluate(() => { location.hash = "#/compra"; }); await p.waitForTimeout(600);
-  await c('.gu-panel [data-gu="senalar"]')(p); await p.waitForTimeout(200);
-  if (n === "móvil") { const w = await p.evaluate(() => document.querySelector(".gu-senal").getBoundingClientRect().width); ok(w >= 300, "el aviso de «¿Qué es esto?» usa el ancho: " + Math.round(w)); }
+  await c('.gu-panel [data-gu="seguro"]')(p); await p.waitForTimeout(200);
+  ok(await p.locator('.gu-panel [data-gu="seguro"]').getAttribute("aria-checked") === "true", "el interruptor «Explícame sin que se active» se enciende");
   await p.click("#q", { force: true }); await p.waitForTimeout(400);
-  ok((await p.locator(".gu-burb h2").innerText()) === "Buscar" && await p.locator("#paleta").isHidden(), "«¿Qué es esto?» explica Buscar y no abre el buscador");
+  ok((await p.locator(".gu-ficha h2").innerText()) === "Buscar" && await p.locator("#paleta").isHidden(), "con el interruptor encendido, explica Buscar y no abre el buscador");
   await p.click("[data-cnueva]", { force: true }); await p.waitForTimeout(300);
   const nc = await p.evaluate(() => JSON.parse(localStorage.getItem("n-compra") || "{}").cenas?.length);
-  ok((await p.locator(".gu-burb h2").innerText()) === "+ Otra cena", "explica «+ Otra cena»…"); ok(nc === undefined || nc === 1, "…sin crear una cena");
-  await p.keyboard.press("Escape"); await p.waitForTimeout(200);
+  ok((await p.locator(".gu-ficha h2").innerText()) === "+ Otra cena", "explica «+ Otra cena»…"); ok(nc === undefined || nc === 1, "…sin crear una cena");
+  await c('.gu-ficha [data-gu="seguro"]')(p); await p.waitForTimeout(200);
+  await p.click("#q", { force: true }); await p.waitForTimeout(400);
+  ok(await p.locator("#paleta").isVisible(), "con «Volver a usar la web», Buscar vuelve a abrir el buscador");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(300); await p.keyboard.press("Escape"); await p.waitForTimeout(200);
+  if (!(await p.evaluate(() => document.documentElement.classList.contains("guia")))) { await p.click("[data-guia]"); await p.waitForTimeout(700); }
   // tareas
   for (const t of ["vuelta", ...Object.keys(ACC)]) {
     await p.evaluate(() => { location.hash = "#/"; }); await p.waitForTimeout(500);

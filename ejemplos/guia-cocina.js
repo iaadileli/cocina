@@ -1582,7 +1582,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "cab.guia",
      "t": "La guía",
-     "txt": "Y aquí vuelves cuando tengas una duda. En cada página tienes «Enséñame esta página» y «¿Qué es esto?»."
+     "txt": "Y aquí vuelves cuando tengas una duda. En cada página tienes «Enséñame esta página»; y si tocas cualquier cosa de la web, te digo qué es."
     }
    ]
   },

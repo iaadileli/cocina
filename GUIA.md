@@ -14,7 +14,7 @@ Debajo, la web sigue funcionando.
    En el ordenador, la ficha va a la izquierda del panel. En el móvil va en la mitad de la pantalla contraria a donde has tocado, y el panel se pliega para dejar sitio. No hace falta escribir nada más: la ficha sale de las mismas piezas (`sel`, `con`, `t`, `txt`).
 0. **¿Qué necesitas?** Un buscador arriba del panel. Busca a la vez en las tareas, en «Algo no va» y en las piezas de todas las páginas. Si lo que buscas está en otra página, te lleva y te lo señala.
 1. **Enséñame esta página.** Un recorrido por las piezas de la pantalla en la que estás, en orden, con «Atrás» y «Siguiente» (también con las flechas del teclado).
-2. **¿Qué es esto?** Tocas cualquier cosa y te dice qué es. Mientras está activo, los toques no llegan a la web, así que no se cambia nada por error; desplazarte sí funciona. En el ordenador, al pasar el ratón se marca con una línea discontinua lo que tiene explicación.
+2. **Tocar es preguntar.** Con la guía abierta, tocas cualquier cosa y al lado sale qué es; la web sigue funcionando. Si enciendes el interruptor **«Explícame sin que se active»**, los toques no llegan a la web, así que no se cambia nada por error (desplazarte sí funciona), y en el ordenador, al pasar el ratón, se marca con una línea discontinua lo que tiene explicación. Se apaga solo al salir de la guía.
 3. **Quiero…** Tareas guiadas paso a paso, aunque crucen varias páginas. Si un paso pide que hagas algo (pulsar, escribir), la guía espera a que lo hagas y sigue sola. Las tareas terminadas quedan marcadas con ✓ en ese dispositivo.
 
 4. **Algo no va.** Problemas, no funciones: «No veo mis cosas en otro móvil», «He borrado algo sin querer», «El temporizador no suena»…
