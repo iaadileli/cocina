@@ -830,20 +830,30 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     try { const r = await medios.reducirFoto(f, 1400), id = "lf-" + uid(); await medios.guardar(id, r.blob); const alto = 260 * r.h / r.w; antes(P); P.st.items.push({ id, t: "ft", x: c.x - 130 / P.st.s, y: c.y - (alto / 2) / P.st.s, k: 1 / P.st.s }); selUno(P, id); pintarItems(P); guardar(P); }
     catch (err) { aviso("No he podido abrir esa foto. Prueba con otra o haz una captura de ella."); } }
   // al pulsar varios iconos seguidos no se amontonan: cada uno busca el primer hueco libre en espiral alrededor del centro
-  function hueco(P, c) { const paso = 84 / P.st.s, ocupado = (x, y) => P.st.items.some(t => t.t !== "tr" && t.t !== "cx" && Math.abs(t.x - x) < paso * .8 && Math.abs(t.y - y) < paso * .8);
+  function hueco(P, c) { const paso = 84 / P.st.s, lado = 72 / P.st.s, mg = 6 / P.st.s, ocupado = (x, y) => (P.cajas || []).some(k => k.t !== "tr" && k.t !== "cx" && k.x < x + lado + mg && k.x + k.w > x - mg && k.y < y + lado + mg && k.y + k.h > y - mg);   // por cajas enteras: un texto largo también ocupa
     for (let r = 0; r < 8; r++) for (const i of [0, ...Array.from({ length: 2 * r }, (_, k) => (k % 2 ? -1 : 1) * Math.ceil((k + 1) / 2))]) for (const [dx, dy] of r ? [[r, i], [-r, i], [i, r], [i, -r]] : [[0, 0]]) { const x = c.x - 36 / P.st.s + dx * paso, y = c.y - 36 / P.st.s + dy * paso * .9; if (!ocupado(x, y)) return { x: x + 36 / P.st.s, y: y + 36 / P.st.s }; }
     return c; }
-  // con «Con texto» marcado, debajo del icono va una caja de texto con su nombre (centrada; se mueven juntos porque quedan los dos elegidos)
+  // con «Con texto» marcado, a la derecha del icono va una caja de texto con su nombre, centrada en altura; quedan los dos elegidos.
+  // El texto copia el formato del que ya hay en el lienzo: si todo va igual, ese tamaño y ese color; si hay varios, el tamaño más usado (en empate, el más parecido a un texto normal) y en negro.
   const conTexto = () => localStorage.getItem("lienzo-ic-texto") === "1";
-  function ponerIcono(P, n, c, nombre) { c ??= hueco(P, centro(P)); const id = uid(), s = P.st.s; antes(P); P.st.items.push({ id, t: "ic", n, c: PALETA[0], x: c.x - 36 / s, y: c.y - 36 / s, k: 1 / s }); selUno(P, id);
-    if (nombre && conTexto()) { const tx = { id: uid(), t: "tx", x: c.x, y: c.y + 40 / s, k: .8 / s, c: PALETA[0], txt: nombre }; P.st.items.push(tx); pintarItems(P);
-      const nodo = P.mundo.querySelector(`.it.tx[data-id="${tx.id}"]`); if (nodo) tx.x = c.x - nodo.offsetWidth * tx.k / 2; P.sel = null; P.grupo = new Set([id, tx.id]); }
+  function formatoTexto(P) { const txs = P.st.items.filter(t => t.t === "tx" && t.txt?.trim()); if (!txs.length) return { k: 1 / P.st.s, c: PALETA[0] };
+    const cuenta = new Map(); for (const t of txs) { const q = +t.k.toPrecision(3); cuenta.set(q, (cuenta.get(q) || 0) + 1); }
+    const normal = 1 / P.st.s, lejos = q => Math.abs(Math.log(q / normal)); let k = txs.at(-1).k, n = 0; for (const [q, v] of cuenta) if (v > n || v === n && lejos(q) < lejos(k)) { n = v; k = q; }   // empate: el más parecido a un texto normal
+    const cols = new Set(txs.map(t => t.c)); return { k, c: cuenta.size === 1 && cols.size === 1 ? txs[0].c : PALETA[0] }; }
+  // con texto, los que se ponen tocando se apilan hacia abajo en una columna, para que el nombre de uno no pise al siguiente
+  function huecoFila(P, c) { const paso = 84 / P.st.s, x0 = c.x - 60 / P.st.s, cs = P.cajas || []; let y = c.y;
+    for (let i = 0; i < 40 && cs.some(k => k.t !== "cx" && k.x + k.w > x0 && k.y < y + paso * .45 && k.y + k.h > y - paso * .45); i++) y += paso * .5;
+    return { x: c.x, y }; }
+  function ponerIcono(P, n, c, nombre) { const f = nombre && conTexto() ? formatoTexto(P) : null; c ??= f ? huecoFila(P, { x: centro(P).x - 120 / P.st.s, y: centro(P).y }) : hueco(P, centro(P)); const id = uid(), s = P.st.s; antes(P);
+    P.st.items.push({ id, t: "ic", n, c: PALETA[0], x: c.x - 36 / s, y: c.y - 36 / s, k: 1 / s }); selUno(P, id);
+    if (f) { const tx = { id: uid(), t: "tx", x: c.x + 50 / s, y: c.y, k: f.k, c: f.c, txt: nombre }; P.st.items.push(tx); pintarItems(P);
+      const nodo = P.mundo.querySelector(`.it.tx[data-id="${tx.id}"]`); if (nodo) tx.y = c.y - nodo.offsetHeight * tx.k / 2; P.sel = null; P.grupo = new Set([id, tx.id]); }
     pintarItems(P); asa(P); guardar(P); }
   // panel de iconos: buscar por nombre o por categoría; tocar uno lo pega en el centro de lo que ves; arriba, el estilo (dibujo o color)
   function panelIconos() {
     const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";
     const conEstilo = typeof ICO.ponerEstilo === "function";
-    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">×</button>`}</div>${conEstilo ? `<div class="estilo" role="group" aria-label="Estilo de los iconos"><button data-est="dibujo">Dibujo</button><button data-est="color">Color</button></div>` : ""}<label class="contxt"><input type="checkbox"${conTexto() ? " checked" : ""}> Con texto <small>(pone el nombre debajo)</small></label><div class="cats"></div><div class="rej"></div>`;
+    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">×</button>`}</div>${conEstilo ? `<div class="estilo" role="group" aria-label="Estilo de los iconos"><button data-est="dibujo">Dibujo</button><button data-est="color">Color</button></div>` : ""}<label class="contxt"><input type="checkbox"${conTexto() ? " checked" : ""}> Con texto <small>(pone el nombre al lado)</small></label><div class="cats"></div><div class="rej"></div>`;
     pn.querySelector(".contxt input").addEventListener("change", e => localStorage.setItem("lienzo-ic-texto", e.target.checked ? "1" : "0"));
     const marcaEst = () => pn.querySelectorAll("[data-est]").forEach(b => b.setAttribute("aria-pressed", String((ICO.estiloIconos?.() || "dibujo") === b.dataset.est)));
     // categorías en un desplegable: con 23 no caben en una fila y la fila no se podía recorrer con ratón

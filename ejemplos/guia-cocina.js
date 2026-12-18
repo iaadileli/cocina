@@ -281,7 +281,7 @@ export const GUIA_COCINA = {
    "sel": ".pnl-ic .contxt",
    "ruta": "notas",
    "t": "Con texto",
-   "txt": "Si lo marcas, cada icono que pongas llega con su nombre escrito debajo, en una caja de texto que puedes cambiar o borrar. Quedan elegidos los dos, así que los mueves juntos."
+   "txt": "Si lo marcas, cada icono que pongas llega con su nombre escrito a su derecha, en una caja de texto que puedes cambiar o borrar. El texto sale con el tamaño y el color del que ya tengas en el lienzo; si hay varios, con el tamaño que más uses y en negro. Quedan elegidos los dos, así que los mueves juntos."
   },
   "notas.atajos": {
    "sel": ".atajos",
