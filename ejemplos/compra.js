@@ -103,13 +103,18 @@ function aMedida(k, c) {
 }
 
 // ── Pasillos, para ir ordenada por la tienda ──
+// Se prueban en orden y gana la primera que encaja; lo que no encaja en ninguna va a Despensa.
 const PASILLOS = [
-  ["Asiático", /\b(salsa de pescado|soja|shoyu|tamari|miso|mirin|sake|dashi|kombu|katsuobushi|bonito seco|nori|wakame|kapi|pla ra|tamarindo|azucar de palma|leche de coco|pasta de curry|salsa de ostras|maggi|tao jiao|nam prik|koji|arroz glutinoso|arroz jazmin|fideos?|soba|udon|tofu|sesamo|gochugaru|sichuan|shaoxing|ponzu|yuzu|wasabi|panko|harina de arroz|thua nao|khao khua|prik pon|chile seco|chiles secos|pla ra|gamba seca)/],
-  ["Verdura, fruta y hierbas", /\b(cebolla|cebolleta|chalota|ajo|puerro|tomate|tomatillo|pimiento|chile|guindilla|berenjena|calabac|pepino|zanahoria|patata|boniato|col|repollo|lechuga|espinaca|acelga|judia|brote|seta|shiitake|enoki|lima|limon|naranja|mango|papaya|pina|platano|manzana|pera|aguacate|cilantro|culantro|albahaca|menta|perejil|eneldo|hierba limon|galanga|jengibre|curcuma fresca|hoja de lima|kaffir|cebollino|rabano|daikon|nabo|apio|maiz|ñame|nagaimo|remolacha|alcachofa|esparrago|guisante)/],
-  ["Carne", /\b(cerdo|panceta|presa|secreto|costilla|lomo|ternera|vacuno|buey|vaca|babilla|lengua|pollo|contramuslo|muslo|pechuga|alita|molleja|pato|magret|cordero|picanton|picada|chorizo|morcilla|jamon|tocino|manteca)/],
-  ["Pescado y marisco", /\b(pescado|bonito|atun|rodaballo|anchoa|bocarte|caballa|salmon|bacalao|merluza|lubina|dorada|gamba|langostino|almeja|berberecho|galera|mejillon|calamar|sepia|pulpo|cangrejo|vieira|navaja|ventresca)/],
+  ["Despensa", /^(un chorrito de )?agua\b|^hielo|^salmuera/],
+  ["Asiático", /\b(salsa de pescado|prik nam pla|soja|shoyu|tamari|miso|mirin|sake|dashi|kombu|katsuobushi|bonito seco|nori|wakame|kapi|pla ra|nam poo|tamarindo|azucar de palma|leche de coco|pasta de curry|salsa de ostras?|maggi|tao jiao|nam prik|koji|arroz glutinoso|arroz jazmin|arroz japon|salvado de arroz|vinagre de arroz|kurozu|fideos?|soba|udon|tofu|sesamo|gochugaru|sichuan|shaoxing|ponzu|yuzu|wasabi|gari|matcha|mitsuba|katakuriko|panko|harina de arroz|thua nao|khao khua|prik pon|chile seco|chiles secos|gamba seca)/],
+  // secos, conservas y botes: van a la despensa aunque el nombre lleve una verdura, una carne o un pescado
+  ["Despensa", /\b(caldo|concentrado|harina|semillas? de|tortillas?|secos?|secas?|en conserva|en aceite|en adobo|laurel|aceitunas?|piparras?|alcaparras?|encurtid[oa]s?)\b/],
+  ["Verdura, fruta y hierbas", /\b(cebolla|cebolleta|chalota|ajo|puerro|tomate|tomatillo|pimiento|chile|aji|guindilla|berenjena|calabac|calabaza|pepino|zanahoria|patata|boniato|camote|col|repollo|lechuga|espinaca|acelga|judia|brote|seta|champinon|shiitake|enoki|lima|limon|naranja|mango|papaya|pina|platano|manzana|pera|aguacate|fruta|verdura|cilantro|culantro|albahaca|menta|perejil|eneldo|tomillo|romero|hierba limon|galanga|jengibre|curcuma fresca|hoja de lima|kaffir|cebollino|rabano|daikon|nabo|apio|maiz|choclo|ñame|nagaimo|remolacha|alcachofa|esparrago|guisante)/],
+  ["Pescado y marisco", /\b(pescado|bonito|atun|rodaballo|palometa|anchoa|bocarte|boqueron|sardina|caballa|salmon|bacalao|merluza|lubina|dorada|rape|lenguado|corvina|gamba|langostino|carabinero|cigala|bogavante|langosta|almeja|berberecho|galera|mejillon|ostra|percebe|calamar|chipiron|sepia|pulpo|cangrejo|necora|centollo|vieira|navaja|ventresca)/],
+  ["Carne", /\b(carne|cerdo|panceta|presa|secreto|costilla|lomo|aguja|cabecero|solomillo|chuleta|entrecot|ternera|vacuno|anojo|buey|vaca|babilla|redondo|morcillo|falda|carrillera|rabo|lengua|higado|pollo|contramuslo|muslo|pechuga|alita|molleja|pato|magret|pavo|conejo|cordero|picanton|picada|chorizo|morcilla|jamon|tocino|manteca)/],
   ["Huevos y lácteos", /\b(huevo|yema|clara|leche(?! de coco)|nata|mantequilla|yogur|queso|requeson)/],
 ];
+export const sinPasillo = k => !PASILLOS.some(([, re]) => re.test(k));   // cae en Despensa solo porque ninguna regla lo conoce
 export function pasillo(k) { for (const [n, re] of PASILLOS) if (re.test(k)) return n; return "Despensa"; }
 
 // ── Formato ──
