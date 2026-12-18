@@ -60,6 +60,9 @@ header nav a[aria-current=true]{border-bottom-color:var(--acento)}
 .col-n .lzs{flex:none;max-height:30%;overflow:auto}
 .col-n .bloq-ic{flex:1;min-height:0;display:flex;flex-direction:column;border-top:2px solid var(--tinta);padding-top:10px}
 .col-n .bloq-ic .pnl-ic{flex:1}
+.atajos{margin-top:10px}.atajos summary{cursor:pointer;font-weight:700;font-size:13px;padding:6px 0}
+.atajos dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px;max-height:32svh;overflow:auto}
+.atajos dt{font-weight:700;white-space:nowrap}.atajos dd{margin:0;color:var(--gris,#6b665e)}
 .col-n h1{margin:0;font-size:56px;line-height:.85;font-weight:800;letter-spacing:-.04em;display:flex;align-items:flex-start;gap:10px}
 .col-n h1 i{width:16px;height:16px;background:var(--acento);margin-top:6px}
 .k{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin:0 0 6px}
@@ -582,7 +585,7 @@ function pintarNotas(id) {
   if (!notas) {
     const ancho = matchMedia("(min-width:821px)").matches;
     $("#main").innerHTML = `<section class="notas"><aside class="col-n"><h1><i></i>Notas</h1><div class="lzs"><p class="k">Lienzos</p><ul class="lz" id="lz"></ul><button class="nuevo" id="nuevo" style="margin-top:10px">+ Lienzo nuevo</button></div>
-      ${ancho ? `<div><p class="k">Herramientas</p><div id="barra-l"></div></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
+      ${ancho ? `<div><p class="k">Herramientas</p><div id="barra-l"></div><details class="atajos"><summary>Atajos de teclado</summary><dl><dt>V</dt><dd>Mover</dd><dt>S</dt><dd>Seleccionar</dd><dt>L</dt><dd>Lápiz</dd><dt>H</dt><dd>Resaltador</dd><dt>E</dt><dd>Goma</dd><dt>T</dt><dd>Texto</dd><dt>N</dt><dd>Nota</dd><dt>R · O · A</dt><dd>Rectángulo, elipse, flecha</dd><dt>C</dt><dd>Conector</dd><dt>Espacio + arrastrar</dt><dd>Pasear por la hoja</dd><dt>+ · −</dt><dd>Acercar y alejar</dd><dt>⇧1 · ⇧2</dt><dd>Ver todo · ver lo elegido</dd><dt>⌘Z</dt><dd>Deshacer</dd><dt>⌘A</dt><dd>Elegirlo todo</dd><dt>⇧ + clic</dt><dd>Sumar o quitar de lo elegido</dd><dt>⌘C · ⌘X · ⌘V</dt><dd>Copiar, cortar, pegar</dd><dt>⌘D</dt><dd>Duplicar</dd><dt>⌥ + arrastrar</dt><dd>Arrastrar una copia</dd><dt>⇧ + arrastrar</dt><dd>Mover en línea recta</dd><dt>Flechas</dt><dd>Empujar un poco</dd><dt>[ · ]</dt><dd>Atrás · delante</dd><dt>⌘L</dt><dd>Bloquear</dd><dt>Supr</dt><dd>Borrar</dd><dt>Esc</dt><dd>Soltar lo elegido</dd></dl></details></div><div class="bloq-ic"><p class="k">Iconos · arrástralos al lienzo</p><div id="iconos-l" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>` : ""}
       </aside><div class="lienzo" id="lienzo"></div></section>`;
     notas = montarNotas($("#lienzo"), [act, ls.find(l => l.id !== act)?.id], () => lista(notas.activo()),
       { colores: ["#111111", "#f2b705", "#8c8c8c"], recetasIc: iconosDeRecetas(recetas), ...(ancho ? { barra: $("#barra-l"), iconos: $("#iconos-l") } : {}) });

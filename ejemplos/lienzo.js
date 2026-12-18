@@ -160,6 +160,9 @@ const CSS = `
 .pnl-ic .cab{flex:none;display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #e6e3dc}
 .pnl-ic input{flex:1;height:38px;border:1.5px solid #1c1a17;border-radius:99px;padding:0 14px;font:16px system-ui;outline:0}
 .pnl-ic .estilo{flex:none;display:flex;padding:8px 12px 0}
+.pnl-ic .contxt{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 0;font:700 13px system-ui;color:#1c1a17;cursor:pointer}
+.pnl-ic .contxt input{flex:none;width:18px;height:18px;border-radius:0;padding:0;margin:0;accent-color:#1c1a17}
+.pnl-ic .contxt small{font-weight:500;color:#6b665e}
 .pnl-ic .estilo button{flex:1;height:32px;border:1.5px solid #1c1a17;border-radius:0;background:#fff;color:#1c1a17;font:700 13px system-ui;cursor:pointer}
 .pnl-ic .estilo button+button{border-left:0}
 .pnl-ic .estilo button[aria-pressed=true]{background:#1c1a17;color:#fff}
@@ -631,7 +634,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       gesto = empezar(e, m); if (gesto) gesto.pen = pen;
     });
     function empezar(e, m) {
-      const w = aMundo(P, e.clientX, e.clientY), it = e.target.closest(".it"), g = e.target.closest("g[data-id]"), id = it?.dataset.id || g?.dataset.id;
+      const w = aMundo(P, e.clientX, e.clientY), it = e.target.closest(".it"), g = e.target.closest("g[data-id]"); let id = it?.dataset.id || g?.dataset.id;
       const pan = (idT = null) => { el.style.cursor = "grabbing"; return { tipo: "pan", id: idT, cx: e.clientX, cy: e.clientY, x0: P.st.x, y0: P.st.y, v: [] }; };
       if (espacio || e.button === 1) return pan();
       if (m === "lapiz" || m === "resaltar") { antes(P); const hl = m === "resaltar", t = { id: uid(), t: "tr", d: `M${f2(w.x)} ${f2(w.y)}`, w: (hl ? 16 : 3) / P.st.s, c: hl && color === PALETA[0] ? "#f2b705" : color };
@@ -644,6 +647,10 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (m === "conector") { const de = id && !g?.classList.contains("cx") ? id : bajo(P, w, e.clientX, e.clientY); if (!de) return pan();
         antes(P); const t = { id: uid(), t: "cx", a: de, b: null, bx: w.x, by: w.y, c: color, w: 2.5 / P.st.s }; P.st.items.push(t); return { tipo: "cx", t, cx: e.clientX, cy: e.clientY, dest: null }; }
       // mover y seleccionar: tocar elige (con ⇧ suma o quita), arrastrar mueve todo lo elegido; ⌥ + arrastrar arrastra una copia
+      // pinchar dentro del marco de lo seleccionado (aunque sea en un hueco) también lo coge: arrastrar lo mueve, soltar sin mover lo suelta
+      let dentro = false;
+      if (!id && (m === "mover" || m === "selec") && P.grupo.size && !e.shiftKey) { const cs = [...P.grupo].map(i => P.cajas?.find(x => x.id === i)).filter(Boolean);
+        if (cs.length && !cs.every(c => c.t === "cx")) { const k = cajaDe(cs), mg = 6 / P.st.s; if (w.x >= k.x - mg && w.x <= k.x + k.w + mg && w.y >= k.y - mg && w.y <= k.y + k.h + mg) { id = cs[0].id; dentro = true; } } }
       if (id) {
         const t = P.st.items.find(x => x.id === id);
         if (e.shiftKey) { P.grupo.has(id) ? P.grupo.delete(id) : P.grupo.add(id); unaSola(P); asa(P); return null; }
@@ -652,7 +659,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
         if (t?.lk && P.grupo.size === 1) { asa(P); return pan(id); } // bloqueado: se elige (sale el candado) pero no se mueve
         antes(P);
         if (e.altKey) { P.grupo = new Set(clonar(P, conCx(P, libres(P)), 0, 0)); unaSola(P); pintarItems(P); }
-        const gg = { tipo: "grupo", id, alt: e.altKey, cx: e.clientX, cy: e.clientY, movido: false, o: prepararO(P) };
+        const gg = { tipo: "grupo", id, dentro, alt: e.altKey, cx: e.clientX, cy: e.clientY, movido: false, o: prepararO(P) };
         // pulsación larga con el dedo: añade a lo elegido, como en Freeform
         if (e.pointerType === "touch") gg.largo = setTimeout(() => { if (gesto !== gg || gg.movido) return; gg.largo = 0; P.grupo = new Set([...previo, id]); unaSola(P); gg.o = prepararO(P); gg.hecho = true; navigator.vibrate?.(12); asa(P); }, 450);
         asa(P); return gg;
@@ -697,7 +704,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
       if (gesto.tipo === "forma" && (!gesto.t.d || Math.hypot(e.clientX - gesto.cx, e.clientY - gesto.cy) < 4)) { P.st.items = P.st.items.filter(t => t !== gesto.t); P.hist.pop(); pintarTrazos(P); }
       if (gesto.tipo === "grupo") { P.arrastra = false; el.querySelector(".guias").innerHTML = "";
         if (!gesto.movido) { if (gesto.alt) { P.st.items = JSON.parse(P.hist.pop()); selUno(P, gesto.id); pintarItems(P); } else P.hist.pop();
-          if (!gesto.hecho && P.grupo.size > 1 && e.type === "pointerup") { selUno(P, gesto.id); } } // tocar una cosa de un grupo deja solo esa
+          if (gesto.dentro) { if (e.type === "pointerup") { P.grupo.clear(); P.sel = null; } } else if (!gesto.hecho && P.grupo.size > 1 && e.type === "pointerup") { selUno(P, gesto.id); } } // tocar una cosa de un grupo deja solo esa
         else { for (const o of gesto.o) if (o.t.t === "tr") o.t.d = moverD(o.d0, gesto.dx, gesto.dy); pintarItems(P); }
         asa(P); }
       if (gesto.tipo === "zona") el.querySelector(".zona").style.display = "none";
@@ -826,12 +833,18 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   function hueco(P, c) { const paso = 84 / P.st.s, ocupado = (x, y) => P.st.items.some(t => t.t !== "tr" && t.t !== "cx" && Math.abs(t.x - x) < paso * .8 && Math.abs(t.y - y) < paso * .8);
     for (let r = 0; r < 8; r++) for (const i of [0, ...Array.from({ length: 2 * r }, (_, k) => (k % 2 ? -1 : 1) * Math.ceil((k + 1) / 2))]) for (const [dx, dy] of r ? [[r, i], [-r, i], [i, r], [i, -r]] : [[0, 0]]) { const x = c.x - 36 / P.st.s + dx * paso, y = c.y - 36 / P.st.s + dy * paso * .9; if (!ocupado(x, y)) return { x: x + 36 / P.st.s, y: y + 36 / P.st.s }; }
     return c; }
-  function ponerIcono(P, n, c) { c ??= hueco(P, centro(P)); const id = uid(); antes(P); P.st.items.push({ id, t: "ic", n, c: PALETA[0], x: c.x - 36 / P.st.s, y: c.y - 36 / P.st.s, k: 1 / P.st.s }); selUno(P, id); pintarItems(P); guardar(P); }
+  // con «Con texto» marcado, debajo del icono va una caja de texto con su nombre (centrada; se mueven juntos porque quedan los dos elegidos)
+  const conTexto = () => localStorage.getItem("lienzo-ic-texto") === "1";
+  function ponerIcono(P, n, c, nombre) { c ??= hueco(P, centro(P)); const id = uid(), s = P.st.s; antes(P); P.st.items.push({ id, t: "ic", n, c: PALETA[0], x: c.x - 36 / s, y: c.y - 36 / s, k: 1 / s }); selUno(P, id);
+    if (nombre && conTexto()) { const tx = { id: uid(), t: "tx", x: c.x, y: c.y + 40 / s, k: .8 / s, c: PALETA[0], txt: nombre }; P.st.items.push(tx); pintarItems(P);
+      const nodo = P.mundo.querySelector(`.it.tx[data-id="${tx.id}"]`); if (nodo) tx.x = c.x - nodo.offsetWidth * tx.k / 2; P.sel = null; P.grupo = new Set([id, tx.id]); }
+    pintarItems(P); asa(P); guardar(P); }
   // panel de iconos: buscar por nombre o por categoría; tocar uno lo pega en el centro de lo que ves; arriba, el estilo (dibujo o color)
   function panelIconos() {
     const pn = document.createElement("div"); pn.className = "pnl-ic" + (op.iconos ? " dentro" : ""); let cat = "";
     const conEstilo = typeof ICO.ponerEstilo === "function";
-    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">×</button>`}</div>${conEstilo ? `<div class="estilo" role="group" aria-label="Estilo de los iconos"><button data-est="dibujo">Dibujo</button><button data-est="color">Color</button></div>` : ""}<div class="cats"></div><div class="rej"></div>`;
+    pn.innerHTML = `<div class="cab"><input type="search" placeholder="Buscar: ajo, palillos, gamba…" aria-label="Buscar icono">${op.iconos ? "" : `<button class="x" aria-label="Cerrar">×</button>`}</div>${conEstilo ? `<div class="estilo" role="group" aria-label="Estilo de los iconos"><button data-est="dibujo">Dibujo</button><button data-est="color">Color</button></div>` : ""}<label class="contxt"><input type="checkbox"${conTexto() ? " checked" : ""}> Con texto <small>(pone el nombre debajo)</small></label><div class="cats"></div><div class="rej"></div>`;
+    pn.querySelector(".contxt input").addEventListener("change", e => localStorage.setItem("lienzo-ic-texto", e.target.checked ? "1" : "0"));
     const marcaEst = () => pn.querySelectorAll("[data-est]").forEach(b => b.setAttribute("aria-pressed", String((ICO.estiloIconos?.() || "dibujo") === b.dataset.est)));
     // categorías en un desplegable: con 23 no caben en una fila y la fila no se podía recorrer con ratón
     const CATS = op.recetasIc?.length ? [["Recetas", op.recetasIc], ...ICO.CATEGORIAS] : ICO.CATEGORIAS;   // «Recetas»: un dibujo por receta (lo da la página)
@@ -844,15 +857,15 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     pn.addEventListener("click", async e => {
       if (e.target.closest(".x")) { pn.remove(); return barra(); }
       const es = e.target.closest("[data-est]"); if (es) { try { await ICO.ponerEstilo(es.dataset.est); } catch (err) {} marcaEst(); pinta(); panes.forEach(pintarItems); return barra(); }
-      const b = e.target.closest("[data-ic]"); if (!b || arrastre?.soltado) return; ponerIcono(panes[activo], b.dataset.ic);
+      const b = e.target.closest("[data-ic]"); if (!b || arrastre?.soltado) return; ponerIcono(panes[activo], b.dataset.ic, undefined, b.title);
       if (!op.iconos && matchMedia("(max-width:760px)").matches) { pn.remove(); barra(); } });
     // arrastrar un icono hasta el lienzo: se suelta justo donde lo dejas
     let arrastre = null;
-    pn.addEventListener("pointerdown", e => { e.stopPropagation(); const b = e.target.closest("[data-ic]"); if (!b || e.pointerType === "touch" && !op.iconos) return; arrastre = { n: b.dataset.ic, x0: e.clientX, y0: e.clientY, g: null, soltado: false }; });
+    pn.addEventListener("pointerdown", e => { e.stopPropagation(); const b = e.target.closest("[data-ic]"); if (!b || e.pointerType === "touch" && !op.iconos) return; arrastre = { n: b.dataset.ic, nom: b.title, x0: e.clientX, y0: e.clientY, g: null, soltado: false }; });
     addEventListener("pointermove", e => { if (!arrastre) return; if (!arrastre.g && Math.hypot(e.clientX - arrastre.x0, e.clientY - arrastre.y0) > 6) { arrastre.g = document.createElement("div"); arrastre.g.className = "fantasma"; arrastre.g.style.color = color; arrastre.g.innerHTML = ICO.svgIcono(arrastre.n, 56); document.body.appendChild(arrastre.g); }
       if (arrastre.g) { arrastre.g.style.left = e.clientX + "px"; arrastre.g.style.top = e.clientY + "px"; } });
     addEventListener("pointerup", e => { if (!arrastre) return; const a = arrastre; if (a.g) { a.g.remove(); a.soltado = true; const P = panes.find(p => { const r = p.el.getBoundingClientRect(); return p.el.offsetParent && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
-        if (P) { activo = P.i; marcarActivo(); ponerIcono(P, a.n, aMundo(P, e.clientX, e.clientY)); } setTimeout(() => arrastre = null, 0); } else arrastre = null; });
+        if (P) { activo = P.i; marcarActivo(); ponerIcono(P, a.n, aMundo(P, e.clientX, e.clientY), a.nom); } setTimeout(() => arrastre = null, 0); } else arrastre = null; });
     (op.iconos || raiz).appendChild(pn); marcaEst(); pinta();
   }
   const centro = P => { const r = P.el.getBoundingClientRect(); return aMundo(P, r.left + r.width / 2, r.top + r.height / 2); };

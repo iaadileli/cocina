@@ -187,13 +187,13 @@ export const GUIA_COCINA = {
    "sel": "[data-h='mover']",
    "ruta": "notas",
    "t": "Mover",
-   "txt": "Con esta elegida, arrastras para pasearte por la hoja, y si tocas algo, lo cambias de sitio."
+   "txt": "Con esta elegida, arrastras para pasearte por la hoja, y si tocas algo, lo cambias de sitio. Si tienes varias cosas elegidas, basta con pinchar dentro de su recuadro y arrastrar: se mueven todas."
   },
   "notas.selec": {
    "sel": "[data-h='selec']",
    "ruta": "notas",
    "t": "Seleccionar",
-   "txt": "Toca algo para elegirlo, o arrastra un recuadro alrededor para coger varias cosas a la vez. Encima te sale un menú negro con lo que puedes hacer con ellas."
+   "txt": "Toca algo para elegirlo, o arrastra un recuadro alrededor para coger varias cosas a la vez. Encima te sale un menú negro con lo que puedes hacer con ellas. Para moverlas no hace falta cambiar de herramienta: pincha dentro del recuadro y arrastra. Un clic dentro, sin arrastrar, las suelta."
   },
   "notas.lapiz": {
    "sel": "[data-h='lapiz']",
@@ -261,7 +261,7 @@ export const GUIA_COCINA = {
    "sel": "#iconos-l, [data-h='iconos']",
    "ruta": "notas",
    "t": "Iconos",
-   "txt": "Los **iconos** son más de 400 dibujitos de ingredientes y utensilios para decorar o explicar tus notas. Toca uno y aparece en el centro de lo que ves; en el ordenador también puedes arrastrarlo al lienzo.",
+   "txt": "Los **iconos** son más de 500 dibujitos para decorar o explicar tus notas: uno por cada receta de la web y, además, ingredientes y utensilios. Toca uno y aparece en el centro de lo que ves; en el ordenador también puedes arrastrarlo al lienzo.",
    "haz": "Pruébalo: busca «ajo» y toca el icono.",
    "con": ".pnl-ic"
   },
@@ -277,11 +277,23 @@ export const GUIA_COCINA = {
    "t": "Dibujo o color",
    "txt": "Cambia cómo se ven todos los iconos: solo con línea, en el color que tengas elegido, o a todo color."
   },
+  "notas.iconos-texto": {
+   "sel": ".pnl-ic .contxt",
+   "ruta": "notas",
+   "t": "Con texto",
+   "txt": "Si lo marcas, cada icono que pongas llega con su nombre escrito debajo, en una caja de texto que puedes cambiar o borrar. Quedan elegidos los dos, así que los mueves juntos."
+  },
+  "notas.atajos": {
+   "sel": ".atajos",
+   "ruta": "notas",
+   "t": "Atajos de teclado",
+   "txt": "La lista de teclas que hacen lo mismo que los botones, para ir más rápido con el teclado: **V** mover, **S** seleccionar, **T** texto… Ábrela cuando la necesites y vuelve a plegarla."
+  },
   "notas.iconos-cats": {
    "sel": ".pnl-ic .cats select",
    "ruta": "notas",
    "t": "Tipos de icono",
-   "txt": "Para ver solo un grupo de iconos: verduras, pescados, utensilios…"
+   "txt": "Para ver solo un grupo de iconos: verduras, pescados, utensilios… El primero, **Recetas**, tiene un dibujo por cada receta de la web."
   },
   "notas.deshacer": {
    "sel": "[data-h='deshacer']",
