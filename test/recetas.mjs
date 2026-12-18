@@ -42,6 +42,10 @@ if (!js) mal("index.html: no encuentro el script principal"); else { writeFileSy
 for (const f of ["ejemplos/datos.js", "ejemplos/limpias.js", "ejemplos/compra.js", "ejemplos/sousvide.js", "ejemplos/tecnicas.js"])
   try { execFileSync(process.execPath, ["--check", f], { stdio: "pipe" }); } catch (e) { mal(`${f}: error de sintaxis: ` + String(e.stderr).split("\n").slice(0, 5).join(" ")); }
 
+console.log("Dibujo de cada ingrediente");
+try { const { comprobarIconos } = await import("./iconos.mjs"); const r = comprobarIconos(); for (const m of r.mal) mal(m); for (const m of r.pend) ojo(m); if (!r.mal.length) console.log(`  ${r.n} ingredientes, todos con dibujo en el panel de iconos`); }
+catch (e) { mal("no he podido comprobar los dibujos de los ingredientes: " + e.message); }
+
 const enlace = process.argv[2];
 if (enlace) { console.log("Enlace de la cena");
   const q = new URLSearchParams((enlace.split("#/nueva-cena?")[1] || ""));
