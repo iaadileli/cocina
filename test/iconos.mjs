@@ -1,7 +1,7 @@
 // Cada ingrediente de cada receta tiene su dibujo en el panel de iconos.  node test/iconos.mjs
 // La tabla de reglas está en test/ingredientes-iconos.mjs. Las líneas que juntan varios ingredientes («Para la pasta: 6 chiles, 4 chalotas…») no se miran.
 import { recetas } from "../ejemplos/datos.js"; import { leerIng, clave, sinPasillo } from "../ejemplos/compra.js";
-import { ICONOS, CATEGORIAS } from "../ejemplos/iconos.js"; import { REGLAS, reglaDe } from "./ingredientes-iconos.mjs";
+import { ICONOS, CATEGORIAS } from "../ejemplos/iconos.js"; import { REGLAS, reglaDe } from "./ingredientes-iconos.mjs"; import { DIBUJO, POR_TIPO } from "../ejemplos/iconos-recetas.js";
 export function comprobarIconos(lista = recetas) {
   const enPanel = new Set(CATEGORIAS.flatMap(([, xs]) => xs.map(([id]) => id))), mal = [];
   for (const [re, id] of REGLAS) if (id && !(enPanel.has(id) && ICONOS[id])) mal.push(`la regla ${re} apunta a «${id}», que no está en el panel de iconos`);
@@ -12,6 +12,9 @@ export function comprobarIconos(lista = recetas) {
   for (const r of lista) for (const i of r.ing || []) { const x = leerIng(i); if (x.entera) continue; n++; const g = reglaDe(x.nombre);
     if (g && g[0] && FRESCO.has(catDe[g[0]]) && sinPasillo(clave(x.nombre))) mal.push(`${r.id}: «${x.nombre}» saldría en «Despensa» en la lista de la compra (añádelo a PASILLOS en ejemplos/compra.js)`);
     if (!g) mal.push(`${r.id}: «${x.nombre}» no tiene dibujo (mira test/ingredientes-iconos.mjs)`); else if (g[1]) pend.add(`«${x.nombre}» usa un dibujo parecido (${g[0]}): falta dibujar el suyo`); }
+  // dibujo de cada receta (sección «Recetas» del panel)
+  for (const id of [...Object.values(DIBUJO), ...Object.values(POR_TIPO)]) if (!ICONOS[id]) mal.push(`ejemplos/iconos-recetas.js apunta a «${id}», que no existe`);
+  for (const r of lista) if (!DIBUJO[r.id]) pend.add(`la receta «${r.id}» aún no tiene dibujo propio decidido (sale con el de su tipo)`);
   return { n, mal, pend: [...pend] };
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {

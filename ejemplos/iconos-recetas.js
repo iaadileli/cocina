@@ -1,0 +1,48 @@
+// Qué dibujo lleva cada receta en la sección «Recetas» del panel de iconos de Notas.
+// Varias recetas pueden compartir dibujo (los cuatro nigiris, las salsas por color). La receta que no esté aquí sale con el
+// dibujo de su tipo (POR_TIPO) y test/iconos.mjs avisa con «⚠» de que falta decidir el suyo.
+export const DIBUJO = {
+  // legumbres y tofu
+  "agedashi-tofu": "m-r-agedashi", "fabes-con-verduras": "m-r-fabes", "garbanzos-cocidos": "m-garbanzos", "tofu-steak-tsuyu-ankake": "m-r-tofu-steak",
+  // bases
+  "ajo-frito": "m-r-ajo-frito", "arroz-glutinoso": "m-kratip", "khao-khua": "m-khao-khua", "arroz-jazmin": "m-arroz", "prik-pon": "m-chile-molido",
+  "kapi-tostado": "m-kapi", "tamarindo": "m-tamarindo", "thua-nao-tostado": "m-thua-nao", "tortillas-maiz": "m-tortilla-maiz",
+  // verduras
+  "alboronia": "m-r-alboronia", "ensaladilla-elkano-txiki": "m-r-ensaladilla", "gazpacho-andaluz": "m-gazpacho", "judias-verdes-sichuan": "m-r-judias-wok",
+  // conservas y curados
+  "anchoas-salazon": "m-anchoa", "misozuke-pepino": "m-r-misozuke",
+  // arroces
+  "arroz-sushi": "m-r-shari", "oyakodon": "m-r-donburi",
+  // Tailandia
+  "khao-khluk-kapi": "m-r-arroz-kapi", "kor-moo-yang": "m-r-cerdo-brasa", "phak-bung": "m-r-phak-bung", "khai-dao": "l-egg-fried", "judias-mungo": "m-lentejas",
+  "kaeng-som": "m-r-kaeng-som", "larb-khua": "m-r-larb", "larb-nam-tok-pla-ra": "m-r-larb", "nam-tok-lengua": "m-lengua", "nam-tok-jugoso-neng": "m-r-nam-tok",
+  "nam-tok-magret": "m-r-nam-tok", "nam-ngiao": "m-r-nam-ngiao", "kai-yang": "m-r-kai-yang", "som-tum": "m-r-som-tum", "tom-yum-kung": "m-r-tom-yum",
+  // pescados y mariscos
+  "berberechos-al-vapor": "m-berberecho", "ceviche-peruano": "m-ceviche", "cigalas-a-la-plancha": "m-cigala", "galeras-cocidas": "m-galera",
+  "palometa-nigiri-aburi": "m-nigiri", "palometa-nigiri-kobujime": "m-nigiri", "palometa-nigiri-natural": "m-nigiri", "palometa-nigiri-yubiki": "m-nigiri",
+  "rodaballo-al-horno": "m-rodaballo",
+  // bebidas
+  "cafe-aeropress": "m-aeropress", "cafe-prensa-francesa": "m-prensa-francesa", "chupito-matcha": "m-matcha", "cold-brew-etiopia": "m-r-cold-brew",
+  // carnes
+  "carbonade-flamande-picada": "m-r-carbonade", "cottage-pie-ternera-deshilachada": "m-r-cottage-pie", "curry-verde-tailandes": "m-curry",
+  "mollejas-pollo-sous-vide": "m-molleja", "picantones-rellenos": "m-pollo-asado", "salt-beef-brick-lane": "m-r-salt-beef", "tacos-lengua": "m-taco", "vitello-tonnato": "m-r-vitello",
+  // salsas, por color
+  "prik-nam-pla": "m-r-salsa-vinagre", "prik-nam-som": "m-r-salsa-vinagre", "jaew": "m-r-salsa-roja", "nam-prik-kapi": "m-r-salsa-oscura", "nam-prik-nam-poo": "m-r-salsa-oscura",
+  "nam-prik-noom": "m-r-salsa-verde", "nam-prik-ong": "m-r-salsa-roja", "nam-prik-thua-nao": "m-r-salsa-roja", "ponzu-casera": "m-r-salsa-oscura",
+  "nam-jim-satay": "m-r-salsa-cacahuete", "tzatziki": "m-r-salsa-clara", "nam-jim-khao-man-gai": "m-r-salsa-cacahuete", "nam-jim-kai": "m-r-salsa-roja",
+  "salsa-macha": "m-r-salsa-roja", "salsa-gyudon": "m-r-salsa-oscura", "salsa-verde-asada": "m-r-salsa-verde", "salsa-verde-cruda": "m-r-salsa-verde",
+  "nam-jim-seafood": "m-r-salsa-verde", "tare-yakitori": "m-r-salsa-oscura", "tsuyu-zaru-soba": "m-soba",
+  // huevos
+  "huevos-onsen": "m-r-onsen", "yemas-curadas-soja": "m-yema",
+  // fermentos
+  "nukadoko": "m-nukadoko", "shio-koji": "m-koji", "vinagre-frutas": "m-tarro-tela",
+  // caldos y sopas
+  "sopa-palometa": "m-r-ushiojiru", "tororo-jiru": "m-nagaimo",
+  // pastas
+  "spaghetti-alle-vongole": "m-r-vongole",
+};
+export const POR_TIPO = { salsas: "m-r-salsa-roja", carnes: "l-beef", bases: "h-jar", bebidas: "l-glass-water", verduras: "m-zanahoria", "pescados-y-mariscos": "l-fish",
+  "legumbres-y-tofu": "m-alubias", fermentos: "m-tarro-airlock", arroces: "m-arroz", huevos: "l-egg", "caldos-y-sopas": "m-caldo", pastas: "m-espagueti", "conservas-y-curados": "m-tarro-conserva" };
+export const dibujoDeReceta = r => DIBUJO[r.id] || POR_TIPO[r.tipo] || "h-plate";
+// la lista para el panel: [[id del dibujo, título corto], …], por orden alfabético
+export const iconosDeRecetas = recetas => recetas.map(r => [dibujoDeReceta(r), r.titulo.split(/ \(|: /)[0]]).sort((a, b) => a[1].localeCompare(b[1], "es"));

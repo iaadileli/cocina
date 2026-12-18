@@ -46,9 +46,15 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   - La combinación del día («un lomo de cada manera») **no es una receta: es la cena**. Se monta con el enlace, dando a cada plato su parte (ver abajo).
   - Antes de crear una receta, busca si ya existe (`arroz-sushi`, salsas, caldos…) y úsala.
 - **Ingredientes que suman bien:** el mismo ingrediente, escrito exactamente igual en todas las recetas (por ejemplo `"palometa roja"`, con el tamaño en la nota). Así, en una cena, la lista de la compra lo suma en una sola línea. No pongas comas en `txt`: la lista corta el nombre en la primera coma.
-- **Cada ingrediente, con su dibujo.** `node test/recetas.mjs` comprueba también que cada ingrediente tiene dibujo en el panel de iconos de Notas. Si dice «no tiene dibujo», abre `test/ingredientes-iconos.mjs`:
-  - si ya hay un dibujo que es esa misma cosa, añade una regla hacia él;
-  - si no lo hay, añade la regla hacia el más parecido marcada como `"pendiente"` y **dilo en la respuesta final** («falta el dibujo de…»). Los dibujos nuevos se hacen en el Mac (`herramientas/`, que no está en el repo).
+- **Dibujos: avisa siempre de los que faltan.** `node test/recetas.mjs` comprueba que cada ingrediente tiene dibujo en el panel de iconos de Notas y que cada receta tiene el suyo en la sección «Recetas» del panel.
+  - «✗ … no tiene dibujo» (ingrediente): abre `test/ingredientes-iconos.mjs`. Si ya hay un dibujo que es esa misma cosa, añade una regla hacia él; si no, añade la regla hacia el más parecido marcada como `"pendiente"`.
+  - «✗ … saldría en Despensa»: añade el ingrediente a su pasillo en `PASILLOS`, en `ejemplos/compra.js`.
+  - «⚠ la receta … aún no tiene dibujo propio»: es normal en una receta nueva; sale con el dibujo de su tipo. No hace falta tocar nada.
+  - Los dibujos nuevos solo se pueden hacer en el Mac (`herramientas/` no está en el repo). Por eso, **si queda algún «⚠» de dibujos, dilo en la respuesta final**: «Faltan los dibujos de: …».
+- **Si estás en el Mac** (existe la carpeta `herramientas/`): antes de cualquier commit ejecuta `node test/iconos.mjs`. Cada «⚠» es un dibujo pendiente de una receta subida desde otro sitio: hazlo en ese mismo commit.
+  - Ingrediente: dibújalo en `herramientas/mios-iconos-4.mjs`, apúntalo en `herramientas/catalogo-iconos.mjs` y quita el `"pendiente"` de su regla.
+  - Receta: asígnale un dibujo en `ejemplos/iconos-recetas.js`; si el plato se reconoce, dibújalo en `herramientas/mios-iconos-5.mjs`, y si no, usa el de su familia (las salsas van por color).
+  - Después, `node herramientas/construir-iconos.mjs`, y mira cómo quedan antes de publicar.
 - **No inventes.** Tiempos, temperaturas, proporciones y técnicas sacados de fuentes fiables y nombradas en `intro` (libros, Serious Eats, Just One Cookbook, Rocook, Baldwin para sous vide…). Si no lo sabes, dilo.
 - **Seguridad alimentaria siempre:**
   - Pescado crudo o poco hecho: congelarlo antes por el anisakis. En casa, la AESAN recomienda −15 °C o menos al menos 4 días (contando 5 desde que entra en el congelador), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. El soplete o un escaldado rápido no bastan: hace falta llegar a 60 °C en el centro durante 1 min. Que salga en `claves`.
