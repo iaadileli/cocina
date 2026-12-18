@@ -89,15 +89,15 @@ const CSS = `
 .gu-pie kbd{font:inherit;font-weight:700;border:1px solid #c9c9c3;padding:0 4px;background:#fff}
 .gu-pill{border-top-width:2px;padding:8px 14px;font-weight:800;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:42px}
 .gu-pill i{width:10px;height:10px;background:var(--gu-luz);outline:2px solid var(--gu-tinta)}
-/* fucsia: el único color que no usa ninguna sección de la web, para que el interruptor destaque en todas */
-.gu-int{display:flex;align-items:center;gap:14px;width:390px;min-height:56px;padding:8px 14px;cursor:pointer;font-family:inherit;background:#d4006a;color:#fff;border:2px solid #fff;box-shadow:0 0 0 3px #d4006a,0 6px 18px rgba(0,0,0,.35)}
+/* verde lima neón: un color que no usa ninguna sección de la web, para que el interruptor destaque en todas */
+.gu-int{display:flex;align-items:center;gap:14px;width:390px;min-height:56px;padding:8px 14px;cursor:pointer;font-family:inherit;background:#c6ff00;color:#111;border:2px solid #111;box-shadow:0 0 0 3px #c6ff00,0 6px 18px rgba(0,0,0,.35)}
 .gu-int[hidden]{display:none}
 .gu-int span{flex:1;min-width:0}.gu-int b{display:block;font-size:16px;font-weight:800;line-height:1.2}.gu-int small{display:block;font-size:12.5px;line-height:1.3;margin-top:2px}
-.gu-int i{flex:none;width:54px;height:30px;border:2px solid #fff;position:relative;background:transparent;box-sizing:border-box}
-.gu-int i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;transition:left .15s}
-.gu-int[aria-checked=true] i{background:#fff}.gu-int[aria-checked=true] i::after{left:27px;background:#d4006a}
+.gu-int i{flex:none;width:54px;height:30px;border:2px solid #111;position:relative;background:transparent;box-sizing:border-box}
+.gu-int i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#111;transition:left .15s}
+.gu-int[aria-checked=true] i{background:#111}.gu-int[aria-checked=true] i::after{left:27px;background:#c6ff00}
 .gu-int.mini{width:auto;min-height:46px;gap:10px}.gu-int.mini small{display:none}.gu-int.mini b{font-size:14px}.gu-int.mini i{width:44px;height:26px}.gu-int.mini i::after{width:16px;height:16px}.gu-int.mini[aria-checked=true] i::after{left:21px}
-.gu-int:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.gu-int:focus-visible{outline:3px solid #c6ff00;outline-offset:5px}
 @media (max-width:760px){
   .gu-panel{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:60svh}
   .gu-int:not(.mini){left:8px;width:auto}
