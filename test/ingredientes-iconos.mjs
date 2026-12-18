@@ -13,16 +13,16 @@ export const REGLAS = [
   [/caldo|dashi/, "m-caldo"],
   // aceites, vinagres y salsas de botella
   [/aceitunas?/, "m-aceituna"], [/aceite|aove/, "m-aceite"], [/vinagre|kurozu/, "m-vinagre"],
-  [/salsa de ostra/, "m-salsa-ostras"], [/salsa de pescado|prik nam pla/, "m-salsa-pescado"], [/brotes? de soja/, "m-brotes-soja"], [/soja|maggi/, "m-salsa-soja"],
+  [/salsa de ostra/, "m-salsa-ostras"], [/worcestershire|salsa inglesa|salsa perrins/, "m-worcestershire"], [/salsa de pescado|prik nam pla/, "m-salsa-pescado"], [/brotes? de soja/, "m-brotes-soja"], [/soja|maggi/, "m-salsa-soja"],
   [/mirin/, "m-mirin"], [/sake/, "m-sake"], [/vino/, "l-bottle-wine"], [/cerveza/, "l-beer"],
-  [/leche de coco/, "h-milk-coconut"], [/leche evaporada/, "l-can"],
+  [/leche de coco/, "h-milk-coconut"], [/^leche (entera|semi|desnatada)|^leche$/, "h-milk-bottle"], [/leche evaporada/, "l-can"],
   // sales, azúcares y polvos
   [/sal en escamas|escamas de sal/, "m-sal-escamas"], [/sal (gruesa|gorda|marina|de cura)/, "m-sal-gruesa"], [/^sal\b/, "t-salt"],
   [/azucar de palma/, "m-azucar-palma"], [/azucar|eritritol/, "m-azucar"], [/miel/, "h-honey-02"],
   [/katakuriko|fecula/, "m-fecula"], [/harina/, "m-harina"], [/levadura/, "m-levadura"], [/koji/, "m-koji"], [/salvado de arroz/, "m-nukadoko"],
   [/bicarbonato|acido citrico/, "h-jar"],
   // especias
-  [/pimienta de sichuan/, "m-pimienta-sichuan"], [/pimienta/, "m-pimienta"], [/pimenton/, "m-pimenton"], [/comino/, "m-comino"],
+  [/pimienta de sichuan/, "m-pimienta-sichuan"], [/pimienta/, "m-pimienta"], [/pimenton/, "m-pimenton"], [/comino/, "m-comino"], [/nuez moscada/, "m-nuez-moscada"],
   [/semillas? de cilantro/, "m-semillas-cilantro"], [/mostaza/, "m-mostaza"], [/clavo/, "m-clavo"], [/canela/, "m-canela"],
   [/enebro/, "m-enebro"], [/azafran/, "m-azafran"], [/laurel/, "m-laurel"], [/tomillo/, "m-tomillo"],
   // pastas y fermentos
@@ -43,7 +43,7 @@ export const REGLAS = [
   [/berenjenas? guisante/, "m-berenjena-guisante"], [/berenjenas? tailandesa/, "m-berenjena-thai"], [/berenjena/, "m-berenjena"],
   [/espinacas? de agua/, "m-espinaca-agua"], [/espinaca/, "m-espinacas"], [/acelga/, "h-leafy-green"], [/lechuga/, "m-lechuga"], [/\bcol\b/, "m-col"],
   [/calabacin/, "m-calabacin"], [/calabaza/, "m-calabaza"], [/pepino/, "m-pepino"], [/zanahoria/, "m-zanahoria"], [/daikon/, "m-daikon"],
-  [/nagaimo/, "m-nagaimo"], [/camote|boniato/, "m-boniato"], [/patata/, "m-patata"], [/choclo|maiz/, "m-maiz"], [/judias? verdes?/, "m-judia-verde"],
+  [/nagaimo/, "m-nagaimo"], [/camote|boniato/, "m-boniato"], [/patata/, "m-patata"], [/choclo|maiz/, "m-maiz"], [/judias? verdes?/, "m-judia-verde"], [/guisante/, "m-guisantes"],
   [/bambu/, "m-bambu"], [/apio/, "m-apio"], [/puerro/, "m-puerro"], [/champinon/, "h-mushroom"], [/alcaparra/, "m-alcaparras"], [/wasabi/, "m-wasabi"],
   [/papaya/, "m-papaya"], [/mango/, "l-mango"], [/fruta/, "l-apple"], [/^verduras?\b/, "m-zanahoria"],
   // frutos secos y semillas
