@@ -460,6 +460,18 @@ export const GUIA_COCINA = {
    "t": "A qué comida va",
    "txt": "Sale cuando tienes más de una comida pendiente: elige aquí a cuál quieres añadir el plato. Si solo tienes una, no aparece, porque no hay nada que elegir."
   },
+  "receta.pieza": {
+   "sel": ".pieza",
+   "ruta": "receta",
+   "t": "Ajustar a lo que pesa mi pieza",
+   "txt": "Si tu pieza no pesa lo que dice la receta, elige el ingrediente, escribe cuánto tienes y toca «Ajustar»: todas las cantidades cambian en la misma proporción. Los tiempos de cocción no cambian en proporción, así que vigila el punto. «Quitar» vuelve a la receta original."
+  },
+  "receta.imprimir": {
+   "sel": ".rec [data-imprimir]",
+   "ruta": "receta",
+   "t": "Imprimir",
+   "txt": "Abre la ventana de imprimir del navegador con la receta limpia, sin menús ni botones. Desde ahí también puedes guardarla en PDF."
+  },
   "receta.bitacora": {
    "sel": ".bita",
    "ruta": "receta",
@@ -1265,6 +1277,12 @@ export const GUIA_COCINA = {
    "t": "Mi glosario",
    "txt": "Las palabras que vas aprendiendo, explicadas con tus palabras. Quedan ordenadas por orden alfabético."
   },
+  "cn.carta": {
+   "sel": ".bt-carta",
+   "ruta": "compra",
+   "t": "Carta para la mesa",
+   "txt": "Una hoja con el nombre de la comida, la fecha y cada plato con su dibujo, lista para imprimir o guardar en PDF y ponerla en la mesa. Las salsas y las bases van juntas en una línea al final."
+  },
   "cn.gente": {
    "sel": ".gente-d",
    "ruta": "compra",
@@ -1357,6 +1375,9 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-19e", "t": "Ajustar a lo que pesa tu pieza", "txt": "En la receta, debajo de «Para»: dices cuánto pesa lo que tienes (la lengua, el morcillo…) y todo lo demás se ajusta.", "pieza": "receta.pieza" },
+  { "f": "2026-12-19e", "t": "Carta para la mesa", "txt": "En cada comida, una hoja para imprimir con los platos y sus dibujos.", "pieza": "cn.carta" },
+  { "f": "2026-12-19e", "t": "Imprimir una receta", "txt": "Botón «Imprimir» en cada receta: sale limpia, y también vale para guardarla en PDF.", "pieza": "receta.imprimir" },
   { "f": "2026-12-19d", "t": "Retos, preguntas y glosario", "txt": "En Aprender hay una pestaña nueva. Los retos («3 veces: arroces») cuentan solos lo que cocinas. Las preguntas abiertas se pueden enlazar a una receta. Y un glosario con tus palabras.", "ir": "#/aprender/cuaderno" },
   { "f": "2026-12-19d", "t": "Quién viene y qué no come", "txt": "En cada comida apuntas a tus invitados con lo que no comen. Si un plato lleva algo de eso, te avisa.", "pieza": "cn.gente" },
   { "f": "2026-12-19d", "t": "Idea rápida", "txt": "El botón negro «+» de arriba, junto a la guía, apunta una nota en «Ideas sueltas» sin salir de donde estás.", "pieza": "cab.idea" },
