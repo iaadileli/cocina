@@ -189,6 +189,8 @@ header nav a[aria-current=true]{border-bottom-color:var(--acento)}
 .fecha-c{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--gris)}
 .fecha-c input{font:inherit;border:1px solid var(--linea);background:#fff;padding:3px 6px;color:var(--tinta)}
 .hecha{border:2px solid var(--tinta);background:#fff;font-weight:700;padding:4px 10px;cursor:pointer;color:var(--tinta)}.hecha[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
+a.hecha{text-decoration:none;display:inline-flex;align-items:center}
+.ac-sel{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gris)}.ac-sel select{font:inherit;font-weight:700;color:var(--tinta);border:2px solid var(--tinta);background:#fff;min-height:36px;padding:0 6px;max-width:220px}
 .memo{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--linea)}
 .memo span{display:flex;gap:4px;align-items:center}.memo small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-right:2px}
 .memo button{border:1px solid var(--tinta);background:#fff;font-size:12px;font-weight:700;padding:2px 8px;cursor:pointer}.memo button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
@@ -645,7 +647,7 @@ function saberHTML(x) {
 function receta(x) {
   const esR = x.s === "recetas", m = marcasDe(x.id), corto = x.titulo.split(/[:(]/)[0].trim();
   $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/${x.s}">← ${esR ? "Recetas" : "Utensilios"}</a>${x.s === "utensilios" ? ` · <a href="#/cocina">Mi cocina</a>` : ""}<br>${esc(x.pais || "")}${x.sale && !C.porRaciones(x) ? "<br>" + esc(x.sale) : ""}</div><h1>${esc(x.titulo)}</h1>
-      ${esR ? `<div class="acc-r">${x.pasos.length ? `<button class="cocinar" data-cocinar="${x.id}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Cocinar paso a paso</button>` : ""}<button class="fav" data-fav="${x.id}" aria-pressed="${esFav(x.id)}">${esFav(x.id) ? "★ Favorita" : "☆ Favorita"}</button>${paraCena(x) ? (cenaAbierta()?.platos.some(p => p.id === x.id) ? `<button data-acompra>✓ En «${esc(cenaAbierta().nombre)}» · ver</button>` : cenaAbierta() ? `<button data-acompra>+ Añadir a «${esc(cenaAbierta().nombre)}»</button>` : `<button data-acompra>+ Añadir a una comida nueva</button>`) : ""}<button data-aaprender="${x.id}">+ Quiero aprenderla</button>${F.esLarga(x) ? (coc.fermentos.some(f => !f.terminado && f.receta === x.id) ? `<a class="bt-a" href="#/cocina">✓ En marcha · ver</a>` : `<button data-enmarcha="${x.id}">+ Ponerla en marcha</button>`) : ""}<span class="a-ok" id="a-cmp-ok"></span></div>${ultimaVez(x)}` : ""}
+      ${esR ? `<div class="acc-r">${x.pasos.length ? `<button class="cocinar" data-cocinar="${x.id}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Cocinar paso a paso</button>` : ""}<button class="fav" data-fav="${x.id}" aria-pressed="${esFav(x.id)}">${esFav(x.id) ? "★ Favorita" : "☆ Favorita"}</button>${paraCena(x) ? selComida() + (cenaAbierta()?.platos.some(p => p.id === x.id) ? `<button data-acompra>✓ En «${esc(cenaAbierta().nombre)}» · ver</button>` : cenaAbierta() ? `<button data-acompra>+ Añadir a «${esc(cenaAbierta().nombre)}»</button>` : `<button data-acompra>+ Añadir a una comida nueva</button>`) : ""}<button data-aaprender="${x.id}">+ Quiero aprenderla</button>${F.esLarga(x) ? (coc.fermentos.some(f => !f.terminado && f.receta === x.id) ? `<a class="bt-a" href="#/cocina">✓ En marcha · ver</a>` : `<button data-enmarcha="${x.id}">+ Ponerla en marcha</button>`) : ""}<span class="a-ok" id="a-cmp-ok"></span></div>${ultimaVez(x)}` : ""}
       ${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}${x.explica ? `<dl class="explica"><dt>Qué es</dt><dd>${inl(x.explica.que)}</dd><dt>A qué sabe</dt><dd>${inl(x.explica.sabor)}</dd><dt>Con qué</dt><dd>${inl(x.explica.con)}</dd></dl>` : ""}</div>
     ${x.ing.length ? `<div class="ing" id="ing" data-id="${x.id}">${esR ? ingHTML(x) : `<h3>Ingredientes</h3><ul>${x.ing.map(i => `<li><b>${esc(i.cant)}</b><span>${inl(i.txt)}</span></li>`).join("")}</ul>`}</div>` : ""}
     <div class="pas">${x.pasos.length ? `<h3>Elaboración${esR ? ` <span class="pista-t">Toca un paso para tacharlo · toca un tiempo para poner un temporizador</span>` : ""}</h3><ol>${x.pasos.map((p, i) => { const t = tiempoDe(p.min);
@@ -849,6 +851,16 @@ const paraCena = r => r && !NO_CENA.has(r.id) && !["bebidas", "fermentos"].inclu
 const APORTO = [[1, "Toda la comida"], [1 / 2, "La mitad"], [1 / 4, "Un cuarto"], ["plato", "Llevo un plato"]];
 const aporteF = c => c.aporto === "plato" ? 1 / 3 : (c.aporto ?? 1);
 const PAS = ["Verdura, fruta y hierbas", "Carne", "Pescado y marisco", "Huevos y lácteos", "Asiático", "Despensa"];
+// en la receta: con varias comidas pendientes, un desplegable para elegir a cuál va; con una sola, no hace falta
+const pendientes = () => cmp.cenas.filter(x => !x.hecha).sort((a, b) => (a.fecha || "9").localeCompare(b.fecha || "9"));
+const selComida = () => { const ps = pendientes(), ab = cenaAbierta(); return ps.length > 1 ? `<label class="ac-sel">Comida <select data-acsel aria-label="A qué comida va">${ps.map(c => `<option value="${c.id}"${c.id === ab?.id ? " selected" : ""}>${esc(c.nombre)}${c.fecha ? " · " + fechaCorta(c.fecha) : ""}</option>`).join("")}</select></label>` : ""; };
+const txtAnadir = id => { const ab = cenaAbierta(); return ab?.platos.some(p => p.id === id) ? `✓ En «${ab.nombre}» · ver` : ab ? `+ Añadir a «${ab.nombre}»` : "+ Añadir a una comida nueva"; };
+// lienzo de una comida: se crea con su nombre y, de arranque, el título, la fecha y los platos que ya tenga
+function lienzoDeComida(c) { const id = nuevoLienzo(c.nombre), col = "#111111", u = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const lin = [[c.fecha ? fechaCorta(c.fecha) : "", c.hora || "", c.comensales + " personas"].filter(Boolean).join(" · "), ...c.platos.map(p => "– " + (p.otro ? p.otro + (p.quien ? " (" + p.quien + ")" : "") : rec(p.id)?.titulo.split(/ \(|: /)[0] || p.id))];
+  const st = { x: 40, y: 60, s: 1, items: [{ id: u(), t: "tx", x: 20, y: 0, k: 2.4, c: col, txt: c.nombre }, { id: u(), t: "tx", x: 24, y: 80, k: 1, c: col, txt: lin.join("\n") }] };
+  try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); window.nubeN?.marcar("ejemplos-lienzo-" + id); } catch (e) {}
+  c.lienzo = id; guardarC(); return id; }
 function nuevaCena(nombre = "Comida nueva") { const c = { id: Date.now().toString(36), nombre, comensales: 4, tengo: [], platos: [] }; cmp.cenas.unshift(c); cmp.sel = c.id; guardarC(); return c; }
 // al entrar en la sección se abre la próxima comida, no una ya hecha ni una de un día pasado; si no queda ninguna abierta, una nueva
 function alEntrarComidas() { const hoy = hoyISO(), sirve = x => x && !x.hecha && !(x.fecha && x.fecha < hoy); if (sirve(cenaSel())) return;
@@ -886,7 +898,7 @@ function compra0() {
     ${cmp.cenas.some(x => x.hecha) ? `<details class="pasadas-d"${c.hecha ? " open" : ""}><summary>Ya hechas (${cmp.cenas.filter(x => x.hecha).length})</summary><div class="cenas pasadas">${cmp.cenas.filter(x => x.hecha).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).map(chipCena(c)).join("")}</div></details>` : ""}
     <section class="cena">
       <input class="cn-nom" data-cnom value="${esc(c.nombre)}" aria-label="Nombre de la comida">
-      <div class="fecha-c"><label>Fecha <input type="date" data-cfecha value="${esc(c.fecha || "")}"></label><label>Hora <input type="time" data-chora value="${esc(c.hora || "")}"></label><button class="hecha" data-checha aria-pressed="${!!c.hecha}">${c.hecha ? "✓ Hecha" : "¿Ya la hicisteis?"}</button></div>
+      <div class="fecha-c"><label>Fecha <input type="date" data-cfecha value="${esc(c.fecha || "")}"></label><label>Hora <input type="time" data-chora value="${esc(c.hora || "")}"></label><button class="hecha" data-checha aria-pressed="${!!c.hecha}">${c.hecha ? "✓ Hecha" : "¿Ya la hicisteis?"}</button>${c.lienzo && lienzos().some(l => l.id === c.lienzo) ? `<a class="hecha lz-c" href="#/notas/${c.lienzo}">Abrir su lienzo →</a>` : `<button class="hecha lz-c" data-clienzo>+ Crear lienzo</button>`}</div>
       <div class="aporto"><small>Qué haces tú</small>${APORTO.map(([v, n]) => `<button data-aporto="${v}" aria-pressed="${(c.aporto ?? 1) === v || String(c.aporto ?? 1) === String(v)}">${n}</button>`).join("")}</div>
       <div class="pers grande"><small>Comensales</small><button data-pers="-1" aria-label="Uno menos">−</button><b>${c.comensales}</b><button data-pers="1" aria-label="Uno más">+</button>${L.length ? `<button class="ir-lista" data-irlista>Lista de la compra (${L.filter(l => !tengo.has(l.clave)).length + rep.length}) ↓</button>` : ""}</div>
       ${c.hecha ? `<p class="pie cerrada">Comida hecha: ya no se le añaden platos. Si la marcaste sin querer, toca «✓ Hecha».</p>` : `<div class="anadir">${pickHTML("cena")}</div>`}
@@ -1100,6 +1112,7 @@ function compraClic(e) {
   if ((v = d("gv"))) { gV = v.gv; vacio(); $("[data-qv]").focus(); return true; }
   if ((v = d("csel"))) { cmp.sel = v.csel; guardarC(); compra(); return true; }
   if (d("cnueva")) { nuevaCena(); compra(); $(".cn-nom").select(); return true; }
+  if (d("clienzo")) { location.hash = "#/notas/" + lienzoDeComida(cenaSel()); return true; }
   if (d("cborrar")) { const fin = borrado(cmp, guardarC, `Comida «${cenaSel().nombre}» borrada`); setTimeout(fin, 0); cmp.cenas = cmp.cenas.filter(c => c.id !== cenaSel().id); if (!cmp.cenas.length) nuevaCena(); cmp.sel = cmp.cenas[0].id; guardarC(); compra(); return true; }
   if ((v = d("pers"))) { const c = cenaSel(); c.comensales = Math.max(1, Math.min(60, c.comensales + +v.pers)); guardarC(); compra(); return true; }
   if ((v = d("parte"))) { const [i, x] = v.parte.split(":"); const pl = cenaSel().platos[i]; pl.parte = +x; pl.aMano = true; guardarC(); compra(); return true; }
@@ -1110,7 +1123,7 @@ function compraClic(e) {
     escala[x.id] = Math.max(1, Math.min(60, n + +v.rp)); if (base && escala[x.id] === base) delete escala[x.id]; if (!base && escala[x.id] === 1) delete escala[x.id]; $("#ing").innerHTML = ingHTML(x); return true; }
   if (d("acompra")) { const x = rec($("#ing").dataset.id), ab = cenaAbierta(); if (ab?.platos.some(p => p.id === x.id)) { cmp.sel = ab.id; guardarC(); location.hash = "#/compra"; return true; } const c = ab || nuevaCena(); cmp.sel = c.id; const ok = anadirPlato(c, x.id);
     if (escala[x.id] && C.porRaciones(x) && c.platos.length === 1) { c.comensales = escala[x.id]; c.platos[0].parte = 1; guardarC(); }
-    $("#a-cmp-ok").innerHTML = (ok ? "Añadida. " : "Ya estaba. ") + `<a href="#/compra">Ver la comida →</a>`; return true; }
+    $("#a-cmp-ok").innerHTML = (ok ? "Añadida. " : "Ya estaba. ") + `<a href="#/compra">Ver la comida →</a>`; const b = $("[data-acompra]"); if (b) b.textContent = txtAnadir(x.id); return true; }
   return false;
 }
 // ── Técnica: catálogo por categorías; cada técnica tiene su ficha ──
@@ -1415,6 +1428,7 @@ document.addEventListener("change", e => {
     guardarC(); compra(); }
   if (t.dataset.repuesto != null) { const d = enDespensa(t.dataset.repuesto); if (d) { d.e = "hay"; guardarK(); } compra(); }
   if (t.dataset.cocultar != null) { cmp.ocultar = t.checked; guardarC(); compra(); }
+  if (t.dataset.acsel != null) { cmp.sel = t.value; guardarC(); const b = $("[data-acompra]"), i = $("#ing")?.dataset.id; if (b && i) b.textContent = txtAnadir(i); $("#a-cmp-ok").textContent = ""; return; }
   if (t.dataset.cfecha != null) { cenaSel().fecha = t.value; guardarC(); compra(); }
   if (t.dataset.chora != null) { cenaSel().hora = t.value; guardarC(); compra(); }
   if (t.dataset.cinv != null) { cenaSel().invitados = t.value; guardarC(); }

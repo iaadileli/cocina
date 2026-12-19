@@ -454,6 +454,12 @@ export const GUIA_COCINA = {
    "t": "Añadir a la comida",
    "txt": "Mete este plato en la comida que tengas abierta en Comidas, y así sus ingredientes van a tu lista de la compra. Si ya estaba en esa comida, el botón te lleva a ella. Las comidas que ya marcaste como hechas no cuentan: si no hay ninguna abierta, crea una nueva."
   },
+  "receta.comida-sel": {
+   "sel": ".ac-sel",
+   "ruta": "receta",
+   "t": "A qué comida va",
+   "txt": "Sale cuando tienes más de una comida pendiente: elige aquí a cuál quieres añadir el plato. Si solo tienes una, no aparece, porque no hay nada que elegir."
+  },
   "receta.aprender": {
    "sel": "[data-aaprender]",
    "ruta": "receta",
@@ -944,6 +950,12 @@ export const GUIA_COCINA = {
    "ruta": "compra",
    "t": "¿Ya la hicisteis?",
    "txt": "Tócalo cuando la comida ya haya pasado. Así puedes apuntar qué tal salió cada plato y si sobró, y la comida pasa a «Ya hechas». Si no tenía fecha, se le pone la de hoy."
+  },
+  "cn.lienzo": {
+   "sel": ".lz-c",
+   "ruta": "compra",
+   "t": "El lienzo de esta comida",
+   "txt": "Crea en Notas un **lienzo** con el nombre de la comida, y dentro la fecha y los platos que lleve, para que apuntes y dibujes lo que quieras sobre ella. Una vez creado, el botón te lleva a él."
   },
   "cn.aporto": {
    "sel": ".aporto",
