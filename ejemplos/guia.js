@@ -86,6 +86,11 @@ const CSS = `
 .gu-seguir{margin-top:12px}
 .gu-nada{font-size:14px;color:#4a4a46;padding:8px 0}
 .gu-pie{margin-top:12px;font-size:12.5px;color:#4a4a46}
+.gu-nov{display:flex;align-items:center;gap:7px;margin:16px 0 0 auto;border:1px solid #111;background:#fff;color:#111;font:inherit;font-size:13px;font-weight:700;padding:5px 10px;cursor:pointer}
+.gu-nov i{width:10px;height:10px;border-radius:50%;background:#c9c9c3}.gu-nov.hay i{background:#c8321f}
+.gu-nv{padding:10px 0;border-bottom:1px solid #d6d6d2}.gu-nv.nuevo{border-left:4px solid #c8321f;padding-left:10px}
+.gu-nv b{font-size:15px}.gu-nv p{margin:3px 0 6px;font-size:13.5px;line-height:1.4;color:#3d3d3a}.gu-novs .gu-dia{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#77776f;margin:14px 0 0}
+.gu-novs a.gu-b{display:inline-block;text-decoration:none}
 .gu-pie kbd{font:inherit;font-weight:700;border:1px solid #c9c9c3;padding:0 4px;background:#fff}
 .gu-pill{border-top-width:2px;padding:8px 14px;font-weight:800;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:42px}
 .gu-pill i{width:10px;height:10px;background:var(--gu-luz);outline:2px solid var(--gu-tinta)}
@@ -321,10 +326,16 @@ export function montarGuia(o) {
       ${aqui.length ? `<h3>Aquí puedes</h3><ul class="gu-ts">${aqui.map(fila).join("")}</ul>` : ""}
       ${resto.length ? `<details class="gu-mas"${aqui.length ? "" : " open"}><summary>Todo lo que puedes hacer (${ts.length})</summary><ul class="gu-ts">${resto.map(fila).join("")}</ul></details>` : ""}
       ${(D.problemas || []).length ? `<details class="gu-mas"><summary>Algo no va</summary><ul class="gu-ts">${D.problemas.map(filaPb).join("")}</ul></details>` : ""}
+      ${(D.novedades || []).length ? `<button class="gu-nov${D.novedades[0].f > (localStorage.getItem(clave + "-nov") || "") ? " hay" : ""}" data-gu="novedades"><i></i>Últimos cambios</button>` : ""}
       <p class="gu-pie">Si te tapo algo, pliégame con <b>–</b>. Para salir: la <b>×</b>${matchMedia("(hover:hover)").matches ? `, la tecla <kbd>Esc</kbd>` : ""} o el mismo botón <b>?</b> con el que entraste.</p>`;
     }
     panel._res = resultados;
   }
+  // últimos cambios de la web, del más nuevo al más viejo; «Enséñamelo» lleva a la pieza
+  function verNovedades() { const ns = D.novedades || [], visto = localStorage.getItem(clave + "-nov") || ""; if (ns[0]) localStorage.setItem(clave + "-nov", ns[0].f);
+    const dia = f => new Date(f.slice(0, 10) + "T12:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" }); let ant = "";
+    panel.querySelector(".gu-res").innerHTML = `<button class="gu-l" data-gu="nov-volver">← Volver a la guía</button><h3>Últimos cambios</h3><div class="gu-novs">${ns.map(n => { const d = dia(n.f), h = d !== ant ? `<p class="gu-dia">${esc(d)}</p>` : ""; ant = d;
+      return `${h}<div class="gu-nv${n.f > visto ? " nuevo" : ""}"><b>${esc(n.t)}</b><p>${fmt(n.txt)}</p>${n.pieza && P[n.pieza] ? `<button class="gu-b" data-gu-pieza="${esc(n.pieza)}">Enséñamelo →</button>` : n.ir ? `<a class="gu-b" href="${esc(n.ir)}">Llévame →</a>` : ""}</div>`; }).join("")}</div>`; panel.scrollTop = 0; }
   // buscador de la guía: tareas, problemas y piezas (lo de esta página primero)
   function buscarGuia(txt) {
     const todas = llano(txt).split(/\s+/).filter(w => w.length > 1), utiles = todas.filter(w => !VACIAS.has(w)), ws = utiles.length ? utiles : todas; if (!ws.length) return "";
@@ -525,6 +536,8 @@ export function montarGuia(o) {
     if (g.dataset.guPieza) return irAPieza(g.dataset.guPieza);
     const a = g.dataset.gu;
     if (a === "salir") return apagar();
+    if (a === "novedades") return verNovedades();
+    if (a === "nov-volver") return verPanel();
     if (a === "plegar") { plegado = true; sessionStorage.setItem(clave + "-plegado", "1"); return verPanel(); }
     if (a === "recorrido") { const pg = pagina(); if (pg) empezar({ tipo: "recorrido", id: pg.id, t: pg.nombre, pasos: pg.recorrido.filter(k => P[k]).map(k => ({ pieza: k })) }); return; }
     if (a === "cfich") return cerrarFicha();

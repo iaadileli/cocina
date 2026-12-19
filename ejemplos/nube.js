@@ -116,8 +116,10 @@ async function subirMedios() {
   if (!user || !B) return; if (subiendo) { otraVez = true; return; } subiendo = true;
   try {
     const hechos = new Set(meta.subidos);
-    // las fotos del punto de sous vide
-    for (const xs of Object.values(jp(localStorage.getItem(DOCS.svfotos), {}).fotos || {})) for (const t of xs) { if (hechos.has(t.id)) continue;
+    // las fotos del punto de sous vide y las de la bitácora (comidas hechas e intentos de Aprender)
+    const cm = jp(localStorage.getItem(DOCS.compra), {}).cenas || [], ap = jp(localStorage.getItem(DOCS.aprender), {}).platos || [];
+    const bita = [...cm.flatMap(c => [...(c.fotos || []), ...(c.platos || []).flatMap(p => p.fotos || [])]), ...ap.flatMap(a => (a.intentos || []).flatMap(t => t.fotos || []))].map(id => ({ id }));
+    for (const xs of [...Object.values(jp(localStorage.getItem(DOCS.svfotos), {}).fotos || {}), bita]) for (const t of xs) { if (hechos.has(t.id)) continue;
       const blob = await medios.leer(t.id).catch(() => null); if (!blob) continue;
       const u8 = new Uint8Array(await blob.arrayBuffer()), n = medios.partes(u8.length);
       for (let j = 0; j < n; j++) await B.ponerTrozo(user.uid, { id: `${t.id}_${j}`, medio: t.id, k: j, n, mime: blob.type, datos: u8.subarray(j * medios.PARTE, (j + 1) * medios.PARTE) });

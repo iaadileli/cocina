@@ -460,6 +460,12 @@ export const GUIA_COCINA = {
    "t": "A qué comida va",
    "txt": "Sale cuando tienes más de una comida pendiente: elige aquí a cuál quieres añadir el plato. Si solo tienes una, no aparece, porque no hay nada que elegir."
   },
+  "receta.bitacora": {
+   "sel": ".bita",
+   "ruta": "receta",
+   "t": "Tu bitácora de esta receta",
+   "txt": "Cada vez que la has hecho: el día, en qué comida, qué tal salió, lo que apuntaste para la próxima y tus fotos. Sale sola de las comidas que marcas como hechas y de los intentos de Aprender. Debajo, plegado, lo que apuntaste con otras recetas de la misma familia, por si te sirve aquí."
+  },
   "receta.aprender": {
    "sel": "[data-aaprender]",
    "ruta": "receta",
@@ -957,6 +963,24 @@ export const GUIA_COCINA = {
    "t": "El lienzo de esta comida",
    "txt": "Crea en Notas un **lienzo** con el nombre de la comida, y dentro la fecha y los platos que lleve, para que apuntes y dibujes lo que quieras sobre ella. Una vez creado, el botón te lleva a él."
   },
+  "cn.memo-nota": {
+   "sel": ".memo-n",
+   "ruta": "compra",
+   "t": "Para la próxima",
+   "txt": "Sale en cada plato cuando marcas la comida como hecha. Escribe aquí qué cambiarías de **ese plato** la próxima vez. Lo verás en su receta, en «Tu bitácora», cuando vuelvas a abrirla."
+  },
+  "cn.fotos": {
+   "sel": ".memo .svadd, .cf-f",
+   "ruta": "compra",
+   "t": "Fotos de la comida",
+   "txt": "Con «+ Foto» guardas fotos de cada plato o de la mesa. Se hacen más pequeñas para que ocupen poco. Salen en la receta y en la bitácora. Toca una foto para verla grande o borrarla."
+  },
+  "cn.bitacora": {
+   "sel": ".ir-bita",
+   "ruta": "compra",
+   "t": "Ver la bitácora entera",
+   "txt": "Abre la **bitácora**: todas tus comidas hechas y tus intentos de Aprender, ordenados por meses, con sus notas y sus fotos. También la encuentras con el buscador de arriba, escribiendo «bitácora»."
+  },
   "cn.aporto": {
    "sel": ".aporto",
    "ruta": "compra",
@@ -1290,6 +1314,17 @@ export const GUIA_COCINA = {
    "txt": "Te dice cuántos utensilios hay en la lista."
   }
  },
+ "novedades": [
+  { "f": "2026-12-19c", "t": "Bitácora", "txt": "Cada comida que marcas como hecha deja su entrada: qué tal salió cada plato, qué cambiarías y las fotos. Lo ves en la receta («Tu bitácora»), y todo junto, por meses, en la página Bitácora.", "ir": "#/compra/bitacora" },
+  { "f": "2026-12-19c", "t": "Fotos en las comidas y en Aprender", "txt": "En una comida hecha, cada plato y la mesa tienen «+ Foto». En Aprender, cada intento también: así comparas un intento con otro, foto con foto.", "pieza": "cn.fotos" },
+  { "f": "2026-12-19c", "t": "Lo aprendido con recetas parecidas", "txt": "En cada receta, debajo de su bitácora, salen los apuntes que dejaste en otras recetas de la misma familia (otros arroces, otros pescados…).", "pieza": "receta.bitacora" },
+  { "f": "2026-12-19c", "t": "Últimos cambios", "txt": "Este botón. El punto rojo avisa de que hay cambios que aún no has visto.", "pieza": "" },
+  { "f": "2026-12-19b", "t": "Lienzo de la comida", "txt": "En cada comida, «+ Crear lienzo» abre en Notas un lienzo con su nombre, la fecha y los platos.", "pieza": "cn.lienzo" },
+  { "f": "2026-12-19b", "t": "Elegir comida desde la receta", "txt": "Si tienes varias comidas pendientes, en la receta sale un desplegable para elegir a cuál va el plato.", "pieza": "receta.comida-sel" },
+  { "f": "2026-12-19a", "t": "El interruptor de la guía, en verde lima", "txt": "«Explícame sin que se active» va en un color que no usa ninguna sección, para que se vea siempre.", "pieza": "" },
+  { "f": "2026-12-18", "t": "Iconos con su nombre y atajos a la vista", "txt": "En Notas, el check «Con texto» pone el nombre al lado del icono que arrastras. Debajo de las herramientas tienes la lista de atajos de teclado.", "pieza": "notas.iconos-texto" },
+  { "f": "2026-12-18", "t": "Un dibujo por receta", "txt": "El panel de iconos de Notas tiene una sección «Recetas» con un dibujo para cada una.", "pieza": "notas.iconos-cats" }
+ ],
  "paginas": [
   {
    "id": "cocinar",
