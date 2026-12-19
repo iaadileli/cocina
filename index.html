@@ -360,6 +360,22 @@ body .pnl-ic input,body .pnl-ic .cats select{border-radius:0;border-width:1.5px}
 .bita summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}.bita-o{margin-top:4px}
 .b-l>li>b{font-size:19px;letter-spacing:-.01em}.b-l>li>b button{font:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:inherit;text-align:left}
 .b-l ul{margin:4px 0 0;padding-left:18px;font-size:15px}.b-l ul li{margin:2px 0}.b-l{grid-column:1/-1;max-width:760px}.bitac .vuelta{grid-column:1/-1}
+.gente-d{margin-top:12px}.gente-d summary{cursor:pointer;font-weight:700}.gente-d summary small{font-weight:500;color:var(--gris);margin-left:6px}
+.gente{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.gp{display:inline-flex}.gp button{border:2px solid var(--tinta);background:#fff;font:inherit;font-weight:700;padding:5px 10px;cursor:pointer;text-align:left}.gp button small{display:block;font-weight:500;font-size:12px;color:var(--gris)}
+.gp button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}.gp button[aria-pressed=true] small{color:#fff}.gp .x{border-left:0;padding:5px 8px}
+.choq{margin:10px 0 4px;padding:10px 12px 10px 28px;border:2px solid var(--rojo);background:#fff;font-size:15px}.choq li{margin:3px 0}.choq-ok{font-size:14px;color:var(--gris);margin:8px 0 0}
+.idea-b{width:28px;height:26px;border:1.5px solid var(--tinta);background:var(--tinta);color:#fff;font:800 18px/1 inherit;font-family:inherit;padding:0;cursor:pointer;flex:none}
+#idea{position:fixed;inset:0;z-index:88;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 0}
+.idea-c{background:#fff;border:2px solid var(--tinta);border-top:8px solid var(--amarillo);padding:14px;width:min(520px,100%);display:grid;gap:8px}.idea-c b{font-size:18px}.idea-c textarea{font:inherit;font-size:16px;border:2px solid var(--tinta);padding:8px;resize:vertical}.idea-c p{margin:0;font-size:13px;color:var(--gris)}
+.idea-c div{display:flex;gap:8px;justify-content:flex-end}.idea-c button{border:2px solid var(--tinta);background:#fff;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}.idea-c .si{background:var(--tinta);color:#fff}
+.mc-copia{grid-column:1/-1;border-top:2px solid var(--tinta);padding-top:14px;margin-top:26px}.mc-copia h2{font-size:22px;margin:0 0 4px}.copia-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.copia-b>button,.bt-lbl,.copia-b span button{border:2px solid var(--tinta);background:#fff;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}.copia-b span{font-size:14px;flex:1 1 100%}
+@media (max-width:820px){.idea-b{width:40px;height:40px}}
+.q-form{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-weight:700;font-size:14px}
+.q-form input,.q-form select{font:inherit;font-weight:500;border:2px solid var(--tinta);background:#fff;min-height:40px;padding:0 8px;min-width:0}.q-form input[type=number]{width:64px}.q-form input:not([type]){flex:1 1 220px}.q-form .largo{flex:2 1 320px}.q-form select{max-width:240px}
+.q-form button{border:2px solid var(--acento);background:var(--acento);color:#fff;font-weight:700;min-height:40px;padding:0 14px;cursor:pointer}
+.reto.fin,.preg.fin{opacity:.6}.reto .it-barra{margin:8px 0 6px}.preg textarea{font:inherit;font-size:14px;border:1px solid var(--tinta);padding:6px;margin:8px 0;resize:vertical}.preg>button{align-self:flex-start;border:2px solid var(--tinta);background:#fff;font-weight:700;padding:4px 10px;cursor:pointer}.preg a{font-size:13px;font-weight:700}
+.glos{grid-column:1/-1;max-width:760px;margin:0}.glos>div{padding:8px 0;border-bottom:1px solid var(--linea)}.glos dt{font-weight:800;font-size:17px;display:flex;justify-content:space-between}.glos dd{margin:2px 0 0;font-size:15px}
 .memo-n{flex:1 0 100%;display:grid;gap:3px}.memo-n input{font:inherit;font-size:15px;border:1px solid var(--tinta);background:#fff;padding:5px 8px;min-width:0}.memo .svfs{flex:1 0 100%;margin-top:0}
 .cf-f small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}.ir-bita{font-weight:700;font-size:14px}
 @media (max-width:820px){.bita{grid-column:1/-1}}.ultima b{color:var(--acento)}
@@ -542,7 +558,7 @@ body.cocinando .aviso-b{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px
 @media (hover:hover){.rec .ing li:hover,.rec .pas li[data-pasoh]:hover{background:#fff}}
 /* imprimir una receta: solo la receta */
 @media print{
-  header,#aviso,.acc-r,.pers,.mis-n,.ultima,.bita,.rec .cab .meta a,.rec h3 small,.rec .ing .pie,#relojes,.gu,.gu-panel,.gu-neg,.aviso-b,.letras,.filtros{display:none!important}
+  header,#aviso,#idea,.acc-r,.pers,.mis-n,.ultima,.bita,.rec .cab .meta a,.rec h3 small,.rec .ing .pie,#relojes,.gu,.gu-panel,.gu-neg,.aviso-b,.letras,.filtros{display:none!important}
   body{background:#fff;font-size:11pt}
   .rec h1{font-size:26pt;line-height:1.05}
   .rec .pas li{break-inside:avoid}
@@ -560,8 +576,10 @@ body.cocinando .aviso-b{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px
 <script type="module" src="ejemplos/nube.js"></script>
 <script type="module">
 import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "./ejemplos/datos.js";
-import { lienzos, nuevoLienzo, borrarLienzo, montarNotas } from "./ejemplos/lienzo.js";
+import { lienzos, nuevoLienzo, borrarLienzo, montarNotas, apuntarIdea } from "./ejemplos/lienzo.js";
 import * as C from "./ejemplos/compra.js";
+import * as GEN from "./ejemplos/gente.js";
+import * as COPIA from "./ejemplos/copia.js";
 import { TEC } from "./ejemplos/tecnicas.js";
 import { SV } from "./ejemplos/sousvide.js";
 import * as F from "./ejemplos/fermentos.js";
@@ -587,8 +605,14 @@ const SUB = { aprender: [["aprender", "Mis platos e itinerarios"], ["tecnica", "
 const todas = [...recetas.map(r => ({ ...r, s: "recetas" })), ...utensilios.map(u => ({ ...u, s: "utensilios" }))];
 const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
+// Idea rápida: desde cualquier página, una nota que cae en el lienzo «Ideas sueltas»
+function ideaAbrir() { if ($("#idea")) return $("#idea textarea").focus(); const el = document.createElement("div"); el.id = "idea"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Idea rápida");
+  el.innerHTML = `<div class="idea-c"><b>Idea rápida</b><textarea rows="4" placeholder="Apunta lo que sea: una idea, un enlace, algo que has probado…" aria-label="Tu idea"></textarea><p>Se guarda en Notas, en el lienzo «Ideas sueltas».</p><div><button data-ideano>Cancelar</button><button class="si" data-ideasi>Apuntar</button></div></div>`;
+  document.body.appendChild(el); el.querySelector("textarea").focus(); }
+function ideaGuardar() { const t = $("#idea textarea").value.trim(); if (!t) return $("#idea textarea").focus(); const id = apuntarIdea(t); $("#idea").remove();
+  if (document.body.dataset.s === "notas") { if (notas) { notas.destruir(); notas = null; } if (location.hash === "#/notas/" + id) pintarNotas(id); else location.hash = "#/notas/" + id; } else avisoBreve("Apuntado en «Ideas sueltas»"); }
 function cab(s) {
-  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.filter(([k]) => MENU.includes(k)).map(([k, n]) => `<a href="#/${k}" ${(GRUPO[s] || s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><button id="q" class="buscar" data-buscar aria-label="Buscar en toda la cocina"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Buscar</span><kbd>⌘K</kbd></button><div class="cab-d"><button class="guia-b" data-guia aria-label="Modo guía: la web te explica cada cosa" aria-pressed="${!!guia?.activa()}" title="Modo guía (tecla ?)">?</button><div id="nube"></div></div>${SUB[GRUPO[s] || s] ? `<div class="subm" role="navigation" aria-label="Dentro de ${SEC.find(x => x[0] === (GRUPO[s] || s))[1]}">${SUB[GRUPO[s] || s].map(([k, n]) => `<a href="#/${k}" ${s === k ? 'aria-current="true"' : ""}>${n}</a>`).join("")}</div>` : ""}`; window.nubeN?.pintar();
+  $("#cab").innerHTML = `<a class="m" href="#/">Cocina</a><nav>${SEC.filter(([k]) => MENU.includes(k)).map(([k, n]) => `<a href="#/${k}" ${(GRUPO[s] || s) === k ? 'aria-current="true"' : ""}><i></i>${n}</a>`).join("")}</nav><button id="q" class="buscar" data-buscar aria-label="Buscar en toda la cocina"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Buscar</span><kbd>⌘K</kbd></button><div class="cab-d"><button class="idea-b" data-idea aria-label="Apuntar una idea rápida en Notas" title="Idea rápida: apúntala sin salir de aquí">+</button><button class="guia-b" data-guia aria-label="Modo guía: la web te explica cada cosa" aria-pressed="${!!guia?.activa()}" title="Modo guía (tecla ?)">?</button><div id="nube"></div></div>${SUB[GRUPO[s] || s] ? `<div class="subm" role="navigation" aria-label="Dentro de ${SEC.find(x => x[0] === (GRUPO[s] || s))[1]}">${SUB[GRUPO[s] || s].map(([k, n]) => `<a href="#/${k}" ${s === k ? 'aria-current="true"' : ""}>${n}</a>`).join("")}</div>` : ""}`; window.nubeN?.pintar();
   const nav = $("#cab nav"), a = $("#cab nav a[aria-current]"); if (nav && a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
 }
 const n2 = i => String(i + 1).padStart(2, "0");
@@ -728,8 +752,9 @@ const TIPO_N = { salsas: "salsas", carnes: "carnes", bases: "bases", bebidas: "b
 function bitacoraRec(x) { const vs = vecesDe(x.id);
   // lo aprendido con las otras recetas de su misma familia: solo las veces que dejaste algo escrito
   const otras = x.tipo ? recetas.filter(r => r.tipo === x.tipo && r.id !== x.id).flatMap(r => vecesDe(r.id).filter(v => v.n).map(v => ({ ...v, r }))).sort((a, b) => b.f.localeCompare(a.f)).slice(0, 8) : [];
-  if (!vs.length && !otras.length) return "";
-  return `<section class="bita">${vs.length ? `<h3>Tu bitácora <small>${vs.length === 1 ? "1 vez" : vs.length + " veces"}</small></h3><ol>${vs.slice(0, 3).map(vezHTML).join("")}</ol>${vs.length > 3 ? `<details><summary>Las ${vs.length - 3} anteriores</summary><ol>${vs.slice(3).map(vezHTML).join("")}</ol></details>` : ""}` : ""}
+  const pqs = (apr.preg || []).filter(q => q.r === x.id && !q.ok);
+  if (!vs.length && !otras.length && !pqs.length) return "";
+  return `<section class="bita">${pqs.length ? `<h3>Preguntas abiertas</h3><ol>${pqs.map(q => `<li><b><a href="#/aprender/cuaderno">${esc(q.t)}</a></b>${q.resp ? `<p>${esc(q.resp)}</p>` : ""}</li>`).join("")}</ol>` : ""}${vs.length ? `<h3>Tu bitácora <small>${vs.length === 1 ? "1 vez" : vs.length + " veces"}</small></h3><ol>${vs.slice(0, 3).map(vezHTML).join("")}</ol>${vs.length > 3 ? `<details><summary>Las ${vs.length - 3} anteriores</summary><ol>${vs.slice(3).map(vezHTML).join("")}</ol></details>` : ""}` : ""}
     ${otras.length ? `<details class="bita-o"><summary>Lo que apuntaste con otras recetas de ${esc(TIPO_N[x.tipo] || x.tipo)} (${otras.length})</summary><ol>${otras.map(v => `<li><small>${esc(fechaLarga(v.f))}</small><b><a href="#/recetas/${v.r.id}">${esc(v.r.titulo.split(/ \(|: /)[0])}</a></b><p>${esc(v.n)}</p></li>`).join("")}</ol></details>` : ""}</section>`; }
 // la bitácora entera, por meses
 function bitacora() { const xs = [];
@@ -828,7 +853,38 @@ const ITIN = [JAPON, ARROCES, TAILANDIA];
 const itDe = pid => (apr.itin ||= {})[pid] ||= { p: [], ya: false };
 const itVer = pid => apr.itin?.[pid] || { p: [], ya: false };
 let itForm = null;
-const pestanasAp = a => `<nav class="ap-tabs"><a href="#/aprender" ${a === "platos" ? 'aria-current="page"' : ""}>Mis platos</a><a href="#/aprender/itinerarios" ${a === "itin" ? 'aria-current="page"' : ""}>Itinerarios</a></nav>`;
+const pestanasAp = a => `<nav class="ap-tabs"><a href="#/aprender" ${a === "platos" ? 'aria-current="page"' : ""}>Mis platos</a><a href="#/aprender/itinerarios" ${a === "itin" ? 'aria-current="page"' : ""}>Itinerarios</a><a href="#/aprender/cuaderno" ${a === "cuad" ? 'aria-current="page"' : ""}>Retos y preguntas</a></nav>`;
+// ── Retos, preguntas abiertas y glosario propio ──
+const PAISES = [...new Set(recetas.map(r => r.pais).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+const uidA = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+// lo que cuenta para un reto: cada vez que hiciste una receta que encaja (comida hecha o intento), dentro de sus fechas
+function retoVa(t) { const [k, v] = (t.de || "").split(":"), rs = recetas.filter(x => !k || (k === "tipo" ? x.tipo === v : k === "pais" ? x.pais === v : x.id === v));
+  const vs = rs.flatMap(x => vecesDe(x.id).map(w => ({ ...w, r: x }))).filter(w => w.f && w.f >= t.desde && (!t.hasta || w.f <= t.hasta)).sort((a, b) => a.f.localeCompare(b.f)); return vs; }
+const retoDeTxt = de => { const [k, v] = (de || "").split(":"); return !k ? "cualquier receta" : k === "tipo" ? (TIPO_N[v] || v) : k === "pais" ? "cocina de " + v : rec(v)?.titulo.split(/ \(|: /)[0] || v; };
+function cuaderno() { const rt = apr.retos || [], pq = apr.preg || [], gl = [...(apr.glos || [])].sort((a, b) => a.p.localeCompare(b.p, "es")), hoy = hoyISO();
+  const reto = t => { const vs = retoVa(t), ya = Math.min(vs.length, t.n), fin = ya >= t.n, tarde = !fin && t.hasta && t.hasta < hoy;
+    return `<div class="tj reto ${fin ? "fin" : ""}"><small>${fin ? "✓ Conseguido" : tarde ? "Se pasó la fecha" : t.hasta ? "Hasta el " + fechaCorta(t.hasta) : "Sin fecha"}<button class="ap-x" data-qrquitar="${t.id}" aria-label="Quitar el reto">×</button></small><b>${t.n} ${t.n === 1 ? "vez" : "veces"}: ${esc(retoDeTxt(t.de))}</b>${barraIt(ya, t.n)}<span>${ya} de ${t.n}${vs.length ? " · " + vs.slice(-3).map(w => esc(w.r.titulo.split(/ \(|: /)[0]) + " (" + fechaCorta(w.f) + ")").join(", ") : ""}</span></div>`; };
+  const preg = q => `<div class="tj preg ${q.ok ? "fin" : ""}"><small>${q.ok ? "Resuelta" : "Abierta"} · ${fechaCorta(q.f)}<button class="ap-x" data-qpquitar="${q.id}" aria-label="Quitar la pregunta">×</button></small><b>${esc(q.t)}</b>${q.r && rec(q.r) ? `<a href="#/recetas/${q.r}">${esc(rec(q.r).titulo.split(/ \(|: /)[0])} →</a>` : ""}
+    <textarea data-qpresp="${q.id}" rows="2" placeholder="Lo que vayas averiguando…">${esc(q.resp || "")}</textarea><button data-qpok="${q.id}">${q.ok ? "Volver a abrirla" : "✓ Resuelta"}</button></div>`;
+  $("#main").innerHTML = `<div class="ret sec cuad">${pestanasAp("cuad")}<h1><i></i>Aprender</h1><p class="sub">Retos pequeños para cocinar con un propósito, las preguntas que se te quedan abiertas y tu propio glosario.</p>
+    <h3 class="est">Retos <small>${rt.length}</small></h3>
+    <div class="q-form"><label>Hacer <input type="number" data-qrn min="1" max="50" value="3" inputmode="numeric" aria-label="Cuántas veces"> veces</label><select data-qrde aria-label="Qué"><option value="">cualquier receta</option><optgroup label="Una familia">${Object.entries(TIPO_N).map(([k, n]) => `<option value="tipo:${k}">${n}</option>`).join("")}</optgroup><optgroup label="Una cocina">${PAISES.map(x => `<option value="pais:${esc(x)}">${esc(x)}</option>`).join("")}</optgroup><optgroup label="Una receta">${recetas.map(x => `<option value="rec:${x.id}">${esc(x.titulo.split(/ \(|: /)[0])}</option>`).join("")}</optgroup></select><label>antes del <input type="date" data-qrhasta></label><button class="si" data-qrnuevo>+ Reto</button></div>
+    <div class="qu">${rt.map(reto).join("") || `<p class="pie">Ninguno todavía. Por ejemplo: «3 veces: arroces» antes de fin de mes. Cuenta solo: cada comida que marques como hecha y cada intento que apuntes.</p>`}</div>
+    <h3 class="est">Preguntas abiertas <small>${pq.filter(q => !q.ok).length}</small></h3>
+    <div class="q-form"><input data-qpt placeholder="¿Por qué se me corta la salsa?" aria-label="Tu pregunta" maxlength="200"><select data-qprec aria-label="De qué receta"><option value="">sin receta</option>${recetas.map(x => `<option value="${x.id}">${esc(x.titulo.split(/ \(|: /)[0])}</option>`).join("")}</select><button class="si" data-qpnuevo>+ Pregunta</button></div>
+    <div class="qu">${[...pq.filter(q => !q.ok), ...pq.filter(q => q.ok)].map(preg).join("") || `<p class="pie">Apunta aquí lo que no entiendes cuando te pasa. Si la enlazas a una receta, la verás también en ella.</p>`}</div>
+    <h3 class="est">Mi glosario <small>${gl.length}</small></h3>
+    <div class="q-form"><input data-qgp placeholder="Palabra: nam prik" aria-label="Palabra" maxlength="60"><input data-qgs class="largo" placeholder="Qué es, con tus palabras" aria-label="Qué significa" maxlength="300"><button class="si" data-qgnuevo>+ Palabra</button></div>
+    ${gl.length ? `<dl class="glos">${gl.map(g => `<div><dt>${esc(g.p)}<button class="ap-x" data-qgquitar="${g.id}" aria-label="Quitar ${esc(g.p)}">×</button></dt><dd>${esc(g.s)}</dd></div>`).join("")}</dl>` : `<p class="pie">Las palabras que vas aprendiendo (tailandesas, japonesas, de oficio), explicadas a tu manera.</p>`}</div>`; }
+function cuadernoClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; let v;
+  if (d("qrnuevo")) { const n = Math.max(1, Math.min(50, +$("[data-qrn]").value || 1)), de = $("[data-qrde]").value.replace(/^rec:/, "id:"); (apr.retos ||= []).unshift({ id: uidA(), n, de, desde: hoyISO(), hasta: $("[data-qrhasta]").value || "" }); guardarA(); cuaderno(); return true; }
+  if ((v = d("qrquitar"))) { const fin = borrado(apr, guardarA, "Reto quitado"); apr.retos = apr.retos.filter(x => x.id !== v.qrquitar); guardarA(); cuaderno(); fin(); return true; }
+  if (d("qpnuevo")) { const t = $("[data-qpt]").value.trim(); if (!t) { $("[data-qpt]").focus(); return true; } (apr.preg ||= []).unshift({ id: uidA(), t, r: $("[data-qprec]").value, resp: "", ok: false, f: hoyISO() }); guardarA(); cuaderno(); return true; }
+  if ((v = d("qpok"))) { const q = apr.preg.find(x => x.id === v.qpok); q.ok = !q.ok; guardarA(); cuaderno(); return true; }
+  if ((v = d("qpquitar"))) { const fin = borrado(apr, guardarA, "Pregunta quitada"); apr.preg = apr.preg.filter(x => x.id !== v.qpquitar); guardarA(); cuaderno(); fin(); return true; }
+  if (d("qgnuevo")) { const p = $("[data-qgp]").value.trim(), sg = $("[data-qgs]").value.trim(); if (!p || !sg) { $(p ? "[data-qgs]" : "[data-qgp]").focus(); return true; } (apr.glos ||= []).push({ id: uidA(), p, s: sg }); guardarA(); cuaderno(); $("[data-qgp]").focus(); return true; }
+  if ((v = d("qgquitar"))) { const fin = borrado(apr, guardarA, "Palabra quitada"); apr.glos = apr.glos.filter(x => x.id !== v.qgquitar); guardarA(); cuaderno(); fin(); return true; }
+  return false; }
 const cuentaIt = it => { const ps = it.etapas.flatMap(e => e.practicas); return { n: ps.length, ya: ps.filter(p => itVer(p.id).ya).length, pruebas: ps.reduce((s, p) => s + itVer(p.id).p.length, 0), sig: ps.find(p => !itVer(p.id).ya) }; };
 const barraIt = (ya, n) => `<div class="it-barra" role="img" aria-label="${ya} de ${n}"><i style="width:${n ? Math.round(ya / n * 100) : 0}%"></i></div>`;
 function itinerarios(id) {
@@ -909,6 +965,16 @@ function lienzoDeComida(c) { const id = nuevoLienzo(c.nombre), col = "#111111", 
   const st = { x: 40, y: 60, s: 1, items: [{ id: u(), t: "tx", x: 20, y: 0, k: 2.4, c: col, txt: c.nombre }, { id: u(), t: "tx", x: 24, y: 80, k: 1, c: col, txt: lin.join("\n") }] };
   try { localStorage.setItem("ejemplos-lienzo-" + id, JSON.stringify(st)); window.nubeN?.marcar("ejemplos-lienzo-" + id); } catch (e) {}
   c.lienzo = id; guardarC(); return id; }
+// ── Invitados: quién viene y qué no come; avisa si un plato de la comida lleva algo de eso ──
+const gentes = () => cmp.gente ||= [];
+function genteHTML(c) { const G = gentes(), van = G.filter(g => (c.gente || []).includes(g.id));
+  const ch = van.flatMap(g => c.platos.filter(p => !p.otro && rec(p.id)).map(p => ({ g, r: rec(p.id), xs: GEN.choques(g, rec(p.id)) })).filter(x => x.xs.length));
+  return `<details class="gente-d"${van.length || genteAb ? " open" : ""}><summary>Quién viene${van.length ? ` <small>${van.map(g => esc(g.n)).join(", ")}</small>` : ""}</summary>
+    <div class="gente">${G.map(g => `<span class="gp"><button data-gva="${g.id}" aria-pressed="${van.includes(g)}">${esc(g.n)}${g.no ? `<small>no come ${esc(g.no)}</small>` : ""}</button><button class="x" data-gquitar="${g.id}" aria-label="Quitar a ${esc(g.n)} de tu gente">×</button></span>`).join("")}</div>
+    <div class="otro-n"><input data-gnom placeholder="Nombre" maxlength="40" aria-label="Nombre"><input data-gno placeholder="No come: queso, marisco, picante…" maxlength="120" aria-label="Qué no come"><button data-gnuevo>Añadir</button></div>
+    <p class="pie">Lo que no come cada persona se guarda para las próximas comidas. Puedes escribir cualquier ingrediente o una de estas: ${GEN.GRUPOS.map(x => x.n.toLowerCase()).join(", ")}.</p>
+    ${ch.length ? `<ul class="choq">${ch.map(x => `<li><b>${esc(x.g.n)}</b> y <a href="#/recetas/${x.r.id}">${esc(x.r.titulo.split(/ \(|: /)[0])}</a>: lleva ${[...new Set(x.xs.map(y => y.ing.toLowerCase()))].map(esc).join(", ")}.</li>`).join("")}</ul><p class="pie">Es una ayuda para no olvidarse, hecha con los nombres de los ingredientes. Con una alergia, lee siempre las etiquetas.</p>` : van.some(g => g.no) && c.platos.some(p => !p.otro) ? `<p class="choq-ok">Ningún plato lleva, por el nombre de sus ingredientes, algo que no coman.</p>` : ""}</details>`; }
+let genteAb = false;
 function nuevaCena(nombre = "Comida nueva") { const c = { id: Date.now().toString(36), nombre, comensales: 4, tengo: [], platos: [] }; cmp.cenas.unshift(c); cmp.sel = c.id; guardarC(); return c; }
 // al entrar en la sección se abre la próxima comida, no una ya hecha ni una de un día pasado; si no queda ninguna abierta, una nueva
 function alEntrarComidas() { const hoy = hoyISO(), sirve = x => x && !x.hecha && !(x.fecha && x.fecha < hoy); if (sirve(cenaSel())) return;
@@ -958,6 +1024,7 @@ function compra0() {
         : `<div class="partes"><small>Tandas</small><button data-tandas="${i}:-1">−</button><b class="nt">${p.tandas ?? 1}</b><button data-tandas="${i}:1">+</button></div>
           <p class="calc">No va por comensales: cada tanda da ${esc(r.sale || "lo que dice la receta")}.</p>`}
         ${c.hecha ? `<div class="memo"><span><small>¿Qué tal?</small>${[["muy-bien", "Muy bien"], ["bien", "Bien"], ["regular", "Regular"]].map(([k, n]) => `<button data-cval="${i}:${k}" aria-pressed="${p.val === k}">${n}</button>`).join("")}</span><span><small>Sobró</small>${[["nada", "Nada"], ["algo", "Algo"], ["mucho", "Mucho"]].map(([k, n]) => `<button data-csob="${i}:${k}" aria-pressed="${p.sobro === k}">${n}</button>`).join("")}</span><label class="memo-n"><small>Para la próxima</small><input data-cpnota="${i}" value="${esc(p.nota || "")}" placeholder="Qué cambiarías: menos sal, más tiempo…"></label>${fotosHTML(p.fotos, `c|${c.id}|${i}`)}</div>` : ""}</li>`; }).join("") || `<li class="vacia">Todavía no hay platos. Búscalos aquí arriba o añádelos desde cualquier receta.</li>`}</ol>
+      ${genteHTML(c)}
       <details class="otro-d"><summary>+ Un plato que trae otra persona</summary><div class="otro-n"><input data-onom placeholder="Qué trae (postre, vino…)"><input data-oquien placeholder="Quién"><button data-otro>Añadir</button></div></details>
       ${c.platos.some(p => p.parte != null) ? `<p class="reparto">${repartoTxt(c)}</p>` : ""}
       ${mios.length ? planHTML(c) : ""}
@@ -1082,6 +1149,10 @@ function svVer(eid, id) { const x = SV.entradas.find(y => y.id === eid), f = (sv
   document.body.appendChild(el); hidratarFotos(); }
 function svClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; let v;
   if ((v = d("svver"))) { svVer(...v.svver.split("|")); return true; }
+  if (d("idea")) { ideaAbrir(); return true; }
+  if (d("ideasi")) { ideaGuardar(); return true; }
+  if (d("ideano") || e.target.id === "idea") { $("#idea")?.remove(); return true; }
+  if (d("copiah")) { copiaHacer(); return true; }
   if ((v = d("ftver"))) { ftVer(v.ftver); return true; }
   if ((v = d("ftborrar"))) { ftBorrar(v.ftborrar); return true; }
   if ((v = d("bcena"))) { cmp.sel = v.bcena; guardarC(); location.hash = "#/compra"; return true; }
@@ -1163,6 +1234,9 @@ function compraClic(e) {
   if ((v = d("gv"))) { gV = v.gv; vacio(); $("[data-qv]").focus(); return true; }
   if ((v = d("csel"))) { cmp.sel = v.csel; guardarC(); compra(); return true; }
   if (d("cnueva")) { nuevaCena(); compra(); $(".cn-nom").select(); return true; }
+  if (d("gnuevo")) { const n = $("[data-gnom]").value.trim(), no = $("[data-gno]").value.trim().replace(/^no come:?\s*/i, ""); if (!n) { $("[data-gnom]").focus(); return true; } let g = gentes().find(x => sinTilde(x.n) === sinTilde(n)); if (g) { if (no) g.no = no; } else { g = { id: Date.now().toString(36), n, no }; gentes().push(g); } const c = cenaSel(); if (!(c.gente ||= []).includes(g.id)) c.gente.push(g.id); genteAb = true; guardarC(); compra(); $("[data-gnom]")?.focus(); return true; }
+  if ((v = d("gquitar"))) { const fin = borrado(cmp, guardarC, "Persona quitada"); cmp.gente = gentes().filter(g => g.id !== v.gquitar); cmp.cenas.forEach(c => { if (c.gente) c.gente = c.gente.filter(x => x !== v.gquitar); }); genteAb = true; guardarC(); compra(); fin(); return true; }
+  if ((v = d("gva"))) { const c = cenaSel(); c.gente = (c.gente || []).includes(v.gva) ? c.gente.filter(x => x !== v.gva) : [...(c.gente || []), v.gva]; genteAb = true; guardarC(); compra(); return true; }
   if (d("clienzo")) { location.hash = "#/notas/" + lienzoDeComida(cenaSel()); return true; }
   if (d("cborrar")) { const fin = borrado(cmp, guardarC, `Comida «${cenaSel().nombre}» borrada`); setTimeout(fin, 0); cmp.cenas = cmp.cenas.filter(c => c.id !== cenaSel().id); if (!cmp.cenas.length) nuevaCena(); cmp.sel = cmp.cenas[0].id; guardarC(); compra(); return true; }
   if ((v = d("pers"))) { const c = cenaSel(); c.comensales = Math.max(1, Math.min(60, c.comensales + +v.pers)); guardarC(); compra(); return true; }
@@ -1263,6 +1337,8 @@ function miCocina() {
       ${des.length ? grupos.map(g => { const xs = des.filter(d => d.e === g); return xs.length ? `<h4>${NOM[g]}</h4><ul class="desp">${xs.map(d => `<li><span>${esc(d.n)}</span><span class="dst">${grupos.map(e => `<button data-dest="${esc(d.k)}|${e}" aria-pressed="${d.e === e}">${NOM[e]}</button>`).join("")}<button class="x" data-dquitar="${esc(d.k)}" aria-label="Quitar">×</button></span></li>`).join("")}</ul>` : ""; }).join("")
         : `<p class="pie">Vacía. Lo que pongas como «Hay» sale ya marcado como «lo tengo» en la lista de la compra de tus comidas.</p>`}
       ${frecuentes().length ? `<div class="sug"><span class="k">Lo que más usan las recetas</span>${frecuentes().map(n => `<button data-dsug="${esc(n)}">+ ${esc(n)}</button>`).join("")}</div>` : ""}</section>
+    <section class="mc-copia"><h2>Copia de seguridad</h2><p class="pie">Todo lo tuyo (comidas, bitácora, despensa, Aprender, lienzos, fotos y notas de voz) en un fichero que se descarga. Sirve para guardarlo aparte o llevarlo a otro navegador.</p>
+      <div class="copia-b"><button data-copiah>Descargar copia</button><label class="bt-lbl">Restaurar una copia…<input type="file" accept=".json,application/json" data-copiar hidden></label><span id="copia-ok" role="status"></span></div></section>
     <section class="mc-u"><a class="tj" href="#/utensilios"><small>${utensilios.length} fichas</small><b>Utensilios</b><span>Cuchillos, piedras, morteros, hierro, brasa…</span></a></section></div>`;
 }
 // los ingredientes que más se repiten en tus recetas (para añadirlos a la despensa de un toque)
@@ -1272,6 +1348,12 @@ let _frec; function frecuentes() { if (!_frec) { const m = new Map(); // por cla
   return _frec.filter(x => !enDespensa(x.k)).map(x => x.n).slice(0, 14); }
 let _ing; function ingNombres() { if (_ing) return _ing; const m = new Map(); recetas.forEach(r => r.ing.forEach(i => { const x = C.leerIng(i); if (x.entera) return; const k = C.clave(x.nombre); if (k && !m.has(k) && x.nombre.length < 40) m.set(k, x.nombre.split(/[,(—]/)[0].trim()); })); return _ing = [...m.values()].sort((a, b) => a.localeCompare(b, "es")); }
 function anadirDesp(nombre, enfocar) { nombre = nombre.trim(); if (!nombre) return; const k = C.clave(nombre); if (!k || coc.despensa.some(d => d.k === k)) return; coc.despensa.push({ k, n: nombre.charAt(0).toUpperCase() + nombre.slice(1), e: "hay" }); coc.despensa.sort((a, b) => a.n.localeCompare(b.n, "es")); guardarK(); miCocina(); if (enfocar) $('[data-pick="desp"] input')?.focus(); }
+async function copiaHacer() { const ok = $("#copia-ok"); ok.textContent = "Preparando la copia…"; try { const r = await COPIA.crearCopia(); COPIA.descargar(r.blob, `cocina-copia-${hoyISO()}.json`); ok.textContent = `Copia descargada: ${r.medios} fotos y audios${r.faltan ? ` (${r.faltan} no estaban en este navegador)` : ""}, ${(r.blob.size / 1048576).toFixed(1).replace(".", ",")} MB.`; } catch (e) { ok.textContent = "No se ha podido hacer la copia."; } }
+let copiaLeida = null;
+document.addEventListener("change", async e => { const t = e.target; if (t.dataset?.copiar == null || !t.files?.[0]) return; const ok = $("#copia-ok");
+  try { const r = await COPIA.leerCopia(t.files[0]); copiaLeida = r.o; ok.innerHTML = `Copia del ${esc(new Date(r.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }))}: ${r.comidas} comidas, ${r.lienzos} lienzos, ${r.medios} fotos y audios. <b>Sustituye lo que hay ahora en este navegador.</b> <button data-copiasi>Restaurar</button> <button data-copiano>Cancelar</button>`; } catch (er) { ok.textContent = er.message; } t.value = ""; });
+document.addEventListener("click", async e => { if (e.target.closest("[data-copiano]")) { copiaLeida = null; $("#copia-ok").textContent = ""; return; } if (!e.target.closest("[data-copiasi]") || !copiaLeida) return;
+  $("#copia-ok").textContent = "Restaurando…"; try { await COPIA.restaurar(copiaLeida); location.reload(); } catch (er) { $("#copia-ok").textContent = "No se ha podido restaurar."; } });
 const enDespensa = k => coc.despensa.find(d => d.k === k);
 
 // ── Calculadoras: una pregunta a la vez. A la izquierda, las preguntas agrupadas; a la derecha, una sola calculadora grande con la respuesta en una frase ──
@@ -1396,6 +1478,7 @@ function ruta0() {
   const x = id && todas.find(t => t.s === s && t.id === id);
   if (x) return receta(x);
   if (s === "aprender" && id === "itinerarios") return itinerarios(deco(location.hash.slice(2)).split("/")[2]);
+  if (s === "aprender" && id === "cuaderno") return cuaderno();
   if (s === "aprender") return seccion();
   if (s === "compra" && id === "bitacora") return bitacora();
   if (s === "compra") { if (antes !== "compra") alEntrarComidas(); return compra(); }
@@ -1458,6 +1541,7 @@ function extrasClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset
   if ((v = d("dsug"))) { anadirDesp(v.dsug); return true; }
   if ((v = d("cpre"))) { const [k, x] = v.cpre.split("="), i = $(`[data-c="${k}"]`); if (i) { i.value = x; calcTodo(k); } return true; }
   if (itClic(e)) return true;
+  if (cuadernoClic(e)) return true;
   return aprenderClic(e);
 }
 document.addEventListener("click", e => {
@@ -1493,6 +1577,7 @@ let tNota = 0;
 document.addEventListener("input", e => { const t = e.target;
   if (t.matches("[data-pickq]")) { pickPintar(t); return; }
   if (t.dataset.cnota != null) { cenaSel().nota = t.value; guardarC(); return; }
+  if (t.dataset.qpresp != null) { const q = apr.preg?.find(x => x.id === t.dataset.qpresp); if (q) { q.resp = t.value; guardarA(); } return; }
   if (t.dataset.cpnota != null) { cenaSel().platos[t.dataset.cpnota].nota = t.value; guardarC(); return; }
   if (t.dataset.cinv != null) { cenaSel().invitados = t.value; guardarC(); return; }
   if (t.dataset.cnom != null) { cenaSel().nombre = t.value.trim() || "Comida"; guardarC(); return; }

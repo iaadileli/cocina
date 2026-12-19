@@ -265,6 +265,11 @@ export function borrarLienzo(id) {
   return lienzos()[0].id;
 }
 export function nuevoLienzo(nombre = "Lienzo nuevo") { const l = lienzos(), id = uid(); l.unshift({ id, nombre }); localStorage.setItem(LK, JSON.stringify(l)); return id; }
+// Idea rápida desde cualquier página: una caja de texto nueva en el lienzo «Ideas sueltas», debajo de lo que ya haya (si no existe, se crea)
+export function apuntarIdea(txt, color = "#111111") { txt = String(txt || "").trim(); if (!txt) return null;
+  let l = lienzos().find(x => x.nombre === "Ideas sueltas"); const id = l ? l.id : nuevoLienzo("Ideas sueltas"), st = leerL(id);
+  const ys = st.items.filter(t => t.t === "tx").map(t => t.y + 28 * (t.k || 1) * ((t.txt || "").split("\n").length + .6)), y = ys.length ? Math.max(...ys) + 14 : 0;
+  st.items.push({ id: uid(), t: "tx", x: 24, y, k: 1, c: color, txt }); guardarL(id, st); return id; }
 // foto o audio: de este navegador o, si no está, de tu cuenta (nube.js)
 const leerM = id => medios.leer(id).then(b => b || window.nubeN?.bajar(id) || null);
 const leerL = id => { try { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-" + id)); if (s?.items) { s.items.forEach(t => { t.id ||= uid(); }); if (!(s.s > 0) || !isFinite(s.s)) s.s = 1; if (!isFinite(s.x)) s.x = 40; if (!isFinite(s.y)) s.y = 60; return s; } } catch (e) {} return structuredClone(SEMILLAS[id] || { nombre: lienzos().find(x => x.id === id)?.nombre || "Lienzo", x: 40, y: 60, s: 1, items: [] }); };

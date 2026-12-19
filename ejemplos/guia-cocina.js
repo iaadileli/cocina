@@ -1235,6 +1235,48 @@ export const GUIA_COCINA = {
    "t": "Resumen rápido",
    "txt": "En el ordenador, al pasar el ratón por encima de un utensilio, aquí te sale un resumen corto de lo que es."
   },
+  "cab.idea": {
+   "sel": "[data-idea]",
+   "ruta": "*",
+   "t": "Idea rápida",
+   "txt": "Estés donde estés, tócalo y escribe: una idea, un enlace, algo que has probado. Se guarda como una nota en el lienzo **Ideas sueltas** de Notas, debajo de lo que ya haya. Si ese lienzo no existe, se crea."
+  },
+  "cu.pestana": {
+   "sel": ".ap-tabs a[href$='cuaderno']",
+   "ruta": "aprender",
+   "t": "Retos y preguntas",
+   "txt": "La tercera pestaña de Aprender: retos pequeños, las preguntas que se te quedan abiertas y tu glosario."
+  },
+  "cu.retos": {
+   "sel": ".q-form:has([data-qrn])",
+   "ruta": "cuaderno",
+   "t": "Un reto",
+   "txt": "Elige cuántas veces, de qué (cualquier receta, una familia como «arroces», una cocina como «Tailandia» o una receta concreta) y, si quieres, una fecha tope. **Cuenta solo**: suma cada comida que marcas como hecha y cada intento que apuntas, desde el día en que creas el reto."
+  },
+  "cu.preguntas": {
+   "sel": ".q-form:has([data-qpt])",
+   "ruta": "cuaderno",
+   "t": "Una pregunta abierta",
+   "txt": "Apunta lo que no entiendes en el momento en que te pasa. Si eliges una receta, la pregunta sale también en esa receta. En su tarjeta vas escribiendo lo que averiguas y la marcas como resuelta cuando lo tengas claro."
+  },
+  "cu.glosario": {
+   "sel": ".q-form:has([data-qgp])",
+   "ruta": "cuaderno",
+   "t": "Mi glosario",
+   "txt": "Las palabras que vas aprendiendo, explicadas con tus palabras. Quedan ordenadas por orden alfabético."
+  },
+  "cn.gente": {
+   "sel": ".gente-d",
+   "ruta": "compra",
+   "t": "Quién viene",
+   "txt": "Apunta a cada persona con lo que **no come** (un ingrediente, o lácteos, gluten, marisco, picante…). Se guarda para las próximas comidas: solo tienes que tocar su nombre. Si un plato de la comida lleva algo de eso, sale un aviso en rojo con el plato y los ingredientes. Es una ayuda hecha con los nombres de los ingredientes: con una alergia, lee siempre las etiquetas."
+  },
+  "mc.copia": {
+   "sel": ".mc-copia",
+   "ruta": "cocina",
+   "t": "Copia de seguridad",
+   "txt": "«Descargar copia» guarda en un fichero todo lo tuyo: comidas, bitácora, despensa, Aprender, lienzos, fotos y notas de voz. «Restaurar una copia» lo vuelve a poner en este navegador; antes te dice qué trae el fichero y te avisa de que sustituye lo que hay ahora."
+  },
   "cab.guia": {
    "sel": "[data-guia]",
    "ruta": "*",
@@ -1315,6 +1357,10 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-19d", "t": "Retos, preguntas y glosario", "txt": "En Aprender hay una pestaña nueva. Los retos («3 veces: arroces») cuentan solos lo que cocinas. Las preguntas abiertas se pueden enlazar a una receta. Y un glosario con tus palabras.", "ir": "#/aprender/cuaderno" },
+  { "f": "2026-12-19d", "t": "Quién viene y qué no come", "txt": "En cada comida apuntas a tus invitados con lo que no comen. Si un plato lleva algo de eso, te avisa.", "pieza": "cn.gente" },
+  { "f": "2026-12-19d", "t": "Idea rápida", "txt": "El botón negro «+» de arriba, junto a la guía, apunta una nota en «Ideas sueltas» sin salir de donde estás.", "pieza": "cab.idea" },
+  { "f": "2026-12-19d", "t": "Copia de seguridad", "txt": "En Mi cocina, abajo: descarga todo lo tuyo en un fichero y restáuralo cuando quieras.", "pieza": "mc.copia" },
   { "f": "2026-12-19c", "t": "Bitácora", "txt": "Cada comida que marcas como hecha deja su entrada: qué tal salió cada plato, qué cambiarías y las fotos. Lo ves en la receta («Tu bitácora»), y todo junto, por meses, en la página Bitácora.", "ir": "#/compra/bitacora" },
   { "f": "2026-12-19c", "t": "Fotos en las comidas y en Aprender", "txt": "En una comida hecha, cada plato y la mesa tienen «+ Foto». En Aprender, cada intento también: así comparas un intento con otro, foto con foto.", "pieza": "cn.fotos" },
   { "f": "2026-12-19c", "t": "Lo aprendido con recetas parecidas", "txt": "En cada receta, debajo de su bitácora, salen los apuntes que dejaste en otras recetas de la misma familia (otros arroces, otros pescados…).", "pieza": "receta.bitacora" },
@@ -1407,6 +1453,18 @@ export const GUIA_COCINA = {
     "ap.estrenar"
    ],
    "url": "#/aprender"
+  },
+  {
+   "id": "cuaderno",
+   "ruta": "^#/aprender/cuaderno$",
+   "nombre": "Retos y preguntas",
+   "resumen": "Retos pequeños que cuentan solos lo que cocinas, las preguntas que se te quedan abiertas y tu propio glosario.",
+   "recorrido": [
+    "cu.retos",
+    "cu.preguntas",
+    "cu.glosario"
+   ],
+   "url": "#/aprender/cuaderno"
   },
   {
    "id": "itinerarios",
@@ -1533,6 +1591,7 @@ export const GUIA_COCINA = {
     "mc.empezar",
     "mc.desde",
     "mc.despensa",
+    "mc.copia",
     "mc.anadir",
     "mc.sugeridos",
     "mc.utensilios"
