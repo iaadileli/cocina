@@ -1,5 +1,5 @@
 // Qué dibujo lleva cada receta en la sección «Recetas» del panel de iconos de Notas.
-// Varias recetas pueden compartir dibujo (los cuatro nigiris, las salsas por color). La receta que no esté aquí sale con el
+// Cada receta lleva su propio dibujo: no se comparten. La receta que no esté aquí sale con el
 // dibujo de su tipo (POR_TIPO) y test/iconos.mjs avisa con «⚠» de que falta decidir el suyo.
 export const DIBUJO = {
   // legumbres y tofu
@@ -15,23 +15,23 @@ export const DIBUJO = {
   "arroz-sushi": "m-r-shari", "oyakodon": "m-r-donburi",
   // Tailandia
   "khao-khluk-kapi": "m-r-arroz-kapi", "kor-moo-yang": "m-r-cerdo-brasa", "phak-bung": "m-r-phak-bung", "khai-dao": "l-egg-fried", "judias-mungo": "m-lentejas",
-  "kaeng-som": "m-r-kaeng-som", "larb-khua": "m-r-larb", "larb-nam-tok-pla-ra": "m-r-larb", "nam-tok-lengua": "m-lengua", "nam-tok-jugoso-neng": "m-r-nam-tok",
-  "nam-tok-magret": "m-r-nam-tok", "nam-ngiao": "m-r-nam-ngiao", "kai-yang": "m-r-kai-yang", "som-tum": "m-r-som-tum", "tom-yum-kung": "m-r-tom-yum",
+  "kaeng-som": "m-r-kaeng-som", "larb-khua": "m-r-larb-khua", "larb-nam-tok-pla-ra": "m-r-larb", "nam-tok-lengua": "m-lengua", "nam-tok-jugoso-neng": "m-r-nam-tok",
+  "nam-tok-magret": "m-r-nam-tok-pato", "nam-ngiao": "m-r-nam-ngiao", "kai-yang": "m-r-kai-yang", "som-tum": "m-r-som-tum", "tom-yum-kung": "m-r-tom-yum",
   // pescados y mariscos
   "berberechos-al-vapor": "m-berberecho", "ceviche-peruano": "m-ceviche", "cigalas-a-la-plancha": "m-cigala", "galeras-cocidas": "m-galera",
-  "palometa-nigiri-aburi": "m-nigiri", "palometa-nigiri-kobujime": "m-nigiri", "palometa-nigiri-natural": "m-nigiri", "palometa-nigiri-yubiki": "m-nigiri",
+  "palometa-nigiri-aburi": "m-r-nigiri-aburi", "palometa-nigiri-kobujime": "m-r-nigiri-kobujime", "palometa-nigiri-natural": "m-r-nigiri-natural", "palometa-nigiri-yubiki": "m-r-nigiri-yubiki",
   "rodaballo-al-horno": "m-rodaballo",
   // bebidas
   "cafe-aeropress": "m-aeropress", "cafe-prensa-francesa": "m-prensa-francesa", "chupito-matcha": "m-matcha", "cold-brew-etiopia": "m-r-cold-brew",
   // carnes
   "carbonade-flamande-picada": "m-r-carbonade", "cottage-pie-ternera-deshilachada": "m-r-cottage-pie", "curry-verde-tailandes": "m-curry",
   "mollejas-pollo-sous-vide": "m-molleja", "picantones-rellenos": "m-pollo-asado", "salt-beef-brick-lane": "m-r-salt-beef", "tacos-lengua": "m-taco", "vitello-tonnato": "m-r-vitello",
-  // salsas, por color
-  "prik-nam-pla": "m-r-salsa-vinagre", "prik-nam-som": "m-r-salsa-vinagre", "jaew": "m-r-salsa-roja", "nam-prik-kapi": "m-r-salsa-oscura", "nam-prik-nam-poo": "m-r-salsa-oscura",
-  "nam-prik-noom": "m-r-salsa-verde", "nam-prik-ong": "m-r-salsa-roja", "nam-prik-thua-nao": "m-r-salsa-roja", "ponzu-casera": "m-r-salsa-oscura",
-  "nam-jim-satay": "m-r-salsa-cacahuete", "tzatziki": "m-r-salsa-clara", "nam-jim-khao-man-gai": "m-r-salsa-cacahuete", "nam-jim-kai": "m-r-salsa-roja",
-  "salsa-macha": "m-r-salsa-roja", "salsa-gyudon": "m-r-salsa-oscura", "salsa-verde-asada": "m-r-salsa-verde", "salsa-verde-cruda": "m-r-salsa-verde",
-  "nam-jim-seafood": "m-r-salsa-verde", "tare-yakitori": "m-r-salsa-oscura", "tsuyu-zaru-soba": "m-soba",
+  // salsas, cada una la suya
+  "prik-nam-pla": "m-r-salsa-prik-nam-pla", "prik-nam-som": "m-r-salsa-vinagre", "jaew": "m-r-salsa-jaew", "nam-prik-kapi": "m-r-salsa-kapi", "nam-prik-nam-poo": "m-r-salsa-nam-poo",
+  "nam-prik-noom": "m-r-salsa-noom", "nam-prik-ong": "m-r-salsa-ong", "nam-prik-thua-nao": "m-r-salsa-thua-nao", "ponzu-casera": "m-r-salsa-ponzu",
+  "nam-jim-satay": "m-r-salsa-satay", "tzatziki": "m-r-salsa-clara", "nam-jim-khao-man-gai": "m-r-salsa-khao-man-gai", "nam-jim-kai": "m-r-salsa-agridulce",
+  "salsa-macha": "m-r-salsa-macha", "salsa-gyudon": "m-r-salsa-gyudon", "salsa-verde-asada": "m-r-salsa-verde-asada", "salsa-verde-cruda": "m-r-salsa-verde-cruda",
+  "nam-jim-seafood": "m-r-salsa-seafood", "tare-yakitori": "m-r-salsa-tare", "tsuyu-zaru-soba": "m-soba",
   // huevos
   "huevos-onsen": "m-r-onsen", "yemas-curadas-soja": "m-yema",
   // fermentos
