@@ -25,7 +25,7 @@ export const DIBUJO = {
   "cafe-aeropress": "m-aeropress", "cafe-prensa-francesa": "m-prensa-francesa", "chupito-matcha": "m-matcha", "cold-brew-etiopia": "m-r-cold-brew",
   // carnes
   "carbonade-flamande-picada": "m-r-carbonade", "cottage-pie-ternera-deshilachada": "m-r-cottage-pie", "curry-verde-tailandes": "m-curry",
-  "mollejas-pollo-sous-vide": "m-molleja", "picantones-rellenos": "m-pollo-asado", "salt-beef-brick-lane": "m-r-salt-beef", "tacos-lengua": "m-taco", "vitello-tonnato": "m-r-vitello",
+  "mollejas-pollo-sous-vide": "m-molleja", "picantones-rellenos": "m-pollo-asado", "salt-beef-brick-lane": "m-r-salt-beef", "tacos-lengua": "m-taco", "lengua-sous-vide-glaseada": "m-r-lengua-glaseada", "vitello-tonnato": "m-r-vitello",
   // salsas, cada una la suya
   "prik-nam-pla": "m-r-salsa-prik-nam-pla", "prik-nam-som": "m-r-salsa-vinagre", "jaew": "m-r-salsa-jaew", "nam-prik-kapi": "m-r-salsa-kapi", "nam-prik-nam-poo": "m-r-salsa-nam-poo",
   "nam-prik-noom": "m-r-salsa-noom", "nam-prik-ong": "m-r-salsa-ong", "nam-prik-thua-nao": "m-r-salsa-thua-nao", "ponzu-casera": "m-r-salsa-ponzu",
