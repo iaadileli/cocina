@@ -472,6 +472,18 @@ export const GUIA_COCINA = {
    "t": "Imprimir",
    "txt": "Abre la ventana de imprimir del navegador con la receta limpia, sin menús ni botones. Desde ahí también puedes guardarla en PDF."
   },
+  "receta.maneras": {
+   "sel": ".vars",
+   "ruta": "receta",
+   "t": "Manera",
+   "txt": "Algunas recetas se pueden hacer de dos maneras (las cigalas, **por la carne** o **por el caparazón**). Es la misma receta: eliges aquí y cambian los ingredientes, los pasos y la lista de la compra. Se queda como la dejes."
+  },
+  "receta.fuente": {
+   "sel": ".rec .fuente",
+   "ruta": "receta",
+   "t": "Fuente",
+   "txt": "De qué libro o de qué organismo sale la receta. Va aquí, al pie, y no en medio del texto."
+  },
   "receta.bitacora": {
    "sel": ".bita",
    "ruta": "receta",
@@ -1375,6 +1387,8 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22b", "t": "Dos maneras, una receta", "txt": "Las cigalas a la plancha son ahora una sola receta con un interruptor: por la carne o por el caparazón. Cambian los pasos y la lista de la compra.", "ir": "#/recetas/cigalas-a-la-plancha" },
+  { "f": "2026-12-22b", "t": "Títulos más cortos y fuente al pie", "txt": "«Cottage pie», «Tacos de lengua», «Huevos onsen»… sin coletillas. Y la fuente de cada receta va al final, no en el texto.", "ir": "#/recetas" },
   { "f": "2026-12-22a", "t": "Quitar platos de la carta", "txt": "En la carta para la mesa, la × de cada plato lo quita de la hoja. En la comida sigue estando, y abajo puedes volver a ponerlo.", "pieza": "cn.carta" },
   { "f": "2026-12-21a", "t": "Nombres a tu manera en la carta", "txt": "En la carta para la mesa, toca el nombre de un plato y escríbelo como quieras que salga. La receta no cambia.", "pieza": "cn.carta" },
   { "f": "2026-12-21a", "t": "Cada receta, su dibujo", "txt": "Los cuatro nigiris de palometa, cada salsa, los larb y los nam tok tenían el mismo dibujo. Ahora cada receta tiene el suyo.", "ir": "#/recetas" },

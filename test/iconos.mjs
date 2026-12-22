@@ -9,7 +9,7 @@ export function comprobarIconos(lista = recetas) {
   const FRESCO = new Set(["Verduras y hortalizas", "Setas", "Hierbas", "Frutas", "Carne y aves", "Huevos y lácteos", "Pescado y marisco"]);
   const catDe = Object.fromEntries(CATEGORIAS.flatMap(([c, xs]) => xs.map(([id]) => [id, c])));
   let n = 0; const pend = new Set();
-  for (const r of lista) for (const i of r.ing || []) { const x = leerIng(i); if (x.entera) continue; n++; const g = reglaDe(x.nombre);
+  for (const r of lista) for (const i of [...(r.ing || []), ...(r.variantes || []).flatMap(v => v.cambia?.ing || [])]) { const x = leerIng(i); if (x.entera) continue; n++; const g = reglaDe(x.nombre);
     if (g && g[0] && FRESCO.has(catDe[g[0]]) && sinPasillo(clave(x.nombre))) mal.push(`${r.id}: «${x.nombre}» saldría en «Despensa» en la lista de la compra (añádelo a PASILLOS en ejemplos/compra.js)`);
     if (!g) mal.push(`${r.id}: «${x.nombre}» no tiene dibujo (mira test/ingredientes-iconos.mjs)`); else if (g[1]) pend.add(`«${x.nombre}» usa un dibujo parecido (${g[0]}): falta dibujar el suyo`); }
   // dibujo de cada receta (sección «Recetas» del panel)

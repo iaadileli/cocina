@@ -30,16 +30,26 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   pais: "Japón",                                // uno de: Tailandia, Japón, España, Italia, Reino Unido, Bélgica, China, Grecia, Perú, México (o "")
   tipo: "pescados-y-mariscos",                  // salsas, carnes, bases, bebidas, verduras, pescados-y-mariscos, legumbres-y-tofu, fermentos, arroces, huevos, caldos-y-sopas, pastas, conservas-y-curados
   tags: ["receta", "japón", "pescados-y-mariscos", "propuesta"], uso: [],
-  intro: ["Qué es y de dónde sale (fuentes con nombre)…"],
+  intro: ["Qué es el plato y cómo queda. Sin nombres de cocineros, blogs ni medios."],
   ing: [ { cant: "1 ×", txt: "palometa roja", nota: "entera, de 1–1,5 kg; en cuatro lomos (la cabeza y las espinas, para la sopa)" }, { cant: "", txt: "sal en escamas", nota: "" } ],
   pasos: [ { t: "Aburi", min: "", txt: "…" } ], // min = tiempo del paso («10 min», «2–3 min», «1 h», «30 s») → sale un botón de temporizador; "" si no tiene
-  claves: ["…lo que hace que salga bien…"]
+  claves: ["…lo que hace que salga bien…"],
+  fuente: ["Libro, autor (y capítulo o receta)", "AESAN: recomendación sobre anisakis"]   // sale al pie de la receta, como «Fuente»
 }
 ```
 
 - **Cantidades** en gramos y mililitros (`"200 g"`, `"15 ml"`). Las piezas van con `"2 ×"`, y `""` si es «al gusto». Así la lista de la compra suma y escala bien.
 - **SIEMPRE recetas separadas.** Si se piden cuatro recetas, son cuatro recetas, aunque sean para la misma cena. Nunca se juntan en una.
-- **Una manera, una receta.** Cada técnica o preparación es su propia receta, completa y pensada para la pieza entera, para poder hacerla sola otro día.
+- **Título corto.** El nombre del plato y nada más: «Cottage pie», no «Cottage pie de ternera deshilachada»; «Tacos de lengua», no «Tacos de lengua (sous vide y plancha)». La técnica, el corte o el peso van en la intro o en la nota del ingrediente.
+- **Misma receta, dos maneras → un interruptor, no dos recetas.** Si es el mismo plato con casi la misma lista de la compra y solo cambia cómo se hace (cigalas por la carne o por el caparazón; cottage pie en hebras o con carne picada), es **una** receta con `variantes`. Mira `cigalas-a-la-plancha`:
+  ```js
+  variantes: [
+    { id: "carne", n: "Por la carne" },                                  // la primera es la receta tal cual
+    { id: "caparazon", n: "Por el caparazón, sobre sal", cambia: { intro: […], ing: […], pasos: […], claves: […] } }   // las demás, lo que cambia (enteros)
+  ]
+  ```
+  Antes de crear una receta nueva, mira si es otra manera de una que ya existe.
+- **Una técnica distinta con otro resultado, una receta.** Cuando cambian el plato y la compra (nigiri aburi, yubiki, kobujime), cada preparación es su propia receta, completa y pensada para la pieza entera, para poder hacerla sola otro día.
   - Por ejemplo, «un lomo en aburi, otro en yubiki, otro en kobujime y otro natural» son **cuatro recetas**: `palometa-nigiri-aburi`, `-yubiki`, `-kobujime` y `-natural`, cada una para la palometa entera. Nunca una receta con «cuatro maneras».
   - Lo que comparten va en **su propia receta** y no se repite dentro de cada una: el arroz de sushi (`arroz-sushi`), un caldo, una masa, una salsa. Cada receta dice en su intro qué otra receta necesita.
   - Lo que se hace con lo que sobra, como una sopa con la cabeza y las espinas, es otra receta más.
@@ -55,7 +65,9 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   - Ingrediente: dibújalo en `herramientas/mios-iconos-4.mjs`, apúntalo en `herramientas/catalogo-iconos.mjs` y quita el `"pendiente"` de su regla.
   - Receta: asígnale un dibujo en `ejemplos/iconos-recetas.js`; si el plato se reconoce, dibújalo en `herramientas/mios-iconos-5.mjs`, y si no, usa el de su familia (las salsas van por color).
   - Después, `node herramientas/construir-iconos.mjs`, y mira cómo quedan antes de publicar.
-- **No inventes.** Tiempos, temperaturas, proporciones y técnicas sacados de fuentes fiables y nombradas en `intro` (libros, Serious Eats, Just One Cookbook, Rocook, Baldwin para sous vide…). Si no lo sabes, dilo.
+- **No inventes.** Tiempos, temperaturas, proporciones y técnicas sacados de fuentes fiables. Si no lo sabes, dilo.
+- **Fuentes: libros, no blogs.** Nada de blogs, periódicos ni webs de recetas (Directo al Paladar, Just One Cookbook, Serious Eats, Rocook…) como fuente. Valen los libros y los organismos oficiales (AESAN, FSA, USDA, una denominación de origen). En el Mac hay una biblioteca de libros de cocina ya pasada a texto (carpeta `recetas/ingestor/textos/`, hermana de este repo: un `.txt` por libro); búscala antes de escribir. Si no hay libro que lo respalde, dilo en la respuesta en vez de citar un blog.
+- **La fuente va al pie, no en el texto.** En el campo `fuente` (lista de textos): libro y autor, o el organismo. En `intro`, `pasos` y `claves` no se nombra a cocineros, restaurantes, blogs ni medios («la técnica de…», «como hace…»): se cuenta la receta y ya. Los organismos de seguridad alimentaria sí se pueden nombrar donde toca.
 - **Seguridad alimentaria siempre:**
   - Pescado crudo o poco hecho: congelarlo antes por el anisakis. En casa, la AESAN recomienda −15 °C o menos al menos 4 días (contando 5 desde que entra en el congelador), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. El soplete o un escaldado rápido no bastan: hace falta llegar a 60 °C en el centro durante 1 min. Que salga en `claves`.
   - Lo mismo con huevos crudos, curados y fermentos: lo que digan las fuentes oficiales.

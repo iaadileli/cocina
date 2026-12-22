@@ -375,7 +375,11 @@ body .pnl-ic input,body .pnl-ic .cats select{border-radius:0;border-width:1.5px}
 .pieza select,.pieza input{font:inherit;border:1px solid var(--tinta);background:#fff;min-height:34px;padding:0 6px;max-width:100%}.pieza input{width:84px}.pieza button{border:2px solid var(--tinta);background:#fff;font:inherit;font-weight:700;padding:4px 10px;cursor:pointer}
 .bt-carta{border:2px solid var(--tinta);background:#fff;font-weight:700;padding:7px 14px;text-decoration:none;color:var(--tinta)}.carta-p .vuelta{grid-column:1/-1}.carta-p .vuelta button{border:2px solid var(--tinta);background:var(--tinta);color:#fff;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer;margin-left:auto}
 .carta{grid-column:1/-1;max-width:620px;margin:10px auto 30px;background:#fff;border:2px solid var(--tinta);padding:48px 44px;text-align:center}.carta h1{font-size:44px;letter-spacing:-.03em;line-height:1.05;margin:0}.carta .cf{text-align:center;margin:8px 0 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
-.carta ol{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px}.carta li{display:grid;justify-items:center;gap:4px}.carta li b{font-size:22px;letter-spacing:-.01em}.carta li small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}.carta .ci{color:var(--tinta)}
+.carta ol{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px}.carta li{display:grid;justify-items:center;gap:4px}.carta li b{font-size:22px;letter-spacing:-.01em}.carta li small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}.vars{grid-column:4/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:18px 0 0}.vars small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-right:10px}
+.vars button{border:2px solid var(--tinta);background:#fff;color:var(--tinta);font:inherit;font-weight:700;font-size:14px;padding:7px 14px;min-height:40px;cursor:pointer;margin-left:-2px}.vars small+button{margin-left:0}
+.vars button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.rec .fuente{grid-column:4/11;margin:24px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:13px;color:#444;display:grid;gap:4px}.rec .fuente small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.carta .ci{color:var(--tinta)}
 .carta li{position:relative}.carta .c-x{position:absolute;right:0;top:8px;width:32px;height:32px;border:1px solid var(--linea);background:#fff;color:var(--gris);font:inherit;font-size:18px;line-height:1;cursor:pointer}.carta .c-x:hover,.carta .c-x:focus-visible{border-color:var(--tinta);color:var(--tinta)}
 .carta-p .c-fuera{grid-column:1/-1;max-width:620px;margin:0 auto 30px;font-size:13px;color:var(--gris);text-align:center}.c-fuera button{border:1px solid var(--linea);background:#fff;font:inherit;padding:5px 10px;margin:4px;cursor:pointer}
 .carta-p .c-pista{grid-column:1/-1;max-width:620px;margin:0 auto;font-size:13px;color:var(--gris);text-align:center}
@@ -535,7 +539,7 @@ body.cocinando .aviso-b{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px
   .pers{flex-wrap:wrap}.pers .ir-lista{display:block;width:100%;height:auto;font-size:14px;padding:9px 10px;margin-top:6px}
   .cab-l{flex-wrap:wrap}.cab-l b{flex:1 1 100%}.cab-l span{flex:1}
   header nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .acc-r,.ultima,.mis-n{grid-column:1/-1}.acc-r button{font-size:14px}.acc-r .cocinar{font-size:16px;width:100%;justify-content:center}
+  .acc-r,.ultima,.mis-n{grid-column:1/-1}.vars,.rec .fuente{grid-column:1/-1}.acc-r button{font-size:14px}.acc-r .cocinar{font-size:16px;width:100%;justify-content:center}
   .ck-c{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:10px 0}.ck-ing{border-right:0;border-bottom:1px solid #333;padding:0 0 6px;max-height:30svh}.ck-txt{font-size:clamp(21px,6vw,28px)}
   .ck-b>button{padding:0 14px;font-size:15px;height:52px}
   .cnav{grid-column:1/-1;position:static;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 calc(-1 * max(2.4vw,14px));padding:0 max(2.4vw,14px) 6px}.cnav h4{display:none}
@@ -587,7 +591,7 @@ body.cocinando .aviso-b{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px
 <main id="main" style="display:contents"></main>
 <script type="module" src="ejemplos/nube.js"></script>
 <script type="module">
-import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde } from "./ejemplos/datos.js";
+import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde, ALIAS } from "./ejemplos/datos.js";
 import { lienzos, nuevoLienzo, borrarLienzo, montarNotas, apuntarIdea } from "./ejemplos/lienzo.js";
 import * as C from "./ejemplos/compra.js";
 import { svgIcono } from "./ejemplos/iconos.js";
@@ -693,15 +697,18 @@ function saberHTML(x) {
     ${x.tradicional?.texto ? `<details class="tj"><summary><small>La tradicional y esta</small></summary><p>${inl(x.tradicional.texto)}</p>${x.tradicional.diferencias?.length ? `<h4>En esta receta</h4><ul>${x.tradicional.diferencias.map(d => `<li>${inl(d)}</li>`).join("")}</ul>` : `<p class="nota">Esta receta sigue la versión tradicional.</p>`}</details>` : ""}</div>`;
 }
 function receta(x) {
+  if (x.variantes) aplicarVar(x.id);
   const esR = x.s === "recetas", m = marcasDe(x.id), corto = x.titulo.split(/[:(]/)[0].trim();
+  const maneras = x.variantes ? `<div class="vars" role="group" aria-label="Manera de hacerla"><small>Manera</small>${x.variantes.map(v => `<button data-var="${x.id}|${v.id}" aria-pressed="${x.manera === v.id}">${esc(v.n)}</button>`).join("")}</div>` : "";
+  const fuente = x.fuente?.length ? `<p class="fuente"><small>Fuente</small>${[].concat(x.fuente).map(f => `<span>${inl(f)}</span>`).join("")}</p>` : "";
   $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/${x.s}">← ${esR ? "Recetas" : "Utensilios"}</a>${x.s === "utensilios" ? ` · <a href="#/cocina">Mi cocina</a>` : ""}<br>${esc(x.pais || "")}${x.sale && !C.porRaciones(x) ? "<br>" + esc(x.sale) : ""}</div><h1>${esc(x.titulo)}</h1>
       ${esR ? `<div class="acc-r">${x.pasos.length ? `<button class="cocinar" data-cocinar="${x.id}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Cocinar paso a paso</button>` : ""}<button class="fav" data-fav="${x.id}" aria-pressed="${esFav(x.id)}">${esFav(x.id) ? "★ Favorita" : "☆ Favorita"}</button>${paraCena(x) ? selComida() + (cenaAbierta()?.platos.some(p => p.id === x.id) ? `<button data-acompra>✓ En «${esc(cenaAbierta().nombre)}» · ver</button>` : cenaAbierta() ? `<button data-acompra>+ Añadir a «${esc(cenaAbierta().nombre)}»</button>` : `<button data-acompra>+ Añadir a una comida nueva</button>`) : ""}<button data-aaprender="${x.id}">+ Quiero aprenderla</button><button data-imprimir title="Imprimir o guardar en PDF">Imprimir</button>${F.esLarga(x) ? (coc.fermentos.some(f => !f.terminado && f.receta === x.id) ? `<a class="bt-a" href="#/cocina">✓ En marcha · ver</a>` : `<button data-enmarcha="${x.id}">+ Ponerla en marcha</button>`) : ""}<span class="a-ok" id="a-cmp-ok"></span></div>${ultimaVez(x)}${bitacoraRec(x)}` : ""}
-      ${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}${x.explica ? `<dl class="explica"><dt>Qué es</dt><dd>${inl(x.explica.que)}</dd><dt>A qué sabe</dt><dd>${inl(x.explica.sabor)}</dd><dt>Con qué</dt><dd>${inl(x.explica.con)}</dd></dl>` : ""}</div>
+      ${maneras}${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}${x.explica ? `<dl class="explica"><dt>Qué es</dt><dd>${inl(x.explica.que)}</dd><dt>A qué sabe</dt><dd>${inl(x.explica.sabor)}</dd><dt>Con qué</dt><dd>${inl(x.explica.con)}</dd></dl>` : ""}</div>
     ${x.ing.length ? `<div class="ing" id="ing" data-id="${x.id}">${esR ? ingHTML(x) : `<h3>Ingredientes</h3><ul>${x.ing.map(i => `<li><b>${esc(i.cant)}</b><span>${inl(i.txt)}</span></li>`).join("")}</ul>`}</div>` : ""}
     <div class="pas">${x.pasos.length ? `<h3>Elaboración${esR ? ` <span class="pista-t">Toca un paso para tacharlo · toca un tiempo para poner un temporizador</span>` : ""}</h3><ol>${x.pasos.map((p, i) => { const t = tiempoDe(p.min);
         return `<li class="${m.pas.has(i) ? "ok" : ""}" ${esR ? `data-pasoh="${i}"` : ""}><b>${n2(i)}</b><div>${p.t ? `<strong>${inl(p.t)}${p.min && !(esR && tiempoDe(p.txt)?.seg >= 20) ? " — " + (t && t.seg >= 20 ? `<button class="tmp" data-tmp="${t.seg}|${esc(corto + " · " + p.t)}">${esc(p.min)}</button>` : esc(p.min)) : ""}</strong>` : ""}<p>${esR ? conTiempos(inl(p.txt), corto + " · paso " + (i + 1)) : inl(p.txt)}</p></div></li>`; }).join("")}</ol>` : ""}
     ${x.uso.length ? `<h3>Uso</h3><ol>${x.uso.map((u, i) => `<li><b>${n2(i)}</b><div><p>${inl(u)}</p></div></li>`).join("")}</ol>` : ""}</div>
-    ${x.claves.length ? `<div class="claves tj"><small>Claves</small><ul>${x.claves.map(c => `<li>${inl(c)}</li>`).join("")}</ul></div>` : ""}
+    ${x.claves.length ? `<div class="claves tj"><small>Claves</small><ul>${x.claves.map(c => `<li>${inl(c)}</li>`).join("")}</ul></div>` : ""}${fuente}
     ${esR ? `<div class="mis-n"><h3>Tus notas</h3><textarea data-mnota="${x.id}" rows="4" placeholder="Lo que cambiarías, con qué marca, cuánto picante… Se guarda solo.">${esc(mis.notas[x.id] || "")}</textarea></div>` : ""}</article>`;
 }
 // ── Buscador de platos con resultados a la vista (en vez del desplegable del navegador, que en el iPad casi no se ve) ──
@@ -972,7 +979,16 @@ const guardarC = () => { try { localStorage.setItem(CK, JSON.stringify(cmp)); wi
 const cenaSel = () => cmp.cenas.find(c => c.id === cmp.sel) || cmp.cenas[0];
 // la comida a la que se añaden platos desde una receta: la elegida si sigue abierta; si ya está hecha, la próxima que no lo esté
 const cenaAbierta = () => { const c = cenaSel(); return c && !c.hecha ? c : cmp.cenas.filter(x => !x.hecha).sort((a, b) => (a.fecha || "9").localeCompare(b.fecha || "9"))[0] || null; };
-const rec = id => recetas.find(r => r.id === id);
+const rec = id => recetas.find(r => r.id === (ALIAS[id]?.[0] || id));
+// Maneras de una misma receta (por la carne / por el caparazón; en hebras / picada): un interruptor en la receta. La elegida se recuerda
+// y cambia la receta entera: ingredientes, pasos, claves, lista de la compra y modo cocinar.
+const VAR_K = ["sub", "intro", "ing", "pasos", "claves", "fuente", "sale"];
+const varDe = r => r.variantes?.find(v => v.id === cmp.variante?.[r.id]) || r.variantes?.[0];
+function aplicarVar(id) { for (const x of [recetas.find(y => y.id === id), todas.find(y => y.s === "recetas" && y.id === id)]) { if (!x?.variantes) continue;
+  x._b ??= Object.fromEntries(VAR_K.map(k => [k, x[k]])); const v = varDe(x); Object.assign(x, x._b, v.cambia || {}); x.manera = v.id; } }
+recetas.filter(x => x.variantes).forEach(x => aplicarVar(x.id));
+document.addEventListener("click", e => { const b = e.target.closest("[data-var]"); if (!b) return; const [id, v] = b.dataset.var.split("|"); (cmp.variante ??= {})[id] = v; guardarC();
+  delete escala[id]; delete escalaF[id]; aplicarVar(id); const x = todas.find(y => y.s === "recetas" && y.id === id); if (x) { receta(x); document.querySelector(`[data-var="${id}|${v}"]`)?.focus(); } });
 const nd = x => String(Math.round(x * 100) / 100).replace(".", ",");
 const fr = v => ({ 1: "1", 0.5: "½", 0.25: "¼", 0.13: "⅛" }[Math.round(v * 100) / 100] ?? (Math.abs(v - 1 / 3) < .01 ? "⅓" : Math.abs(v - 1 / 6) < .01 ? "⅙" : Math.abs(v - 1 / 12) < .01 ? "1/12" : nd(v)));
 // qué parte de la comida haces tú: toda, la mitad, un cuarto o «llevo un plato» (un plato entre varios: ⅓ de ración por persona)
@@ -1508,6 +1524,7 @@ function ruta0() {
   document.body.dataset.s = s; cab(s); aviso(); if (ck) cerrarCk();
   if (s !== "notas" && notas) { notas.destruir(); notas = null; }
   if (s === "notas") return pintarNotas(id);
+  if (s === "recetas" && ALIAS[id]) { (cmp.variante ??= {})[ALIAS[id][0]] = ALIAS[id][1]; guardarC(); return location.replace("#/recetas/" + ALIAS[id][0]); }
   const x = id && todas.find(t => t.s === s && t.id === id);
   if (x) return receta(x);
   if (s === "aprender" && id === "itinerarios") return itinerarios(deco(location.hash.slice(2)).split("/")[2]);

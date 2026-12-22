@@ -18,7 +18,7 @@ export const DIBUJO = {
   "kaeng-som": "m-r-kaeng-som", "larb-khua": "m-r-larb-khua", "larb-nam-tok-pla-ra": "m-r-larb", "nam-tok-lengua": "m-lengua", "nam-tok-jugoso-neng": "m-r-nam-tok",
   "nam-tok-magret": "m-r-nam-tok-pato", "nam-ngiao": "m-r-nam-ngiao", "kai-yang": "m-r-kai-yang", "som-tum": "m-r-som-tum", "tom-yum-kung": "m-r-tom-yum",
   // pescados y mariscos
-  "berberechos-al-vapor": "m-berberecho", "ceviche-peruano": "m-ceviche", "cigalas-a-la-plancha": "m-cigala", "cigalas-a-la-plancha-por-el-caparazon": "m-r-cigala-sal", "galeras-cocidas": "m-galera",
+  "berberechos-al-vapor": "m-berberecho", "ceviche-peruano": "m-ceviche", "cigalas-a-la-plancha": "m-cigala", "cigalas-a-la-plancha:caparazon": "m-r-cigala-sal", "galeras-cocidas": "m-galera",
   "palometa-nigiri-aburi": "m-r-nigiri-aburi", "palometa-nigiri-kobujime": "m-r-nigiri-kobujime", "palometa-nigiri-natural": "m-r-nigiri-natural", "palometa-nigiri-yubiki": "m-r-nigiri-yubiki",
   "rodaballo-al-horno": "m-rodaballo",
   // bebidas
@@ -43,6 +43,7 @@ export const DIBUJO = {
 };
 export const POR_TIPO = { salsas: "m-r-salsa-roja", carnes: "l-beef", bases: "h-jar", bebidas: "l-glass-water", verduras: "m-zanahoria", "pescados-y-mariscos": "l-fish",
   "legumbres-y-tofu": "m-alubias", fermentos: "m-tarro-airlock", arroces: "m-arroz", huevos: "l-egg", "caldos-y-sopas": "m-caldo", pastas: "m-espagueti", "conservas-y-curados": "m-tarro-conserva" };
-export const dibujoDeReceta = r => DIBUJO[r.id] || POR_TIPO[r.tipo] || "h-plate";
+// una receta con varias maneras puede tener un dibujo por manera: «id:manera»
+export const dibujoDeReceta = r => DIBUJO[r.id + ":" + r.manera] || DIBUJO[r.id] || POR_TIPO[r.tipo] || "h-plate";
 // la lista para el panel: [[id del dibujo, título corto], …], por orden alfabético
 export const iconosDeRecetas = recetas => recetas.map(r => [dibujoDeReceta(r), r.titulo.split(/ \(|: /)[0]]).sort((a, b) => a[1].localeCompare(b[1], "es"));

@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const mem = new Map(); globalThis.document = { addEventListener() {}, visibilityState: "hidden", body: { classList: { contains: () => false } } }; globalThis.localStorage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k), key: () => null, length: 0 };
-const { recetas } = await import("../ejemplos/datos.js");
+const { recetas, ALIAS } = await import("../ejemplos/datos.js");
 const C = await import("../ejemplos/compra.js");
 const { tiempoDe } = await import("../ejemplos/reloj.js");
 let fallos = 0, avisos = 0; const mal = m => { console.log("  ✗ " + m); fallos++; }, ojo = m => { console.log("  ⚠ " + m); avisos++; };
@@ -27,6 +27,14 @@ for (const r of recetas) {
   else r.pasos.forEach((p, k) => { if (typeof p.txt !== "string" || !p.txt.trim()) mal(`${d}: paso ${k + 1} sin texto`);
     if (p.min && !tiempoDe(p.min)) ojo(`${d}: paso ${k + 1}: el tiempo «${p.min}» no se entiende (no sale botón de temporizador; si es un tiempo, escríbelo «10 min», «2–3 min», «1 h», «30 s»)`); });
   for (const k of ["claves", "uso"]) if (r[k] != null && !Array.isArray(r[k])) mal(`${d}: ${k} tiene que ser una lista`);
+  if (r.fuente != null && !(Array.isArray(r.fuente) && r.fuente.every(f => typeof f === "string" && f.trim()))) mal(`${d}: fuente tiene que ser una lista de textos`);
+  // maneras de la misma receta: la primera es la receta tal cual; las demás dicen qué cambia
+  if (r.variantes != null) { if (!Array.isArray(r.variantes) || r.variantes.length < 2) mal(`${d}: variantes necesita al menos dos maneras`);
+    else { if (r.variantes[0].cambia) mal(`${d}: la primera manera es la receta tal cual, no lleva «cambia»`);
+      r.variantes.forEach((v, k) => { if (!/^[a-z0-9-]+$/.test(v.id || "") || !v.n?.trim()) mal(`${d}: la manera ${k + 1} necesita id y nombre (n)`);
+        if (k && !v.cambia) mal(`${d}: la manera «${v.id}» no dice qué cambia`);
+        for (const i of v.cambia?.ing || []) if (typeof i.txt !== "string" || !i.txt.trim() || typeof i.cant !== "string") mal(`${d}: manera «${v.id}»: ingrediente mal formado`);
+        (v.cambia?.pasos || []).forEach((p, j) => { if (typeof p.txt !== "string" || !p.txt.trim()) mal(`${d}: manera «${v.id}»: paso ${j + 1} sin texto`); if (p.min && !tiempoDe(p.min)) ojo(`${d}: manera «${v.id}»: paso ${j + 1}: el tiempo «${p.min}» no se entiende`); }); }); } }
   try { const L = C.listaCompra({ comensales: 4, platos: [C.porRaciones(r) ? { id: r.id, parte: 1 } : { id: r.id, tandas: 1 }] }, id => recetas.find(x => x.id === id));
     if (!Array.isArray(L)) mal(`${d}: la lista de la compra no sale`); } catch (e) { mal(`${d}: la lista de la compra falla: ${e.message}`); }
 }
@@ -51,7 +59,7 @@ if (enlace) { console.log("Enlace de la cena");
   const q = new URLSearchParams((enlace.split("#/nueva-cena?")[1] || ""));
   if (!enlace.includes("#/nueva-cena?")) mal("el enlace tiene que llevar #/nueva-cena?…");
   const ps = (q.get("p") || "").split(",").filter(Boolean); if (!ps.length) mal("el enlace no lleva platos (p=id1,id2)");
-  for (const x of ps) { const [id, f] = x.split(":"); if (!ids.has(id)) mal(`el plato «${id}» del enlace no existe`);
+  for (const x of ps) { const [id, f] = x.split(":"); if (!ids.has(id) && !ALIAS[id]) mal(`el plato «${id}» del enlace no existe`);
     if (f != null && !/^(\d+(\.\d+)?|\d+\/\d+)$/.test(f)) mal(`«${x}»: la parte va como número o fracción («:1», «:0.5», «:1/4»)`); }
   if (q.get("f") && !/^\d{4}-\d\d-\d\d$/.test(q.get("f"))) mal("f (fecha) tiene que ser AAAA-MM-DD");
   if (q.get("h") && !/^\d\d:\d\d$/.test(q.get("h"))) mal("h (hora) tiene que ser HH:MM");
