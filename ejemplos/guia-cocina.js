@@ -1319,11 +1319,17 @@ export const GUIA_COCINA = {
    "t": "Carta para la mesa",
    "txt": "Una hoja con el nombre de la comida, la fecha y cada plato con su dibujo, lista para imprimir o guardar en PDF y ponerla en la mesa. Las salsas y las bases van juntas en una línea al final. Dentro de la carta, **toca cualquier nombre para escribirlo a tu manera**: solo cambia ahí, la receta sigue llamándose igual. Con la **×** quitas un plato de la carta (por ejemplo el arroz de sushi); en la comida sigue estando y lo puedes volver a poner."
   },
+  "cn.asa": {
+   "sel": "li.pl [data-asa]",
+   "ruta": "compra",
+   "t": "Cambiar el orden",
+   "txt": "Arrastra un plato por estos puntos para subirlo o bajarlo. Con el teclado, las flechas arriba y abajo. La carta para la mesa sigue ese orden."
+  },
   "cn.gente": {
    "sel": ".gente-d",
    "ruta": "compra",
-   "t": "Quién viene",
-   "txt": "Apunta a cada persona con lo que **no come** (un ingrediente, o lácteos, gluten, marisco, picante…). Se guarda para las próximas comidas: solo tienes que tocar su nombre. Si un plato de la comida lleva algo de eso, sale un aviso en rojo con el plato y los ingredientes. Es una ayuda hecha con los nombres de los ingredientes: con una alergia, lee siempre las etiquetas."
+   "t": "Quién viene y qué no come",
+   "txt": "Apunta a cada persona con lo que **no come**: toca una de la lista (vegano, vegetariano, lácteos, gluten…) o escribe cualquier ingrediente. Si no pones nombre, queda como «Un invitado». Se guarda para las próximas comidas: solo tienes que tocar su nombre. Si un plato lleva algo de eso, sale un aviso en rojo dentro del plato, y en la lista de la compra, junto a cada cosa que no come. Es una ayuda hecha con los nombres de los ingredientes: con una alergia, lee siempre las etiquetas."
   },
   "mc.copia": {
    "sel": ".mc-copia",
@@ -1411,6 +1417,8 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22e", "t": "Ordenar los platos arrastrando", "txt": "En una comida, arrastra cada plato por los puntos de su izquierda para ponerlos en el orden que quieras. La carta sale en ese orden.", "pieza": "cn.asa" },
+  { "f": "2026-12-22e", "t": "Qué no come cada invitado, a la vista", "txt": "Lista para elegir (vegano, vegetariano, lácteos, gluten…) y campo para escribir cualquier cosa. El aviso sale dentro de cada plato y también en la lista de la compra.", "pieza": "cn.gente" },
   { "f": "2026-12-22d", "t": "Itinerarios en fichas", "txt": "Cada práctica de los itinerarios (sushi, arroces valencianos y Tailandia) se lee ahora como una ficha de manual: cabecera con lo que vas a practicar, datos y temporizadores, pasos numerados, comprobación y recuadros aparte para lo que dicen los libros y la seguridad.", "ir": "#/aprender/itinerarios/sushi" },
   { "f": "2026-12-22c", "t": "Ensaladilla rusa: dos maneras", "txt": "La misma receta con interruptor: la de concurso (estilo Elkano Txiki) o la tradicional, como la pide el Observatorio de la Ensaladilla Rusa (ODER). Cada una con su lista de la compra.", "ir": "#/recetas/ensaladilla-elkano-txiki" },
   { "f": "2026-12-22b", "t": "Dos maneras, una receta", "txt": "Las cigalas a la plancha son ahora una sola receta con un interruptor: por la carne o por el caparazón. Cambian los pasos y la lista de la compra.", "ir": "#/recetas/cigalas-a-la-plancha" },

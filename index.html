@@ -360,7 +360,15 @@ body .pnl-ic input,body .pnl-ic .cats select{border-radius:0;border-width:1.5px}
 .bita summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}.bita-o{margin-top:4px}
 .b-l>li>b{font-size:19px;letter-spacing:-.01em}.b-l>li>b button{font:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:inherit;text-align:left}
 .b-l ul{margin:4px 0 0;padding-left:18px;font-size:15px}.b-l ul li{margin:2px 0}.b-l{grid-column:1/-1;max-width:760px}.bitac .vuelta{grid-column:1/-1}
-.gente-d{margin-top:12px}.gente-d summary{cursor:pointer;font-weight:700}.gente-d summary small{font-weight:500;color:var(--gris);margin-left:6px}
+.gente-d{margin-top:12px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.gchips small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-right:4px}
+.gchips button{border:1px solid var(--tinta);background:#fff;font:inherit;font-size:13px;font-weight:700;padding:4px 10px;min-height:36px;cursor:pointer}.gchips button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.pl{position:relative;padding-left:34px}.pl.otro{padding-left:40px}
+.asa{position:absolute;left:0;top:0;bottom:0;width:30px;border:0;background:none;color:var(--gris);font-size:18px;letter-spacing:-3px;cursor:grab;touch-action:none;display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.asa:hover,.asa:focus-visible{color:var(--tinta)}.pl.mov{outline:2px solid var(--acento);background:#f3f7f4;z-index:2}.pl.mov .asa{cursor:grabbing}
+.pl-no{margin:6px 0 0;padding:6px 10px;border:2px solid var(--rojo);background:#fff;font-size:14px}
+.art .noc{font-style:normal;font-weight:700;color:var(--rojo);font-size:13px}
+@media print{.asa{display:none}.pl{padding-left:12px}}.gente-d summary{cursor:pointer;font-weight:700}.gente-d summary small{font-weight:500;color:var(--gris);margin-left:6px}
 .gente{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.gp{display:inline-flex}.gp button{border:2px solid var(--tinta);background:#fff;font:inherit;font-weight:700;padding:5px 10px;cursor:pointer;text-align:left}.gp button small{display:block;font-weight:500;font-size:12px;color:var(--gris)}
 .gp button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}.gp button[aria-pressed=true] small{color:#fff}.gp .x{border-left:0;padding:5px 8px}
 .choq{margin:10px 0 4px;padding:10px 12px 10px 28px;border:2px solid var(--rojo);background:#fff;font-size:15px}.choq li{margin:3px 0}.choq-ok{font-size:14px;color:var(--gris);margin:8px 0 0}
@@ -1054,11 +1062,12 @@ function lienzoDeComida(c) { const id = nuevoLienzo(c.nombre), col = "#111111", 
 const gentes = () => cmp.gente ||= [];
 function genteHTML(c) { const G = gentes(), van = G.filter(g => (c.gente || []).includes(g.id));
   const ch = van.flatMap(g => c.platos.filter(p => !p.otro && rec(p.id)).map(p => ({ g, r: rec(p.id), xs: GEN.choques(g, rec(p.id)) })).filter(x => x.xs.length));
-  return `<details class="gente-d"${van.length || genteAb ? " open" : ""}><summary>Quién viene${van.length ? ` <small>${van.map(g => esc(g.n)).join(", ")}</small>` : ""}</summary>
+  return `<details class="gente-d" open><summary>Quién viene y qué no come${van.length ? ` <small>${van.map(g => esc(g.n)).join(", ")}</small>` : ""}</summary>
     <div class="gente">${G.map(g => `<span class="gp"><button data-gva="${g.id}" aria-pressed="${van.includes(g)}">${esc(g.n)}${g.no ? `<small>no come ${esc(g.no)}</small>` : ""}</button><button class="x" data-gquitar="${g.id}" aria-label="Quitar a ${esc(g.n)} de tu gente">×</button></span>`).join("")}</div>
     <div class="otro-n"><input data-gnom placeholder="Nombre" maxlength="40" aria-label="Nombre"><input data-gno placeholder="No come: queso, marisco, picante…" maxlength="120" aria-label="Qué no come"><button data-gnuevo>Añadir</button></div>
-    <p class="pie">Lo que no come cada persona se guarda para las próximas comidas. Puedes escribir cualquier ingrediente o una de estas: ${GEN.GRUPOS.map(x => x.n.toLowerCase()).join(", ")}.</p>
-    ${ch.length ? `<ul class="choq">${ch.map(x => `<li><b>${esc(x.g.n)}</b> y <a href="#/recetas/${x.r.id}">${esc(x.r.titulo.split(/ \(|: /)[0])}</a>: lleva ${[...new Set(x.xs.map(y => y.ing.toLowerCase()))].map(esc).join(", ")}.</li>`).join("")}</ul><p class="pie">Es una ayuda para no olvidarse, hecha con los nombres de los ingredientes. Con una alergia, lee siempre las etiquetas.</p>` : van.some(g => g.no) && c.platos.some(p => !p.otro) ? `<p class="choq-ok">Ningún plato lleva, por el nombre de sus ingredientes, algo que no coman.</p>` : ""}</details>`; }
+    <div class="gchips"><small>No come</small>${["Vegano", "Vegetariano", ...GEN.GRUPOS.map(x => x.n)].map(n => `<button data-gchip="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("")}</div>
+    <p class="pie">Toca lo que no come o escríbelo: vale cualquier ingrediente (queso, cilantro…). Se guarda con la persona para las próximas comidas.</p>
+    ${ch.length ? `<p class="pie">Es una ayuda para no olvidarse, hecha con los nombres de los ingredientes. Con una alergia, lee siempre las etiquetas.</p>` : van.some(g => g.no) && c.platos.some(p => !p.otro) ? `<p class="choq-ok">Ningún plato lleva, por el nombre de sus ingredientes, algo que no coman.</p>` : ""}</details>`; }
 let genteAb = false;
 function nuevaCena(nombre = "Comida nueva") { const c = { id: Date.now().toString(36), nombre, comensales: 4, tengo: [], platos: [] }; cmp.cenas.unshift(c); cmp.sel = c.id; guardarC(); return c; }
 // al entrar en la sección se abre la próxima comida, no una ya hecha ni una de un día pasado; si no queda ninguna abierta, una nueva
@@ -1084,10 +1093,25 @@ function anadirOtro(c, nombre, quien) { nombre = nombre.trim(); if (!nombre) ret
 // si al redibujar un campo pierde el foco y lanza «change», ese segundo dibujo espera a que acabe el primero
 let pintandoC = false;
 function compra() { if (pintandoC) { setTimeout(compra); return; } pintandoC = true; try { compra0(); hidratarFotos(); } finally { pintandoC = false; } }
+// lo que no come quien viene, por plato y por línea de la lista
+const vanA = c => gentes().filter(g => (c.gente || []).includes(g.id) && g.no);
+const noComen = (c, r) => { const xs = vanA(c).map(g => [g, [...new Set(GEN.choques(g, r).map(y => y.ing.toLowerCase()))]]).filter(x => x[1].length);
+  return xs.length ? `<p class="pl-no">${xs.map(([g, is]) => `<b>${esc(g.n)}</b> no come ${is.map(esc).join(", ")}`).join(" · ")}</p>` : ""; };
+const noCompra = (c, l) => vanA(c).filter(g => GEN.choques(g, { ing: [{ txt: l.nombre }] }).length).map(g => g.n);
+const asa = t => `<button class="asa" data-asa aria-label="Mover ${esc(t)}: arrastra, o usa las flechas arriba y abajo" title="Arrastra para cambiar el orden">⋮⋮</button>`;
+function moverPlato(de, a) { const c = cenaSel(); if (de === a || a < 0 || a >= c.platos.length) return false; c.platos.splice(a, 0, c.platos.splice(de, 1)[0]); guardarC(); compra(); return true; }
+let arr = null;
+document.addEventListener("pointerdown", e => { const h = e.target.closest("[data-asa]"); if (!h) return; e.preventDefault(); const li = h.closest("li.pl"); arr = { li, de: +li.dataset.pli, id: e.pointerId }; li.classList.add("mov"); try { h.setPointerCapture(e.pointerId); } catch (er) {} });
+document.addEventListener("pointermove", e => { if (!arr || e.pointerId !== arr.id) return; e.preventDefault(); const ol = arr.li.parentNode, otros = [...ol.querySelectorAll("li.pl")].filter(x => x !== arr.li);
+  const sig = otros.find(x => { const b = x.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; }); if (sig) { if (arr.li.nextElementSibling !== sig) ol.insertBefore(arr.li, sig); } else if (ol.lastElementChild !== arr.li) ol.appendChild(arr.li);
+  if (e.clientY < 70) scrollBy(0, -14); else if (e.clientY > innerHeight - 70) scrollBy(0, 14); }, { passive: false });
+const soltar = e => { if (!arr || (e.pointerId != null && e.pointerId !== arr.id)) return; const { li, de } = arr; arr = null; li.classList.remove("mov"); const a = [...li.parentNode.querySelectorAll("li.pl")].indexOf(li); if (!moverPlato(de, a)) compra(); else avisoBreve("Orden cambiado"); };
+document.addEventListener("pointerup", soltar); document.addEventListener("pointercancel", soltar);
+document.addEventListener("keydown", e => { const h = e.target.closest?.("[data-asa]"); if (!h || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const de = +h.closest("li.pl").dataset.pli, a = de + (e.key === "ArrowUp" ? -1 : 1); if (moverPlato(de, a)) document.querySelector(`li.pl[data-pli="${a}"] [data-asa]`)?.focus(); });
 function compra0() {
   const c = cenaSel(), L = C.listaCompra(c, rec), tengo = new Set(tengoDe(c, L)), rep = reponer(L);
-  const linea = l => { const ok = tengo.has(l.clave), dsp = enDespensa(l.clave), nota = [dsp?.e === "hay" ? "en tu despensa" : dsp?.e === "poco" ? "queda poco en tu despensa" : "", ...l.notas.filter(n => n.length < 45)].filter(Boolean).join("; ");
-    return `<label class="art ${ok ? "ok" : ""}"><input type="checkbox" data-tengo="${esc(l.clave)}" ${ok ? "checked" : ""}><b>${esc(C.cantLinea(l)) || "—"}</b><span>${esc(l.nombre)}${l.opcional ? ` <em>opcional</em>` : ""}${nota ? ` <i>${esc(nota)}</i>` : ""}<small>${l.de.map(t => esc(t.split(/ [(:]/)[0])).join(" · ")}</small></span></label>`; };
+  const linea = l => { const nc = noCompra(c, l), ok = tengo.has(l.clave), dsp = enDespensa(l.clave), nota = [dsp?.e === "hay" ? "en tu despensa" : dsp?.e === "poco" ? "queda poco en tu despensa" : "", ...l.notas.filter(n => n.length < 45)].filter(Boolean).join("; ");
+    return `<label class="art ${ok ? "ok" : ""}"><input type="checkbox" data-tengo="${esc(l.clave)}" ${ok ? "checked" : ""}><b>${esc(C.cantLinea(l)) || "—"}</b><span>${esc(l.nombre)}${l.opcional ? ` <em>opcional</em>` : ""}${nota ? ` <i>${esc(nota)}</i>` : ""}${nc.length ? ` <em class="noc">no lo come ${nc.map(esc).join(", ")}</em>` : ""}<small>${l.de.map(t => esc(t.split(/ [(:]/)[0])).join(" · ")}</small></span></label>`; };
   const hoy = hoyISO(), sinValorar = cmp.cenas.filter(x => !x.hecha && x.fecha && x.fecha < hoy && x.platos.length);
   const mios = c.platos.filter(p => !p.otro && rec(p.id));
   $("#main").innerHTML = `<div class="ret sec cmp"><h1><i></i>Comidas</h1>
@@ -1101,9 +1125,9 @@ function compra0() {
       <div class="aporto"><small>Qué haces tú</small>${APORTO.map(([v, n]) => `<button data-aporto="${v}" aria-pressed="${(c.aporto ?? 1) === v || String(c.aporto ?? 1) === String(v)}">${n}</button>`).join("")}</div>
       <div class="pers grande"><small>Comensales</small><button data-pers="-1" aria-label="Uno menos">−</button><b>${c.comensales}</b><button data-pers="1" aria-label="Uno más">+</button>${L.length ? `<button class="ir-lista" data-irlista>Lista de la compra (${L.filter(l => !tengo.has(l.clave)).length + rep.length}) ↓</button>` : ""}</div>
       ${c.hecha ? `<p class="pie cerrada">Comida hecha: ya no se le añaden platos. Si la marcaste sin querer, toca «✓ Hecha».</p>` : `<div class="anadir">${pickHTML("cena")}</div>`}
-      <ol class="platos">${c.platos.map((p, i) => { if (p.otro) return `<li class="pl otro"><div class="pl-c"><span><b>${esc(p.otro)}</b><small>${p.quien ? "lo trae " + esc(p.quien) : "lo trae otra persona"} · no entra en tu lista</small></span><button class="x" data-quitar="${i}" aria-label="Quitar ${esc(p.otro)}">×</button></div></li>`;
+      <ol class="platos">${c.platos.map((p, i) => { if (p.otro) return `<li class="pl otro" data-pli="${i}">${asa(p.otro)}<div class="pl-c"><span><b>${esc(p.otro)}</b><small>${p.quien ? "lo trae " + esc(p.quien) : "lo trae otra persona"} · no entra en tu lista</small></span><button class="x" data-quitar="${i}" aria-label="Quitar ${esc(p.otro)}">×</button></div></li>`;
         const r = rec(p.id); if (!r) return ""; const base = C.racionesBase(r), f = C.factor(r, p, c.comensales);
-        return `<li class="pl ${p.hecho ? "hecho" : ""}"><div class="pl-c"><a href="#/recetas/${r.id}">${esc(r.titulo)}</a><span class="pl-b"><button class="ya" data-yahecho="${i}" aria-pressed="${!!p.hecho}">${p.hecho ? "✓ Ya lo tengo hecho" : "Ya lo tengo hecho"}</button><button class="x" data-quitar="${i}" aria-label="Quitar ${esc(r.titulo)}">×</button></span></div>${p.hecho ? `<p class="calc">Ya lo tienes hecho: no entra en la lista de la compra.</p>` : ""}
+        return `<li class="pl ${p.hecho ? "hecho" : ""}" data-pli="${i}">${asa(r.titulo)}<div class="pl-c"><a href="#/recetas/${r.id}">${esc(r.titulo)}</a><span class="pl-b"><button class="ya" data-yahecho="${i}" aria-pressed="${!!p.hecho}">${p.hecho ? "✓ Ya lo tengo hecho" : "Ya lo tengo hecho"}</button><button class="x" data-quitar="${i}" aria-label="Quitar ${esc(r.titulo)}">×</button></span></div>${p.hecho ? `<p class="calc">Ya lo tienes hecho: no entra en la lista de la compra.</p>` : ""}${noComen(c, r)}
         ${base ? `<div class="partes"><small>Cada uno come</small>${C.PARTES.map(([v, n]) => `<button data-parte="${i}:${v}" aria-pressed="${Math.abs((p.parte ?? 1) - v) < .01}">${n}</button>`).join("")}</div>
           <p class="calc">${c.comensales} × ${fr(p.parte ?? 1)} = <b>${nd(c.comensales * (p.parte ?? 1))} raciones</b> · la receta da ${nd(base)} → <b>×${nd(f)}</b></p>${pista(c, p)}`
         : `<div class="partes"><small>Tandas</small><button data-tandas="${i}:-1">−</button><b class="nt">${p.tandas ?? 1}</b><button data-tandas="${i}:1">+</button></div>
@@ -1322,7 +1346,8 @@ function compraClic(e) {
   if ((v = d("gv"))) { gV = v.gv; vacio(); $("[data-qv]").focus(); return true; }
   if ((v = d("csel"))) { cmp.sel = v.csel; guardarC(); compra(); return true; }
   if (d("cnueva")) { nuevaCena(); compra(); $(".cn-nom").select(); return true; }
-  if (d("gnuevo")) { const n = $("[data-gnom]").value.trim(), no = $("[data-gno]").value.trim().replace(/^no come:?\s*/i, ""); if (!n) { $("[data-gnom]").focus(); return true; } let g = gentes().find(x => sinTilde(x.n) === sinTilde(n)); if (g) { if (no) g.no = no; } else { g = { id: Date.now().toString(36), n, no }; gentes().push(g); } const c = cenaSel(); if (!(c.gente ||= []).includes(g.id)) c.gente.push(g.id); genteAb = true; guardarC(); compra(); $("[data-gnom]")?.focus(); return true; }
+  if ((v = d("gchip"))) { const inp = $("[data-gno]"), b = e.target.closest("[data-gchip]"), xs = GEN.leerNo(inp.value), k = sinTilde(v.gchip), i = xs.findIndex(x => sinTilde(x) === k); if (i < 0) xs.push(v.gchip.toLowerCase()); else xs.splice(i, 1); inp.value = xs.join(", "); b.setAttribute("aria-pressed", i < 0); return true; }
+  if (d("gnuevo")) { let n = $("[data-gnom]").value.trim(); const no = $("[data-gno]").value.trim().replace(/^no come:?\s*/i, ""); if (!n && !no) { $("[data-gnom]").focus(); return true; } n ||= "Un invitado"; let g = gentes().find(x => sinTilde(x.n) === sinTilde(n)); if (g) { if (no) g.no = no; } else { g = { id: Date.now().toString(36), n, no }; gentes().push(g); } const c = cenaSel(); if (!(c.gente ||= []).includes(g.id)) c.gente.push(g.id); genteAb = true; guardarC(); compra(); $("[data-gnom]")?.focus(); return true; }
   if ((v = d("gquitar"))) { const fin = borrado(cmp, guardarC, "Persona quitada"); cmp.gente = gentes().filter(g => g.id !== v.gquitar); cmp.cenas.forEach(c => { if (c.gente) c.gente = c.gente.filter(x => x !== v.gquitar); }); genteAb = true; guardarC(); compra(); fin(); return true; }
   if ((v = d("gva"))) { const c = cenaSel(); c.gente = (c.gente || []).includes(v.gva) ? c.gente.filter(x => x !== v.gva) : [...(c.gente || []), v.gva]; genteAb = true; guardarC(); compra(); return true; }
   if (d("pzok")) { const x = rec($("#ing").dataset.id), k = +$("[data-pzing]").value, g = +$("[data-pzg]").value, c = C.leerIng(x.ing[k]).cant; if (!(g > 0) || !c) { $("[data-pzg]").focus(); return true; } escalaF[x.id] = { k, g, f: g / ((c.a + c.b) / 2) }; $("#ing").innerHTML = ingHTML(x); return true; }
