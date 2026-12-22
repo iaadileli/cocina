@@ -4,7 +4,7 @@ import { chromium } from "playwright-core";
 const base = process.argv[2] || "http://localhost:8765/index.html", wk = process.argv[3] === "webkit";
 const br = wk ? (await import(process.env.PW_WEBKIT)).webkit : chromium;
 const b = await br.launch(wk ? {} : { channel: "chromium" }); let f = 0; const ok = (v, m) => { console.log((v ? "  ✓ " : "  ✗ ") + m); if (!v) f++; };
-const RUTAS = { notas: "#/notas", recetas: "#/recetas", receta: "#/recetas/curry-verde-tailandes", aprender: "#/aprender", itinerarios: "#/aprender/itinerarios", itinerario: "#/aprender/itinerarios/sushi",
+const RUTAS = { notas: "#/notas", recetas: "#/recetas", receta: "#/recetas/curry-verde-tailandes", aprender: "#/aprender/platos", itinerarios: "#/aprender", itinerario: "#/aprender/itinerarios/sushi",
   tecnica: "#/tecnica", "tecnica-ficha": null, vacio: "#/vacio", calc: "#/calc", compra: "#/compra", cocina: "#/cocina", utensilios: "#/utensilios" };
 async function vis(p, sel) { for (const s of sel.split(/,(?![^\[(]*[\])])/).map(x => x.trim())) { const l = p.locator(s), n = await l.count(); for (let i = 0; i < n; i++) if (await l.nth(i).isVisible()) return l.nth(i); } return null; }
 const c = s => async p => (await vis(p, s)).click();

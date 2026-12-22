@@ -91,7 +91,7 @@ console.log("6b. Favorita, nota de receta y Aprender del Mac al iPad");
 await A.goto(URL0 + "#/recetas/som-tum"); await A.waitForTimeout(400); await A.click("[data-fav]"); await A.fill("[data-mnota]", "Más lima"); await A.click("[data-aaprender]"); await A.waitForTimeout(1800);
 ok((await ls(I, "n-mis-recetas"))?.fav?.includes("som-tum") && (await ls(I, "n-mis-recetas"))?.notas?.["som-tum"] === "Más lima", "iPad: favorita y nota llegan");
 ok((await ls(I, "n-aprender"))?.platos?.some(x => x.receta === "som-tum"), "iPad: el plato de Aprender llega");
-await I.goto(URL0 + "#/aprender"); await I.waitForTimeout(400); ok(/Som tum/.test(await I.locator("main").innerText()), "iPad: se ve en Aprender sin recargar nada más");
+await I.goto(URL0 + "#/aprender/platos"); await I.waitForTimeout(400); ok(/Som tum/.test(await I.locator("main").innerText()), "iPad: se ve en Aprender sin recargar nada más");
 
 console.log("6c. Lista de la compra en directo: el Mac la comparte, el iPad marca y los dos lo ven");
 await A.evaluate(() => { const c = JSON.parse(localStorage.getItem("n-compra")); c.sel = "A"; c.cenas.find(x => x.id === "A").platos = [{ id: "som-tum" }]; localStorage.setItem("n-compra", JSON.stringify(c)); window.nubeN.marcar("n-compra"); });

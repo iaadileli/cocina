@@ -13,14 +13,14 @@ export const GUIA_COCINA = {
    "sel": "#cab nav",
    "ruta": "*",
    "t": "Las secciones de arriba",
-   "txt": "Las secciones son las partes de la web: Notas, Recetas, Aprender… Cada una guarda un tipo de cosa. La que estás viendo sale subrayada. Dentro de Aprender están también Técnica y Sous vide, y dentro de Mi cocina, Calculadoras y Utensilios: salen en una fila pequeña justo debajo.",
+   "txt": "Las secciones son las partes de la web: Notas, Recetas, Aprender… Cada una guarda un tipo de cosa. La que estás viendo sale subrayada. Dentro de Aprender están Itinerarios, Mis platos, Retos y preguntas, Técnica y Sous vide, y dentro de Mi cocina, Calculadoras y Utensilios: salen en una fila pequeña justo debajo.",
    "haz": "Pruébalo: toca «Recetas» para ir a esa parte."
   },
   "cab.sub": {
    "sel": "#cab .subm",
    "ruta": "*",
    "t": "Lo que hay dentro de esta parte",
-   "txt": "Aprender y Mi cocina tienen más de una página. En esta fila pequeña eliges cuál ver: en Aprender, tus platos e itinerarios, Técnica o Sous vide; en Mi cocina, tu cocina, Calculadoras o Utensilios."
+   "txt": "Aprender y Mi cocina tienen más de una página. En esta fila pequeña eliges cuál ver: en Aprender, Itinerarios, Mis platos, Retos y preguntas, Técnica o Sous vide; en Mi cocina, tu cocina, Calculadoras o Utensilios."
   },
   "cab.s-notas": {
    "sel": "#cab nav a[href='#/notas']",
@@ -639,10 +639,10 @@ export const GUIA_COCINA = {
    "txt": "Cuando cocinas una comida entera, arriba sale un botón por plato para pasar de uno a otro. Al terminar un plato, «Siguiente plato» te lleva al que falta."
   },
   "ap.pestanas": {
-   "sel": ".ap-tabs",
-   "ruta": "aprender",
-   "t": "Mis platos e Itinerarios",
-   "txt": "Dos maneras de aprender. En «Mis platos» practicas platos sueltos y apuntas cada intento. En «Itinerarios» sigues caminos por etapas para aprender una cocina, con prácticas ordenadas de lo básico a lo más fino."
+   "sel": "#cab .subm",
+   "ruta": "*",
+   "t": "Las páginas de Aprender",
+   "txt": "Aprender tiene cinco páginas, todas en esta fila. En «Itinerarios» sigues caminos por etapas para aprender una cocina. En «Mis platos» practicas platos sueltos y apuntas cada intento. «Retos y preguntas» guarda tus retos, tus dudas y tu glosario. Y «Técnica» y «Sous vide» son para consultar."
   },
   "ap.anadir": {
    "sel": "[data-pick='aprender'] input",
@@ -735,6 +735,18 @@ export const GUIA_COCINA = {
    "ruta": "itinerario",
    "t": "Cómo vas",
    "txt": "Un resumen de tu avance en este itinerario: cuántas prácticas ya te salen y cuántas veces has apuntado una prueba."
+  },
+  "it.sigue": {
+   "sel": ".it-sigue",
+   "ruta": "itinerario",
+   "t": "Sigue por aquí",
+   "txt": "La práctica que te toca: la primera que todavía no has marcado como «Ya me sale». Tócalo y la página baja hasta ella y la abre."
+  },
+  "it.indice": {
+   "sel": ".it-idx",
+   "ruta": "itinerario",
+   "t": "Las etapas",
+   "txt": "El índice del itinerario: cada etapa con las prácticas que ya te salen. La etapa en la que estás va subrayada. Toca una para bajar hasta ella."
   },
   "it.etapa": {
    "sel": ".it-e h2",
@@ -1302,10 +1314,10 @@ export const GUIA_COCINA = {
    "txt": "Estés donde estés, tócalo y escribe: una idea, un enlace, algo que has probado. Se guarda como una nota en el lienzo **Ideas sueltas** de Notas, debajo de lo que ya haya. Si ese lienzo no existe, se crea."
   },
   "cu.pestana": {
-   "sel": ".ap-tabs a[href$='cuaderno']",
-   "ruta": "aprender",
+   "sel": "#cab .subm a[href$='cuaderno']",
+   "ruta": "*",
    "t": "Retos y preguntas",
-   "txt": "La tercera pestaña de Aprender: retos pequeños, las preguntas que se te quedan abiertas y tu glosario."
+   "txt": "Una página de Aprender: retos pequeños, las preguntas que se te quedan abiertas y tu glosario."
   },
   "cu.retos": {
    "sel": ".q-form:has([data-qrn])",
@@ -1429,6 +1441,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22i", "t": "Aprender, sin pestañas repetidas", "txt": "Aprender se abre ahora por los itinerarios, que ya no salen dos veces. Las pestañas de dentro se han quitado: Itinerarios, Mis platos, Retos y preguntas, Técnica y Sous vide van en una sola fila. Cada itinerario tiene arriba un botón con la práctica que te toca y un índice de etapas.", "ir": "#/aprender" },
   { "f": "2026-12-22h", "t": "Arroces: todo al fuego y con mucho caldo", "txt": "El itinerario de arroces se ha rehecho sobre libros: un arroz seco base (200 g de arroz, 1.050 g de caldo, paella de 40 cm, 17 minutos), líneas de tiempo del fuego y del punto del grano, y tablas del meloso y el caldoso. Lo que otros libros hacen distinto va en su recuadro.", "ir": "#/aprender/itinerarios/arroces" },
   { "f": "2026-12-22g", "t": "Itinerario nuevo: brasa japonesa", "txt": "Siete etapas para una parrilla pequeña de carbón: el fuego, la sal, ensartar, marinados, tare, yakitori y concha y verdura. Cada práctica trae la pieza, la tabla del fuego y la línea de tiempo del asado.", "ir": "#/aprender/itinerarios/brasa" },
   { "f": "2026-12-22f", "t": "Los itinerarios, en la portada de Aprender", "txt": "Al entrar en Aprender, lo primero son los itinerarios (sushi, arroces, Tailandia), con cómo vas y la práctica que te toca.", "ir": "#/aprender" },
@@ -1527,11 +1540,10 @@ export const GUIA_COCINA = {
   },
   {
    "id": "aprender",
-   "ruta": "^#/(aprender|quiero)$",
-   "nombre": "Aprender",
+   "ruta": "^#/(aprender/platos|quiero)$",
+   "nombre": "Mis platos",
    "resumen": "Los platos que quieres que te salgan mejor. Cada vez que los haces apuntas cómo te ha salido, con una nota, y ves si mejoras.",
    "recorrido": [
-    "ap.pestanas",
     "ap.anadir",
     "ap.practicando",
     "ap.intentos",
@@ -1539,7 +1551,7 @@ export const GUIA_COCINA = {
     "ap.ya",
     "ap.estrenar"
    ],
-   "url": "#/aprender"
+   "url": "#/aprender/platos"
   },
   {
    "id": "cuaderno",
@@ -1555,7 +1567,7 @@ export const GUIA_COCINA = {
   },
   {
    "id": "itinerarios",
-   "ruta": "^#/aprender/itinerarios$",
+   "ruta": "^#/aprender(/itinerarios)?$",
    "nombre": "Itinerarios",
    "resumen": "Caminos por etapas para aprender una cocina en casa, con prácticas ordenadas de lo básico y barato a lo más fino.",
    "recorrido": [
@@ -1563,7 +1575,7 @@ export const GUIA_COCINA = {
     "itl.lista",
     "itl.tarjeta"
    ],
-   "url": "#/aprender/itinerarios"
+   "url": "#/aprender"
   },
   {
    "id": "itinerario",
@@ -1572,6 +1584,8 @@ export const GUIA_COCINA = {
    "resumen": "Un camino de platos ordenados para aprender una cocina, de más fácil a más difícil, por etapas. Aquí apuntas tus pruebas y marcas lo que ya te sale.",
    "recorrido": [
     "it.progreso",
+    "it.sigue",
+    "it.indice",
     "it.etapa",
     "it.objetivo",
     "it.practica",
@@ -1743,7 +1757,7 @@ export const GUIA_COCINA = {
     {
      "pieza": "ap.pestanas",
      "t": "Aprender",
-     "txt": "Aquí apuntas los platos que quieres que te salgan mejor, cada vez que los pruebas y qué nota te pones. En «Itinerarios» hay caminos por etapas, con prácticas ordenadas de lo básico a lo más fino."
+     "txt": "Lo primero son los itinerarios: caminos por etapas para aprender una cocina, con prácticas ordenadas de lo básico a lo más fino. En la fila pequeña de arriba están también «Mis platos», donde apuntas los platos sueltos que quieres que te salgan mejor, y «Retos y preguntas»."
     },
     {
      "ir": "#/tecnica"

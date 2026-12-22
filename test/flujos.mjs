@@ -42,7 +42,7 @@ for (const [nom, vp] of [["mac", { width: 1440, height: 900 }], ["móvil", { wid
   await p.click("[data-ccocinar]"); await p.waitForTimeout(200); ok(await p.locator(".ck-tabs button").count() > 1, "cocinar la cena: pestañas por plato (" + await p.locator(".ck-tabs button").count() + ")");
   await p.keyboard.press("Escape");
   // aprender
-  await p.goto(U + "#/aprender"); await p.waitForTimeout(300);
+  await p.goto(U + "#/aprender/platos"); await p.waitForTimeout(300);
   await p.click('[data-pick="aprender"] input'); await p.keyboard.type("Pato laqueado"); await p.waitForTimeout(150); await p.keyboard.press("Enter"); await p.waitForTimeout(200);
   ok((await ls("n-aprender")).platos.some(x => x.titulo === "Pato laqueado"), "aprender: plato libre añadido");
   await p.click('.qu .tj:has-text("Pato laqueado") [data-apint]'); await p.click('[data-apnota="4"]'); await p.fill("[data-aptexto]", "Piel crujiente"); await p.click("[data-apguardar]"); await p.waitForTimeout(200);
