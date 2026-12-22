@@ -982,7 +982,7 @@ const cenaAbierta = () => { const c = cenaSel(); return c && !c.hecha ? c : cmp.
 const rec = id => recetas.find(r => r.id === (ALIAS[id]?.[0] || id));
 // Maneras de una misma receta (por la carne / por el caparazón; en hebras / picada): un interruptor en la receta. La elegida se recuerda
 // y cambia la receta entera: ingredientes, pasos, claves, lista de la compra y modo cocinar.
-const VAR_K = ["sub", "intro", "ing", "pasos", "claves", "fuente", "sale"];
+const VAR_K = ["sub", "intro", "ing", "pasos", "claves", "fuente", "sale", "tradicional"];
 const varDe = r => r.variantes?.find(v => v.id === cmp.variante?.[r.id]) || r.variantes?.[0];
 function aplicarVar(id) { for (const x of [recetas.find(y => y.id === id), todas.find(y => y.s === "recetas" && y.id === id)]) { if (!x?.variantes) continue;
   x._b ??= Object.fromEntries(VAR_K.map(k => [k, x[k]])); const v = varDe(x); Object.assign(x, x._b, v.cambia || {}); x.manera = v.id; } }

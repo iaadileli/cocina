@@ -306,10 +306,37 @@ const RETOQUES = {
   "garbanzos-cocidos": { titulo: "Garbanzos cocidos" },
   "vitello-tonnato": { titulo: "Vitello tonnato" },
   "anchoas-salazon": { titulo: "Anchoas en salazón" },
+  // dos maneras: la de concurso (la receta tal cual) y la de bar de toda la vida
+  "ensaladilla-elkano-txiki": { titulo: "Ensaladilla rusa", variantes: [
+    { id: "elkano", n: "Estilo Elkano Txiki" },
+    { id: "tradicional", n: "Tradicional", cambia: {
+      sale: "6 raciones", tradicional: null,
+      intro: ["La ensaladilla de bar: patata, zanahoria, guisantes, atún, huevo duro, aceitunas y pimiento del piquillo, ligada con mayonesa. Las verduras se cuecen por separado y a fuego lento para que no se rompan."],
+      ing: [
+        { cant: "1000 g", txt: "patata", nota: "se pela y se corta en trozos medianos" },
+        { cant: "400 g", txt: "zanahoria", nota: "se pela y se corta en trozos medianos" },
+        { cant: "250 g", txt: "guisantes", nota: "" },
+        { cant: "400 g", txt: "atún en aceite", nota: "" },
+        { cant: "4 ×", txt: "huevos", nota: "cocidos" },
+        { cant: "1 ×", txt: "pimiento del piquillo", nota: "" },
+        { cant: "", txt: "aceitunas verdes", nota: "" },
+        { cant: "", txt: "mayonesa", nota: "al gusto" },
+        { cant: "", txt: "sal", nota: "" }
+      ],
+      pasos: [
+        { t: "Cocer la patata y la zanahoria", min: "", txt: "Pela las patatas y las zanahorias y córtalas en trozos medianos. Cuécelas en cazos distintos, a fuego lento para que no se rompan, hasta que estén tiernas." },
+        { t: "Cocer los guisantes", min: "", txt: "Aparte, cuece los guisantes con el cazo destapado, para que no se pongan grises." },
+        { t: "Enfriar", min: "", txt: "Refresca las verduras con agua fría, escúrrelas bien y deja que se enfríen." },
+        { t: "Mezclar", min: "", txt: "Con las verduras ya frías: desmiga el atún, corta los huevos cocidos, las aceitunas y el pimiento del piquillo y ponlo todo en una ensaladera. Añade las patatas, las zanahorias y los guisantes. Sala, echa mayonesa al gusto y remueve con cuidado." },
+        { t: "Al frío", min: "", txt: "Guárdala en la nevera hasta el momento de servir." }
+      ],
+      claves: ["Cada verdura en su cazo y a fuego lento, para que no se rompan.", "La receta original no da minutos de cocción ni raciones: las verduras están cuando un cuchillo entra sin resistencia; las 6 raciones son una estimación por el peso total (algo más de 2 kg): 6 como plato, 10–12 como tapa. Tampoco da cantidad de sal, mayonesa ni aceitunas, ni dice si los guisantes son frescos o congelados. Tampoco dice cuánto cocer los huevos: duros, unos 10 minutos desde que hierve el agua.", "Variante: triturar la mayonesa con remolacha cocida; según la cantidad, la ensaladilla sale rosa o violeta, con un ligero sabor a remolacha.", "La mayonesa casera lleva huevo crudo: mejor con huevo pasteurizado; si es con huevo fresco, de cáscara limpia y sin grietas y guardado en la nevera. Hazla en el día, ten la ensaladilla en la nevera hasta servirla, guarda lo que sobre enseguida y cómela en 24 horas. Para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, mayonesa comprada.", "Alérgenos: pescado y huevo. La mayonesa comprada puede llevar mostaza, y las aceitunas y el piquillo en conserva, sulfitos: mira la etiqueta."],
+      fuente: ["«El gran libro de la cocina tradicional» (RTVE, Sergio Fernández): «Ensaladilla rusa»."]
+    } } ] },
 };
 // Recetas que se juntaron en una sola con interruptor: el id viejo lleva a la receta y a su manera.
 export const ALIAS = { "cigalas-a-la-plancha-por-el-caparazon": ["cigalas-a-la-plancha", "caparazon"] };
-const retocar = r => { const t = RETOQUES[r.id]; if (!t) return r; if (t.titulo) r.titulo = t.titulo; if (t.fuente) r.fuente = t.fuente;
+const retocar = r => { const t = RETOQUES[r.id]; if (!t) return r; if (t.titulo) r.titulo = t.titulo; if (t.fuente) r.fuente = t.fuente; if (t.variantes) r.variantes = t.variantes;
   for (const [a, b] of t.texto || []) for (const k of ["intro", "pasos", "claves"]) r[k] = JSON.parse(JSON.stringify(r[k]).split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)));
   return r; };
 const limpiar = r => { const l = LIMPIAS[r.id]; if (!l) return retocar(r); if (l.titulo) r.titulo = l.titulo; for (const k of ["intro", "ing", "pasos", "claves", "uso"]) if (Array.isArray(l[k])) r[k] = l[k]; r.explica = l.explica || null; r.historia = l.historia || ""; r.tradicional = l.tradicional || null; return retocar(r); };

@@ -23,7 +23,7 @@ export const REGLAS = [
   [/bicarbonato|acido citrico/, "h-jar"],
   // especias
   [/pimienta de sichuan/, "m-pimienta-sichuan"], [/pimienta/, "m-pimienta"], [/pimenton/, "m-pimenton"], [/comino/, "m-comino"], [/nuez moscada/, "m-nuez-moscada"],
-  [/semillas? de cilantro/, "m-semillas-cilantro"], [/mostaza/, "m-mostaza"], [/clavo/, "m-clavo"], [/canela/, "m-canela"],
+  [/semillas? de cilantro/, "m-semillas-cilantro"], [/mostaza/, "m-mostaza"], [/^mayonesa|^mahonesa/, "m-mayonesa"], [/clavo/, "m-clavo"], [/canela/, "m-canela"],
   [/enebro/, "m-enebro"], [/azafran/, "m-azafran"], [/laurel/, "m-laurel"], [/tomillo/, "m-tomillo"],
   // pastas y fermentos
   [/pasta de tamarindo|tamarindo/, "m-tamarindo"], [/pasta de curry|nam prik pao/, "m-pasta-curry"], [/nam prik larb/, "m-chile-molido"],
