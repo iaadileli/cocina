@@ -778,6 +778,18 @@ export const GUIA_COCINA = {
    "t": "Comprobación",
    "txt": "En qué fijarte para saber si ha salido bien. Repásalo antes de apuntar la prueba."
   },
+  "it.linea": {
+   "sel": "details.it-p[open] .fy-linea",
+   "ruta": "itinerario",
+   "t": "En el tiempo",
+   "txt": "Qué pasa en cada minuto del asado, según lo midió el libro: cuándo gotea, cuándo se da la vuelta y cuándo sale. En casa es una referencia: manda el color."
+  },
+  "it.mal": {
+   "sel": "details.it-p[open] .fy-mal",
+   "ruta": "itinerario",
+   "t": "Así no",
+   "txt": "Los errores más habituales de esta práctica, para reconocerlos."
+  },
   "it.libros": {
    "sel": "details.it-p[open] .fy-nota",
    "ruta": "itinerario",
@@ -1417,6 +1429,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22g", "t": "Itinerario nuevo: brasa japonesa", "txt": "Siete etapas para una parrilla pequeña de carbón: el fuego, la sal, ensartar, marinados, tare, yakitori y concha y verdura. Cada práctica trae la pieza, la tabla del fuego y la línea de tiempo del asado.", "ir": "#/aprender/itinerarios/brasa" },
   { "f": "2026-12-22f", "t": "Los itinerarios, en la portada de Aprender", "txt": "Al entrar en Aprender, lo primero son los itinerarios (sushi, arroces, Tailandia), con cómo vas y la práctica que te toca.", "ir": "#/aprender" },
   { "f": "2026-12-22e", "t": "Ordenar los platos arrastrando", "txt": "En una comida, arrastra cada plato por los puntos de su izquierda para ponerlos en el orden que quieras. La carta sale en ese orden.", "pieza": "cn.asa" },
   { "f": "2026-12-22e", "t": "Qué no come cada invitado, a la vista", "txt": "Lista para elegir (vegano, vegetariano, lácteos, gluten…) y campo para escribir cualquier cosa. El aviso sale dentro de cada plato y también en la lista de la compra.", "pieza": "cn.gente" },

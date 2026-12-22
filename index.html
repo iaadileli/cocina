@@ -528,7 +528,7 @@ body.con-relojes .gu-panel{bottom:calc(var(--relojes-h,0px) + 26px);max-height:c
 .fy .fy-chk,.fy .fy-mal{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:64ch}
 .fy-chk li,.fy-mal li{display:grid;grid-template-columns:24px 1fr;gap:10px;line-height:1.4}
 .fy-chk li::before{content:"";width:16px;height:16px;border:2px solid var(--tinta);margin-top:2px}
-.fy-mal li::before{content:"×";color:var(--acento);border:2px solid var(--acento);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:1px}
+.fy-mal li::before{content:"×";color:var(--rojo);border:2px solid var(--rojo);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:1px}
 .fy-linea{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:64ch}
 .fy-linea li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--linea)}
 .fy-linea b{background:var(--acento);color:#fff;font-variant-numeric:tabular-nums;font-size:13px;padding:2px 6px;align-self:start;text-align:center}
@@ -641,6 +641,7 @@ import * as MED from "./medios.js";
 import { JAPON } from "./ejemplos/itinerario-japon.js";
 import { ARROCES } from "./ejemplos/itinerario-arroces.js";
 import { TAILANDIA } from "./ejemplos/itinerario-tailandia.js";
+import { BRASA } from "./ejemplos/itinerario-brasa.js";
 import { DIBUJOS } from "./ejemplos/dibujos-sushi.js";
 import { iconosDeRecetas, dibujoDeReceta } from "./ejemplos/iconos-recetas.js"
 import { montarGuia } from "./ejemplos/guia.js";
@@ -918,7 +919,7 @@ function seccion() {
   if (apForm) $(".ap-form textarea")?.focus(); hidratarFotos();
 }
 // ── Itinerarios: caminos largos de aprendizaje (Japón, arroces valencianos, Tailandia), con tus pruebas en casa ──
-const ITIN = [JAPON, ARROCES, TAILANDIA];
+const ITIN = [JAPON, ARROCES, TAILANDIA, BRASA];
 const itDe = pid => (apr.itin ||= {})[pid] ||= { p: [], ya: false };
 const itVer = pid => apr.itin?.[pid] || { p: [], ya: false };
 let itForm = null;
@@ -969,8 +970,8 @@ function fichaPrac(p, et, r, ts) { const { pasos, libros } = partirComo(p.como),
   const fila = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
   return `<div class="fy"><header class="fy-cab"><small>${inl(et.titulo)}</small><h3>${inl(p.t)}</h3><p>${inl(p.que || "")}</p>${r ? `<span class="fy-ic">${svgIcono(dibujoDeReceta(r), 64)}</span>` : ""}</header>
     <div class="fy-cu"><dl class="fy-ficha">${(p.ficha || []).map(([k, v]) => fila(esc(k), inl(v))).join("")}${fila("Coste", esc(p.coste || ""))}${fila("Tiempos", tm)}${fila("Receta", r ? `<a href="#/recetas/${r.id}">${esc(r.titulo.split(/ \(|: /)[0])} →</a>` : "")}${fila("Técnica", ts.map(t => `<a href="#/tecnica/${t.id}">${esc(t.nombre)} →</a>`).join(""))}</dl>
-      ${p.linea?.length ? `<div class="fy-bl"><h4>En el tiempo</h4><ol class="fy-linea">${p.linea.map(([m, q]) => `<li><b>${esc(m)}</b><span>${inl(q)}</span></li>`).join("")}</ol></div>` : ""}
       ${pasos.length ? `<div class="fy-bl"><h4>Paso a paso</h4><ol class="fy-pasos">${pasos.map(f => `<li>${inl(f)}</li>`).join("")}</ol></div>` : ""}
+      ${p.linea?.length ? `<div class="fy-bl"><h4>En el tiempo</h4><ol class="fy-linea">${p.linea.map(([m, q]) => `<li><b>${esc(m)}</b><span>${inl(q)}</span></li>`).join("")}</ol></div>` : ""}
       ${d ? `<figure class="it-dib"><figcaption>${esc(d.titulo)}</figcaption><ol>${d.pasos.map(x => `<li>${x.svg}<span>${esc(x.txt)}</span></li>`).join("")}</ol>${d.pie ? `<small>${esc(d.pie)}</small>` : ""}</figure>` : ""}
       ${p.fijate?.length ? `<div class="fy-bl"><h4>Comprobación</h4><ul class="fy-chk">${p.fijate.map(f => `<li>${inl(f)}</li>`).join("")}</ul></div>` : ""}
       ${p.mal?.length ? `<div class="fy-bl"><h4>Así no</h4><ul class="fy-mal">${p.mal.map(f => `<li>${inl(f)}</li>`).join("")}</ul></div>` : ""}
