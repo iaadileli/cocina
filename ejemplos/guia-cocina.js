@@ -1387,7 +1387,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
-  { "f": "2026-12-22c", "t": "Ensaladilla rusa: dos maneras", "txt": "La misma receta con interruptor: la de concurso (estilo Elkano Txiki) o la tradicional de bar, con su lista de la compra cada una.", "ir": "#/recetas/ensaladilla-elkano-txiki" },
+  { "f": "2026-12-22c", "t": "Ensaladilla rusa: dos maneras", "txt": "La misma receta con interruptor: la de concurso (estilo Elkano Txiki) o la tradicional, como la pide el Observatorio de la Ensaladilla Rusa (ODER). Cada una con su lista de la compra.", "ir": "#/recetas/ensaladilla-elkano-txiki" },
   { "f": "2026-12-22b", "t": "Dos maneras, una receta", "txt": "Las cigalas a la plancha son ahora una sola receta con un interruptor: por la carne o por el caparazón. Cambian los pasos y la lista de la compra.", "ir": "#/recetas/cigalas-a-la-plancha" },
   { "f": "2026-12-22b", "t": "Títulos más cortos y fuente al pie", "txt": "«Cottage pie», «Tacos de lengua», «Huevos onsen»… sin coletillas. Y la fuente de cada receta va al final, no en el texto.", "ir": "#/recetas" },
   { "f": "2026-12-22a", "t": "Quitar platos de la carta", "txt": "En la carta para la mesa, la × de cada plato lo quita de la hoja. En la comida sigue estando, y abajo puedes volver a ponerlo.", "pieza": "cn.carta" },

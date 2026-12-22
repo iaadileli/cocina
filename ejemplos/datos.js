@@ -309,29 +309,29 @@ const RETOQUES = {
   // dos maneras: la de concurso (la receta tal cual) y la de bar de toda la vida
   "ensaladilla-elkano-txiki": { titulo: "Ensaladilla rusa", variantes: [
     { id: "elkano", n: "Estilo Elkano Txiki" },
-    { id: "tradicional", n: "Tradicional", cambia: {
+    { id: "tradicional", n: "Tradicional (ODER)", cambia: {
       sale: "6 raciones", tradicional: null,
-      intro: ["La ensaladilla de bar: patata, zanahoria, guisantes, atún, huevo duro, aceitunas y pimiento del piquillo, ligada con mayonesa. Las verduras se cuecen por separado y a fuego lento para que no se rompan."],
+      intro: ["La ensaladilla de siempre, con lo que admite el Observatorio de la Ensaladilla Rusa (ODER): patata, zanahoria, atún o melva, huevo duro, pimiento morrón y mayonesa; los guisantes, si se quiere. Sin aceitunas, sin encurtidos y sin adornos.", "El ODER dice qué lleva y cómo se trata, pero no da cantidades: las de aquí son las de una receta tradicional de libro, sin sus aceitunas."],
       ing: [
-        { cant: "1000 g", txt: "patata", nota: "se pela y se corta en trozos medianos" },
-        { cant: "400 g", txt: "zanahoria", nota: "se pela y se corta en trozos medianos" },
-        { cant: "250 g", txt: "guisantes", nota: "" },
-        { cant: "400 g", txt: "atún en aceite", nota: "" },
+        { cant: "1000 g", txt: "patata", nota: "entera y con piel" },
+        { cant: "400 g", txt: "zanahoria", nota: "entera y con piel" },
+        { cant: "250 g", txt: "guisantes", nota: "opcionales" },
+        { cant: "400 g", txt: "atún en aceite", nota: "o melva" },
         { cant: "4 ×", txt: "huevos", nota: "cocidos" },
-        { cant: "1 ×", txt: "pimiento del piquillo", nota: "" },
-        { cant: "", txt: "aceitunas verdes", nota: "" },
-        { cant: "", txt: "mayonesa", nota: "al gusto" },
+        { cant: "1 ×", txt: "pimiento morrón", nota: "asado, en conserva" },
+        { cant: "", txt: "mayonesa", nota: "mejor casera: aceite de girasol, huevo, vinagre, unas gotas de limón, sal y un chorrito de agua fría" },
         { cant: "", txt: "sal", nota: "" }
       ],
       pasos: [
-        { t: "Cocer la patata y la zanahoria", min: "", txt: "Pela las patatas y las zanahorias y córtalas en trozos medianos. Cuécelas en cazos distintos, a fuego lento para que no se rompan, hasta que estén tiernas." },
-        { t: "Cocer los guisantes", min: "", txt: "Aparte, cuece los guisantes con el cazo destapado, para que no se pongan grises." },
-        { t: "Enfriar", min: "", txt: "Refresca las verduras con agua fría, escúrrelas bien y deja que se enfríen." },
-        { t: "Mezclar", min: "", txt: "Con las verduras ya frías: desmiga el atún, corta los huevos cocidos, las aceitunas y el pimiento del piquillo y ponlo todo en una ensaladera. Añade las patatas, las zanahorias y los guisantes. Sala, echa mayonesa al gusto y remueve con cuidado." },
-        { t: "Al frío", min: "", txt: "Guárdala en la nevera hasta el momento de servir." }
+        { t: "Cocer la patata y la zanahoria", min: "", txt: "Lava las patatas y las zanahorias y cuécelas enteras y con piel, en cazos distintos y a fuego lento para que no se rompan, hasta que un cuchillo entre sin resistencia." },
+        { t: "Cocer los guisantes", min: "", txt: "Si los pones: aparte, cuécelos con el cazo destapado, para que no se pongan grises. Refréscalos con agua fría y escúrrelos bien." },
+        { t: "Pelar y cortar", min: "", txt: "Deja que la patata y la zanahoria se templen, pélalas y córtalas en cuadraditos pequeños, o desbarata la patata con un tenedor. Que no llegue a puré." },
+        { t: "Mezclar", min: "", txt: "Con las verduras ya frías: desmiga el atún, corta los huevos cocidos y el pimiento morrón y ponlo todo en una ensaladera con la patata, la zanahoria y los guisantes. Sala, echa mayonesa al gusto y remueve con cuidado." },
+        { t: "Al frío", min: "", txt: "Guárdala en la nevera hasta el momento de servir." },
+        { t: "Servir", min: "", txt: "Una buena cucharada en el plato, cubierta con más mayonesa. Sin molde y sin adornos." }
       ],
-      claves: ["Cada verdura en su cazo y a fuego lento, para que no se rompan.", "La receta original no da minutos de cocción ni raciones: las verduras están cuando un cuchillo entra sin resistencia; las 6 raciones son una estimación por el peso total (algo más de 2 kg): 6 como plato, 10–12 como tapa. Tampoco da cantidad de sal, mayonesa ni aceitunas, ni dice si los guisantes son frescos o congelados. Tampoco dice cuánto cocer los huevos: duros, unos 10 minutos desde que hierve el agua.", "Variante: triturar la mayonesa con remolacha cocida; según la cantidad, la ensaladilla sale rosa o violeta, con un ligero sabor a remolacha.", "La mayonesa casera lleva huevo crudo: mejor con huevo pasteurizado; si es con huevo fresco, de cáscara limpia y sin grietas y guardado en la nevera. Hazla en el día, ten la ensaladilla en la nevera hasta servirla, guarda lo que sobre enseguida y cómela en 24 horas. Para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, mayonesa comprada.", "Alérgenos: pescado y huevo. La mayonesa comprada puede llevar mostaza, y las aceitunas y el piquillo en conserva, sulfitos: mira la etiqueta."],
-      fuente: ["«El gran libro de la cocina tradicional» (RTVE, Sergio Fernández): «Ensaladilla rusa»."]
+      claves: ["Patata y zanahoria, siempre cocidas con piel: así no se aguan.", "En cuadraditos pequeños o desbaratada, nunca en puré.", "Lo que el ODER deja fuera, entre otras cosas: aceitunas, pepinillos y demás encurtidos, cebolla, perejil, pimentón, palitos de cangrejo, anchoas, jamón cocido, maíz, tomate crudo, salsa rosa y mayonesas de colores. Y para servirla: ni bolas de helado, ni moldes, ni vasos, ni pizarras.", "Las cantidades no son del ODER, que no da ninguna: salen de una receta de libro, que tampoco da minutos de cocción ni raciones. Las 6 raciones son una estimación por el peso total (algo más de 2 kg): 6 como plato, 10–12 como tapa. Los huevos, duros: unos 10 minutos desde que hierve el agua.", "La mayonesa casera lleva huevo crudo: mejor con huevo pasteurizado; si es con huevo fresco, de cáscara limpia y sin grietas y guardado en la nevera. Hazla en el día, ten la ensaladilla en la nevera hasta servirla, guarda lo que sobre enseguida y cómela en 24 horas. Si no se va a poder conservar bien, o si la come alguien embarazada, un niño pequeño, una persona mayor o inmunodeprimida, mayonesa comprada.", "Variante que el ODER también admite: ensaladilla de gambas, solo con patata, gambas o langostinos y mayonesa, cociendo la patata en el agua de las gambas.", "Alérgenos: pescado y huevo. La mayonesa comprada puede llevar mostaza, y el pimiento en conserva, sulfitos: mira la etiqueta."],
+      fuente: ["Qué lleva, cómo se cuece y cómo se sirve: Observatorio de la Ensaladilla Rusa (ODER), «La receta de la ensaladilla rusa perfecta» e «Ingredientes prohibidos en la ensaladilla rusa», ensaladillaoder.com.", "Cantidades: «El gran libro de la cocina tradicional» (RTVE, Sergio Fernández), «Ensaladilla rusa»."]
     } } ] },
 };
 // Recetas que se juntaron en una sola con interruptor: el id viejo lleva a la receta y a su manera.
