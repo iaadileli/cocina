@@ -47,7 +47,7 @@ const PROPUESTAS = [{
   claves: ["Si no infla, casi siempre es la masa seca (bordes agrietados) o el comal poco caliente.", "No le des la primera vuelta antes de que se despegue sola: se rompe.", "Una tortilla que se quema por fuera y queda cruda dentro pide bajar un poco el fuego."]
 }, {
   id: "tacos-lengua", titulo: "Tacos de lengua (sous vide y plancha)", sub: "", sale: "4–5 raciones", pais: "México", tipo: "carnes", tags: ["receta", "méxico", "carnes", "propuesta"], uso: [],
-  intro: ["70 °C como en los «Sous Vide Beef Tongue Tacos» de Anova (36 h); los tiempos de 24 y 40 h son de cocineros del foro de Amazing Food Made Easy, donde las 24 h se atribuyen a Thomas Keller; limpieza abreviada de Rocook, como en la ficha de lengua de Sous vide; el montaje es el de taquería: lengua en dados dorada, cebolla, cilantro, lima y salsa. Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, 4 tacos por persona para 4–5. Para más gente, otra lengua."],
+  intro: ["Lengua de ternera hecha sous vide a 70 °C, pelada, cortada en dados y dorada a la plancha; el montaje es el de taquería: cebolla, cilantro, lima y salsa. Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, 4 tacos por persona para 4–5. Para más gente, otra lengua."],
   ing: [
     { cant: "1 ×", txt: "lengua de ternera, de 1–1,3 kg", nota: "" },
     { cant: "12 g", txt: "sal", nota: "en la bolsa, alrededor del 1 % del peso de la lengua" },
@@ -60,15 +60,16 @@ const PROPUESTAS = [{
     { cant: "3 ×", txt: "limas", nota: "en cuartos" }
   ],
   pasos: [
-    { t: "Limpiar", min: "3 h", txt: "Lava bien la lengua y déjala desangrar 3 horas en agua con hielo, en la nevera. Sécala. Es la versión corta de la limpieza de Rocook, que además la blanquea 3 veces y la tiene 2 h en salmuera fría; aquí la sal va en la bolsa." },
+    { t: "Limpiar", min: "3 h", txt: "Lava bien la lengua y déjala desangrar 3 horas en agua con hielo, en la nevera. Sécala. Es una limpieza corta: la completa la blanquea además 3 veces y la tiene 2 h en salmuera fría; aquí la sal va en la bolsa." },
     { t: "Envasar", min: "", txt: "Sálala por todas partes y métela en la bolsa con el ajo y el laurel. Saca el aire y cierra." },
-    { t: "Baño", min: "24–40 h", txt: "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. La receta de tacos de Anova va a 70 °C, 36 h; su otra receta, «Beef Tongue (Lengua)», a 76,7 °C, 24–48 h. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida." },
+    { t: "Baño", min: "24–40 h", txt: "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida." },
     { t: "Pelar", min: "", txt: "Nada más sacarla, ábrela y pélala en caliente, con guantes o un paño: la piel sale sola. Si la vas a guardar, enfríala sin abrir en agua con mitad de hielo, reponiendo hielo, al menos 2–3 horas, hasta que el centro esté frío (mejor con termómetro); luego a la nevera, a 3–4 °C. Para pelarla, templa la bolsa en agua caliente 20–30 minutos y pélala enseguida." },
     { t: "Cortar", min: "", txt: "Recorta la parte de la garganta si tiene grasa o cartílago y corta el resto en dados de 1 cm." },
     { t: "Dorar", min: "5–8 min por tanda", txt: "Hierro bien caliente con un poco de manteca y los dados en una sola capa, en 2–3 tandas, sin moverlos al principio, hasta que se doren por un par de caras. Sal al final si hace falta." },
     { t: "Montar", min: "", txt: "Tortillas calentadas en el comal y guardadas en un tortillero o un paño. Tortilla (doble si es fina), lengua, cebolla y cilantro, salsa y lima al lado. La salsa verde cruda es la que corta la grasa de la lengua (y de la macha); la asada es más dulce, casi a caramelo; la macha, de frutos secos tostados, pica y lleva vinagre." }
   ],
-  claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3–4 °C: el día de la cena solo pelar, cortar y dorar.", "Lo que hace el taco es el dorado: hierro muy caliente y sin amontonar.", "Si se enfría sin pelar en la bolsa, la piel cuesta más: templarla antes ayuda."]
+  claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3–4 °C: el día de la cena solo pelar, cortar y dorar.", "Lo que hace el taco es el dorado: hierro muy caliente y sin amontonar.", "Si se enfría sin pelar en la bolsa, la piel cuesta más: templarla antes ayuda."],
+  fuente: ["Baño a 70 °C: receta «Sous Vide Beef Tongue Tacos» de Anova (36 h); los puntos de 24 y 40 h, de Amazing Food Made Easy.", "Limpieza: versión corta de la de Rocook.", "Enfriado y conservación: Douglas Baldwin, «A Practical Guide to Sous Vide Cooking»."]
 }, {
   id: "salsa-verde-asada", titulo: "Salsa verde asada (de tomatillo)", sub: "", sale: "unos 250 ml", pais: "México", tipo: "salsas", tags: ["receta", "méxico", "salsas", "propuesta"], uso: [],
   intro: ["Es la «Roasted Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Él la prefiere a la cruda y a la hervida: asar los tomatillos los vuelve dulces, casi a caramelo."],
@@ -256,7 +257,7 @@ const PROPUESTAS = [{
   ]
 }, {
   id: "lengua-sous-vide-glaseada", titulo: "Lengua de ternera sous vide, a la plancha y glaseada con su jugo", sub: "", sale: "4 raciones", pais: "", tipo: "carnes", tags: ["receta", "carnes", "propuesta"], uso: [],
-  intro: ["La misma lengua que la de «Tacos de lengua (sous vide y plancha)», pero sin el taco: en lonchas, dorada a la plancha y glaseada con el jugo de la propia bolsa, clarificado y reducido. Baño a 70 °C como en los «Sous Vide Beef Tongue Tacos» de Anova (36 h); los puntos de 24 h (algo firme) y 40 h (muy tierna) son los que recoge Amazing Food Made Easy; limpieza abreviada de Rocook, como en la ficha de lengua de la sección Sous vide de esta web. Enfriado y conservación, según Douglas Baldwin («A Practical Guide to Sous Vide Cooking»).", "El glaseado: Jason Logsdon (Amazing Food Made Easy) reduce el jugo de la bolsa de la costilla de vacuno y lo echa por encima; aquí se reduce más, hasta glasear. La sal de la bolsa va a la mitad que en los tacos (0,5 %) porque al reducir el jugo la sal se concentra; es un ajuste nuestro, no viene de la fuente. Cuánto jugo suelta la lengua varía: si sale poco o salado, se alarga con caldo sin sal.", "Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, unos 150 g por persona para 4."],
+  intro: ["La misma lengua que la de «Tacos de lengua (sous vide y plancha)», pero sin el taco: en lonchas, dorada a la plancha y glaseada con el jugo de la propia bolsa, clarificado y reducido. Baño a 70 °C: a las 24 h queda algo firme; a las 40 h, muy tierna.", "El glaseado es el jugo de la bolsa reducido hasta que cubre la cuchara. La sal de la bolsa va a la mitad que en los tacos (0,5 %) porque al reducir el jugo la sal se concentra. Cuánto jugo suelta la lengua varía: si sale poco o salado, se alarga con caldo sin sal.", "Raciones estimadas: una lengua pierde cerca de la mitad entre cocción, piel y recortes, así que de 1–1,3 kg salen unos 450–700 g de carne, unos 150 g por persona para 4."],
   ing: [
     { cant: "1 ×", txt: "lengua de ternera", nota: "de 1–1,3 kg" },
     { cant: "6 g", txt: "sal", nota: "en la bolsa, alrededor del 0,5 % del peso de la lengua; más al servir si hace falta" },
@@ -267,9 +268,9 @@ const PROPUESTAS = [{
     { cant: "", txt: "sal en escamas", nota: "para servir, opcional" }
   ],
   pasos: [
-    { t: "Limpiar", min: "3 h", txt: "Lava bien la lengua y déjala desangrar 3 horas en agua con hielo, en la nevera. Sécala. Es la versión corta de la limpieza de Rocook, que además la blanquea 3 veces y la tiene 2 h en salmuera fría; con el blanqueado completo el jugo sale más limpio." },
+    { t: "Limpiar", min: "3 h", txt: "Lava bien la lengua y déjala desangrar 3 horas en agua con hielo, en la nevera. Sécala. Es una limpieza corta: la completa la blanquea además 3 veces y la tiene 2 h en salmuera fría; con el blanqueado completo el jugo sale más limpio." },
     { t: "Envasar", min: "", txt: "Sálala por todas partes y métela en la bolsa con el ajo y el laurel. Saca el aire y cierra." },
-    { t: "Baño", min: "24–40 h", txt: "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. La receta de tacos de Anova va a 70 °C, 36 h. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida." },
+    { t: "Baño", min: "24–40 h", txt: "Con el baño ya a 70 °C, entre 24 y 40 horas: a las 24 h queda sabrosa pero algo firme; a las 40 h, muy tierna. Con tantas horas: bolsa gruesa o doble, baño tapado para que no se evapore, y vigila que siga sumergida." },
     { t: "Enfriar (si la guardas)", min: "2–3 h", txt: "Solo si no la vas a comer ahora. Sin abrir la bolsa, a un bol con agua y mitad de hielo, reponiendo hielo, hasta que el centro esté frío (mejor con termómetro); luego a la nevera, a 3 °C o menos. El día de comerla, templa la bolsa en agua caliente 20–30 minutos: eso afloja la piel y vuelve líquido el jugo, pero no calienta la lengua por dentro." },
     { t: "Abrir y guardar el jugo", min: "", txt: "Abre la bolsa sobre un colador puesto encima de un cazo y guarda todo el jugo: es la base del glaseado. Tira el ajo y el laurel." },
     { t: "Pelar", min: "", txt: "Pélala en caliente, con guantes o un paño: la piel sale sola." },
@@ -280,13 +281,17 @@ const PROPUESTAS = [{
     { t: "Glasear", min: "30 s–1 min", txt: "Pasa las lonchas a una sartén templada, o a la misma después de quitar el aceite y bajar el fuego del todo: en el hierro muy caliente el jugo reducido se quema en segundos. Echa el glaseado y dales la vuelta un par de veces, hasta que queden brillantes y pegajosas, no secas." },
     { t: "Servir", min: "", txt: "En una fuente caliente, con lo que quede de glaseado por encima. Escamas de sal solo si hace falta." }
   ],
-  claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3 °C o menos: el día de la comida solo templar, abrir, pelar, cortar, hacer el glaseado y dorar.", "El jugo de la bolsa es el glaseado: no lo tires. Hiérvelo y cuélalo antes de reducirlo; si no, sale gris y con grumos.", "Sal: por eso la bolsa lleva la mitad que en los tacos. Prueba el jugo antes de reducirlo, y si está salado, alárgalo con caldo sin sal en vez de reducir menos.", "Una vez abierta la bolsa, la lengua y el jugo se usan en el momento. Lo que sobre, a la nevera antes de 2 horas, en 1–2 días, y se recalienta una sola vez, hasta que esté muy caliente por dentro."]
+  claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3 °C o menos: el día de la comida solo templar, abrir, pelar, cortar, hacer el glaseado y dorar.", "El jugo de la bolsa es el glaseado: no lo tires. Hiérvelo y cuélalo antes de reducirlo; si no, sale gris y con grumos.", "Sal: por eso la bolsa lleva la mitad que en los tacos. Prueba el jugo antes de reducirlo, y si está salado, alárgalo con caldo sin sal en vez de reducir menos.", "Una vez abierta la bolsa, la lengua y el jugo se usan en el momento. Lo que sobre, a la nevera antes de 2 horas, en 1–2 días, y se recalienta una sola vez, hasta que esté muy caliente por dentro."],
+  fuente: ["Baño a 70 °C: receta «Sous Vide Beef Tongue Tacos» de Anova (36 h); los puntos de 24 y 40 h, de Amazing Food Made Easy.", "Limpieza: versión corta de la de Rocook.", "Enfriado y conservación: Douglas Baldwin, «A Practical Guide to Sous Vide Cooking».", "Glaseado: a partir de la idea de reducir el jugo de la bolsa, de Amazing Food Made Easy; aquí se reduce más."]
 }];
 // Retoques a mano, por encima de todo lo demás: títulos sin redundancias («Cottage pie», no «Cottage pie de ternera…») y cambios de texto.
 // `texto` son pares [lo que pone, lo que debe poner], y se aplican a intro, pasos y claves.
 const RETOQUES = {
   "cottage-pie-ternera-deshilachada": { titulo: "Cottage pie" },
-  "tacos-lengua": { titulo: "Tacos de lengua" },
+  "tacos-lengua": { titulo: "Tacos de lengua", texto: [
+    ["70 °C como en los «Sous Vide Beef Tongue Tacos» de Anova (36 h); los tiempos de 24 y 40 h son de cocineros del foro de Amazing Food Made Easy, donde las 24 h se atribuyen a Thomas Keller; limpieza abreviada de Rocook, como en la ficha de lengua de Sous vide; el montaje es el de taquería: lengua en dados dorada, cebolla, cilantro, lima y salsa.", "Lengua de ternera hecha sous vide a 70 °C, pelada, cortada en dados y dorada a la plancha; el montaje es el de taquería: cebolla, cilantro, lima y salsa."],
+    [" Es la versión corta de la limpieza de Rocook, que además la blanquea 3 veces y la tiene 2 h en salmuera fría; aquí la sal va en la bolsa.", " Es una limpieza corta: la completa la blanquea además 3 veces y la tiene 2 h en salmuera fría; aquí la sal va en la bolsa."],
+    [" La receta de tacos de Anova va a 70 °C, 36 h; su otra receta, «Beef Tongue (Lengua)», a 76,7 °C, 24–48 h.", ""]] },
   "lengua-sous-vide-glaseada": { titulo: "Lengua de ternera glaseada", texto: [["«Tacos de lengua (sous vide y plancha)»", "«Tacos de lengua»"]] },
   "rodaballo-al-horno": { titulo: "Rodaballo al horno" },
   "cafe-prensa-francesa": { titulo: "Café en prensa francesa" },
