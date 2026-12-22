@@ -755,10 +755,34 @@ export const GUIA_COCINA = {
    "txt": "Un ejercicio concreto para hacer en tu cocina: una técnica, un utensilio o un plato. La que te toca ahora aparece ya abierta y con la marca «Ahora». Toca el título de cualquiera para abrirla o cerrarla."
   },
   "it.enlaces": {
-   "sel": "details.it-p[open] .it-ln",
+   "sel": "details.it-p[open] .fy-ficha",
    "ruta": "itinerario",
-   "t": "Receta y técnica",
-   "txt": "Te llevan a la receta y a la explicación de la técnica que practicas en este ejercicio."
+   "t": "La ficha",
+   "txt": "Los datos de la práctica de un vistazo: lo que cuesta, los tiempos (cada uno es un temporizador: tócalo y empieza a contar) y los enlaces a la receta y a la técnica."
+  },
+  "it.cabecera": {
+   "sel": "details.it-p[open] .fy-cab",
+   "ruta": "itinerario",
+   "t": "Qué vas a practicar",
+   "txt": "En negro, la etapa, el nombre de la práctica y para qué sirve. Si tiene receta, abajo sale su dibujo."
+  },
+  "it.pasos": {
+   "sel": "details.it-p[open] .fy-pasos",
+   "ruta": "itinerario",
+   "t": "Paso a paso",
+   "txt": "Lo que hay que hacer, en pasos cortos y numerados, en el orden de la cocina."
+  },
+  "it.comprobacion": {
+   "sel": "details.it-p[open] .fy-chk",
+   "ruta": "itinerario",
+   "t": "Comprobación",
+   "txt": "En qué fijarte para saber si ha salido bien. Repásalo antes de apuntar la prueba."
+  },
+  "it.libros": {
+   "sel": "details.it-p[open] .fy-nota",
+   "ruta": "itinerario",
+   "t": "Recuadros",
+   "txt": "Aparte de los pasos: lo que dicen otros libros, para comparar, y los avisos de seguridad (en verde)."
   },
   "it.apuntar": {
    "sel": "details.it-p[open] [data-itint]",
@@ -1387,6 +1411,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22d", "t": "Itinerarios en fichas", "txt": "Cada práctica de los itinerarios (sushi, arroces valencianos y Tailandia) se lee ahora como una ficha de manual: cabecera con lo que vas a practicar, datos y temporizadores, pasos numerados, comprobación y recuadros aparte para lo que dicen los libros y la seguridad.", "ir": "#/aprender/itinerarios/sushi" },
   { "f": "2026-12-22c", "t": "Ensaladilla rusa: dos maneras", "txt": "La misma receta con interruptor: la de concurso (estilo Elkano Txiki) o la tradicional, como la pide el Observatorio de la Ensaladilla Rusa (ODER). Cada una con su lista de la compra.", "ir": "#/recetas/ensaladilla-elkano-txiki" },
   { "f": "2026-12-22b", "t": "Dos maneras, una receta", "txt": "Las cigalas a la plancha son ahora una sola receta con un interruptor: por la carne o por el caparazón. Cambian los pasos y la lista de la compra.", "ir": "#/recetas/cigalas-a-la-plancha" },
   { "f": "2026-12-22b", "t": "Títulos más cortos y fuente al pie", "txt": "«Cottage pie», «Tacos de lengua», «Huevos onsen»… sin coletillas. Y la fuente de cada receta va al final, no en el texto.", "ir": "#/recetas" },

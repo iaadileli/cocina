@@ -501,7 +501,33 @@ body.con-relojes .gu-panel{bottom:calc(var(--relojes-h,0px) + 26px);max-height:c
 .it-obj{margin:0 0 4px}.it-txt{color:#444;margin:0 0 12px}
 .it-p{border:1px solid var(--linea);background:#fff;margin:8px 0}.it-p.sig{border:2px solid var(--acento)}.it-p summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;min-height:44px}.it-p summary::-webkit-details-marker{display:none}
 .it-p summary b{flex:1}.it-p summary small{color:var(--gris);font-size:13px;white-space:nowrap}.it-ok{width:22px;height:22px;border:2px solid var(--tinta);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}.it-p.ya .it-ok{background:var(--acento);border-color:var(--acento);color:#fff}.it-p.ya summary b{color:var(--gris)}
-.it-d{padding:0 14px 14px}.it-que{font-weight:600}.it-d h4{margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}.it-d ul{margin:0;padding-left:20px}.it-ln{display:flex;flex-wrap:wrap;gap:8px 18px}.it-ln a{font-weight:700;color:var(--tinta)}
+.it-d{padding:0 14px 14px}
+.fy{display:grid;grid-template-columns:minmax(220px,2fr) 5fr;border:2px solid var(--tinta);margin:0 0 16px;background:#fff}
+.fy-cab{background:var(--tinta);color:#fff;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.fy-cab small{align-self:flex-start;background:var(--acento);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px}
+.fy-cab h3{margin:0;font-size:26px;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.fy-cab p{margin:0;font-size:15px;line-height:1.4;color:#e8e6df;padding-top:10px;border-top:1px solid #777}
+.fy-ic{margin-top:auto;align-self:flex-start;background:#fff;color:var(--tinta);padding:8px;display:inline-flex}
+.fy-cu{padding:16px 20px 18px;min-width:0}
+.fy-ficha{margin:0 0 4px;display:grid;gap:0;border-top:2px solid var(--tinta)}
+.fy-ficha>div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.fy-ficha dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.fy-ficha dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.fy-ficha dd a{color:var(--tinta);font-weight:700}
+.fy .fy-bl h4,.fy .fy-nota h4{color:#fff;margin:16px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--tinta);color:#fff;padding:4px 8px;display:inline-block}
+.fy-pasos{list-style:none;margin:0;padding:0;counter-reset:fy;display:grid;gap:8px;max-width:64ch}
+.fy-pasos li{counter-increment:fy;display:grid;grid-template-columns:24px 1fr;gap:10px;line-height:1.45}
+.fy-pasos li::before{content:counter(fy);background:var(--tinta);color:#fff;font-weight:800;font-size:12px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.fy .fy-chk,.fy .fy-mal{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:64ch}
+.fy-chk li,.fy-mal li{display:grid;grid-template-columns:24px 1fr;gap:10px;line-height:1.4}
+.fy-chk li::before{content:"";width:16px;height:16px;border:2px solid var(--tinta);margin-top:2px}
+.fy-mal li::before{content:"×";color:var(--acento);border:2px solid var(--acento);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:1px}
+.fy-linea{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:64ch}
+.fy-linea li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--linea)}
+.fy-linea b{background:var(--acento);color:#fff;font-variant-numeric:tabular-nums;font-size:13px;padding:2px 6px;align-self:start;text-align:center}
+.fy-nota{margin:18px 0 0;border:2px solid var(--tinta);padding:0 14px 10px;max-width:68ch}.fy .fy-nota h4{margin:0 0 4px -14px}
+.fy-nota p{margin:8px 0 0;font-size:14px;line-height:1.45;color:#333}.fy-nota.seg{border-color:var(--acento)}.fy-nota.seg h4{background:var(--acento)}
+.fy .it-dib{margin:16px 0 0}
+@media (max-width:820px){.fy{grid-template-columns:1fr}.fy-cab h3{font-size:22px}.fy-ic{margin-top:6px}}.it-que{font-weight:600}.it-d h4{margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}.it-d ul{margin:0;padding-left:20px}.it-ln{display:flex;flex-wrap:wrap;gap:8px 18px}.it-ln a{font-weight:700;color:var(--tinta)}
 .it-dib{margin:14px 0;padding:12px;border:1px solid var(--linea);background:#fbfaf6}.it-dib figcaption{font-weight:800;margin-bottom:8px}.it-dib ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;counter-reset:pd}.it-dib li{counter-increment:pd;font-size:13px}.it-dib li svg{width:100%;height:auto;display:block}.it-dib li span::before{content:counter(pd) ". ";font-weight:800;color:var(--acento)}.it-dib small{display:block;margin-top:8px;color:var(--gris);font-size:12px}
 .it .ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}.it .fu{font-size:12px;color:var(--gris)}
 .lv .vivo{color:var(--verde,#1e8a4c);font-weight:700}.lv .vivo::before{content:"● "}
@@ -921,6 +947,26 @@ function cuadernoClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.datas
   return false; }
 const cuentaIt = it => { const ps = it.etapas.flatMap(e => e.practicas); return { n: ps.length, ya: ps.filter(p => itVer(p.id).ya).length, pruebas: ps.reduce((s, p) => s + itVer(p.id).p.length, 0), sig: ps.find(p => !itVer(p.id).ya) }; };
 const barraIt = (ya, n) => `<div class="it-barra" role="img" aria-label="${ya} de ${n}"><i style="width:${n ? Math.round(ya / n * 100) : 0}%"></i></div>`;
+// Prácticas en ficha, al modo de un manual de técnica: cabecera con el nombre y para qué es, la ficha (coste, tiempos, receta),
+// los pasos numerados, la comprobación, lo que está mal y los recuadros (lo que dicen los libros, seguridad).
+// El texto de «como» se parte solo en frases; las que comparan libros van a su recuadro. Una práctica puede traer además
+// datos ya ordenados: ficha [[dato, valor]], linea [[minuto, qué pasa]], mal [errores].
+const RE_LIBROS = /^(Otras?|Otros?|Según|Para comparar|En cambio)\b|^(Tsuji|Hachisu|Murota|Dacosta|Sone|Sakai|La Generalitat|Directo al Paladar|RecipeTin|Kikkoman|Herraiz|Roden|Thompson|Punyaratabandhu|Pailin|McGee|Wikipaella|La DO|El pliego|Andoh|Shimbo|Barber|Anderson|Just One Cookbook|Serious Eats|Kenji|Hot Thai Kitchen|Leela|Ricker|Bush|Nahm)\b/;
+const frasesDe = t => String(t || "").split(/(?<!EE\.)(?<=[.!?…»)])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«]|\d+[ .,]?\d* ?(?:g|ml|min|°C)\b)/).map(x => x.trim()).filter(Boolean);
+const partirComo = t => { const pasos = [], libros = []; for (const f of frasesDe(t)) (RE_LIBROS.test(f) || (libros.length && /^(Y|Pero|También|Además)\b/.test(f)) ? libros : pasos).push(f); return { pasos, libros }; };
+const tiemposDe = (txt, nombre) => { const vistos = new Set(); return (String(txt || "").match(RE_TIEMPOS) || []).map(m => ({ m, t: tiempoDe(m) })).filter(o => o.t && o.t.seg >= 20 && !vistos.has(o.t.seg) && vistos.add(o.t.seg)).slice(0, 6)
+  .map(o => `<button class="tmp" data-tmp="${o.t.seg}|${esc(nombre)}" title="Temporizador de ${esc(o.m)}">${esc(o.m)}</button>`).join(""); };
+function fichaPrac(p, et, r, ts) { const { pasos, libros } = partirComo(p.como), tm = tiemposDe(p.como, p.t), d = p.dibujo && DIBUJOS[p.dibujo];
+  const fila = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
+  return `<div class="fy"><header class="fy-cab"><small>${inl(et.titulo)}</small><h3>${inl(p.t)}</h3><p>${inl(p.que || "")}</p>${r ? `<span class="fy-ic">${svgIcono(dibujoDeReceta(r), 64)}</span>` : ""}</header>
+    <div class="fy-cu"><dl class="fy-ficha">${(p.ficha || []).map(([k, v]) => fila(esc(k), inl(v))).join("")}${fila("Coste", esc(p.coste || ""))}${fila("Tiempos", tm)}${fila("Receta", r ? `<a href="#/recetas/${r.id}">${esc(r.titulo.split(/ \(|: /)[0])} →</a>` : "")}${fila("Técnica", ts.map(t => `<a href="#/tecnica/${t.id}">${esc(t.nombre)} →</a>`).join(""))}</dl>
+      ${p.linea?.length ? `<div class="fy-bl"><h4>En el tiempo</h4><ol class="fy-linea">${p.linea.map(([m, q]) => `<li><b>${esc(m)}</b><span>${inl(q)}</span></li>`).join("")}</ol></div>` : ""}
+      ${pasos.length ? `<div class="fy-bl"><h4>Paso a paso</h4><ol class="fy-pasos">${pasos.map(f => `<li>${inl(f)}</li>`).join("")}</ol></div>` : ""}
+      ${d ? `<figure class="it-dib"><figcaption>${esc(d.titulo)}</figcaption><ol>${d.pasos.map(x => `<li>${x.svg}<span>${esc(x.txt)}</span></li>`).join("")}</ol>${d.pie ? `<small>${esc(d.pie)}</small>` : ""}</figure>` : ""}
+      ${p.fijate?.length ? `<div class="fy-bl"><h4>Comprobación</h4><ul class="fy-chk">${p.fijate.map(f => `<li>${inl(f)}</li>`).join("")}</ul></div>` : ""}
+      ${p.mal?.length ? `<div class="fy-bl"><h4>Así no</h4><ul class="fy-mal">${p.mal.map(f => `<li>${inl(f)}</li>`).join("")}</ul></div>` : ""}
+      ${libros.length ? `<aside class="fy-nota"><h4>Lo que dicen los libros</h4>${libros.map(f => `<p>${inl(f)}</p>`).join("")}</aside>` : ""}
+      ${p.seguridad ? `<aside class="fy-nota seg"><h4>Seguridad</h4><p>${inl(p.seguridad)}</p></aside>` : ""}</div></div>`; }
 function itinerarios(id) {
   const it = ITIN.find(x => x.id === id);
   if (!it) {
@@ -931,11 +977,7 @@ function itinerarios(id) {
   const c = cuentaIt(it);
   const prac = (p, et) => { const v = itVer(p.id), r = p.receta && rec(p.receta), ts = (p.tecnicas || []).map(t => TEC.tecnicas.find(y => y.id === t)).filter(Boolean), es = c.sig?.id === p.id;
     return `<details class="it-p${v.ya ? " ya" : ""}${es ? " sig" : ""}" id="it-${p.id}" ${es || itForm === p.id ? "open" : ""}><summary><span class="it-ok">${v.ya ? "✓" : ""}</span><b>${inl(p.t)}</b><small>${es ? "Ahora · " : ""}${esc(p.coste || "")}${v.p.length ? ` · ${v.p.length} prueba${v.p.length > 1 ? "s" : ""}` : ""}</small></summary>
-      <div class="it-d"><p class="it-que">${inl(p.que || "")}</p>${p.como ? `<p>${inl(p.como)}</p>` : ""}
-        ${p.fijate?.length ? `<h4>En qué fijarte</h4><ul>${p.fijate.map(f => `<li>${inl(f)}</li>`).join("")}</ul>` : ""}
-        ${p.dibujo && DIBUJOS[p.dibujo] ? (d => `<figure class="it-dib"><figcaption>${esc(d.titulo)}</figcaption><ol>${d.pasos.map(x => `<li>${x.svg}<span>${esc(x.txt)}</span></li>`).join("")}</ol>${d.pie ? `<small>${esc(d.pie)}</small>` : ""}</figure>`)(DIBUJOS[p.dibujo]) : ""}
-        ${p.seguridad ? `<p class="nota"><b>Seguridad.</b> ${inl(p.seguridad)}</p>` : ""}
-        ${r || ts.length ? `<p class="it-ln">${r ? `<a href="#/recetas/${r.id}">Receta: ${esc(r.titulo)} →</a>` : ""}${ts.map(t => `<a href="#/tecnica/${t.id}">Técnica: ${esc(t.nombre)} →</a>`).join("")}</p>` : ""}
+      <div class="it-d">${fichaPrac(p, et, r, ts)}
         <div class="ints">${v.p.map((t, i) => `<div class="tj"><small>Prueba ${n2(i)} · ${fechaCorta(t.f)}<button class="ap-x" data-itborrar="${p.id}|${i}" aria-label="Borrar esta prueba">×</button></small><b>${t.nota} / 5</b><div class="barra-n">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= t.nota ? "si" : ""}"></i>`).join("")}</div>${t.texto ? `<span>${esc(t.texto)}</span>` : ""}</div>`).join("")}
           ${itForm === p.id ? `<div class="tj ap-form"><small>Prueba ${n2(v.p.length)}</small><div class="ap-n"><span>¿Qué tal salió?</span>${[1, 2, 3, 4, 5].map(k => `<button data-apnota="${k}" aria-pressed="${k === apNota}">${k}</button>`).join("")}</div>
             <label>Fecha <input type="date" data-itfecha value="${hoyISO()}"></label><textarea data-ittexto rows="3" placeholder="Qué hiciste, qué salió bien y qué harías distinto."></textarea>
