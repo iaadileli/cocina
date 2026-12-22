@@ -1417,6 +1417,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22f", "t": "Los itinerarios, en la portada de Aprender", "txt": "Al entrar en Aprender, lo primero son los itinerarios (sushi, arroces, Tailandia), con cómo vas y la práctica que te toca.", "ir": "#/aprender" },
   { "f": "2026-12-22e", "t": "Ordenar los platos arrastrando", "txt": "En una comida, arrastra cada plato por los puntos de su izquierda para ponerlos en el orden que quieras. La carta sale en ese orden.", "pieza": "cn.asa" },
   { "f": "2026-12-22e", "t": "Qué no come cada invitado, a la vista", "txt": "Lista para elegir (vegano, vegetariano, lácteos, gluten…) y campo para escribir cualquier cosa. El aviso sale dentro de cada plato y también en la lista de la compra.", "pieza": "cn.gente" },
   { "f": "2026-12-22d", "t": "Itinerarios en fichas", "txt": "Cada práctica de los itinerarios (sushi, arroces valencianos y Tailandia) se lee ahora como una ficha de manual: cabecera con lo que vas a practicar, datos y temporizadores, pasos numerados, comprobación y recuadros aparte para lo que dicen los libros y la seguridad.", "ir": "#/aprender/itinerarios/sushi" },

@@ -502,7 +502,7 @@ body.con-relojes .gu-panel{bottom:calc(var(--relojes-h,0px) + 26px);max-height:c
 @media (max-width:820px){.ret.lv>.lista,.ret.lv>.lv-n,.ret.lv>.pie{grid-column:1/-1}}
 .ap-tabs{grid-column:1/-1;display:flex;gap:0;margin:0 0 6px;border-bottom:2px solid var(--tinta);justify-self:start}.ap-tabs a{padding:10px 16px;font-weight:700;text-decoration:none;color:var(--tinta);border:2px solid var(--tinta);border-bottom:0;margin-right:-2px}.ap-tabs a[aria-current]{background:var(--tinta);color:#fff}
 .it>*{grid-column:1/-1}.it .volver{font-weight:700;color:var(--acento);text-decoration:none;font-size:14px}
-.it-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.it-tj{text-decoration:none;color:inherit}.it-tj b{font-size:28px}.it-c{font-size:13px;color:var(--gris)}.it-c b{font-size:13px;color:var(--tinta)}
+.it-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.it-tj{text-decoration:none;color:inherit}.ap-it{margin-bottom:26px}.it-tj b{font-size:28px}.it-c{font-size:13px;color:var(--gris)}.it-c b{font-size:13px;color:var(--tinta)}
 .it-barra{height:8px;background:var(--linea);margin:10px 0 6px}.it-barra i{display:block;height:100%;background:var(--acento)}
 .it-res{max-width:720px;font-size:14px;color:var(--gris);margin-bottom:10px}
 .it-e{max-width:820px;border-top:2px solid var(--tinta);padding-top:14px;margin-top:22px}.it-e h2{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font-size:26px}.it-e h2 span{color:var(--acento);font-variant-numeric:tabular-nums}.it-e h2 small{margin-left:auto;font-size:14px;color:var(--gris)}
@@ -907,7 +907,8 @@ function seccion() {
       <div class="ap-acc"><button data-apya="${a.id}">${a.ya ? "Volver a practicar" : "✓ Ya me sale"}</button><button data-apquitar="${a.id}">Quitar</button></div></div>
     <div class="ints">${a.intentos.map((t, i) => tarjetaInt(a, t, i)).join("")}${apForm === a.id ? formIntento(a) : a.ya ? "" : `<button class="tj ap-mas" data-apint="${a.id}"><small>Nuevo</small><b>+ Apuntar intento</b><span>Nota, qué cambiaste y cómo salió</span></button>`}</div></section>`;
   $("#main").innerHTML = `<div class="ret sec">${pestanasAp("platos")}<h1><i></i>Aprender</h1><p class="sub">Lo que quieres cocinar mejor. Apunta cada intento con una nota del 1 al 5 y qué cambiaste: así ves cómo mejoras. ${apr.ejemplo ? "Ahora ves datos de ejemplo: bórralos o cámbialos cuando quieras." : ""}</p>
-    <div class="ap-add">${pickHTML("aprender")}</div>
+    <h3 class="est">Itinerarios <small>${ITIN.length}</small></h3><div class="it-lista ap-it">${tarjetasIt()}</div>
+    <h3 class="est">Mis platos</h3><div class="ap-add">${pickHTML("aprender")}</div>
     <h3 class="est">Practicando <small>${practicando.length}</small></h3>${practicando.map(plato).join("") || `<p class="pie">Cuando apuntes el primer intento de un plato, pasa aquí.</p>`}
     <h3 class="est">Por estrenar <small>${estrenar.length}</small></h3>
     ${estrenar.filter(a => apForm === a.id).map(plato).join("")}
@@ -975,11 +976,12 @@ function fichaPrac(p, et, r, ts) { const { pasos, libros } = partirComo(p.como),
       ${p.mal?.length ? `<div class="fy-bl"><h4>Así no</h4><ul class="fy-mal">${p.mal.map(f => `<li>${inl(f)}</li>`).join("")}</ul></div>` : ""}
       ${libros.length ? `<aside class="fy-nota"><h4>Lo que dicen los libros</h4>${libros.map(f => `<p>${inl(f)}</p>`).join("")}</aside>` : ""}
       ${p.seguridad ? `<aside class="fy-nota seg"><h4>Seguridad</h4><p>${inl(p.seguridad)}</p></aside>` : ""}</div></div>`; }
+const tarjetasIt = () => ITIN.map(x => { const c = cuentaIt(x); return `<a class="tj it-tj" href="#/aprender/itinerarios/${x.id}"><small>${x.etapas.length} etapas · ${c.n} prácticas</small><b>${esc(x.nombre)}</b><span>${esc(x.lema)}</span>${barraIt(c.ya, c.n)}<span class="it-c">${c.ya} de ${c.n} ya te salen · ${c.pruebas} ${c.pruebas === 1 ? "prueba" : "pruebas"}${c.sig ? ` · Ahora: <b>${inl(c.sig.t)}</b>` : ""}</span></a>`; }).join("");
 function itinerarios(id) {
   const it = ITIN.find(x => x.id === id);
   if (!it) {
     $("#main").innerHTML = `<div class="ret sec it">${pestanasAp("itin")}<h1><i></i>Itinerarios</h1><p class="sub">Caminos por etapas para aprender una cocina en casa, de lo básico a lo fino. Apunta cada prueba y marca lo que ya te sale.</p>
-      <div class="it-lista">${ITIN.map(x => { const c = cuentaIt(x); return `<a class="tj it-tj" href="#/aprender/itinerarios/${x.id}"><small>${x.etapas.length} etapas · ${c.n} prácticas</small><b>${esc(x.nombre)}</b><span>${esc(x.lema)}</span>${barraIt(c.ya, c.n)}<span class="it-c">${c.ya} de ${c.n} ya te salen · ${c.pruebas} ${c.pruebas === 1 ? "prueba" : "pruebas"}${c.sig ? ` · Ahora: <b>${inl(c.sig.t)}</b>` : ""}</span></a>`; }).join("")}</div></div>`;
+      <div class="it-lista">${tarjetasIt()}</div></div>`;
     return;
   }
   const c = cuentaIt(it);
