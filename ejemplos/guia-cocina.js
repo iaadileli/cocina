@@ -1429,6 +1429,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22h", "t": "Arroces: todo al fuego y con mucho caldo", "txt": "El itinerario de arroces se ha rehecho sobre libros: un arroz seco base (200 g de arroz, 1.050 g de caldo, paella de 40 cm, 17 minutos), líneas de tiempo del fuego y del punto del grano, y tablas del meloso y el caldoso. Lo que otros libros hacen distinto va en su recuadro.", "ir": "#/aprender/itinerarios/arroces" },
   { "f": "2026-12-22g", "t": "Itinerario nuevo: brasa japonesa", "txt": "Siete etapas para una parrilla pequeña de carbón: el fuego, la sal, ensartar, marinados, tare, yakitori y concha y verdura. Cada práctica trae la pieza, la tabla del fuego y la línea de tiempo del asado.", "ir": "#/aprender/itinerarios/brasa" },
   { "f": "2026-12-22f", "t": "Los itinerarios, en la portada de Aprender", "txt": "Al entrar en Aprender, lo primero son los itinerarios (sushi, arroces, Tailandia), con cómo vas y la práctica que te toca.", "ir": "#/aprender" },
   { "f": "2026-12-22e", "t": "Ordenar los platos arrastrando", "txt": "En una comida, arrastra cada plato por los puntos de su izquierda para ponerlos en el orden que quieras. La carta sale en ese orden.", "pieza": "cn.asa" },
