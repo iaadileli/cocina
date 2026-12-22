@@ -1281,7 +1281,7 @@ export const GUIA_COCINA = {
    "sel": ".bt-carta",
    "ruta": "compra",
    "t": "Carta para la mesa",
-   "txt": "Una hoja con el nombre de la comida, la fecha y cada plato con su dibujo, lista para imprimir o guardar en PDF y ponerla en la mesa. Las salsas y las bases van juntas en una línea al final. Dentro de la carta, **toca cualquier nombre para escribirlo a tu manera**: solo cambia ahí, la receta sigue llamándose igual."
+   "txt": "Una hoja con el nombre de la comida, la fecha y cada plato con su dibujo, lista para imprimir o guardar en PDF y ponerla en la mesa. Las salsas y las bases van juntas en una línea al final. Dentro de la carta, **toca cualquier nombre para escribirlo a tu manera**: solo cambia ahí, la receta sigue llamándose igual. Con la **×** quitas un plato de la carta (por ejemplo el arroz de sushi); en la comida sigue estando y lo puedes volver a poner."
   },
   "cn.gente": {
    "sel": ".gente-d",
@@ -1375,6 +1375,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-22a", "t": "Quitar platos de la carta", "txt": "En la carta para la mesa, la × de cada plato lo quita de la hoja. En la comida sigue estando, y abajo puedes volver a ponerlo.", "pieza": "cn.carta" },
   { "f": "2026-12-21a", "t": "Nombres a tu manera en la carta", "txt": "En la carta para la mesa, toca el nombre de un plato y escríbelo como quieras que salga. La receta no cambia.", "pieza": "cn.carta" },
   { "f": "2026-12-21a", "t": "Cada receta, su dibujo", "txt": "Los cuatro nigiris de palometa, cada salsa, los larb y los nam tok tenían el mismo dibujo. Ahora cada receta tiene el suyo.", "ir": "#/recetas" },
   { "f": "2026-12-19e", "t": "Ajustar a lo que pesa tu pieza", "txt": "En la receta, debajo de «Para»: dices cuánto pesa lo que tienes (la lengua, el morcillo…) y todo lo demás se ajusta.", "pieza": "receta.pieza" },

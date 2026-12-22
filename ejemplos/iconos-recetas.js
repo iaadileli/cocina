@@ -18,7 +18,7 @@ export const DIBUJO = {
   "kaeng-som": "m-r-kaeng-som", "larb-khua": "m-r-larb-khua", "larb-nam-tok-pla-ra": "m-r-larb", "nam-tok-lengua": "m-lengua", "nam-tok-jugoso-neng": "m-r-nam-tok",
   "nam-tok-magret": "m-r-nam-tok-pato", "nam-ngiao": "m-r-nam-ngiao", "kai-yang": "m-r-kai-yang", "som-tum": "m-r-som-tum", "tom-yum-kung": "m-r-tom-yum",
   // pescados y mariscos
-  "berberechos-al-vapor": "m-berberecho", "ceviche-peruano": "m-ceviche", "cigalas-a-la-plancha": "m-cigala", "galeras-cocidas": "m-galera",
+  "berberechos-al-vapor": "m-berberecho", "ceviche-peruano": "m-ceviche", "cigalas-a-la-plancha": "m-cigala", "cigalas-a-la-plancha-por-el-caparazon": "m-r-cigala-sal", "galeras-cocidas": "m-galera",
   "palometa-nigiri-aburi": "m-r-nigiri-aburi", "palometa-nigiri-kobujime": "m-r-nigiri-kobujime", "palometa-nigiri-natural": "m-r-nigiri-natural", "palometa-nigiri-yubiki": "m-r-nigiri-yubiki",
   "rodaballo-al-horno": "m-rodaballo",
   // bebidas

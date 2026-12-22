@@ -376,6 +376,8 @@ body .pnl-ic input,body .pnl-ic .cats select{border-radius:0;border-width:1.5px}
 .bt-carta{border:2px solid var(--tinta);background:#fff;font-weight:700;padding:7px 14px;text-decoration:none;color:var(--tinta)}.carta-p .vuelta{grid-column:1/-1}.carta-p .vuelta button{border:2px solid var(--tinta);background:var(--tinta);color:#fff;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer;margin-left:auto}
 .carta{grid-column:1/-1;max-width:620px;margin:10px auto 30px;background:#fff;border:2px solid var(--tinta);padding:48px 44px;text-align:center}.carta h1{font-size:44px;letter-spacing:-.03em;line-height:1.05;margin:0}.carta .cf{text-align:center;margin:8px 0 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
 .carta ol{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px}.carta li{display:grid;justify-items:center;gap:4px}.carta li b{font-size:22px;letter-spacing:-.01em}.carta li small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}.carta .ci{color:var(--tinta)}
+.carta li{position:relative}.carta .c-x{position:absolute;right:0;top:8px;width:32px;height:32px;border:1px solid var(--linea);background:#fff;color:var(--gris);font:inherit;font-size:18px;line-height:1;cursor:pointer}.carta .c-x:hover,.carta .c-x:focus-visible{border-color:var(--tinta);color:var(--tinta)}
+.carta-p .c-fuera{grid-column:1/-1;max-width:620px;margin:0 auto 30px;font-size:13px;color:var(--gris);text-align:center}.c-fuera button{border:1px solid var(--linea);background:#fff;font:inherit;padding:5px 10px;margin:4px;cursor:pointer}
 .carta-p .c-pista{grid-column:1/-1;max-width:620px;margin:0 auto;font-size:13px;color:var(--gris);text-align:center}
 .carta .c-ed{outline:0;cursor:text;border-bottom:1px dashed #bbb;min-width:3em;padding:0 4px}
 .carta .c-ed:hover{border-bottom-color:var(--gris)}
@@ -770,13 +772,16 @@ function bitacoraRec(x) { const vs = vecesDe(x.id);
 // carta de la comida, para imprimir y poner en la mesa: cada plato con su dibujo
 function carta() { const c = cenaSel(); if (!c) return compra();
   const ed = (k, v, txt, que) => `<${k} class="c-ed" contenteditable="plaintext-only" role="textbox" aria-label="${que}: toca para cambiarlo" spellcheck="false" ${v}>${esc(txt)}</${k}>`;
-  const nom = (p, def) => ed("b", `data-cartanom="${c.platos.indexOf(p)}" data-def="${esc(def)}"`, p.carta || def, "Nombre del plato en la carta");
+  const quita = p => `<button class="c-x no-imp" data-cartaquita="${c.platos.indexOf(p)}" aria-label="Quitar de la carta" title="Quitar de la carta">×</button>`;
+  const nom = (p, def) => quita(p) + ed("b", `data-cartanom="${c.platos.indexOf(p)}" data-def="${esc(def)}"`, p.carta || def, "Nombre del plato en la carta");
   const plato = p => { if (p.otro) return `<li><span class="ci">${svgIcono("h-plate", 44)}</span>${nom(p, p.otro)}${p.quien ? `<small>de ${esc(p.quien)}</small>` : ""}</li>`; const x = rec(p.id); if (!x) return "";
     return `<li><span class="ci">${svgIcono(dibujoDeReceta(x), 44)}</span>${nom(p, x.titulo.split(/ \(|: /)[0])}${x.pais ? `<small>${esc(x.pais)}</small>` : ""}</li>`; };
-  const visibles = c.platos.filter(p => p.otro || !["salsas", "bases"].includes(rec(p.id)?.tipo)), aparte = c.platos.filter(p => !visibles.includes(p));
+  const en = c.platos.filter(p => !p.cartaNo && (p.otro || rec(p.id))), fuera = c.platos.filter(p => p.cartaNo && (p.otro || rec(p.id)));
+  const visibles = en.filter(p => p.otro || !["salsas", "bases"].includes(rec(p.id)?.tipo)), aparte = en.filter(p => !visibles.includes(p));
   $("#main").innerHTML = `<div class="ret sec carta-p"><p class="vuelta no-imp"><a href="#/compra">← Comidas</a><button data-imprimir>Imprimir o guardar en PDF</button></p>
-    <p class="pie no-imp c-pista">Toca cualquier nombre para escribirlo a tu manera: solo cambia en esta carta, la receta sigue llamándose igual. Si lo dejas vacío, vuelve el nombre de la receta. Las salsas y las bases van juntas abajo, en una línea.</p>
+    <p class="pie no-imp c-pista">Toca cualquier nombre para escribirlo a tu manera: solo cambia en esta carta, la receta sigue llamándose igual. Si lo dejas vacío, vuelve el nombre de la receta. Con la × quitas un plato de la carta (sigue en la comida). Las salsas y las bases van juntas abajo, en una línea.</p>
     <article class="carta"><h1>${esc(c.nombre)}</h1>${c.fecha ? `<p class="cf">${esc(fechaLarga(c.fecha))}</p>` : ""}<ol>${visibles.map(plato).join("")}</ol>${aparte.length ? (def => `<p class="con">${ed("span", `data-cartacon data-def="${esc(def)}"`, c.cartaCon || def, "Línea de salsas y bases")}</p>`)("Con " + aparte.map(p => rec(p.id).titulo.split(/ \(|: /)[0].toLowerCase()).join(", ")) : ""}</article>
+    ${fuera.length ? `<p class="c-fuera no-imp">Fuera de la carta: ${fuera.map(p => `<button data-cartapon="${c.platos.indexOf(p)}">${esc(p.otro || rec(p.id).titulo.split(/ \(|: /)[0])} · volver a poner</button>`).join(" ")}</p>` : ""}
     </div>`; }
 // la bitácora entera, por meses
 function bitacora() { const xs = [];
@@ -1586,6 +1591,9 @@ document.addEventListener("click", e => {
   const si = e.target.closest("[data-borrar-si]");
   if (si) { porBorrar = null; const queda = borrarLienzo(si.dataset.borrarSi); if (notas) { notas.destruir(); notas = null; } history.replaceState(null, "", "#/notas/" + queda); pintarNotas(queda); }
 });
+// carta: quitar un plato de la hoja o volver a ponerlo (en la comida sigue estando)
+document.addEventListener("click", e => { const q = e.target.closest("[data-cartaquita],[data-cartapon]"); if (!q) return; const c = cenaSel(), p = c?.platos[q.dataset.cartaquita ?? q.dataset.cartapon]; if (!p) return;
+  if (q.dataset.cartaquita != null) p.cartaNo = true; else delete p.cartaNo; guardarC(); carta(); });
 // carta: los nombres se escriben encima y se guardan al salir
 document.addEventListener("focusout", e => { const t = e.target; if (!t.dataset || (t.dataset.cartanom == null && t.dataset.cartacon == null)) return;
   const c = cenaSel(); if (!c) return; const v = t.textContent.replace(/\s+/g, " ").trim(), def = t.dataset.def, mio = v && v !== def ? v : "";
