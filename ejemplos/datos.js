@@ -283,6 +283,30 @@ const PROPUESTAS = [{
   ],
   claves: ["Puedes tenerla hecha uno o dos días antes, sin abrir la bolsa, siempre que la enfríes en agua con hielo nada más sacarla y la guardes a 3 °C o menos: el día de la comida solo templar, abrir, pelar, cortar, hacer el glaseado y dorar.", "El jugo de la bolsa es el glaseado: no lo tires. Hiérvelo y cuélalo antes de reducirlo; si no, sale gris y con grumos.", "Sal: por eso la bolsa lleva la mitad que en los tacos. Prueba el jugo antes de reducirlo, y si está salado, alárgalo con caldo sin sal en vez de reducir menos.", "Una vez abierta la bolsa, la lengua y el jugo se usan en el momento. Lo que sobre, a la nevera antes de 2 horas, en 1–2 días, y se recalienta una sola vez, hasta que esté muy caliente por dentro."],
   fuente: ["Baño a 70 °C: receta «Sous Vide Beef Tongue Tacos» de Anova (36 h); los puntos de 24 y 40 h, de Amazing Food Made Easy.", "Limpieza: versión corta de la de Rocook.", "Enfriado y conservación: Douglas Baldwin, «A Practical Guide to Sous Vide Cooking».", "Glaseado: a partir de la idea de reducir el jugo de la bolsa, de Amazing Food Made Easy; aquí se reduce más."]
+}, {
+  id: "arajiru-chicharro", titulo: "Arajiru de chicharro (sopa de miso con cabezas y espinas)", sub: "Sopa · dificultad media · 45 min (20 de preparación y 25 de cocción)", sale: "2 raciones", pais: "Japón", tipo: "caldos-y-sopas", tags: ["receta", "japón", "caldos-y-sopas", "propuesta"], uso: [],
+  intro: ["Sopa de miso japonesa hecha con los descartes del pescado: cabezas, espinas y recortes. «Ara» es justo eso, lo que queda tras filetear, y es la manera de aprovechar del todo un pescado que ya se ha usado para sashimi o sushi. Lo que la hace salir bien: salar y escaldar los restos (shimofuri), que es la técnica japonesa habitual para el ara, la misma que en «Sopa de cabeza y espinas de palometa»; sacar el kombu antes de que hierva, porque se pone baboso y amarga, y no hervir el miso, porque pierde el aroma, como explica Just One Cookbook en sus recetas de dashi y de sopa de miso. La proporción de miso, unos 50 g para 700 ml, también es la habitual (una cucharada por taza).", "Vale con cualquier pescado: chicharro, besugo, dorada, lubina o rodaballo. Con pescado azul, como el chicharro, sale más intensa y el shimofuri es todavía más necesario."],
+  ing: [
+    { cant: "300 g", txt: "cabezas y espinas de chicharro", nota: "del fileteado, frescas o congeladas; sin agallas" },
+    { cant: "10 g", txt: "sal gruesa", nota: "solo para el shimofuri; no sazona la sopa" },
+    { cant: "700 ml", txt: "agua", nota: "fría" },
+    { cant: "5 g", txt: "kombu", nota: "un trozo de unos 10 cm" },
+    { cant: "30 ml", txt: "sake", nota: "" },
+    { cant: "150 g", txt: "daikon", nota: "opcional; en medias lunas de 5 mm" },
+    { cant: "50 g", txt: "miso", nota: "blanco o mezcla; ajústalo al gusto" },
+    { cant: "1 ×", txt: "cebolleta", nota: "tierna, o negi; solo la parte verde, en aros finos" },
+    { cant: "10 g", txt: "jengibre fresco", nota: "rallado, al final" }
+  ],
+  pasos: [
+    { t: "Salar (shimofuri)", min: "15 min", txt: "Es el paso que decide la sopa. Espolvorea las cabezas y las espinas con la sal gruesa y déjalas reposar." },
+    { t: "Escaldar y limpiar", min: "", txt: "Sumérgelas en agua hirviendo unos 20–30 segundos (la cabeza, hasta un minuto), o ponlas en un colador y échales el agua hirviendo por encima dándoles la vuelta, solo hasta que toda la superficie blanquee. Pásalas enseguida a agua fría y, con los dedos, quita las agallas si quedan, toda la sangre coagulada (sobre todo la pegada a la espina central), las escamas, las membranas oscuras y los escudetes duros de los costados. Es lo que quita el olor fuerte a pescado: sin esto la sopa sale turbia y con un fondo desagradable." },
+    { t: "Agua y kombu", min: "", txt: "Pon los restos ya limpios en una olla con el agua fría, el kombu y el daikon, si lo usas, a fuego suave: así el daikon se va haciendo mientras se calienta." },
+    { t: "Sacar el kombu", min: "", txt: "Retira el kombu justo antes de que rompa a hervir: hervido suelta una baba que enturbia el caldo y amarga." },
+    { t: "Cocer", min: "10 min", txt: "Añade el sake y espuma bien la superficie. Cuece a hervor apenas perceptible unos 10 minutos (las recetas japonesas de arajiru dan 10–15): más tiempo no mejora la sopa, la enturbia si borbotea y, a la larga, las espinas amargan. El daikon tiene que quedar tierno; pruébalo." },
+    { t: "Miso", min: "", txt: "Apaga el fuego. Disuelve el miso en un cazo con un poco del caldo caliente, o pásalo por un colador dentro de la olla, y mézclalo. Prueba y ajusta con más miso si hace falta. Que no vuelva a hervir: el miso hervido pierde el aroma y queda plano." },
+    { t: "Servir", min: "", txt: "En cuencos, con los restos de pescado, la cebolleta en aros y el jengibre rallado por encima. Se come con palillos, y las cabezas con los dedos, chupándolas: la carne de las carrilleras y la de alrededor del ojo es la mejor del pescado. Cuidado con las espinas." }
+  ],
+  claves: ["No lleva sal añadida: el miso ya sala. Prueba antes de añadir nada.", "El shimofuri no se salta, y menos con pescado azul.", "Si los restos vienen del congelador, descongélalos en la nevera y haz el shimofuri igual.", "Si los restos son frescos, guárdalos en la nevera, a 0–4 °C, y hazla el mismo día o al siguiente de filetear el pescado; si no, congélalos. Al cocer no hace falta haberlos congelado antes: el anisakis muere con el calor. Con pescado azul como el chicharro, la cadena de frío importa también por la histamina, que no desaparece al cocer ni al congelar: si los restos huelen mal, fuera.", "Alérgenos: pescado y soja (el miso).", "Kombu fuera antes del hervor, cocción corta y miso sin hervir: los tres puntos que la dejan limpia."]
 }];
 // Retoques a mano, por encima de todo lo demás: títulos sin redundancias («Cottage pie», no «Cottage pie de ternera…») y cambios de texto.
 // `texto` son pares [lo que pone, lo que debe poner], y se aplican a intro, pasos y claves.

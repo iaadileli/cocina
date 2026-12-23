@@ -55,7 +55,7 @@ export const REGLAS = [
   [/carne|vacuno|ternera|anojo|redondo|\bpresa\b/, "l-beef"],
   // pescado y marisco
   [/cigala/, "m-cigala"], [/galera/, "m-galera"], [/gambas? secas?/, "m-gamba-seca"], [/gamba/, "l-shrimp"], [/almeja/, "m-almeja"], [/berberecho/, "m-berberecho"],
-  [/caballa/, "m-caballa"], [/palometa/, "m-palometa"], [/rodaballo/, "m-rodaballo"], [/anchoa|bocarte|boqueron/, "m-anchoa"],
+  [/chicharro|jurel/, "m-caballa", "pendiente"], [/caballa/, "m-caballa"], [/palometa/, "m-palometa"], [/rodaballo/, "m-rodaballo"], [/anchoa|bocarte|boqueron/, "m-anchoa"],
   [/(atun|bonito).*(aceite|conserva)/, "m-lata-pescado"], [/atun|bonito/, "m-atun"], [/pescado/, "l-fish"],
   [/kombu/, "m-kombu"], [/\bnori\b/, "m-nori"], [/katsuobushi/, "m-katsuobushi"],
   // huevos y lácteos
