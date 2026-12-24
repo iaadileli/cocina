@@ -823,11 +823,36 @@ function carta() { const c = cenaSel(); if (!c) return compra();
     return `<li><span class="ci">${svgIcono(dibujoDeReceta(x), 44)}</span>${nom(p, x.titulo.split(/ \(|: /)[0])}${x.pais ? `<small>${esc(x.pais)}</small>` : ""}</li>`; };
   const en = c.platos.filter(p => !p.cartaNo && (p.otro || rec(p.id))), fuera = c.platos.filter(p => p.cartaNo && (p.otro || rec(p.id)));
   const visibles = en.filter(p => p.otro || !["salsas", "bases"].includes(rec(p.id)?.tipo)), aparte = en.filter(p => !visibles.includes(p));
-  $("#main").innerHTML = `<div class="ret sec carta-p"><p class="vuelta no-imp"><a href="#/compra">← Comidas</a><button data-imprimir>Imprimir o guardar en PDF</button></p>
+  $("#main").innerHTML = `<div class="ret sec carta-p"><p class="vuelta no-imp"><a href="#/compra">← Comidas</a><button data-imprimir>${esAppIphone() ? "Imprimir o guardar (abre Compartir)" : "Imprimir o guardar en PDF"}</button></p>
     <p class="pie no-imp c-pista">Toca cualquier nombre para escribirlo a tu manera: solo cambia en esta carta, la receta sigue llamándose igual. Si lo dejas vacío, vuelve el nombre de la receta. Con la × quitas un plato de la carta (sigue en la comida). Las salsas y las bases van juntas abajo, en una línea.</p>
     <article class="carta"><h1>${esc(c.nombre)}</h1>${c.fecha ? `<p class="cf">${esc(fechaLarga(c.fecha))}</p>` : ""}<ol>${visibles.map(plato).join("")}</ol>${aparte.length ? (def => `<p class="con">${ed("span", `data-cartacon data-def="${esc(def)}"`, c.cartaCon || def, "Línea de salsas y bases")}</p>`)("Con " + aparte.map(p => rec(p.id).titulo.split(/ \(|: /)[0].toLowerCase()).join(", ")) : ""}</article>
     ${fuera.length ? `<p class="c-fuera no-imp">Fuera de la carta: ${fuera.map(p => `<button data-cartapon="${c.platos.indexOf(p)}">${esc(p.otro || rec(p.id).titulo.split(/ \(|: /)[0])} · volver a poner</button>`).join(" ")}</p>` : ""}
-    </div>`; }
+    </div>`; prepararCarta(); }
+// En la app de la pantalla de inicio del iPhone, window.print() no hace nada: allí la carta se comparte como imagen
+// (el menú Compartir del iPhone tiene «Imprimir» y «Guardar en Archivos»). La imagen se prepara antes, al pintar la carta,
+// porque el iPhone solo deja abrir Compartir en el mismo toque, sin esperas.
+const esAppIphone = () => (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+let cartaArchivo = null, cartaVez = 0;
+function cartaSVG(art) { const W = 1240, H = 1754, F = "-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif", x = s => esc(s.replace(/\s+/g, " ").trim());
+  const ajusta = (t, max, ancho) => Math.min(max, Math.floor(ancho / Math.max(1, t.length * .56)));
+  const tit = art.querySelector("h1")?.textContent || "", fec = art.querySelector(".cf")?.textContent || "", con = art.querySelector(".con")?.textContent || "";
+  const items = [...art.querySelectorAll("ol > li")].map(li => ({ ic: li.querySelector(".ci svg")?.outerHTML || "", b: li.querySelector("b")?.textContent || "", sm: li.querySelector("small")?.textContent || "" }));
+  const y0 = fec ? 420 : 360, libre = H - y0 - (con ? 230 : 150), alto = Math.min(290, libre / Math.max(1, items.length)), k = alto / 290;
+  let o = `<rect width="${W}" height="${H}" fill="#fff"/>`, fs = ajusta(tit, 96, 1080);
+  o += `<text x="${W / 2}" y="250" text-anchor="middle" font-family="${F}" font-weight="800" font-size="${fs}" fill="#111">${x(tit)}</text>`;
+  if (fec) o += `<text x="${W / 2}" y="320" text-anchor="middle" font-family="${F}" font-weight="600" font-size="30" letter-spacing="3" fill="#666">${x(fec.toUpperCase())}</text>`;
+  items.forEach((it, i) => { const y = y0 + i * alto, t = Math.round(110 * k);
+    if (it.ic) o += `<g color="#111">${it.ic.replace(/<svg([^>]*?) width="[^"]*" height="[^"]*"/, "<svg$1").replace("<svg", `<svg x="${(W - t) / 2}" y="${y}" width="${t}" height="${t}"`)}</g>`;
+    o += `<text x="${W / 2}" y="${y + t + 62 * k}" text-anchor="middle" font-family="${F}" font-weight="700" font-size="${ajusta(it.b, Math.round(50 * k), 1100)}" fill="#111">${x(it.b)}</text>`;
+    if (it.sm) o += `<text x="${W / 2}" y="${y + t + 104 * k}" text-anchor="middle" font-family="${F}" font-weight="600" font-size="${Math.round(26 * k)}" letter-spacing="2" fill="#777">${x(it.sm.toUpperCase())}</text>`; });
+  if (con) o += `<line x1="${W / 2 - 360}" x2="${W / 2 + 360}" y1="${H - 200}" y2="${H - 200}" stroke="#ddd" stroke-width="2"/><text x="${W / 2}" y="${H - 140}" text-anchor="middle" font-family="${F}" font-size="${ajusta(con, 32, 1100)}" fill="#444">${x(con)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${o}</svg>`; }
+function prepararCarta() { cartaArchivo = null; if (!esAppIphone() || !navigator.canShare) return; const art = $("article.carta"); if (!art) return; const vez = ++cartaVez;
+  const img = new Image(); img.onload = () => { if (vez !== cartaVez) return; const cv = document.createElement("canvas"); cv.width = 1240; cv.height = 1754; cv.getContext("2d").drawImage(img, 0, 0);
+    cv.toBlob(b => { if (b && vez === cartaVez) cartaArchivo = new File([b], (art.querySelector("h1")?.textContent.trim() || "carta").replace(/[\\/:*?"<>|]/g, "") + ".png", { type: "image/png" }); }, "image/png"); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cartaSVG(art)); }
+function compartirCarta() { if (cartaArchivo && navigator.canShare({ files: [cartaArchivo] })) { navigator.share({ files: [cartaArchivo] }).catch(e => { if (e.name !== "AbortError") avisoBreve("No se ha podido abrir Compartir: vuelve a tocar el botón"); }); }
+  else { avisoBreve("Preparando la carta: vuelve a tocar el botón en un segundo"); prepararCarta(); } }
 // la bitácora entera, por meses
 function bitacora() { const xs = [];
   cmp.cenas.filter(c => c.hecha && !/\(ejemplo\)$/.test(c.nombre)).forEach(c => xs.push({ f: c.fecha || "", h: `<li class="b-c"><small>${esc(fechaLarga(c.fecha))} · comida para ${c.comensales}</small><b><button data-bcena="${c.id}">${esc(c.nombre)}</button></b>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)}</span>` : ""}
@@ -1359,7 +1384,7 @@ function compraClic(e) {
   if ((v = d("gva"))) { const c = cenaSel(); c.gente = (c.gente || []).includes(v.gva) ? c.gente.filter(x => x !== v.gva) : [...(c.gente || []), v.gva]; genteAb = true; guardarC(); compra(); return true; }
   if (d("pzok")) { const x = rec($("#ing").dataset.id), k = +$("[data-pzing]").value, g = +$("[data-pzg]").value, c = C.leerIng(x.ing[k]).cant; if (!(g > 0) || !c) { $("[data-pzg]").focus(); return true; } escalaF[x.id] = { k, g, f: g / ((c.a + c.b) / 2) }; $("#ing").innerHTML = ingHTML(x); return true; }
   if (d("pzno")) { const x = rec($("#ing").dataset.id); delete escalaF[x.id]; $("#ing").innerHTML = ingHTML(x); return true; }
-  if (d("imprimir")) { window.print(); return true; }
+  if (d("imprimir")) { if ($("article.carta") && esAppIphone() && navigator.canShare) compartirCarta(); else window.print(); return true; }
   if (d("clienzo")) { location.hash = "#/notas/" + lienzoDeComida(cenaSel()); return true; }
   if (d("cborrar")) { const fin = borrado(cmp, guardarC, `Comida «${cenaSel().nombre}» borrada`); setTimeout(fin, 0); cmp.cenas = cmp.cenas.filter(c => c.id !== cenaSel().id); if (!cmp.cenas.length) nuevaCena(); cmp.sel = cmp.cenas[0].id; guardarC(); compra(); return true; }
   if ((v = d("pers"))) { const c = cenaSel(); c.comensales = Math.max(1, Math.min(60, c.comensales + +v.pers)); guardarC(); compra(); return true; }
@@ -1689,7 +1714,7 @@ document.addEventListener("click", e => { const q = e.target.closest("[data-cart
 document.addEventListener("focusout", e => { const t = e.target; if (!t.dataset || (t.dataset.cartanom == null && t.dataset.cartacon == null)) return;
   const c = cenaSel(); if (!c) return; const v = t.textContent.replace(/\s+/g, " ").trim(), def = t.dataset.def, mio = v && v !== def ? v : "";
   if (t.dataset.cartacon != null) { if (mio) c.cartaCon = mio; else delete c.cartaCon; } else { const p = c.platos[t.dataset.cartanom]; if (!p) return; if (mio) p.carta = mio; else delete p.carta; }
-  if (!v) t.textContent = def; guardarC(); });
+  if (!v) t.textContent = def; guardarC(); prepararCarta(); });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList?.contains("c-ed")) { e.preventDefault(); e.target.blur(); } });
 document.addEventListener("change", e => {
   const t = e.target;
