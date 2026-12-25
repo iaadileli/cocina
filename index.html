@@ -387,7 +387,12 @@ body .pnl-ic input,body .pnl-ic .cats select{border-radius:0;border-width:1.5px}
 .vars button{border:2px solid var(--tinta);background:#fff;color:var(--tinta);font:inherit;font-weight:700;font-size:14px;padding:7px 14px;min-height:40px;cursor:pointer;margin-left:-2px}.vars small+button{margin-left:0}
 .vars button[aria-pressed="true"]{background:var(--tinta);color:#fff}
 .rec .fuente{grid-column:4/11;margin:24px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:13px;color:#444;display:grid;gap:4px}.rec .fuente small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
-.carta .ci{color:var(--tinta)}
+.carta .ci{color:var(--tinta);border:1px dashed transparent;background:none;padding:4px;cursor:pointer;line-height:0;border-radius:8px}.carta .ci:hover,.carta .ci:focus-visible{border-color:#bbb;background:#fffbe0;outline:0}
+#cic{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}#cic>div{background:#fff;width:min(720px,100%);max-height:86svh;display:flex;flex-direction:column;border:2px solid var(--tinta);border-bottom:0}
+#cic header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--linea)}#cic header b{flex:1 1 100%;font-size:17px}#cic input{flex:1;min-width:0;font:inherit;padding:9px 10px;border:2px solid var(--tinta)}#cic header button{border:2px solid var(--tinta);background:#fff;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
+#cic .cic-l{overflow:auto;padding:4px 14px 20px}#cic h4{margin:16px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}#cic .cic-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px}
+#cic .cic-g button{display:grid;justify-items:center;gap:2px;border:1px solid transparent;background:none;padding:6px 2px;cursor:pointer;font:inherit;font-size:10px;color:var(--gris);line-height:1.15}#cic .cic-g button:hover,#cic .cic-g button:focus-visible{border-color:var(--tinta);outline:0}#cic .cic-g button[aria-pressed=true]{border:2px solid var(--tinta);background:#fffbe0}
+@media(min-width:700px){#cic{align-items:center}#cic>div{border-bottom:2px solid var(--tinta)}}
 .carta li{position:relative}.carta .c-x{position:absolute;right:0;top:8px;width:32px;height:32px;border:1px solid var(--linea);background:#fff;color:var(--gris);font:inherit;font-size:18px;line-height:1;cursor:pointer}.carta .c-x:hover,.carta .c-x:focus-visible{border-color:var(--tinta);color:var(--tinta)}
 .carta-p .c-fuera{grid-column:1/-1;max-width:620px;margin:0 auto 30px;font-size:13px;color:var(--gris);text-align:center}.c-fuera button{border:1px solid var(--linea);background:#fff;font:inherit;padding:5px 10px;margin:4px;cursor:pointer}
 .carta-p .c-pista{grid-column:1/-1;max-width:620px;margin:0 auto;font-size:13px;color:var(--gris);text-align:center}
@@ -630,7 +635,7 @@ body.cocinando .aviso-b{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px
 import { recetas, utensilios, aprender, quiero, esc, inl, sinTilde, ALIAS } from "./ejemplos/datos.js";
 import { lienzos, nuevoLienzo, borrarLienzo, montarNotas, apuntarIdea } from "./ejemplos/lienzo.js";
 import * as C from "./ejemplos/compra.js";
-import { svgIcono } from "./ejemplos/iconos.js";
+import { svgIcono, CATEGORIAS } from "./ejemplos/iconos.js";
 import * as GEN from "./ejemplos/gente.js";
 import * as COPIA from "./ejemplos/copia.js";
 import { TEC } from "./ejemplos/tecnicas.js";
@@ -819,12 +824,13 @@ function carta() { const c = cenaSel(); if (!c) return compra();
   const ed = (k, v, txt, que) => `<${k} class="c-ed" contenteditable="plaintext-only" role="textbox" aria-label="${que}: toca para cambiarlo" spellcheck="false" ${v}>${esc(txt)}</${k}>`;
   const quita = p => `<button class="c-x no-imp" data-cartaquita="${c.platos.indexOf(p)}" aria-label="Quitar de la carta" title="Quitar de la carta">×</button>`;
   const nom = (p, def) => quita(p) + ed("b", `data-cartanom="${c.platos.indexOf(p)}" data-def="${esc(def)}"`, p.carta || def, "Nombre del plato en la carta");
-  const plato = p => { if (p.otro) return `<li><span class="ci">${svgIcono("h-plate", 44)}</span>${nom(p, p.otro)}${p.quien ? `<small>de ${esc(p.quien)}</small>` : ""}</li>`; const x = rec(p.id); if (!x) return "";
-    return `<li><span class="ci">${svgIcono(dibujoDeReceta(x), 44)}</span>${nom(p, x.titulo.split(/ \(|: /)[0])}${x.pais ? `<small>${esc(x.pais)}</small>` : ""}</li>`; };
+  const dib = (p, def) => `<button class="ci" data-cartaic="${c.platos.indexOf(p)}" aria-label="Cambiar el dibujo" title="Cambiar el dibujo">${svgIcono(p.cartaIc || def, 44)}</button>`;
+  const plato = p => { if (p.otro) return `<li>${dib(p, "h-plate")}${nom(p, p.otro)}${p.quien ? `<small>de ${esc(p.quien)}</small>` : ""}</li>`; const x = rec(p.id); if (!x) return "";
+    return `<li>${dib(p, dibujoDeReceta(x))}${nom(p, x.titulo.split(/ \(|: /)[0])}${x.pais ? `<small>${esc(x.pais)}</small>` : ""}</li>`; };
   const en = c.platos.filter(p => !p.cartaNo && (p.otro || rec(p.id))), fuera = c.platos.filter(p => p.cartaNo && (p.otro || rec(p.id)));
   const visibles = en.filter(p => p.otro || !["salsas", "bases"].includes(rec(p.id)?.tipo)), aparte = en.filter(p => !visibles.includes(p));
   $("#main").innerHTML = `<div class="ret sec carta-p"><p class="vuelta no-imp"><a href="#/compra">← Comidas</a><button data-imprimir>${esAppIphone() ? "Imprimir o guardar (abre Compartir)" : "Imprimir o guardar en PDF"}</button></p>
-    <p class="pie no-imp c-pista">Toca cualquier nombre para escribirlo a tu manera: solo cambia en esta carta, la receta sigue llamándose igual. Si lo dejas vacío, vuelve el nombre de la receta. Con la × quitas un plato de la carta (sigue en la comida). Las salsas y las bases van juntas abajo, en una línea.</p>
+    <p class="pie no-imp c-pista">Toca cualquier nombre para escribirlo a tu manera, o un dibujo para cambiarlo: solo cambia en esta carta, la receta sigue igual. Si lo dejas vacío, vuelve el nombre de la receta. Con la × quitas un plato de la carta (sigue en la comida). Las salsas y las bases van juntas abajo, en una línea.</p>
     <article class="carta"><h1>${esc(c.nombre)}</h1>${c.fecha ? `<p class="cf">${esc(fechaLarga(c.fecha))}</p>` : ""}<ol>${visibles.map(plato).join("")}</ol>${aparte.length ? (def => `<p class="con">${ed("span", `data-cartacon data-def="${esc(def)}"`, c.cartaCon || def, "Línea de salsas y bases")}</p>`)("Con " + aparte.map(p => rec(p.id).titulo.split(/ \(|: /)[0].toLowerCase()).join(", ")) : ""}</article>
     ${fuera.length ? `<p class="c-fuera no-imp">Fuera de la carta: ${fuera.map(p => `<button data-cartapon="${c.platos.indexOf(p)}">${esc(p.otro || rec(p.id).titulo.split(/ \(|: /)[0])} · volver a poner</button>`).join(" ")}</p>` : ""}
     </div>`; prepararCarta(); }
@@ -853,6 +859,24 @@ function prepararCarta() { cartaArchivo = null; if (!esAppIphone() || !navigator
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cartaSVG(art)); }
 function compartirCarta() { if (cartaArchivo && navigator.canShare({ files: [cartaArchivo] })) { navigator.share({ files: [cartaArchivo] }).catch(e => { if (e.name !== "AbortError") avisoBreve("No se ha podido abrir Compartir: vuelve a tocar el botón"); }); }
   else { avisoBreve("Preparando la carta: vuelve a tocar el botón en un segundo"); prepararCarta(); } }
+// carta: cambiar el dibujo de un plato (solo en esta comida; la receta no cambia)
+function cartaDibujos(i) { const c = cenaSel(), p = c?.platos[i]; if (!p) return; const x = p.otro ? null : rec(p.id), def = x ? dibujoDeReceta(x) : "h-plate", ahora = p.cartaIc || def;
+  const vistos = new Set(), grupos = [["Recetas", iconosDeRecetas(recetas).filter(([id]) => !vistos.has(id) && vistos.add(id))], ...CATEGORIAS];
+  const bt = ([id, n]) => `<button data-cicset="${id}" data-n="${esc(sinTilde(n.toLowerCase()))}" aria-pressed="${id === ahora}" title="${esc(n)}">${svgIcono(id, 34)}<span>${esc(n)}</span></button>`;
+  $("#cic")?.remove(); const el = document.createElement("div"); el.id = "cic"; el.dataset.i = i; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Elegir dibujo");
+  el.innerHTML = `<div><header><b>Dibujo para «${esc(p.carta || p.otro || x.titulo.split(/ \(|: /)[0])}»</b><input type="search" data-cicq placeholder="Buscar dibujo" aria-label="Buscar dibujo"><button data-cicdef>El de la receta</button><button data-ciccerrar>Cerrar</button></header>
+    <div class="cic-l">${grupos.map(([g, xs]) => `<section><h4>${esc(g)}</h4><div class="cic-g">${xs.map(bt).join("")}</div></section>`).join("")}</div></div>`;
+  document.body.appendChild(el); (el.querySelector("[aria-pressed=true]") || el.querySelector("input")).focus(); }
+function cartaPonDibujo(id) { const el = $("#cic"), c = cenaSel(), p = c?.platos[el?.dataset.i]; el?.remove(); if (!p) return; const def = p.otro ? "h-plate" : dibujoDeReceta(rec(p.id));
+  if (!id || id === def) delete p.cartaIc; else p.cartaIc = id; guardarC(); carta(); $(`[data-cartaic="${c.platos.indexOf(p)}"]`)?.focus(); }
+document.addEventListener("click", e => { const t = e.target;
+  const a = t.closest("[data-cartaic]"); if (a) return cartaDibujos(+a.dataset.cartaic);
+  if (!$("#cic")) return; const s = t.closest("[data-cicset]"); if (s) return cartaPonDibujo(s.dataset.cicset);
+  if (t.closest("[data-cicdef]")) return cartaPonDibujo(null);
+  if (t.closest("[data-ciccerrar]") || t.id === "cic") $("#cic").remove(); });
+document.addEventListener("input", e => { if (e.target.dataset?.cicq == null) return; const q = sinTilde(e.target.value.trim().toLowerCase());
+  $("#cic").querySelectorAll("section").forEach(sec => { let n = 0; sec.querySelectorAll("[data-cicset]").forEach(b => { const ve = !q || b.dataset.n.includes(q); b.hidden = !ve; n += ve; }); sec.hidden = !n; }); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#cic")) $("#cic").remove(); });
 // la bitácora entera, por meses
 function bitacora() { const xs = [];
   cmp.cenas.filter(c => c.hecha && !/\(ejemplo\)$/.test(c.nombre)).forEach(c => xs.push({ f: c.fecha || "", h: `<li class="b-c"><small>${esc(fechaLarga(c.fecha))} · comida para ${c.comensales}</small><b><button data-bcena="${c.id}">${esc(c.nombre)}</button></b>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)}</span>` : ""}

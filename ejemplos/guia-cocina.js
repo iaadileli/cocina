@@ -1341,7 +1341,7 @@ export const GUIA_COCINA = {
    "sel": ".bt-carta",
    "ruta": "compra",
    "t": "Carta para la mesa",
-   "txt": "Una hoja con el nombre de la comida, la fecha y cada plato con su dibujo, lista para imprimir o guardar en PDF y ponerla en la mesa. Las salsas y las bases van juntas en una línea al final. Dentro de la carta, **toca cualquier nombre para escribirlo a tu manera**: solo cambia ahí, la receta sigue llamándose igual. Con la **×** quitas un plato de la carta (por ejemplo el arroz de sushi); en la comida sigue estando y lo puedes volver a poner."
+   "txt": "Una hoja con el nombre de la comida, la fecha y cada plato con su dibujo, lista para imprimir o guardar en PDF y ponerla en la mesa. Las salsas y las bases van juntas en una línea al final. Dentro de la carta, **toca cualquier nombre para escribirlo a tu manera, o un dibujo para cambiarlo**: solo cambia ahí, la receta sigue llamándose igual. Con la **×** quitas un plato de la carta (por ejemplo el arroz de sushi); en la comida sigue estando y lo puedes volver a poner."
   },
   "cn.asa": {
    "sel": "li.pl [data-asa]",
@@ -1441,6 +1441,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-25a", "t": "Cambiar el dibujo de un plato en la carta", "txt": "En la carta para la mesa, toca el dibujo de un plato y elige otro: hay un buscador con todos los dibujos, primero los de las recetas. Solo cambia en esa carta; con «El de la receta» vuelve el suyo.", "pieza": "cn.carta" },
   { "f": "2026-12-22i", "t": "Aprender, sin pestañas repetidas", "txt": "Aprender se abre ahora por los itinerarios, que ya no salen dos veces. Las pestañas de dentro se han quitado: Itinerarios, Mis platos, Retos y preguntas, Técnica y Sous vide van en una sola fila. Cada itinerario tiene arriba un botón con la práctica que te toca y un índice de etapas.", "ir": "#/aprender" },
   { "f": "2026-12-22h", "t": "Arroces: todo al fuego y con mucho caldo", "txt": "El itinerario de arroces se ha rehecho sobre libros: un arroz seco base (200 g de arroz, 1.050 g de caldo, paella de 40 cm, 17 minutos), líneas de tiempo del fuego y del punto del grano, y tablas del meloso y el caldoso. Lo que otros libros hacen distinto va en su recuadro.", "ir": "#/aprender/itinerarios/arroces" },
   { "f": "2026-12-22g", "t": "Itinerario nuevo: brasa japonesa", "txt": "Siete etapas para una parrilla pequeña de carbón: el fuego, la sal, ensartar, marinados, tare, yakitori y concha y verdura. Cada práctica trae la pieza, la tabla del fuego y la línea de tiempo del asado.", "ir": "#/aprender/itinerarios/brasa" },
