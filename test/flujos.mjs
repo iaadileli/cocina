@@ -28,7 +28,7 @@ for (const [nom, vp] of [["mac", { width: 1440, height: 900 }], ["móvil", { wid
   await p.click("[data-aaprender]"); ok((await ls("n-aprender")).platos.some(x => x.receta === "curry-verde-tailandes"), "«Quiero aprenderla» la apunta en Aprender");
   await p.click("[data-cocinar]"); await p.waitForTimeout(200); ok(await p.isVisible("#cocinar"), "modo cocinar abierto");
   const t1 = await p.locator(".ck-p small").innerText(); await p.click('[data-ckpaso="1"]'); const t2 = await p.locator(".ck-p small").innerText(); ok(t1 !== t2 && /Paso 2/.test(t2), "siguiente paso: " + t2);
-  await p.screenshot({ path: `/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/flujo-${nom}-cocinar.png` });
+  await p.screenshot({ path: `inventario/tmp/rev/flujo-${nom}-cocinar.png` });
   await p.click("[data-ckfuera] >> nth=0"); ok(!(await p.locator("#cocinar").count()), "modo cocinar cerrado");
   // comidas
   await p.click("[data-acompra]"); await p.goto(U + "#/compra"); await p.waitForTimeout(400);
@@ -47,7 +47,7 @@ for (const [nom, vp] of [["mac", { width: 1440, height: 900 }], ["móvil", { wid
   ok((await ls("n-aprender")).platos.some(x => x.titulo === "Pato laqueado"), "aprender: plato libre añadido");
   await p.click('.qu .tj:has-text("Pato laqueado") [data-apint]'); await p.click('[data-apnota="4"]'); await p.fill("[data-aptexto]", "Piel crujiente"); await p.click("[data-apguardar]"); await p.waitForTimeout(200);
   ok((await ls("n-aprender")).platos.find(x => x.titulo === "Pato laqueado").intentos[0]?.nota === 4, "aprender: intento guardado y pasa a Practicando");
-  await p.screenshot({ path: `/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/flujo-${nom}-aprender.png`, fullPage: true });
+  await p.screenshot({ path: `inventario/tmp/rev/flujo-${nom}-aprender.png`, fullPage: true });
   // mi cocina
   await p.goto(U + "#/cocina"); await p.waitForTimeout(300);
   await p.click("[data-dsug] >> nth=0"); const d = (await ls("n-cocina")).despensa; ok(d.length === 1, "despensa: sugerencia de un toque (" + d[0]?.n + ")");
@@ -59,7 +59,7 @@ for (const [nom, vp] of [["mac", { width: 1440, height: 900 }], ["móvil", { wid
   await p.goto(U + "#/calc/escalar"); await p.waitForTimeout(150); await p.click('[data-pick="calc"] input'); await p.keyboard.type("shio koji"); await p.waitForTimeout(100); await p.keyboard.press("Enter"); await p.fill('[data-c="tengo"]', "200"); await p.waitForTimeout(100);
   ok(/×/.test(await p.locator("#cr").innerText()), "calc escalar: " + (await p.locator("#cr .frase").innerText().catch(() => "—")));
   await p.goto(U + "#/calc/salmuera"); await p.click('[data-cpre="pct=2"]'); ok(/20,4 g/.test(await p.locator("#cr").innerText()), "chip 2 %: " + (await p.locator("#cr .frase").innerText()));
-  await p.screenshot({ path: `/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/flujo-${nom}-calc.png` });
+  await p.screenshot({ path: `inventario/tmp/rev/flujo-${nom}-calc.png` });
   ok(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), "sin desborde horizontal");
   ok(!errs.length, "sin errores " + errs.join(" | "));
   await ctx.close();

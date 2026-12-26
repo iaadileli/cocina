@@ -553,6 +553,18 @@ body.con-relojes .gu-panel{bottom:calc(var(--relojes-h,0px) + 26px);max-height:c
 .svfs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.svft{width:52px;height:52px;padding:0;border:1px solid var(--tinta);background:#ddd;cursor:pointer;overflow:hidden}.svft img{width:100%;height:100%;object-fit:cover;display:block}.svft.falta{opacity:.3}
 .svadd{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:1px dashed var(--tinta);font-size:13px;font-weight:700;cursor:pointer}
 #svver{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}#svver figure{margin:0;max-width:min(92vw,900px);color:#fff}#svver img{max-width:100%;max-height:72svh;display:block}#svver figcaption{margin-top:8px}
+#svver.gal figure{touch-action:none;text-align:center;user-select:none;-webkit-user-select:none}#svver.gal img{margin:0 auto;min-height:80px;-webkit-user-drag:none}#svver.gal figcaption{font-size:14px;font-variant-numeric:tabular-nums}
+#svver .g-a,#svver .g-s{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;padding:0;font-size:32px;line-height:1;background:rgba(0,0,0,.5)}#svver .g-a{left:8px}#svver .g-s{right:8px}#svver [hidden]{display:none}
+.bt-l{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px;margin-bottom:14px}.bt-tj{display:grid;gap:3px;align-content:start;text-decoration:none;color:inherit}
+.bt-f{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#e4e4dd;border:2px solid var(--tinta);overflow:hidden;margin-bottom:6px}.bt-f img{width:100%;height:100%;object-fit:cover;display:block}.bt-ic{display:flex;gap:8px;color:var(--tinta)}
+.bt-tj small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}.bt-tj b{font-size:22px;line-height:1.15;letter-spacing:-.01em}.bt-tj .bl{font-size:13px;color:var(--gris)}.bt-tj:hover b,.bt-tj:focus-visible b{color:var(--acento)}
+.bitp>*{grid-column:1/-1}.bp-f{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.bf{display:block;width:100%;padding:0;border:0;background:#ddd;cursor:zoom-in;overflow:hidden}.bf img{width:100%;height:100%;object-fit:cover;display:block}.bp-hero .bf{aspect-ratio:16/9;max-height:78svh}
+.bp-nota{margin:28px 0 4px;max-width:860px;font-size:clamp(20px,2.4vw,28px);line-height:1.35;font-weight:600;border-left:6px solid var(--acento);padding-left:18px;white-space:pre-line}
+.bp-pl{border-top:2px solid var(--tinta);padding:16px 0 8px;margin-top:22px}.bp-pl header{display:flex;gap:14px;align-items:center;position:static;border:0;padding:0;margin:0;background:none}.bp-ic{line-height:0;color:var(--tinta)}.bp-pl h2{margin:0;font-size:26px;letter-spacing:-.01em}.bp-pl h2 a{color:inherit;text-decoration:none}.bp-pl h2 a:hover{color:var(--acento)}.bp-pl header small{display:block;font-size:13px;color:var(--gris)}.bp-pl>p{max-width:760px;font-size:17px;margin:10px 0 0}.bp-pl>.svadd{margin-top:12px}
+.bf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}.bf-g .bf{aspect-ratio:4/3}
+.bp-nav{display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--tinta);margin-top:34px;padding-top:14px;font-weight:700}.bp-nav a{color:inherit;text-decoration:none;max-width:46%}.bp-nav a:last-child{text-align:right}.bp-nav small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}.bp-nav a:hover{color:var(--acento)}
+@media(max-width:600px){.bf-g{grid-template-columns:1fr 1fr;gap:6px}.bf-g .bf:first-child:nth-last-child(odd){grid-column:1/-1}.bp-hero{margin:0 calc(-1 * max(2.4vw,14px))}.bp-hero .bf{aspect-ratio:4/3}}
 #svver>div{display:flex;gap:10px}#svver button{border:2px solid #fff;background:none;color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}#svver .si{background:#fff;color:#000}body.con-relojes{padding-bottom:120px}
 .aviso-b.des{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}.aviso-b.des button{border:2px solid #fff;background:none;color:#fff;font:inherit;font-weight:800;padding:6px 12px;cursor:pointer;min-height:36px}.aviso-b.des button:hover{background:#fff;color:var(--tinta)}
 .aviso-b{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;background:var(--tinta);color:#fff;font-weight:700;padding:10px 16px;max-width:calc(100vw - 32px)}
@@ -810,7 +822,7 @@ function vecesDe(id) { const xs = [];
   historial(id).forEach(c => { const p = c.platos.find(p => p.id === id); xs.push({ f: c.fecha || "", t: `En «${c.nombre}»`, l: [`para ${c.comensales}`, p.val && VALT[p.val], p.sobro && (p.sobro === "nada" ? "no sobró nada" : "sobró " + p.sobro)].filter(Boolean).join(" · "), n: p.nota || "", n2: c.nota || "", fotos: [...(p.fotos || []), ...(c.fotos || [])] }); });
   apr.platos.filter(a => a.receta === id).forEach(a => a.intentos.forEach((t, i) => xs.push({ f: t.f || "", t: `Intento ${i + 1}, en Aprender`, l: `${t.nota} / 5`, n: t.texto || "", n2: "", fotos: t.fotos || [] })));
   return xs.sort((a, b) => b.f.localeCompare(a.f)); }
-const vezHTML = v => `<li><small>${esc(fechaLarga(v.f))}</small><b>${esc(v.t)}</b>${v.l ? `<span class="bl">${esc(v.l)}</span>` : ""}${v.n ? `<p>${esc(v.n)}</p>` : ""}${v.n2 ? `<p class="de-c"><i>De la comida:</i> ${esc(v.n2)}</p>` : ""}${v.fotos.length ? fotosHTML(v.fotos) : ""}</li>`;
+const vezHTML = v => `<li data-gal><small>${esc(fechaLarga(v.f))}</small><b>${esc(v.t)}</b>${v.l ? `<span class="bl">${esc(v.l)}</span>` : ""}${v.n ? `<p>${esc(v.n)}</p>` : ""}${v.n2 ? `<p class="de-c"><i>De la comida:</i> ${esc(v.n2)}</p>` : ""}${v.fotos.length ? fotosHTML(v.fotos) : ""}</li>`;
 const TIPO_N = { salsas: "salsas", carnes: "carnes", bases: "bases", bebidas: "bebidas", verduras: "verduras", "pescados-y-mariscos": "pescados y mariscos", "legumbres-y-tofu": "legumbres y tofu", fermentos: "fermentos", arroces: "arroces", huevos: "huevos", "caldos-y-sopas": "caldos y sopas", pastas: "pastas", "conservas-y-curados": "conservas y curados" };
 function bitacoraRec(x) { const vs = vecesDe(x.id);
   // lo aprendido con las otras recetas de su misma familia: solo las veces que dejaste algo escrito
@@ -877,24 +889,58 @@ document.addEventListener("click", e => { const t = e.target;
 document.addEventListener("input", e => { if (e.target.dataset?.cicq == null) return; const q = sinTilde(e.target.value.trim().toLowerCase());
   $("#cic").querySelectorAll("section").forEach(sec => { let n = 0; sec.querySelectorAll("[data-cicset]").forEach(b => { const ve = !q || b.dataset.n.includes(q); b.hidden = !ve; n += ve; }); sec.hidden = !n; }); });
 addEventListener("keydown", e => { if (e.key === "Escape" && $("#cic")) $("#cic").remove(); });
-// la bitácora entera, por meses
-function bitacora() { const xs = [];
-  cmp.cenas.filter(c => c.hecha && !/\(ejemplo\)$/.test(c.nombre)).forEach(c => xs.push({ f: c.fecha || "", h: `<li class="b-c"><small>${esc(fechaLarga(c.fecha))} · comida para ${c.comensales}</small><b><button data-bcena="${c.id}">${esc(c.nombre)}</button></b>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)}</span>` : ""}
-    <ul>${c.platos.map(p => `<li>${p.otro ? esc(p.otro) + (p.quien ? ` <i>(${esc(p.quien)})</i>` : "") : rec(p.id) ? `<a href="#/recetas/${p.id}">${esc(rec(p.id).titulo.split(/ \(|: /)[0])}</a>` : esc(p.id)}${p.val ? ` · ${VALT[p.val]}` : ""}${p.nota ? ` — ${esc(p.nota)}` : ""}${p.fotos?.length ? fotosHTML(p.fotos) : ""}</li>`).join("")}</ul>${c.nota ? `<p>${esc(c.nota)}</p>` : ""}${c.fotos?.length ? fotosHTML(c.fotos) : ""}</li>` }));
-  if (!apr.ejemplo) apr.platos.forEach(a => a.intentos.forEach((t, i) => xs.push({ f: t.f || "", h: `<li class="b-a"><small>${esc(fechaLarga(t.f))} · intento ${i + 1}</small><b>${a.receta && rec(a.receta) ? `<a href="#/recetas/${a.receta}">${esc(a.titulo)}</a>` : esc(a.titulo)}</b><span class="bl">${t.nota} / 5</span>${t.texto ? `<p>${esc(t.texto)}</p>` : ""}${t.fotos?.length ? fotosHTML(t.fotos) : ""}</li>` })));
-  xs.sort((a, b) => b.f.localeCompare(a.f)); const meses = new Map(); xs.forEach(x => { const k = x.f.slice(0, 7) || "sin fecha"; (meses.get(k) || meses.set(k, []).get(k)).push(x); });
+// la bitácora: un índice con una tarjeta por comida hecha y, al tocarla, la página de esa comida con sus fotos en grande
+const cenasHechas = () => cmp.cenas.filter(c => c.hecha && !/\(ejemplo\)$/.test(c.nombre)).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+const fotosDeCena = c => [...(c.fotos || []), ...c.platos.flatMap(p => p.fotos || [])];
+const nomPlato = p => p.otro || rec(p.id)?.titulo.split(/ \(|: /)[0] || p.id;
+const dibPlato = p => p.cartaIc || (p.otro ? "h-plate" : dibujoDeReceta(rec(p.id)));
+const fotoG = (id, pie) => `<button class="bf" data-ftver="${id}" data-pie="${esc(pie || "")}" aria-label="Ver la foto en grande"><img data-svimg="${id}" alt=""></button>`;
+const masFoto = k => `<label class="svadd no-imp">+ Foto<input type="file" accept="image/*" multiple data-ftadd="${k}" hidden></label>`;
+function bitacora(id) { const cs = cenasHechas(); if (id) { const c = cs.find(x => x.id === id); if (c) return bitacoraUna(c, cs); }
+  const meses = new Map(); cs.forEach(c => { const k = (c.fecha || "").slice(0, 7) || "sin fecha"; (meses.get(k) || meses.set(k, []).get(k)).push(c); });
   const nomMes = k => k === "sin fecha" ? "Sin fecha" : new Date(k + "-15T12:00").toLocaleDateString("es-ES", { month: "long", year: "numeric" });
-  $("#main").innerHTML = `<div class="ret sec bitac"><p class="vuelta"><a href="#/compra">← Comidas</a></p><h1><i></i>Bitácora</h1><p class="sub">Lo que has cocinado y cómo fue: las comidas que marcaste como hechas y los intentos que apuntas en Aprender, con sus notas y sus fotos. Se escribe sola; tú solo apuntas qué tal salió.</p>
-    ${xs.length ? [...meses].map(([k, v]) => `<h3 class="est">${esc(nomMes(k))} <small>${v.length}</small></h3><ol class="b-l">${v.map(x => x.h).join("")}</ol>`).join("") : `<p class="pie">Todavía está vacía. Cuando marques una comida como hecha con «¿Ya la hicisteis?», o apuntes un intento en Aprender, aparecerá aquí.</p>`}</div>`;
+  const tarjeta = c => { const fs = fotosDeCena(c), ps = c.platos.filter(p => p.otro || rec(p.id));
+    return `<a class="bt-tj" href="#/compra/bitacora/${c.id}"><span class="bt-f">${fs.length ? `<img data-svimg="${fs[0]}" alt="">` : `<span class="bt-ic">${ps.slice(0, 4).map(p => svgIcono(dibPlato(p), 56)).join("")}</span>`}</span><small>${esc(fechaLarga(c.fecha))}</small><b>${esc(c.nombre)}</b><span class="bl">${[`para ${c.comensales}`, `${ps.length} ${ps.length === 1 ? "plato" : "platos"}`, fs.length ? `${fs.length} ${fs.length === 1 ? "foto" : "fotos"}` : ""].filter(Boolean).join(" · ")}</span>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)}</span>` : ""}</a>`; };
+  const ints = []; if (!apr.ejemplo) apr.platos.forEach(a => a.intentos.forEach((t, i) => ints.push({ f: t.f || "", h: `<li class="b-a" data-gal><small>${esc(fechaLarga(t.f))} · intento ${i + 1}</small><b>${a.receta && rec(a.receta) ? `<a href="#/recetas/${a.receta}">${esc(a.titulo)}</a>` : esc(a.titulo)}</b><span class="bl">${t.nota} / 5</span>${t.texto ? `<p>${esc(t.texto)}</p>` : ""}${t.fotos?.length ? fotosHTML(t.fotos) : ""}</li>` })));
+  ints.sort((a, b) => b.f.localeCompare(a.f));
+  $("#main").innerHTML = `<div class="ret sec bitac"><p class="vuelta"><a href="#/compra">← Comidas</a></p><h1><i></i>Bitácora</h1><p class="sub">Las comidas que marcaste como hechas. Toca una para abrir su página, con lo que apuntaste de cada plato y sus fotos en grande.</p>
+    ${cs.length ? [...meses].map(([k, v]) => `<h3 class="est">${esc(nomMes(k))} <small>${v.length}</small></h3><div class="bt-l">${v.map(tarjeta).join("")}</div>`).join("") : `<p class="pie">Todavía no hay comidas. Cuando marques una como hecha con «¿Ya la hicisteis?», tendrá aquí su página.</p>`}
+    ${ints.length ? `<h3 class="est">Intentos de Aprender <small>${ints.length}</small></h3><ol class="b-l">${ints.map(x => x.h).join("")}</ol>` : ""}</div>`;
+  hidratarFotos(); }
+function bitacoraUna(c, cs) { const k = cs.indexOf(c), ant = cs[k + 1], sig = cs[k - 1], ps = c.platos.filter(p => p.otro || rec(p.id)), mesa = c.fotos || [];
+  const plato = p => { const x = p.otro ? null : rec(p.id), n = nomPlato(p), datos = [p.quien && "de " + p.quien, p.val && VALT[p.val], p.sobro && (p.sobro === "nada" ? "no sobró nada" : "sobró " + p.sobro)].filter(Boolean);
+    return `<section class="bp-pl"><header><span class="bp-ic">${svgIcono(dibPlato(p), 44)}</span><div><h2>${x ? `<a href="#/recetas/${p.id}">${esc(n)}</a>` : esc(n)}</h2>${datos.length ? `<small>${esc(datos.join(" · "))}</small>` : ""}</div></header>${p.nota ? `<p>${esc(p.nota)}</p>` : ""}${p.fotos?.length ? `<div class="bf-g">${p.fotos.map(f => fotoG(f, n)).join("")}</div>` : ""}${masFoto(`c|${c.id}|${c.platos.indexOf(p)}`)}</section>`; };
+  const otra = (o, t) => o ? `<a href="#/compra/bitacora/${o.id}"><small>${t}</small>${esc(o.nombre)}</a>` : "<span></span>";
+  $("#main").innerHTML = `<div class="ret sec bitp" data-bitp="${c.id}"><p class="vuelta no-imp"><a href="#/compra/bitacora">← Bitácora</a><button data-bcena="${c.id}">Editar la comida</button></p>
+    <p class="bp-f">${esc(fechaLarga(c.fecha))} · comida para ${c.comensales}</p><h1><i></i>${esc(c.nombre)}</h1>${c.invitados ? `<p class="sub">Con ${esc(c.invitados)}</p>` : ""}
+    ${mesa.length ? `<div class="bp-hero">${fotoG(mesa[0], "La mesa")}</div>` : ""}
+    ${c.nota ? `<blockquote class="bp-nota">${esc(c.nota)}</blockquote>` : ""}
+    <div class="bp-pls">${ps.map(plato).join("")}</div>
+    <section class="bp-pl bp-mesa"><header><div><h2>La mesa</h2></div></header>${mesa.length > 1 ? `<div class="bf-g">${mesa.slice(1).map(f => fotoG(f, "La mesa")).join("")}</div>` : ""}${masFoto(`c|${c.id}|`)}</section>
+    <nav class="bp-nav no-imp" aria-label="Otras comidas">${otra(ant, "← Anterior")}${otra(sig, "Siguiente →")}</nav></div>`;
   hidratarFotos(); }
 // fotos de la bitácora: se guardan reducidas en este navegador y, con cuenta, también en ella
 const sitioFotos = k => { const [t, a, b] = k.split("|"); if (t === "c") { const c = cmp.cenas.find(x => x.id === a); return c && (b === "" ? c : c.platos[b]); } const pl = apr.platos.find(x => x.id === a); return pl?.intentos[b]; };
-const repintarFotos = () => { const s = document.body.dataset.s; if ($(".bitac")) bitacora(); else if (s === "compra") compra(); else if (s === "aprender") seccion(); else ruta(); };
+const repintarFotos = () => { const s = document.body.dataset.s; if ($(".bitp")) bitacora($(".bitp").dataset.bitp); else if ($(".bitac")) bitacora(); else if (s === "compra") compra(); else if (s === "aprender") seccion(); else ruta(); };
 document.addEventListener("change", async e => { const t = e.target; if (t.dataset?.ftadd == null || !t.files?.length) return; const k = t.dataset.ftadd, o = sitioFotos(k); if (!o) return; let n = 0;
   for (const f of [...t.files].slice(0, 8)) { const id = "bt" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { const r = await MED.reducirFoto(f, 1400); await MED.guardar(id, r.blob); (o.fotos ||= []).push(id); n++; } catch (er) {} }
   if (!n) return avisoBreve("No se ha podido guardar la foto"); (k[0] === "c" ? guardarC : guardarA)(); repintarFotos(); avisoBreve(n === 1 ? "Foto guardada" : n + " fotos guardadas"); });
-function ftVer(id) { const el = document.createElement("div"); el.id = "svver"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Foto");
-  el.innerHTML = `<figure><img data-svimg="${id}" alt=""></figure><div><button data-ftborrar="${id}">Borrar la foto</button><button class="si" data-svcerrar>Cerrar</button></div>`; document.body.appendChild(el); hidratarFotos(); el.querySelector(".si").focus(); }
+// pasarela: la foto en grande, y de ahí a la anterior o la siguiente de su grupo (flechas, teclado o deslizando el dedo)
+let gal = null;
+function ftVer(id, desde) { const zona = desde?.closest?.("[data-gal]") || $("#main"), bs = [...zona.querySelectorAll("[data-ftver]")].filter((b, i, a) => a.findIndex(o => o.dataset.ftver === b.dataset.ftver) === i), ids = bs.map(b => b.dataset.ftver);
+  gal = ids.includes(id) ? { ids, pies: bs.map(b => b.dataset.pie || ""), i: ids.indexOf(id) } : { ids: [id], pies: [""], i: 0 };
+  $("#svver")?.remove(); const el = document.createElement("div"); el.id = "svver"; el.className = "gal"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Fotos");
+  el.innerHTML = `<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button class="g-a" data-galir="-1" aria-label="Foto anterior">‹</button><button class="g-s" data-galir="1" aria-label="Foto siguiente">›</button><div><button data-ftborrar="">Borrar la foto</button><button class="si" data-svcerrar>Cerrar</button></div>`;
+  document.body.appendChild(el); galPinta(); el.querySelector(".si").focus(); }
+function galPinta() { const el = $("#svver.gal"); if (!el || !gal) return; const n = gal.ids.length, id = gal.ids[gal.i], img = document.createElement("img"); img.alt = ""; img.dataset.svimg = id; el.querySelector("img").replaceWith(img);
+  el.querySelector("figcaption").textContent = [n > 1 ? `${gal.i + 1} / ${n}` : "", gal.pies[gal.i]].filter(Boolean).join(" · ");
+  el.querySelector("[data-ftborrar]").dataset.ftborrar = id; el.querySelectorAll("[data-galir]").forEach(b => { b.hidden = n < 2; }); hidratarFotos();
+  if (n > 1) [-1, 1].forEach(d => { const o = gal.ids[(gal.i + d + n) % n]; if (!urlFoto.has(o)) { const t = new Image(); t.dataset.svimg = o; verFoto(t); } }); }
+const galIr = d => { if (!gal || gal.ids.length < 2 || !$("#svver.gal")) return; gal.i = (gal.i + d + gal.ids.length) % gal.ids.length; galPinta(); };
+addEventListener("keydown", e => { if (!$("#svver.gal")) return; if (e.key === "ArrowRight") { e.preventDefault(); galIr(1); } if (e.key === "ArrowLeft") { e.preventDefault(); galIr(-1); } });
+let galX = null;
+addEventListener("pointerdown", e => { galX = e.target.closest?.("#svver.gal figure") ? { x: e.clientX, y: e.clientY } : null; });
+addEventListener("pointerup", e => { if (!galX) return; const dx = e.clientX - galX.x, dy = e.clientY - galX.y; galX = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) galIr(dx < 0 ? 1 : -1); });
 function ftBorrar(id) { const q = o => { if (o?.fotos?.includes(id)) o.fotos = o.fotos.filter(x => x !== id); };
   cmp.cenas.forEach(c => { q(c); c.platos.forEach(q); }); apr.platos.forEach(a => a.intentos.forEach(q)); guardarC(); guardarA(); MED.borrar(id); window.nubeN?.borrarMedio(id); $("#svver")?.remove(); repintarFotos(); avisoBreve("Foto borrada"); }
 function ultimaVez(x) { const h = historial(x.id); if (!h.length) return ""; const c = h[0], p = c.platos.find(p => p.id === x.id), VAL = { "muy-bien": "gustó mucho", bien: "gustó", regular: "regular" };
@@ -1193,7 +1239,7 @@ function compra0() {
       <details class="otro-d"><summary>+ Un plato que trae otra persona</summary><div class="otro-n"><input data-onom placeholder="Qué trae (postre, vino…)"><input data-oquien placeholder="Quién"><button data-otro>Añadir</button></div></details>
       ${c.platos.some(p => p.parte != null) ? `<p class="reparto">${repartoTxt(c)}</p>` : ""}
       ${mios.length ? planHTML(c) : ""}
-      ${c.hecha ? `<div class="como-fue"><label>Quién vino <input data-cinv value="${esc(c.invitados || "")}" placeholder="Nombres…"></label><label>Cómo fue <textarea data-cnota rows="3" placeholder="Lo que quieras recordar para la próxima">${esc(c.nota || "")}</textarea></label><div class="cf-f"><small>Fotos de la mesa</small>${fotosHTML(c.fotos, `c|${c.id}|`)}</div><a class="ir-bita" href="#/compra/bitacora">Ver la bitácora entera →</a></div>` : ""}
+      ${c.hecha ? `<div class="como-fue"><label>Quién vino <input data-cinv value="${esc(c.invitados || "")}" placeholder="Nombres…"></label><label>Cómo fue <textarea data-cnota rows="3" placeholder="Lo que quieras recordar para la próxima">${esc(c.nota || "")}</textarea></label><div class="cf-f"><small>Fotos de la mesa</small>${fotosHTML(c.fotos, `c|${c.id}|`)}</div><a class="ir-bita" href="#/compra/bitacora/${c.id}">Ver su página en la bitácora →</a></div>` : ""}
       <div class="cn-acc">${mios.some(p => !p.hecho && rec(p.id).pasos.length) ? `<button class="si" data-ccocinar>▶ Cocinar la comida</button>` : ""}${c.platos.length ? `<button data-crepetir>Repetir esta comida</button><a class="bt-carta" href="#/compra/carta">Carta para la mesa</a>` : ""}${c.fecha ? `<button data-cics>Añadir al calendario</button>` : ""}<button class="borrar-c" data-cborrar>Borrar esta comida</button></div>
     </section>
     <section class="lista" id="lista-c"><div class="cab-l"><b>Lista de la compra</b><span>${L.filter(l => !tengo.has(l.clave)).length + rep.length} por comprar</span>${L.length || rep.length ? `<button class="si" data-cdirecto title="Una lista que se actualiza sola en el móvil de cada uno: lo que marca uno lo ven los demás">${misListas()[c.id] ? "Lista en directo ↗" : "Compartir en directo"}</button>` : ""}${L.length || rep.length ? (navigator.share ? `<button data-compartir>Enviar como texto</button>` : `<button data-copiar>Copiar como texto</button>`) : ""}</div>
@@ -1318,7 +1364,8 @@ function svClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; le
   if (d("ideasi")) { ideaGuardar(); return true; }
   if (d("ideano") || e.target.id === "idea") { $("#idea")?.remove(); return true; }
   if (d("copiah")) { copiaHacer(); return true; }
-  if ((v = d("ftver"))) { ftVer(v.ftver); return true; }
+  if ((v = d("ftver"))) { ftVer(v.ftver, e.target); return true; }
+  if ((v = d("galir"))) { galIr(+v.galir); return true; }
   if ((v = d("ftborrar"))) { ftBorrar(v.ftborrar); return true; }
   if ((v = d("bcena"))) { cmp.sel = v.bcena; guardarC(); location.hash = "#/compra"; return true; }
   if (d("svcerrar") || e.target.id === "svver") { $("#svver")?.remove(); return true; }
@@ -1653,7 +1700,7 @@ function ruta0() {
   if (s === "aprender" && (!id || id === "itinerarios")) return itinerarios(deco(location.hash.slice(2)).split("/")[2]);
   if (s === "aprender" && id === "cuaderno") return cuaderno();
   if (s === "aprender") return seccion();
-  if (s === "compra" && id === "bitacora") return bitacora();
+  if (s === "compra" && id === "bitacora") return bitacora(deco(location.hash.slice(2)).split("/")[2]);
   if (s === "compra" && id === "carta") return carta();
   if (s === "compra") { if (antes !== "compra") alEntrarComidas(); return compra(); }
   if (s === "cocina") return miCocina();

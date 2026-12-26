@@ -1050,8 +1050,8 @@ export const GUIA_COCINA = {
   "cn.bitacora": {
    "sel": ".ir-bita",
    "ruta": "compra",
-   "t": "Ver la bitácora entera",
-   "txt": "Abre la **bitácora**: todas tus comidas hechas y tus intentos de Aprender, ordenados por meses, con sus notas y sus fotos. También la encuentras con el buscador de arriba, escribiendo «bitácora»."
+   "t": "Su página en la bitácora",
+   "txt": "Abre la página de esta comida en la **bitácora**: lo que apuntaste de cada plato y las fotos en grande. Desde ahí, con «← Bitácora», ves todas tus comidas hechas, una tarjeta por comida. También la encuentras con el buscador de arriba, escribiendo «bitácora»."
   },
   "cn.aporto": {
    "sel": ".aporto",
@@ -1441,6 +1441,8 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-26b", "t": "Una página para cada comida en la bitácora", "txt": "La bitácora es ahora un índice con una tarjeta por comida. Al tocar una se abre su página: la foto de la mesa a todo lo ancho, lo que apuntaste, cada plato con su nota y sus fotos en grande, y abajo la comida anterior y la siguiente. Desde ahí también puedes añadir fotos.", "ir": "#/compra/bitacora" },
+  { "f": "2026-12-26a", "t": "Fotos en pasarela", "txt": "Al abrir una foto en grande ya no hay que cerrarla para ver otra: pasa a la siguiente con las flechas, con las teclas ← → o deslizando el dedo. Abajo te dice por cuál vas y de qué plato es.", "ir": "#/compra/bitacora" },
   { "f": "2026-12-25a", "t": "Cambiar el dibujo de un plato en la carta", "txt": "En la carta para la mesa, toca el dibujo de un plato y elige otro: hay un buscador con todos los dibujos, primero los de las recetas. Solo cambia en esa carta; con «El de la receta» vuelve el suyo.", "pieza": "cn.carta" },
   { "f": "2026-12-22i", "t": "Aprender, sin pestañas repetidas", "txt": "Aprender se abre ahora por los itinerarios, que ya no salen dos veces. Las pestañas de dentro se han quitado: Itinerarios, Mis platos, Retos y preguntas, Técnica y Sous vide van en una sola fila. Cada itinerario tiene arriba un botón con la práctica que te toca y un índice de etapas.", "ir": "#/aprender" },
   { "f": "2026-12-22h", "t": "Arroces: todo al fuego y con mucho caldo", "txt": "El itinerario de arroces se ha rehecho sobre libros: un arroz seco base (200 g de arroz, 1.050 g de caldo, paella de 40 cm, 17 minutos), líneas de tiempo del fuego y del punto del grano, y tablas del meloso y el caldoso. Lo que otros libros hacen distinto va en su recuadro.", "ir": "#/aprender/itinerarios/arroces" },

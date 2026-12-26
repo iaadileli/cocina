@@ -37,7 +37,7 @@ export const DIBUJO = {
   // fermentos
   "nukadoko": "m-nukadoko", "shio-koji": "m-koji", "vinagre-frutas": "m-tarro-tela",
   // caldos y sopas
-  "sopa-palometa": "m-r-ushiojiru", "tororo-jiru": "m-nagaimo",
+  "sopa-palometa": "m-r-ushiojiru", "arajiru-chicharro": "m-r-arajiru", "tororo-jiru": "m-nagaimo",
   // pastas
   "spaghetti-alle-vongole": "m-r-vongole",
 };

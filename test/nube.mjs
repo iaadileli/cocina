@@ -1,7 +1,7 @@
 // Prueba de la sincronización (ejemplos/nube.js) con dos «dispositivos» y una cuenta de mentira en memoria.
 // Uso: node test/nube.mjs [http://localhost:8765/index.html]
 import { chromium } from "playwright-core";
-const URL0 = process.argv[2] || "http://localhost:8765/index.html", FOTO = "/private/tmp/claude-1594544871/s/389364954381/scratchpad/foto.png";
+const URL0 = process.argv[2] || "http://localhost:8765/index.html", FOTO = "inventario/tmp/foto.png";
 const b = await chromium.launch({ channel: "chromium" });
 const docs = new Map(), trozos = new Map(), listas = new Map(), pags = [];
 const mezclar = (a, b) => { for (const [k, v] of Object.entries(b)) a[k] = v && typeof v === "object" && !Array.isArray(v) ? mezclar(a[k] && typeof a[k] === "object" ? a[k] : {}, v) : v; return a; };
@@ -111,8 +111,8 @@ const M = await dispositivo("Móvil", {}, 390); await M.click('#nube [data-nube=
 await M.goto(URL0 + "#/lista/" + cod); await M.waitForTimeout(700);
 ok(await M.locator("[data-lvok]").count() === nArt + 1, "móvil: también la ve");
 ok(await M.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "móvil: sin desbordar");
-await M.screenshot({ path: "/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/lista-movil.png", fullPage: true });
-await A.screenshot({ path: "/private/tmp/claude-1594544871/s/389364954381/scratchpad/rev/lista-mac.png" });
+await M.screenshot({ path: "inventario/tmp/rev/lista-movil.png", fullPage: true });
+await A.screenshot({ path: "inventario/tmp/rev/lista-mac.png" });
 await I.click("[data-lvdesp]"); await I.waitForTimeout(300);
 ok((await ls(I, "n-cocina")).despensa.some(d => d.e === "hay"), "iPad: lo comprado pasa a la despensa como «Hay»");
 await I.click("[data-lvlimpiar]"); await I.waitForTimeout(500);

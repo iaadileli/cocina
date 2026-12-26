@@ -1,6 +1,6 @@
 // node test/salida/lienzo-pro.mjs → prueba las funciones «pro» del lienzo de Notas contra http://localhost:8765
 import { chromium } from "playwright-core";
-const U = "http://localhost:8765/index.html#/notas", OUT = process.env.OUT || "/private/tmp/claude-1594544871/s/389364954381/scratchpad/notas";
+const U = "http://localhost:8765/index.html#/notas", OUT = process.env.OUT || "inventario/tmp/notas";
 const b = await chromium.launch({ channel: "chromium" });
 let fallos = 0; const ok = (n, c, extra = "") => { console.log(`${c ? "✓" : "✗"} ${n}${extra ? " · " + extra : ""}`); if (!c) fallos++; };
 const errores = [];
