@@ -19,6 +19,7 @@ export function comprobarIconos(lista = recetas) {
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
   const { n, mal, pend } = comprobarIconos(); for (const m of pend) console.log("⚠", m);
+  const pc = recetas.filter(r => r.porContrastar); if (pc.length) console.log(`◦ Por contrastar con los libros (${pc.length}): ${pc.map(r => r.id).join(", ")}`);
   for (const m of mal) console.log("✗", m);
   console.log(mal.length ? `\n${mal.length} fallos` : `Todo bien: ${n} ingredientes de ${recetas.length} recetas, todos con dibujo`); process.exit(mal.length ? 1 : 0);
 }

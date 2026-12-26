@@ -8,6 +8,9 @@ const mem = new Map(); globalThis.document = { addEventListener() {}, visibility
 const { recetas, ALIAS } = await import("../ejemplos/datos.js");
 const C = await import("../ejemplos/compra.js");
 const { tiempoDe } = await import("../ejemplos/reloj.js");
+const { ANTIGUAS } = await import("./recetas-antiguas.mjs");
+// nombres que no pueden salir en el texto de una receta: blogs, webs de recetas y medios (la fuente va al pie, y son libros u organismos oficiales)
+const BLOGS = /just one cookbook|serious eats|directo al paladar|recipetin|hot thai kitchen|rocook|bon app[ée]tit|el comidista|bbc good food|allrecipes|cookpad|recetas de rechupete|youtube|instagram|tiktok|wikipedia|\bblog\b/i;
 let fallos = 0, avisos = 0; const mal = m => { console.log("  ✗ " + m); fallos++; }, ojo = m => { console.log("  ⚠ " + m); avisos++; };
 const TIPOS = ["salsas", "carnes", "bases", "bebidas", "verduras", "pescados-y-mariscos", "legumbres-y-tofu", "fermentos", "arroces", "huevos", "caldos-y-sopas", "pastas", "conservas-y-curados", ""];
 
@@ -27,6 +30,16 @@ for (const r of recetas) {
   else r.pasos.forEach((p, k) => { if (typeof p.txt !== "string" || !p.txt.trim()) mal(`${d}: paso ${k + 1} sin texto`);
     if (p.min && !tiempoDe(p.min)) ojo(`${d}: paso ${k + 1}: el tiempo «${p.min}» no se entiende (no sale botón de temporizador; si es un tiempo, escríbelo «10 min», «2–3 min», «1 h», «30 s»)`); });
   for (const k of ["claves", "uso"]) if (r[k] != null && !Array.isArray(r[k])) mal(`${d}: ${k} tiene que ser una lista`);
+  const textos = [...(r.intro || []), ...(r.pasos || []).map(p => p.txt), ...(r.claves || []), ...(r.variantes || []).flatMap(v => [...(v.cambia?.intro || []), ...(v.cambia?.pasos || []).map(p => p.txt), ...(v.cambia?.claves || [])])].join(" ");
+  const blog = (textos + " " + (ANTIGUAS.has(r.id) ? "" : [].concat(r.fuente || []).join(" "))).match(BLOGS);
+  if (blog) mal(`${d}: nombra «${blog[0]}». En el texto no van blogs, webs ni medios, y como fuente solo valen libros y organismos oficiales`);
+  if (r.porContrastar != null && r.porContrastar !== true) mal(`${d}: porContrastar solo puede ser true (o no estar)`);
+  if (!ANTIGUAS.has(r.id)) {   // lo que se exige a toda receta nueva
+    if (!r.fuente?.length && !r.porContrastar) mal(`${d}: receta nueva sin fuente. Pon «fuente: ["Libro, autor (receta o capítulo)"]» o, si no tienes los libros a mano, «porContrastar: true»`);
+    if (/[(:]/.test(r.titulo || "") || (r.titulo || "").length > 40) mal(`${d}: el título «${r.titulo}» es largo. Solo el nombre del plato, sin paréntesis ni dos puntos y con 40 letras como mucho; lo demás, a la intro`);
+    if (!r.claves?.length) mal(`${d}: receta nueva sin claves`);
+    if (/\b(tu despensa|lo que tienes|como te gusta|propuesta m[ií]a|sin probar)\b/i.test(textos)) mal(`${d}: el texto habla de quien la pide; tono objetivo, como un libro de cocina`);
+  }
   if (r.fuente != null && !(Array.isArray(r.fuente) && r.fuente.every(f => typeof f === "string" && f.trim()))) mal(`${d}: fuente tiene que ser una lista de textos`);
   // maneras de la misma receta: la primera es la receta tal cual; las demás dicen qué cambia
   if (r.variantes != null) { if (!Array.isArray(r.variantes) || r.variantes.length < 2) mal(`${d}: variantes necesita al menos dos maneras`);

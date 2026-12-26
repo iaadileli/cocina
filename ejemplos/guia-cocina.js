@@ -1441,6 +1441,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-26c", "t": "Recetas pendientes de contrastar", "txt": "Una receta escrita sin los libros delante lo dice al pie: «Pendiente de contrastar con los libros». Cuando se comprueba con un libro, el aviso se cambia por su fuente.", "ir": "#/recetas/arroz-sushi" },
   { "f": "2026-12-26b", "t": "Una página para cada comida en la bitácora", "txt": "La bitácora es ahora un índice con una tarjeta por comida. Al tocar una se abre su página: la foto de la mesa a todo lo ancho, lo que apuntaste, cada plato con su nota y sus fotos en grande, y abajo la comida anterior y la siguiente. Desde ahí también puedes añadir fotos.", "ir": "#/compra/bitacora" },
   { "f": "2026-12-26a", "t": "Fotos en pasarela", "txt": "Al abrir una foto en grande ya no hay que cerrarla para ver otra: pasa a la siguiente con las flechas, con las teclas ← → o deslizando el dedo. Abajo te dice por cuál vas y de qué plato es.", "ir": "#/compra/bitacora" },
   { "f": "2026-12-25a", "t": "Cambiar el dibujo de un plato en la carta", "txt": "En la carta para la mesa, toca el dibujo de un plato y elige otro: hay un buscador con todos los dibujos, primero los de las recetas. Solo cambia en esa carta; con «El de la receta» vuelve el suyo.", "pieza": "cn.carta" },
