@@ -31,8 +31,8 @@ for (const r of recetas) {
     if (p.min && !tiempoDe(p.min)) ojo(`${d}: paso ${k + 1}: el tiempo «${p.min}» no se entiende (no sale botón de temporizador; si es un tiempo, escríbelo «10 min», «2–3 min», «1 h», «30 s»)`); });
   for (const k of ["claves", "uso"]) if (r[k] != null && !Array.isArray(r[k])) mal(`${d}: ${k} tiene que ser una lista`);
   const textos = [...(r.intro || []), ...(r.pasos || []).map(p => p.txt), ...(r.claves || []), ...(r.variantes || []).flatMap(v => [...(v.cambia?.intro || []), ...(v.cambia?.pasos || []).map(p => p.txt), ...(v.cambia?.claves || [])])].join(" ");
-  const blog = (textos + " " + (ANTIGUAS.has(r.id) ? "" : [].concat(r.fuente || []).join(" "))).match(BLOGS);
-  if (blog) mal(`${d}: nombra «${blog[0]}». En el texto no van blogs, webs ni medios, y como fuente solo valen libros y organismos oficiales`);
+  const blog = textos.match(BLOGS) || (ANTIGUAS.has(r.id) ? null : [].concat(r.fuente || []).join(" ").match(/allrecipes|cookpad|wikipedia|tiktok|recetas de rechupete|directo al paladar|\bblog\b/i));
+  if (blog) mal(`${d}: nombra «${blog[0]}». En el texto no van nombres de blogs, webs ni medios; y como fuente valen libros, organismos oficiales y webs de cocineros o de gente seria que hace pruebas, no blogs de recetas`);
   if (r.porContrastar != null && r.porContrastar !== true) mal(`${d}: porContrastar solo puede ser true (o no estar)`);
   if (!ANTIGUAS.has(r.id)) {   // lo que se exige a toda receta nueva
     if (!r.fuente?.length && !r.porContrastar) mal(`${d}: receta nueva sin fuente. Pon «fuente: ["Libro, autor (receta o capítulo)"]» o, si no tienes los libros a mano, «porContrastar: true»`);

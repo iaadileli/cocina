@@ -29,7 +29,7 @@ Responde siempre en español, de tú, claro y corto: quien te escribe suele esta
 La prueba `node test/recetas.mjs` **no deja publicar** una receta nueva que:
 - no tenga `fuente` ni `porContrastar: true`;
 - tenga un título con paréntesis, dos puntos o más de 40 letras;
-- nombre un blog, una web de recetas, una red social o un medio, en el texto o en la fuente;
+- nombre un blog, una web de recetas, una red social o un medio en el texto, o ponga como fuente un blog genérico de recetas;
 - no tenga `claves`, o hable de quien la pide («tu despensa», «propuesta mía»…).
 
 Si falla por una de estas, arregla la receta; no toques la prueba ni añadas el id a `test/recetas-antiguas.mjs`.
@@ -84,7 +84,7 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   - Receta: asígnale un dibujo en `ejemplos/iconos-recetas.js`; si el plato se reconoce, dibújalo en `herramientas/mios-iconos-5.mjs`, y si no, usa el de su familia (las salsas van por color).
   - Después, `node herramientas/construir-iconos.mjs`, y mira cómo quedan antes de publicar.
 - **No inventes.** Tiempos, temperaturas, proporciones y técnicas sacados de fuentes fiables. Si no lo sabes, dilo.
-- **Fuentes: libros, no blogs.** Nada de blogs, periódicos ni webs de recetas (Directo al Paladar, Just One Cookbook, Serious Eats, Rocook…) como fuente. Valen los libros y los organismos oficiales (AESAN, FSA, USDA, una denominación de origen). En el Mac hay una biblioteca de libros de cocina ya pasada a texto (carpeta `recetas/ingestor/textos/`, hermana de este repo: un `.txt` por libro) con un índice de todas sus recetas: `python3 ../recetas/biblioteca/buscar.py "plato"`. Búscala siempre antes de escribir. Si ningún libro lo respalda, dilo en la respuesta y marca la receta con `porContrastar: true`, en vez de citar un blog.
+- **Fuentes, por este orden.** Primero, los libros. Después, lo que sepas con seguridad, sin necesidad de citar a nadie. De internet solo valen las webs de cocineros (un chef que explica su técnica), las de guías serias como Michelin, las de gente que hace pruebas con rigor y los organismos oficiales (AESAN, FSA, USDA, una denominación de origen). No valen los blogs genéricos de recetas ni los periódicos. Lo que cuenta es quién lo firma. En el Mac hay una biblioteca de libros de cocina ya pasada a texto (carpeta `recetas/ingestor/textos/`, hermana de este repo: un `.txt` por libro) con un índice de todas sus recetas: `python3 ../recetas/biblioteca/buscar.py "plato"`. Búscala siempre antes de escribir. Si ningún libro lo respalda, dilo en la respuesta y marca la receta con `porContrastar: true`, en vez de citar un blog.
 - **Cada cifra, de su libro.** Si un tiempo, una temperatura o una proporción no sale del libro que citas, o lo quitas o dices en la respuesta de dónde sale. No mezcles la técnica de un libro con las cantidades de otro sin decirlo.
 - **La fuente va al pie, no en el texto.** En el campo `fuente` (lista de textos): libro y autor, o el organismo. En `intro`, `pasos` y `claves` no se nombra a cocineros, restaurantes, blogs ni medios («la técnica de…», «como hace…»): se cuenta la receta y ya. Los organismos de seguridad alimentaria sí se pueden nombrar donde toca.
 - **Seguridad alimentaria siempre:**
