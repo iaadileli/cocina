@@ -34,7 +34,7 @@ export const REGLAS = [
   [/(chiles? )?ojo de pajaro/, "m-chile-pajaro"], [/chiles? (verdes?|serranos?)/, "m-chile-verde"], [/chile|\baji\b|guindilla/, "m-guindilla"],
   [/piparra/, "m-piparras"], [/pimientos? verdes? italianos?/, "m-pimiento-italiano"], [/pimiento/, "h-pepper"],
   // verduras
-  [/dientes? de ajo|cabeza de ajo|^ajo/, "m-ajo"], [/chalota/, "m-chalota"], [/cebolleta|negi/, "m-cebolleta"], [/cebollino/, "m-cebollino"], [/cebolla/, "m-cebolla"],
+  [/dientes? de ajo|cabeza de ajo|^ajo/, "m-ajo"], [/chalota/, "m-chalota"], [/ajete|ajo tierno/, "m-cebolleta", "pendiente"], [/cebolleta|negi/, "m-cebolleta"], [/cebollino/, "m-cebollino"], [/cebolla/, "m-cebolla"],
   [/raices? de cilantro/, "m-raiz-cilantro"], [/culantro/, "m-culantro"], [/cilantro/, "m-cilantro"],
   [/albahaca/, "m-albahaca"], [/menta/, "m-menta"], [/perejil/, "m-perejil"], [/eneldo/, "m-eneldo"], [/mitsuba/, "m-mitsuba"],
   [/hierba limon/, "m-hierba-limon"], [/lima kaffir/, "m-lima-kaffir"], [/galanga/, "m-galanga"], [/jengibre/, "m-jengibre"],
@@ -56,7 +56,7 @@ export const REGLAS = [
   // pescado y marisco
   [/cigala/, "m-cigala"], [/galera/, "m-galera"], [/gambas? secas?/, "m-gamba-seca"], [/gamba/, "l-shrimp"], [/almeja/, "m-almeja"], [/berberecho/, "m-berberecho"],
   [/chicharro|jurel/, "m-chicharro"], [/caballa/, "m-caballa"], [/palometa/, "m-palometa"], [/rodaballo/, "m-rodaballo"], [/anchoa|bocarte|boqueron/, "m-anchoa"],
-  [/(atun|bonito).*(aceite|conserva)/, "m-lata-pescado"], [/atun|bonito/, "m-atun"], [/pescado/, "l-fish"],
+  [/(atun|bonito).*(aceite|conserva)/, "m-lata-pescado"], [/atun|bonito/, "m-atun"], [/bacalao/, "l-fish", "pendiente"], [/pescado/, "l-fish"],
   [/kombu/, "m-kombu"], [/\bnori\b/, "m-nori"], [/katsuobushi/, "m-katsuobushi"],
   // huevos y lácteos
   [/yema/, "m-yema"], [/huevo/, "l-egg"], [/mantequilla/, "m-mantequilla"], [/yogur/, "m-yogur"], [/queso de cabra/, "m-rulo-cabra"], [/queso/, "t-cheese"],

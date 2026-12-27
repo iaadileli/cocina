@@ -308,6 +308,68 @@ const PROPUESTAS = [{
   ],
   claves: ["No lleva sal añadida: el miso ya sala. Prueba antes de añadir nada.", "El shimofuri no se salta, y menos con pescado azul.", "Si los restos vienen del congelador, descongélalos en la nevera y haz el shimofuri igual.", "Si los restos son frescos, guárdalos en la nevera, a 0–4 °C, y hazla el mismo día o al siguiente de filetear el pescado; si no, congélalos. Al cocer no hace falta haberlos congelado antes: el anisakis muere con el calor. Con pescado azul como el chicharro, la cadena de frío importa también por la histamina, que no desaparece al cocer ni al congelar: si los restos huelen mal, fuera.", "Alérgenos: pescado y soja (el miso).", "Kombu fuera antes del hervor, cocción corta y miso sin hervir: los tres puntos que la dejan limpia."],
   fuente: ["Dictionary of Japanese Food, Richard Hosking (shimofuri: escaldar de 30 segundos a un minuto)", "JapanEasy, Tim Anderson (el kombu, por debajo del hervor)", "Japanese Farm Food, Nancy Singleton Hachisu (sakana no arajiru, la versión clara y sin miso)"]
+}, {
+  id: "tortilla-bacalao", porContrastar: true, titulo: "Tortilla de bacalao",
+  sub: "", sale: "4 raciones", pais: "España", tipo: "huevos",
+  tags: ["receta", "españa", "huevos", "pescados-y-mariscos", "propuesta"], uso: [],
+  intro: ["La tortilla de las sidrerías vascas: bacalao desalado en lascas y mucha cebolla pochada despacio, con el huevo justo para atarlo. Se cuaja en un momento a fuego fuerte y queda fina y jugosa, casi babosa por dentro; se pone en el centro de la mesa para compartir.", "Hay dos maneras con el interruptor de arriba: con cebolla, la clásica, dulce; y con ajetes, sin cebolla ni pimiento, más verde y con más bacalao.", "Con el bacalao salado hay que empezar uno o dos días antes, para desalarlo. Comprado ya desalado, se hace en 45 minutos."],
+  ing: [
+    { cant: "300 g", txt: "bacalao desalado", nota: "en lascas: migas gruesas o un trozo de lomo, ya desalado. Si es salado, unos 230 g en seco: gana peso al desalarse" },
+    { cant: "6 ×", txt: "huevos", nota: "grandes (L), a temperatura ambiente" },
+    { cant: "500 g", txt: "cebolla", nota: "unas 3 medianas, en juliana fina; al pocharse se queda en menos de la mitad" },
+    { cant: "100 ml", txt: "aceite de oliva virgen extra", nota: "para pochar; se escurre y se guarda el sobrante" },
+    { cant: "", txt: "sal", nota: "muy poca: el bacalao ya sala" }
+  ],
+  pasos: [
+    { t: "Desalar (si el bacalao es salado)", min: "", txt: "Lava el bacalao bajo el grifo para quitar la sal de fuera y ponlo en un recipiente con agua muy fría abundante, con la piel hacia arriba, siempre en la nevera. Cambia el agua tres veces al día. Las migas finas tardan alrededor de un día; los trozos gruesos, de 36 a 48 horas. Prueba una lasca cruda al final: tiene que saber a mar, no a salazón. Si te pasas, queda soso y no tiene arreglo." },
+    { t: "Pochar la cebolla", min: "30–40 min", txt: "En una sartén amplia, a fuego medio-bajo, pon el aceite y la cebolla en juliana con una pizca de sal. Remueve de vez en cuando hasta que esté muy blanda y dulce, de color dorado claro, sin quemarse por los bordes. Es el paso que da el sabor: no lo acortes." },
+    { t: "Preparar el bacalao", min: "", txt: "Mientras se pocha la cebolla: escurre el bacalao, sécalo con papel de cocina y sepáralo en lascas con los dedos, quitando la piel y las espinas. Déjalo en lascas, no en migas: tienen que notarse en la tortilla." },
+    { t: "Bacalao a la cebolla", min: "1–2 min", txt: "Añade el bacalao a la cebolla y remueve con cuidado a fuego suave solo hasta que se caliente y las lascas pierdan el brillo de crudo. Más tiempo lo endurece. Pásalo todo a un colador sobre un cuenco y guarda el aceite que escurra." },
+    { t: "Batir y juntar", min: "", txt: "En un bol grande, bate los huevos con un tenedor, poco, solo hasta que se mezclen la clara y la yema. Añade la cebolla y el bacalao templados y mezcla. Prueba un poco del líquido y sala solo si hace falta: casi nunca hace falta más que una pizca." },
+    { t: "Cuajar", min: "1–1,5 min", txt: "Pon una sartén antiadherente de 24 cm a fuego fuerte con dos cucharadas (unos 30 ml) del aceite escurrido. Cuando esté bien caliente, echa la mezcla y remueve unos 20 segundos con una espátula, rascando el fondo como en un revuelto, para que cuaje por abajo de forma pareja. Luego déjala quieta hasta que los bordes estén cuajados y el centro siga muy blando." },
+    { t: "Vuelta", min: "30–45 s", txt: "Pon un plato llano encima, dale la vuelta a la sartén con decisión y desliza la tortilla de nuevo a la sartén por el lado crudo. Deja que cuaje un poco más; si la quieres más hecha, alarga sin miedo. Sácala a una fuente y llévala a la mesa enseguida: con el reposo se sigue cuajando." }
+  ],
+  claves: [
+    "Mucha cebolla y bien pochada: parece demasiada en crudo, pero se queda en menos de la mitad. Si la cebolla está a medio hacer, la tortilla sabe a cebolla cruda y suelta agua.",
+    "El bacalao, en lascas y casi crudo cuando entra en el huevo. Si se cocina de más en la sartén, queda seco y como de goma.",
+    "Poca sal y al final: el bacalao desalado sigue siendo salado. Prueba antes de añadir.",
+    "La sartén, del tamaño justo: con 24 cm para 6 huevos sale de unos 2–3 cm de grosor, que se cuaja por fuera sin secarse por dentro. En una más grande se seca; en una más pequeña, el centro no se hace.",
+    "Fuego fuerte y poco tiempo: la tortilla jugosa se hace en menos de dos minutos en total.",
+    "Seguridad: el desalado, siempre en la nevera y con agua fría; a temperatura ambiente, el pescado se estropea.",
+    "Seguridad: por dentro el huevo queda poco cuajado. Cómela recién hecha y no guardes lo que sobre. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo o hazla con huevo pasteurizado."
+  ],
+  variantes: [
+    { id: "cebolla", n: "Con cebolla" },
+    { id: "ajetes", n: "Con ajetes", cambia: {
+      intro: ["La misma tortilla de bacalao de sidrería, pero con ajetes en lugar de la cebolla, y sin pimiento. Queda más verde y menos dulce, con el sabor del ajo tierno, y el bacalao manda más.", "Lleva más bacalao que la de cebolla: la cebolla pochada da volumen y jugo, y los ajetes se quedan en poco al cocinarse. Con el mismo bacalao, la tortilla sería sobre todo huevo.", "Con el bacalao salado hay que empezar uno o dos días antes, para desalarlo. Comprado ya desalado, se hace en 25 minutos."],
+      ing: [
+        { cant: "400 g", txt: "bacalao desalado", nota: "en lascas: migas gruesas o un trozo de lomo, ya desalado. Si es salado, unos 300 g en seco: gana peso al desalarse" },
+        { cant: "6 ×", txt: "huevos", nota: "grandes (L), a temperatura ambiente" },
+        { cant: "250 g", txt: "ajetes", nota: "unos dos manojos; limpios, en rodajas de 1 cm" },
+        { cant: "60 ml", txt: "aceite de oliva virgen extra", nota: "para los ajetes; se escurre y se guarda el sobrante" },
+        { cant: "", txt: "sal", nota: "muy poca: el bacalao ya sala" }
+      ],
+      pasos: [
+        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Lava el bacalao bajo el grifo para quitar la sal de fuera y ponlo en un recipiente con agua muy fría abundante, con la piel hacia arriba, siempre en la nevera. Cambia el agua tres veces al día. Las migas finas tardan alrededor de un día; los trozos gruesos, de 36 a 48 horas. Prueba una lasca cruda al final: tiene que saber a mar, no a salazón. Si te pasas, queda soso y no tiene arreglo." },
+        { t: "Limpiar los ajetes", min: "", txt: "Corta la raíz y la parte de arriba de las hojas, la verde oscura y dura, y quita la capa de fuera si está estropeada. Córtalos en rodajas de 1 cm. Si traen tierra, lávalos después de cortarlos y sécalos bien." },
+        { t: "Pochar los ajetes", min: "5–8 min", txt: "En una sartén amplia, a fuego medio-bajo, pon el aceite y los ajetes con una pizca de sal. Remueve hasta que estén tiernos y brillantes, apenas dorados. Quemados amargan, así que no subas el fuego." },
+        { t: "Preparar el bacalao", min: "", txt: "Mientras tanto: escurre el bacalao, sécalo con papel de cocina y sepáralo en lascas con los dedos, quitando la piel y las espinas. Déjalo en lascas, no en migas: tienen que notarse en la tortilla." },
+        { t: "Bacalao a los ajetes", min: "1–2 min", txt: "Añade el bacalao a los ajetes y remueve con cuidado a fuego suave solo hasta que se caliente y las lascas pierdan el brillo de crudo. Más tiempo lo endurece. Pásalo todo a un colador sobre un cuenco y guarda el aceite que escurra." },
+        { t: "Batir y juntar", min: "", txt: "En un bol grande, bate los huevos con un tenedor, poco, solo hasta que se mezclen la clara y la yema. Añade los ajetes y el bacalao templados y mezcla. Prueba un poco del líquido y sala solo si hace falta: casi nunca hace falta más que una pizca." },
+        { t: "Cuajar", min: "1–1,5 min", txt: "Pon una sartén antiadherente de 24 cm a fuego fuerte con dos cucharadas (unos 30 ml) del aceite escurrido. Cuando esté bien caliente, echa la mezcla y remueve unos 20 segundos con una espátula, rascando el fondo como en un revuelto, para que cuaje por abajo de forma pareja. Luego déjala quieta hasta que los bordes estén cuajados y el centro siga muy blando." },
+        { t: "Vuelta", min: "30–45 s", txt: "Pon un plato llano encima, dale la vuelta a la sartén con decisión y desliza la tortilla de nuevo a la sartén por el lado crudo. Deja que cuaje un poco más; si la quieres más hecha, alarga sin miedo. Sácala a una fuente y llévala a la mesa enseguida: con el reposo se sigue cuajando." }
+      ],
+      claves: [
+        "Más bacalao que en la de cebolla: los ajetes casi no dan volumen ni jugo, así que el bacalao es el que da cuerpo a la tortilla.",
+        "Los ajetes, tiernos y sin quemar: a fuego medio-bajo y removiendo. Quemados amargan toda la tortilla.",
+        "El bacalao, en lascas y casi crudo cuando entra en el huevo. Si se cocina de más en la sartén, queda seco y como de goma.",
+        "Poca sal y al final: el bacalao desalado sigue siendo salado. Prueba antes de añadir.",
+        "La sartén, del tamaño justo: con 24 cm para 6 huevos sale de unos 2–3 cm de grosor. Fuego fuerte y menos de dos minutos en total.",
+        "Seguridad: el desalado, siempre en la nevera y con agua fría; a temperatura ambiente, el pescado se estropea.",
+        "Seguridad: por dentro el huevo queda poco cuajado. Cómela recién hecha y no guardes lo que sobre. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo o hazla con huevo pasteurizado."
+      ]
+    } }
+  ]
 }];
 // Retoques a mano, por encima de todo lo demás: títulos sin redundancias («Cottage pie», no «Cottage pie de ternera…») y cambios de texto.
 // `texto` son pares [lo que pone, lo que debe poner], y se aplican a intro, pasos y claves.
