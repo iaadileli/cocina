@@ -43,7 +43,7 @@ export const REGLAS = [
   [/berenjenas? guisante/, "m-berenjena-guisante"], [/berenjenas? tailandesa/, "m-berenjena-thai"], [/berenjena/, "m-berenjena"],
   [/espinacas? de agua/, "m-espinaca-agua"], [/espinaca/, "m-espinacas"], [/acelga/, "h-leafy-green"], [/lechuga/, "m-lechuga"], [/\bcol\b/, "m-col"],
   [/calabacin/, "m-calabacin"], [/calabaza/, "m-calabaza"], [/pepino/, "m-pepino"], [/zanahoria/, "m-zanahoria"], [/daikon/, "m-daikon"],
-  [/nagaimo/, "m-nagaimo"], [/camote|boniato/, "m-boniato"], [/patata/, "m-patata"], [/choclo|maiz/, "m-maiz"], [/judias? verdes?/, "m-judia-verde"], [/guisante/, "m-guisantes"],
+  [/nagaimo/, "m-nagaimo"], [/camote|boniato/, "m-boniato"], [/patata/, "m-patata"], [/choclo|maiz/, "m-maiz"], [/judias? (verdes?|largas?)/, "m-judia-verde"], [/salsa de sazonar/, "m-salsa-soja"], [/guisante/, "m-guisantes"],
   [/bambu/, "m-bambu"], [/apio/, "m-apio"], [/puerro/, "m-puerro"], [/champinon/, "h-mushroom"], [/alcaparra/, "m-alcaparras"], [/wasabi/, "m-wasabi"],
   [/papaya/, "m-papaya"], [/mango/, "l-mango"], [/fruta/, "l-apple"], [/^verduras?\b/, "m-zanahoria"],
   // frutos secos y semillas

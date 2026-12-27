@@ -423,7 +423,185 @@ const RETOQUES = {
 };
 // Recetas que se juntaron en una sola con interruptor: el id viejo lleva a la receta y a su manera.
 export const ALIAS = { "cigalas-a-la-plancha-por-el-caparazon": ["cigalas-a-la-plancha", "caparazon"] };
-const retocar = r => { const t = RETOQUES[r.id]; if (!t) return r; if (t.titulo) r.titulo = t.titulo; if (t.fuente) r.fuente = t.fuente; if (t.variantes) r.variantes = t.variantes;
+// Correcciones de seguridad y de coherencia sobre el texto de recetario (ejemplos/limpias.js es generado y no se edita):
+// [texto que hay, texto que debe haber], aplicadas a todos los campos de la receta.
+const RETOQUES_SEG = {
+ "arroz-jazmin": [
+  [
+   "enfriado y a la nevera en menos de 1–2 horas tras cocerlo (el arroz cocido a temperatura ambiente cría Bacillus cereus)",
+   "enfriado y a la nevera cuanto antes, como mucho 2 horas después de cocerlo (el arroz cocido a temperatura ambiente cría Bacillus cereus y su toxina no se destruye al recalentar; AESAN)"
+  ]
+ ],
+ "arroz-glutinoso": [
+  [
+   "En el kratip se mantiene caliente y tierno; en un bol abierto se seca enseguida.",
+   "En el kratip se mantiene tierno; en un bol abierto se seca enseguida. El cesto no lo mantiene caliente: como mucho 2 horas a temperatura ambiente, y lo que sobre, a la nevera antes de ese plazo (AESAN, Bacillus cereus)."
+  ]
+ ],
+ "kapi-tostado": [
+  [
+   "Hay kapi dulce (สูตรกะปิหวาน), para salsas de mojar y arroz salteado, y kapi de curry (สูตรกะปิแกง), para pastas de curry y sopas.",
+   "Algunas etiquetas distinguen un kapi «dulce» (สูตรกะปิหวาน), para salsas de mojar y arroz salteado, y otro de curry (สูตรกะปิแกง), para pastas de curry y sopas."
+  ],
+  [
+   "Regla fija: el kapi nunca se come crudo. Tostado gana mucho aroma y es más seguro.",
+   "Regla de la casa, por aroma: aquí el kapi se tuesta siempre antes de usarlo. Tostado gana mucho aroma."
+  ]
+ ],
+ "jaew": [
+  [
+   "Más Isan: añade 5 ml de pla ra.",
+   "Más Isan: añade 5 ml de pla ra. El pla ra, siempre hervido antes de usarlo, también el de bote: llévalo a hervor y mantenlo hirviendo al menos 10 minutos (Departamento de Control de Enfermedades de Tailandia)."
+  ]
+ ],
+ "nam-jim-seafood": [
+  [
+   "Mejor recién hecha: el ajo y la lima se apagan en unas horas.",
+   "Mejor recién hecha: el ajo y la lima se apagan en unas horas. Es para marisco cocinado: la lima no cuece, y el marisco crudo o poco hecho puede llevar Vibrio (CDC)."
+  ]
+ ],
+ "nam-jim-kai": [
+  [
+   "Se asocia a menudo con la ciudad de Si Racha, aunque el origen no está documentado.",
+   "El origen no está documentado."
+  ]
+ ],
+ "kor-moo-yang": [
+  [
+   "hasta 63–65 °C en el centro.",
+   "hasta 70 °C en el centro: hecho del todo, sin rosa (AESAN). Queda algo más firme, pero un corte graso sigue jugoso."
+  ],
+  [
+   "Aquí se da una temperatura final de 63–65 °C; en los puestos se asa a ojo.",
+   "Aquí se da una temperatura final de 70 °C; en los puestos se asa a ojo."
+  ]
+ ],
+ "larb-nam-tok-pla-ra": [
+  [
+   "Carne asada en tiras = nam tok. Carne picada salteada sin aceite = larb. El mismo aliño.",
+   "Carne asada en tiras = nam tok. Carne picada salteada sin aceite = larb. El mismo aliño. En los dos, el cerdo va hecho del todo: el larb de cerdo crudo transmite Streptococcus suis y el Departamento de Control de Enfermedades de Tailandia pide no comerlo."
+  ],
+  [
+   "Asa la carne a la plancha o a la brasa, con el centro jugoso (62–65 °C). Reposa y corta en tiras finas a contrafibra.",
+   "Nam tok: asa la carne a la plancha o a la brasa hasta 70 °C en el centro: hecha del todo, sin rosa (AESAN). Queda algo más firme, pero la presa y la aguja, por su grasa, siguen jugosas. Reposa y corta en tiras finas a contrafibra. Larb: saltea la carne picada sin aceite, con un chorrito de agua, a fuego medio y deshaciéndola, hasta que no quede nada rosa."
+  ],
+  [
+   "El secreto, mejor como kor moo yang con jaew.",
+   "El secreto, mejor como kor moo yang con jaew. El pla ra, siempre hervido antes de usarlo, también el de bote: llévalo a hervor y mantenlo hirviendo al menos 10 minutos (Departamento de Control de Enfermedades de Tailandia)."
+  ],
+  [
+   "Aquí se usa presa o aguja con punto de 62–65 °C; en el Isan se usa cuello de cerdo asado hasta hecho.",
+   "Aquí se usa presa o aguja; en el Isan, cuello de cerdo. En los dos casos, asado hasta hecho."
+  ]
+ ],
+ "nam-tok-jugoso-neng": [
+  [
+   "Añade la carne y mezcla.",
+   "Añade la carne y mezcla. Si es cerdo, asado antes hasta 70 °C en el centro (AESAN)."
+  ],
+  [
+   "Conviene probar una tanda solo con caldo y otra con caldo y pla ra, y quedarse con la que más guste.",
+   "Conviene probar una tanda solo con caldo y otra con caldo y pla ra, y quedarse con la que más guste. El pla ra, siempre hervido antes de usarlo, también el de bote: llévalo a hervor y mantenlo hirviendo al menos 10 minutos (Departamento de Control de Enfermedades de Tailandia)."
+  ]
+ ],
+ "nam-tok-magret": [
+  [
+   "que las guías oficiales piden para las aves, pato incluido (USDA): servirlo así es decisión de quien cocina. Para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, hazlo del todo.",
+   "que la AESAN pide para la carne de aves: servirlo así es decisión de quien cocina. Para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, hazlo del todo. El pla ra, siempre hervido antes de usarlo, también el de bote: llévalo a hervor y mantenlo hirviendo al menos 10 minutos (Departamento de Control de Enfermedades de Tailandia)."
+  ]
+ ],
+ "nam-tok-lengua": [
+  [
+   "Figuraba en las cartas de Somtum Der y Larb Lab Lab. ",
+   "Es una variante del nam tok que aparece en restaurantes de cocina de Isan. "
+  ]
+ ],
+ "som-tum": [
+  [
+   "2 judías verdes en trozos de 3 cm",
+   "2 judías largas tailandesas en trozos de 3 cm"
+  ],
+  [
+   "añade 20 ml de pla ra. Se come con arroz glutinoso.",
+   "añade 20 ml de pla ra. Se come con arroz glutinoso. El pla ra, siempre hervido antes de usarlo, también el de bote: llévalo a hervor y mantenlo hirviendo al menos 10 minutos (Departamento de Control de Enfermedades de Tailandia)."
+  ],
+  [
+   "La fuente la da para 1 ración, aunque usa la misma papaya que la base, que es para 2.",
+   "Estas cantidades son para 1 ración, aunque llevan la misma papaya que la base, que es para 2."
+  ],
+  [
+   "Si es la que tienes, cuécela antes.",
+   "Si solo hay judía verde común, cuécela antes. El cangrejo salado o encurtido de algunos som tum (tam pu) va crudo y puede transmitir la duela pulmonar, aunque esté salado (CDC): aquí no se usa."
+  ],
+  [
+   "La ensalada de papaya verde machacada en mortero es de origen lao e Isan (en Laos, tam mak hoong).",
+   "El origen de la ensalada de papaya verde machacada en mortero no está documentado; se asocia a Laos y a Isan (en Laos, tam mak hoong)."
+  ]
+ ],
+ "khao-khluk-kapi": [
+  [
+   "Echa el arroz y saltéalo hasta que quede de color uniforme.",
+   "Echa el arroz, que tiene que venir de la nevera (guardado como mucho 2 horas después de cocerlo; AESAN), y saltéalo hasta que quede de color uniforme."
+  ]
+ ],
+ "khai-dao": [
+  [
+   "Fríe el huevo en mucho aceite caliente, con los bordes crujientes.",
+   "Fríe el huevo en mucho aceite caliente, con los bordes crujientes. Con la yema líquida, se sirve y se come en el acto (AESAN); para embarazadas, niños pequeños, personas mayores o inmunodeprimidas, mejor cuajada."
+  ],
+  [
+   "Sobre el arroz, con el Maggi y el prik nam pla por encima.",
+   "Sobre el arroz, con la salsa de sazonar y el prik nam pla por encima."
+  ],
+  [
+   "½ sobre de Maggi",
+   "½ sobre de salsa de sazonar"
+  ]
+ ],
+ "curry-verde-tailandes": [
+  [
+   "Depende de la marca: Maesri y Mae Ploy pican de verdad, empieza con 50 g y sube; las marcas occidentales son flojas y hará falta casi el doble.",
+   "Depende de la marca: las tailandesas pican de verdad, empieza con 50 g y sube; las occidentales son flojas y hará falta casi el doble."
+  ],
+  [
+   "Que no lleve goma guar ni emulgentes: Chaokoh y Aroy-D separan bien la nata.",
+   "Que no lleve goma guar ni emulgentes: así separa bien la nata."
+  ],
+  [
+   "solo si la pasta es de las occidentales sin kapi, como Thai Kitchen, tiene sentido",
+   "solo si la pasta es de las occidentales sin kapi tiene sentido"
+  ],
+  [
+   "Aquí la pasta es comprada (Maesri, Mae Ploy) en lugar de machacada en casa.",
+   "Aquí la pasta es comprada en lugar de machacada en casa."
+  ]
+ ],
+ "nam-jim-khao-man-gai": [
+  [
+   "Healthy Boy es la marca tailandesa de referencia: más clara, salada y líquida que la china; con ella, empieza con los 10 g de azúcar y la cantidad de caldo de la receta.",
+   "El tao jiao tailandés es más claro, salado y líquido que la pasta china; con él, empieza con los 10 g de azúcar y la cantidad de caldo de la receta."
+  ]
+ ],
+ "nam-ngiao": [
+  [
+   "En la mesa, los cuatro botes (ver «Los cuatro botes de las sopas de fideos»).",
+   "Al lado, brotes de soja, col, verdura encurtida y lima; los cuatro botes de los puestos de fideos (prik pon, prik nam pla, prik nam som y azúcar), si se quiere."
+  ]
+ ],
+ "kaeng-som": [
+  [
+   "Con cúrcuma ya es la versión amarilla, kaeng lueang.",
+   "Lleva cúrcuma: es la versión del sur, que en el resto del país se llama kaeng lueang, curry amarillo."
+  ]
+ ]
+};
+// Recetas escritas sin un libro delante: la web lo dice al pie hasta que se contrasten.
+const POR_CONTRASTAR = new Set(["arroz-jazmin", "arroz-glutinoso", "khao-khua", "prik-pon", "tamarindo", "kapi-tostado", "prik-nam-pla", "jaew", "nam-jim-seafood", "nam-jim-kai", "kor-moo-yang", "kai-yang", "larb-nam-tok-pla-ra", "nam-tok-jugoso-neng", "nam-tok-magret", "nam-tok-lengua", "som-tum", "tom-yum-kung", "phak-bung", "khao-khluk-kapi", "khai-dao", "curry-verde-tailandes", "nam-jim-khao-man-gai", "nam-prik-noom", "nam-prik-ong", "larb-khua", "thua-nao-tostado", "nam-ngiao", "kaeng-som"]);
+const CAMPOS_SEG = ["intro", "ing", "pasos", "claves", "uso", "historia", "tradicional", "explica"];
+const retocarSeg = r => { if (POR_CONTRASTAR.has(r.id) && !r.fuente?.length) r.porContrastar = true;
+  for (const [a, b] of RETOQUES_SEG[r.id] || []) for (const k of CAMPOS_SEG) if (r[k] != null) r[k] = JSON.parse(JSON.stringify(r[k]).split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)));
+  return r; };
+const retocar = r => { retocarSeg(r); const t = RETOQUES[r.id]; if (!t) return r; if (t.titulo) r.titulo = t.titulo; if (t.fuente) r.fuente = t.fuente; if (t.variantes) r.variantes = t.variantes;
   for (const [a, b] of t.texto || []) for (const k of ["intro", "pasos", "claves"]) r[k] = JSON.parse(JSON.stringify(r[k]).split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)));
   return r; };
 const limpiar = r => { const l = LIMPIAS[r.id]; if (!l) return retocar(r); if (l.titulo) r.titulo = l.titulo; for (const k of ["intro", "ing", "pasos", "claves", "uso"]) if (Array.isArray(l[k])) r[k] = l[k]; r.explica = l.explica || null; r.historia = l.historia || ""; r.tradicional = l.tradicional || null; return retocar(r); };
