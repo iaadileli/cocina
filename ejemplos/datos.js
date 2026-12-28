@@ -310,10 +310,9 @@ const PROPUESTAS = [{
   fuente: ["Dictionary of Japanese Food, Richard Hosking (shimofuri: escaldar de 30 segundos a un minuto)", "JapanEasy, Tim Anderson (el kombu, por debajo del hervor)", "Japanese Farm Food, Nancy Singleton Hachisu (sakana no arajiru, la versión clara y sin miso)"]
 }, {
   id: "tortilla-bacalao", porContrastar: true, titulo: "Tortilla de bacalao",
-  fuente: ["Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
   sub: "", sale: "4 raciones", pais: "España", tipo: "huevos",
   tags: ["receta", "españa", "huevos", "pescados-y-mariscos", "propuesta"], uso: [],
-  intro: ["La tortilla de las sidrerías vascas: bacalao desalado en lascas y mucha cebolla pochada despacio, con el huevo justo para atarlo. Se cuaja en un momento a fuego fuerte y queda fina y jugosa, casi babosa por dentro; se pone en el centro de la mesa para compartir.", "Hay cinco maneras con el interruptor de arriba. Dos propias: con cebolla, la clásica, dulce; y con ajetes, sin cebolla ni pimiento, más verde y con más bacalao. Y tres de cocineros, tal como las dan ellos, para comparar: cambian la verdura, cuánto bacalao lleva cada huevo, cómo se prepara el bacalao y si se le da la vuelta o se dobla. Muchas sidrerías pochan también un pimiento verde con la cebolla; esta va solo con cebolla.", "Con el bacalao salado hay que empezar cuatro o cinco días antes, para desalarlo. Comprado ya desalado, se hace en unos 50 minutos."],
+  intro: ["La tortilla de las sidrerías vascas: bacalao desalado en lascas y mucha cebolla pochada despacio, con el huevo justo para atarlo. Se cuaja en un momento a fuego fuerte y queda fina y jugosa, casi babosa por dentro; se pone en el centro de la mesa para compartir.", "Hay cinco maneras con el interruptor de arriba. Dos propias: con cebolla, la clásica, dulce; y con ajetes, sin cebolla ni pimiento, más verde y con más bacalao. Y tres de cocineros, tal como las dan ellos, para comparar: cambian la verdura, cuánto bacalao lleva cada huevo, cómo se prepara el bacalao y si se le da la vuelta o se dobla. Muchas sidrerías pochan también un pimiento verde con la cebolla; esta va solo con cebolla.", "Con un lomo de bacalao salado hay que empezar cuatro o cinco días antes, para desalarlo. Comprado ya desalado, se hace en unos 50 minutos."],
   ing: [
     { cant: "300 g", txt: "bacalao desalado", nota: "en lascas: migas gruesas o un trozo de lomo, ya desalado. Si es salado, unos 230 g en seco: gana peso al desalarse. Ya desalado aguanta poco: en la nevera, tapado, y úsalo en 1–2 días" },
     { cant: "6 ×", txt: "huevos", nota: "grandes (L); sácalos de la nevera un rato antes" },
@@ -322,7 +321,7 @@ const PROPUESTAS = [{
     { cant: "", txt: "sal", nota: "muy poca: el bacalao ya sala" }
   ],
   pasos: [
-    { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+    { t: "Desalar (si el bacalao es salado)", min: "", tec: "desalar-bacalao", txt: "Si es un trozo de lomo, empieza 4 días y medio antes: 4 días en agua mineral en la nevera, sin cambiarla, y 12 horas más con mucha agua nueva. Pruébalo antes de sacarlo. Las migas van mucho más rápido. Está paso a paso en la técnica de abajo. Si lo compras ya desalado, sáltate este paso." },
     { t: "Pochar la cebolla", min: "30–40 min", txt: "En una sartén amplia, a fuego medio-bajo, pon el aceite y la cebolla en juliana con una pizca de sal. Remueve de vez en cuando hasta que esté muy blanda y dulce, de color dorado claro, sin quemarse por los bordes. Es el paso que da el sabor: no lo acortes." },
     { t: "Preparar el bacalao", min: "", txt: "Mientras se pocha la cebolla: escurre el bacalao, sécalo con papel de cocina y sepáralo en lascas con los dedos, quitando la piel y las espinas. Déjalo en lascas, no en migas: tienen que notarse en la tortilla." },
     { t: "Bacalao a la cebolla", min: "1–2 min", txt: "Añade el bacalao a la cebolla y remueve con cuidado a fuego suave solo hasta que se caliente y las lascas pierdan el brillo de crudo. Más tiempo lo endurece. Pásalo todo a un colador sobre un cuenco, guarda el aceite que escurra y deja templar 5 minutos: si entra muy caliente, el huevo empieza a cuajarse en el bol. Pruébalo ahora y sala solo si hace falta, que el bacalao ya sala." },
@@ -342,7 +341,7 @@ const PROPUESTAS = [{
   variantes: [
     { id: "cebolla", n: "Con cebolla" },
     { id: "ajetes", n: "Con ajetes", cambia: {
-      intro: ["La misma tortilla de bacalao de sidrería, pero con ajetes en lugar de la cebolla: sin cebolla ni pimiento. Queda más verde y menos dulce, con el sabor del ajo tierno, y el bacalao manda más.", "Lleva más bacalao que la de cebolla: la cebolla pochada da volumen y jugo, y los ajetes se quedan en poco al cocinarse. Con el mismo bacalao, la tortilla sería sobre todo huevo.", "Con el bacalao salado hay que empezar cuatro o cinco días antes, para desalarlo. Comprado ya desalado, se hace en unos 30 minutos."],
+      intro: ["La misma tortilla de bacalao de sidrería, pero con ajetes en lugar de la cebolla: sin cebolla ni pimiento. Queda más verde y menos dulce, con el sabor del ajo tierno, y el bacalao manda más.", "Lleva más bacalao que la de cebolla: la cebolla pochada da volumen y jugo, y los ajetes se quedan en poco al cocinarse. Con el mismo bacalao, la tortilla sería sobre todo huevo.", "Con un lomo de bacalao salado hay que empezar cuatro o cinco días antes, para desalarlo. Comprado ya desalado, se hace en unos 30 minutos."],
       ing: [
         { cant: "400 g", txt: "bacalao desalado", nota: "en lascas: migas gruesas o un trozo de lomo, ya desalado. Si es salado, unos 300 g en seco: gana peso al desalarse. Ya desalado aguanta poco: en la nevera, tapado, y úsalo en 1–2 días" },
         { cant: "6 ×", txt: "huevos", nota: "grandes (L); sácalos de la nevera un rato antes" },
@@ -351,7 +350,7 @@ const PROPUESTAS = [{
         { cant: "", txt: "sal", nota: "muy poca: el bacalao ya sala" }
       ],
       pasos: [
-        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Desalar (si el bacalao es salado)", min: "", tec: "desalar-bacalao", txt: "Si es un trozo de lomo, empieza 4 días y medio antes: 4 días en agua mineral en la nevera, sin cambiarla, y 12 horas más con mucha agua nueva. Pruébalo antes de sacarlo. Las migas van mucho más rápido. Está paso a paso en la técnica de abajo. Si lo compras ya desalado, sáltate este paso." },
         { t: "Limpiar los ajetes", min: "", txt: "Corta la raíz y la parte de arriba de las hojas, la verde oscura y dura, y quita la capa de fuera si está estropeada. Córtalos en rodajas de 1 cm. Si traen tierra, lávalos después de cortarlos y sécalos bien." },
         { t: "Pochar los ajetes", min: "5–8 min", txt: "En una sartén amplia, a fuego medio-bajo, pon el aceite y los ajetes con una pizca de sal. Remueve hasta que estén tiernos y brillantes, apenas dorados. Quemados amargan, así que no subas el fuego." },
         { t: "Preparar el bacalao", min: "", txt: "Mientras tanto: escurre el bacalao, sécalo con papel de cocina y sepáralo en lascas con los dedos, quitando la piel y las espinas. Déjalo en lascas, no en migas: tienen que notarse en la tortilla." },
@@ -372,7 +371,7 @@ const PROPUESTAS = [{
     } },
     { id: "berasategui", n: "Berasategui", cambia: {
       sale: "1 tortilla grande, de 8 huevos", porContrastar: false,
-      fuente: ["«Las 1.150 recetas definitivas», Martín Berasategui (tortilla de bacalao)", "Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
+      fuente: ["«Las 1.150 recetas definitivas», Martín Berasategui (tortilla de bacalao)"],
       intro: ["La versión con más verdura y más bacalao: puerro, cebolleta y pimiento verde pochados muy despacio con un punto de guindilla, y perejil en el huevo.", "El bacalao no va crudo a la sartén: primero se templa unos minutos en el horno o en el microondas, se desmiga y se junta con la verdura hasta que se seca el jugo que suelta.", "La receta da las cantidades y el orden, pero no los tiempos de pochar ni de cuajar: se va a ojo."],
       ing: [
         { cant: "650 g", txt: "bacalao desalado", nota: "desmigado o en lomos; comprueba que esté bien desalado" },
@@ -386,7 +385,7 @@ const PROPUESTAS = [{
         { cant: "", txt: "sal", nota: "muy poca: el bacalao ya sala" }
       ],
       pasos: [
-        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Desalar (si el bacalao es salado)", min: "", tec: "desalar-bacalao", txt: "Si es un trozo de lomo, empieza 4 días y medio antes: 4 días en agua mineral en la nevera, sin cambiarla, y 12 horas más con mucha agua nueva. Pruébalo antes de sacarlo. Las migas van mucho más rápido. Está paso a paso en la técnica de abajo. Si lo compras ya desalado, sáltate este paso." },
         { t: "Pochar la verdura", min: "", txt: "Pon el puerro, la cebolleta, el pimiento verde y la guindilla en una cazuela o una sartén con el aceite, a fuego muy suave, para que se hagan despacio." },
         { t: "Templar el bacalao", min: "5 min", txt: "Pon el bacalao en una bandeja, rociado con unas gotas de aceite, y mételo en el horno o en el microondas unos 5 minutos a 120 °C. Sácalo, quítale la piel y las espinas y desmígalo." },
         { t: "Bacalao a la verdura", min: "", txt: "Añade el bacalao desmigado a la verdura rehogada y dale unas vueltas, justo hasta que coja calor y se reduzca el jugo que suelte." },
@@ -404,7 +403,7 @@ const PROPUESTAS = [{
     } },
     { id: "charo", n: "Charo (Robin Food)", cambia: {
       sale: "4 raciones", porContrastar: false,
-      fuente: ["Robin Food, David de Jorge: tortilla de bacalao (programa del 22 de enero de 2013)", "Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
+      fuente: ["Robin Food, David de Jorge: tortilla de bacalao (programa del 22 de enero de 2013)"],
       intro: ["La de sidrería con mucha cebolla y guindilla: el aceite se perfuma primero con la guindilla y con ese aceite se pocha la cebolla.", "El bacalao, desmigado, se rehoga con la cebolla y el perejil antes de echar el huevo.", "La receta da los ingredientes y el orden, pero no los tiempos ni la cantidad de aceite: se va a ojo."],
       ing: [
         { cant: "5 ×", txt: "cebolla", nota: "picadas" },
@@ -416,7 +415,7 @@ const PROPUESTAS = [{
         { cant: "", txt: "sal" }
       ],
       pasos: [
-        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Desalar (si el bacalao es salado)", min: "", tec: "desalar-bacalao", txt: "Si es un trozo de lomo, empieza 4 días y medio antes: 4 días en agua mineral en la nevera, sin cambiarla, y 12 horas más con mucha agua nueva. Pruébalo antes de sacarlo. Las migas van mucho más rápido. Está paso a paso en la técnica de abajo. Si lo compras ya desalado, sáltate este paso." },
         { t: "Perfumar el aceite", min: "", txt: "Pocha la guindilla en una sartén con aceite de oliva." },
         { t: "Pochar la cebolla", min: "", txt: "Pon la cebolla en otra sartén. Retira la guindilla y escurre su aceite sobre la cebolla; póchala." },
         { t: "Bacalao y perejil", min: "", txt: "Añade el bacalao y rehógalo todo junto. Añade el perejil y sigue hasta que la mezcla quede homogénea." },
@@ -434,7 +433,7 @@ const PROPUESTAS = [{
     } },
     { id: "roden", n: "Claudia Roden", cambia: {
       sale: "2 raciones", porContrastar: false,
-      fuente: ["«The Food of Spain», Claudia Roden (tortilla jugosa de bacalao)", "Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
+      fuente: ["«The Food of Spain», Claudia Roden (tortilla jugosa de bacalao)"],
       intro: ["Pequeña, para dos, y sin vuelta: se cuaja menos de un minuto y se dobla sobre sí misma, como una tortilla francesa alargada, líquida en el centro.", "Lleva cebolleta y pimiento verde en vez de cebolla, y el bacalao se cuece 3 minutos en agua antes de desmenuzarlo."],
       ing: [
         { cant: "8 ×", txt: "cebolleta", nota: "finas, o 4 gordas; en rodajas finas, sin la parte más verde" },
@@ -446,7 +445,7 @@ const PROPUESTAS = [{
         { cant: "", txt: "sal" }
       ],
       pasos: [
-        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Desalar (si el bacalao es salado)", min: "", tec: "desalar-bacalao", txt: "Si es un trozo de lomo, empieza 4 días y medio antes: 4 días en agua mineral en la nevera, sin cambiarla, y 12 horas más con mucha agua nueva. Pruébalo antes de sacarlo. Las migas van mucho más rápido. Está paso a paso en la técnica de abajo. Si lo compras ya desalado, sáltate este paso." },
         { t: "Sofreír la verdura", min: "", txt: "En una sartén antiadherente grande, de unos 25 cm de base, sofríe la cebolleta y el pimiento con 1 cucharada de aceite a fuego bajo, removiendo, hasta que estén blandos. Añade un poco de sal." },
         { t: "Cocer el bacalao", min: "3 min", txt: "Pon el bacalao desalado y escurrido en un cazo con agua fría y llévalo despacio a ebullición; después tenlo 3 minutos a un hervor muy suave. Sácalo y, cuando se pueda tocar, quítale la piel y las espinas y rómpelo en trozos pequeños." },
         { t: "Batir y juntar", min: "", txt: "Bate bien los huevos con un tenedor, con un poco de sal. Añade la cebolleta, el pimiento, el bacalao y el perejil, y mezcla bien." },

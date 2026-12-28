@@ -9,6 +9,7 @@ const { recetas, ALIAS } = await import("../ejemplos/datos.js");
 const C = await import("../ejemplos/compra.js");
 const { tiempoDe } = await import("../ejemplos/reloj.js");
 const { ANTIGUAS } = await import("./recetas-antiguas.mjs");
+const { TEC } = await import("../ejemplos/tecnicas.js"); const TECS = new Set(TEC.tecnicas.map(t => t.id));
 // nombres que no pueden salir en el texto de una receta: blogs, webs de recetas y medios (la fuente va al pie, y son libros u organismos oficiales)
 const BLOGS = /just one cookbook|serious eats|directo al paladar|recipetin|hot thai kitchen|rocook|bon app[ée]tit|el comidista|bbc good food|allrecipes|cookpad|recetas de rechupete|youtube|instagram|tiktok|wikipedia|\bblog\b/i;
 let fallos = 0, avisos = 0; const mal = m => { console.log("  ✗ " + m); fallos++; }, ojo = m => { console.log("  ⚠ " + m); avisos++; };
@@ -22,6 +23,10 @@ for (const r of recetas) {
   if (ids.has(r.id)) mal(`${d}: id repetido`); ids.add(r.id);
   if (!r.titulo?.trim()) mal(`${d}: sin título`);
   if (!Array.isArray(r.intro)) mal(`${d}: intro tiene que ser una lista de párrafos`);
+  // un paso puede enlazar a su ficha de técnica con «tec»: tiene que existir, y la ficha tiene que nombrar la receta en «practica»
+  for (const p of [...(r.pasos || []), ...(r.variantes || []).flatMap(v => v.cambia?.pasos || [])]) if (p.tec != null) {
+    if (!TECS.has(p.tec)) mal(`${d}: el paso «${p.t}» enlaza a la técnica «${p.tec}», que no existe en ejemplos/tecnicas.js`);
+    else if (!TEC.tecnicas.find(t => t.id === p.tec).practica?.includes(r.id)) mal(`${d}: la técnica «${p.tec}» no lleva esta receta en «practica»`); }
   if (!TIPOS.includes(r.tipo ?? "")) mal(`${d}: tipo «${r.tipo}» no existe (usa uno de: ${TIPOS.filter(Boolean).join(", ")})`);
   if (!Array.isArray(r.tags) || !r.tags.includes("receta")) mal(`${d}: tags tiene que incluir "receta"`);
   if (!Array.isArray(r.ing) || !r.ing.length) mal(`${d}: sin ingredientes`);

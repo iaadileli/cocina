@@ -282,7 +282,7 @@ a.hecha{text-decoration:none;display:inline-flex;align-items:center}
 .rec .pas li>b{grid-column:1/2;font-size:44px;line-height:.9;font-weight:800;color:var(--acento)}
 .rec .pas li>div{grid-column:2/9}
 .rec .pas li strong{display:block;font-size:20px;letter-spacing:-.01em}
-.rec .pas li p{margin:4px 0 0}.rec .pas li p::first-letter{text-transform:uppercase}
+.rec .pas li p{margin:4px 0 0}.rec .pas a.tec-en{display:inline-flex;align-items:baseline;gap:8px;margin-top:10px;padding:6px 10px;border:2px solid var(--tinta);font-weight:700;text-decoration:none;color:var(--tinta);background:#fff}.rec .pas a.tec-en small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:600}.rec .pas li p::first-letter{text-transform:uppercase}
 .claves{grid-column:4/11;margin-top:10px}
 .claves ul{margin:6px 0 0;padding-left:1.1em}.claves li{margin:4px 0}
 /* APRENDER y QUIERO */
@@ -761,7 +761,7 @@ function receta(x) {
       ${maneras}${x.intro[0] ? `<p class="intro">${inl(x.intro.join(" "))}</p>` : ""}${x.explica ? `<dl class="explica"><dt>Qué es</dt><dd>${inl(x.explica.que)}</dd><dt>A qué sabe</dt><dd>${inl(x.explica.sabor)}</dd><dt>Con qué</dt><dd>${inl(x.explica.con)}</dd></dl>` : ""}</div>
     ${x.ing.length ? `<div class="ing" id="ing" data-id="${x.id}">${esR ? ingHTML(x) : `<h3>Ingredientes</h3><ul>${x.ing.map(i => `<li><b>${esc(i.cant)}</b><span>${inl(i.txt)}</span></li>`).join("")}</ul>`}</div>` : ""}
     <div class="pas">${x.pasos.length ? `<h3>Elaboración${esR ? ` <span class="pista-t">Toca un paso para tacharlo · toca un tiempo para poner un temporizador</span>` : ""}</h3><ol>${x.pasos.map((p, i) => { const t = tiempoDe(p.min);
-        return `<li class="${m.pas.has(i) ? "ok" : ""}" ${esR ? `data-pasoh="${i}"` : ""}><b>${n2(i)}</b><div>${p.t ? `<strong>${inl(p.t)}${p.min && !(esR && tiempoDe(p.txt)?.seg >= 20) ? " — " + (t && t.seg >= 20 ? `<button class="tmp" data-tmp="${t.seg}|${esc(corto + " · " + p.t)}">${esc(p.min)}</button>` : esc(p.min)) : ""}</strong>` : ""}<p>${esR ? conTiempos(inl(p.txt), corto + " · paso " + (i + 1)) : inl(p.txt)}</p></div></li>`; }).join("")}</ol>` : ""}
+        return `<li class="${m.pas.has(i) ? "ok" : ""}" ${esR ? `data-pasoh="${i}"` : ""}><b>${n2(i)}</b><div>${p.t ? `<strong>${inl(p.t)}${p.min && !(esR && tiempoDe(p.txt)?.seg >= 20) ? " — " + (t && t.seg >= 20 ? `<button class="tmp" data-tmp="${t.seg}|${esc(corto + " · " + p.t)}">${esc(p.min)}</button>` : esc(p.min)) : ""}</strong>` : ""}<p>${esR ? conTiempos(inl(p.txt), corto + " · paso " + (i + 1)) : inl(p.txt)}</p>${tecDe(p) ? `<a class="tec-en" href="#/tecnica/${p.tec}"><small>Técnica</small>${esc(tecDe(p).nombre)} →</a>` : ""}</div></li>`; }).join("")}</ol>` : ""}
     ${x.uso.length ? `<h3>Uso</h3><ol>${x.uso.map((u, i) => `<li><b>${n2(i)}</b><div><p>${inl(u)}</p></div></li>`).join("")}</ol>` : ""}</div>
     ${x.claves.length ? `<div class="claves tj"><small>Claves</small><ul>${x.claves.map(c => `<li>${inl(c)}</li>`).join("")}</ul></div>` : ""}${fuente}
     ${esR ? `<div class="mis-n"><h3>Tus notas</h3><textarea data-mnota="${x.id}" rows="4" placeholder="Lo que cambiarías, con qué marca, cuánto picante… Se guarda solo.">${esc(mis.notas[x.id] || "")}</textarea></div>` : ""}</article>`;
@@ -1473,6 +1473,7 @@ function compraClic(e) {
 // ── Técnica: catálogo por categorías; cada técnica tiene su ficha ──
 let fNivel = "", qT = "", qV = "", gV = "";
 const NIVEL = { base: "Básica", media: "Media", avanzada: "Avanzada" };
+const tecDe = p => p?.tec && TEC.tecnicas.find(t => t.id === p.tec);
 function tecnica(id) {
   const t = id && TEC.tecnicas.find(x => x.id === id);
   if (t) return fichaTec(t);
@@ -1491,7 +1492,8 @@ function fichaTec(t) {
   $("#main").innerHTML = `<article class="ret rec"><div class="cab"><div class="meta"><a href="#/tecnica">← Técnica</a><br>${esc(t.categoria)}<br>Dificultad: ${esc((NIVEL[t.nivel] || "").toLowerCase())}</div><h1>${esc(t.nombre)}</h1><p class="intro">${t.otros ? `<span class="otros">${esc(t.otros)}</span> ` : ""}${inl(t.que)}</p></div>
     <div class="ing"><h3>Practícala con</h3>${rs.length ? rs.map(r => `<a class="tj" href="#/recetas/${r.id}" style="margin-bottom:8px"><small>Receta</small><b>${esc(r.titulo)}</b></a>`).join("") : `<p class="pie">Ninguna receta la usa todavía.</p>`}${t.utensilio ? `<h3 style="margin-top:22px">Con</h3><p>${esc(t.utensilio)}</p>` : ""}<button class="tj a-cmp" data-tecapr="${t.id}"><small>Aprender</small><b>Quiero practicarla</b><span>Se apunta en Aprender, para anotar tus intentos</span></button><p class="a-ok" id="a-cmp-ok"></p></div>
     <div class="pas"><h3>Cómo se hace</h3><ol>${t.como.map((c, i) => `<li><b>${n2(i)}</b><div><p>${inl(c)}</p></div></li>`).join("")}</ol></div>
-    ${t.clave ? `<div class="claves tj"><small>La clave</small><ul><li>${inl(t.clave)}</li></ul></div>` : ""}</article>`;
+    ${t.clave ? `<div class="claves tj"><small>La clave</small><ul><li>${inl(t.clave)}</li></ul></div>` : ""}
+    ${t.fuente?.length ? `<p class="fuente"><small>Fuente</small>${t.fuente.map(f => `<span>${inl(f)}</span>`).join("")}</p>` : ""}</article>`;
 }
 // ── Sous vide: buscar «lengua» y tener la temperatura, el tiempo y cómo acabarla ──
 function vacio(id) {
