@@ -1027,7 +1027,7 @@ export const GUIA_COCINA = {
    "sel": "[data-checha]",
    "ruta": "compra",
    "t": "¿Ya la hicisteis?",
-   "txt": "Tócalo cuando la comida ya haya pasado. Así puedes apuntar qué tal salió cada plato y si sobró, y la comida pasa a «Ya hechas». Si no tenía fecha, se le pone la de hoy."
+   "txt": "Tócalo cuando la comida ya haya pasado. Así puedes apuntar qué tal salió cada plato y si sobró, y la comida pasa a «Bitácoras». Si no tenía fecha, se le pone la de hoy."
   },
   "cn.lienzo": {
    "sel": ".lz-c",
@@ -1051,7 +1051,7 @@ export const GUIA_COCINA = {
    "sel": ".ir-bita",
    "ruta": "compra",
    "t": "Su página en la bitácora",
-   "txt": "Abre la página de esta comida en la **bitácora**: lo que apuntaste de cada plato y las fotos en grande. Desde ahí, con «← Bitácora», ves todas tus comidas hechas, una tarjeta por comida. También la encuentras con el buscador de arriba, escribiendo «bitácora»."
+   "txt": "Abre la página de esta comida en la **bitácora**: lo que apuntaste de cada plato y las fotos en grande. Todas tus comidas hechas están en la pestaña «Bitácoras», arriba, dentro de Comidas: una tarjeta por comida."
   },
   "cn.aporto": {
    "sel": ".aporto",
@@ -1441,6 +1441,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-28c", "t": "Bitácoras, a la vista", "txt": "Dentro de Comidas hay ahora dos pestañas arriba: Comidas y Bitácoras. En Bitácoras están todas las comidas que ya hiciste, una tarjeta por comida, con sus fotos y lo que apuntaste. Para cambiar algo de una, ábrela y toca «Editar la comida».", "ir": "#/compra/bitacora" },
   { "f": "2026-12-28b", "t": "Desalar bacalao, ahora en Técnica", "txt": "El desalado del bacalao tiene su propia ficha en Técnica, paso a paso y con su fuente al pie: agua mineral, 4 días en la nevera sin cambiarla y 12 horas más con mucha agua nueva. La tortilla de bacalao enlaza a ella desde su primer paso, en sus cinco maneras.", "ir": "#/tecnica/desalar-bacalao" },
   { "f": "2026-12-28a", "t": "Tortilla de bacalao: cinco maneras", "txt": "La tortilla de bacalao tiene ahora cinco maneras en el interruptor: con cebolla, con ajetes y tres de cocineros, cada una con sus cantidades y su fuente al pie, para ver en qué se diferencian. El desalado del lomo sigue el método de un libro: 4 días en la nevera y 12 horas más con mucha agua.", "ir": "#/recetas/tortilla-bacalao" },
   { "f": "2026-12-27a", "t": "Brasa y Tailandia, repasadas", "txt": "Brasa se ha comprobado práctica por práctica contra los libros: el pollo, siempre a 74 °C en el centro; la sardina, destripada; la tare final, de un vaso limpio, y cómo llevar a una parrilla pequeña las distancias de una profesional. En Tailandia se ha revisado la seguridad con fuentes oficiales: el cerdo, a 70 °C; el pla ra, hervido; el arroz glutinoso, como mucho 2 horas fuera de la nevera. Sus recetas dicen ahora al pie que están pendientes de contrastar con un recetario tailandés.", "ir": "#/aprender" },
@@ -2117,9 +2118,9 @@ export const GUIA_COCINA = {
      "txt": "Apunta quién vino y lo que quieras recordar. Se guarda solo, sin darle a ningún botón."
     },
     {
-     "txt": "La comida pasa a la lista «Ya hechas». Cuando abras la receta de cada plato, verás cuándo lo hiciste y qué tal te salió.",
+     "txt": "La comida pasa a **Bitácoras**, la pestaña de arriba, dentro de Comidas. Cuando abras la receta de cada plato, verás cuándo lo hiciste y qué tal te salió.",
      "sel": ".pasadas-d",
-     "t": "Ya hechas"
+     "t": "Bitácoras"
     }
    ],
    "en": [
