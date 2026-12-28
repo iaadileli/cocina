@@ -185,7 +185,10 @@ header nav a[aria-current=true]{border-bottom-color:var(--acento)}
 /* CENAS: memoria */
 .cenas button small{font-weight:500}
 .cenas.pasadas button{background:transparent;border-style:dotted}
-.pasadas-d{grid-column:1/-1;margin:-4px 0 20px;display:grid;gap:2px;padding:12px 16px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);text-decoration:none;box-shadow:4px 4px 0 var(--tinta)}.pasadas-d small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:700}.pasadas-d b{font-size:24px;letter-spacing:-.02em;line-height:1.1}.pasadas-d span{font-size:14px;color:#444}
+.pasadas-d{grid-column:1/-1;margin:6px 0 26px;border-top:6px solid var(--tinta);padding-top:10px}.pasadas-d header{display:flex;justify-content:space-between;align-items:baseline;gap:14px;position:static;background:none;border:0;padding:0;margin:0 0 14px}.pasadas-d h2{margin:0;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1}.pasadas-d header a{font-weight:700;color:var(--tinta);white-space:nowrap}.pasadas-d header a:hover{color:var(--acento)}.pasadas-d .bt-l{margin-bottom:0}
+.bt-port{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;gap:30px;align-items:start;text-decoration:none;color:inherit;border-top:6px solid var(--tinta);padding-top:16px;margin:8px 0 26px}.bt-port .bt-f{aspect-ratio:3/2;margin:0;max-height:66svh;width:100%}.bt-pt{display:grid;gap:8px;align-content:start;min-width:0}.bt-pt small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700}.bt-pt>b{font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:800;overflow-wrap:anywhere}.bt-pt .bl{font-size:15px;color:var(--gris)}.bt-cita{font-size:clamp(17px,1.6vw,21px);line-height:1.35;font-weight:600;border-left:6px solid var(--acento);padding-left:14px;margin-top:6px;white-space:pre-line}.bt-carta-l{display:grid;margin-top:6px;border-top:2px solid var(--tinta)}.bt-carta-l span{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linea);font-weight:700}.bt-pt em{font-style:normal;font-weight:700;margin-top:8px}.bt-port:hover .bt-pt>b,.bt-port:hover em{color:var(--acento)}
+.ba-l{grid-column:1/-1;list-style:none;margin:0 0 14px;padding:0}.ba-i{display:grid;grid-template-columns:4fr 8fr;gap:10px 30px;border-top:2px solid var(--tinta);padding:14px 0 18px}.ba-c{display:grid;gap:4px;align-content:start}.ba-c small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}.ba-c b{font-size:26px;line-height:1.1;letter-spacing:-.02em}.ba-c b a{color:inherit;text-decoration:none}.ba-c b a:hover{color:var(--acento)}.ba-n{display:flex;gap:4px;align-items:center;margin-top:4px}.ba-n i{width:14px;height:14px;border:2px solid var(--tinta)}.ba-n i.si{background:var(--acento);border-color:var(--acento)}.ba-n em{font-style:normal;font-size:13px;color:var(--gris);margin-left:6px}.ba-t p{margin:0 0 8px;font-size:17px;max-width:760px;white-space:pre-line}
+@media(max-width:760px){.bt-port{grid-template-columns:1fr;gap:14px}.ba-i{grid-template-columns:1fr}}
 .fecha-c{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--gris)}
 .fecha-c input{font:inherit;border:1px solid var(--linea);background:#fff;padding:3px 6px;color:var(--tinta)}
 .hecha{border:2px solid var(--tinta);background:#fff;font-weight:700;padding:4px 10px;cursor:pointer;color:var(--tinta)}.hecha[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
@@ -685,7 +688,7 @@ const SEC = [["notas", "Notas"], ["recetas", "Recetas"], ["aprender", "Aprender"
 const RUTAS = [...SEC.map(([k]) => k), "utensilios"]; // Utensilios cuelga de Mi cocina
 // el menú de arriba lleva cinco; Técnica y Sous vide van dentro de Aprender, y Calculadoras y Utensilios dentro de Mi cocina, en una fila pequeña
 const MENU = ["notas", "recetas", "aprender", "compra", "cocina"], GRUPO = { tecnica: "aprender", vacio: "aprender", calc: "cocina", utensilios: "cocina" };
-const SUB = { aprender: [["aprender", "Itinerarios"], ["aprender/platos", "Mis platos"], ["aprender/cuaderno", "Retos y preguntas"], ["tecnica", "Técnica"], ["vacio", "Sous vide"]], cocina: [["cocina", "Mi cocina"], ["calc", "Calculadoras"], ["utensilios", "Utensilios"]], compra: [["compra", "Comidas"], ["compra/bitacora", "Bitácoras"]] };
+const SUB = { aprender: [["aprender", "Itinerarios"], ["aprender/platos", "Mis platos"], ["aprender/cuaderno", "Retos y preguntas"], ["aprender/bitacora", "Bitácora"], ["tecnica", "Técnica"], ["vacio", "Sous vide"]], cocina: [["cocina", "Mi cocina"], ["calc", "Calculadoras"], ["utensilios", "Utensilios"]], compra: [["compra", "Comidas"], ["compra/bitacora", "Bitácoras"]] };
 const todas = [...recetas.map(r => ({ ...r, s: "recetas" })), ...utensilios.map(u => ({ ...u, s: "utensilios" }))];
 const inicial = t => sinTilde(t)[0].toUpperCase();
 let q = "", notas = null;
@@ -909,16 +912,26 @@ const nomPlato = p => p.otro || rec(p.id)?.titulo.split(/ \(|: /)[0] || p.id;
 const dibPlato = p => p.cartaIc || (p.otro ? "h-plate" : dibujoDeReceta(rec(p.id)));
 const fotoG = (id, pie) => `<button class="bf" data-ftver="${id}" data-pie="${esc(pie || "")}" aria-label="Ver la foto en grande"><img data-svimg="${id}" alt=""></button>`;
 const masFoto = k => `<label class="svadd no-imp">+ Foto<input type="file" accept="image/*" multiple data-ftadd="${k}" hidden></label>`;
+const nomMes = k => k === "sin fecha" ? "Sin fecha" : new Date(k + "-15T12:00").toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+const porMeses = (xs, f) => { const m = new Map(); xs.forEach(x => { const k = (f(x) || "").slice(0, 7) || "sin fecha"; (m.get(k) || m.set(k, []).get(k)).push(x); }); return [...m]; };
+// tarjeta de una comida hecha: su foto (o los dibujos de sus platos), fecha, nombre y lo que tiene dentro
+const tarjetaCena = c => { const fs = fotosDeCena(c), ps = c.platos.filter(p => p.otro || rec(p.id));
+  return `<a class="bt-tj" href="#/compra/bitacora/${c.id}"><span class="bt-f">${fs.length ? `<img data-svimg="${fs[0]}" alt="">` : `<span class="bt-ic">${ps.slice(0, 4).map(p => svgIcono(dibPlato(p), 56)).join("")}</span>`}</span><small>${esc(fechaLarga(c.fecha))}</small><b>${esc(c.nombre)}</b><span class="bl">${[`para ${c.comensales}`, `${ps.length} ${ps.length === 1 ? "plato" : "platos"}`, fs.length ? `${fs.length} ${fs.length === 1 ? "foto" : "fotos"}` : ""].filter(Boolean).join(" · ")}</span>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)}</span>` : ""}</a>`; };
+// la bitácora de las comidas: la última abre la página, en grande, como la portada de una revista; debajo, las demás por meses
 function bitacora(id) { const cs = cenasHechas(); if (id) { const c = cs.find(x => x.id === id); if (c) return bitacoraUna(c, cs); }
-  const meses = new Map(); cs.forEach(c => { const k = (c.fecha || "").slice(0, 7) || "sin fecha"; (meses.get(k) || meses.set(k, []).get(k)).push(c); });
-  const nomMes = k => k === "sin fecha" ? "Sin fecha" : new Date(k + "-15T12:00").toLocaleDateString("es-ES", { month: "long", year: "numeric" });
-  const tarjeta = c => { const fs = fotosDeCena(c), ps = c.platos.filter(p => p.otro || rec(p.id));
-    return `<a class="bt-tj" href="#/compra/bitacora/${c.id}"><span class="bt-f">${fs.length ? `<img data-svimg="${fs[0]}" alt="">` : `<span class="bt-ic">${ps.slice(0, 4).map(p => svgIcono(dibPlato(p), 56)).join("")}</span>`}</span><small>${esc(fechaLarga(c.fecha))}</small><b>${esc(c.nombre)}</b><span class="bl">${[`para ${c.comensales}`, `${ps.length} ${ps.length === 1 ? "plato" : "platos"}`, fs.length ? `${fs.length} ${fs.length === 1 ? "foto" : "fotos"}` : ""].filter(Boolean).join(" · ")}</span>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)}</span>` : ""}</a>`; };
-  const ints = []; if (!apr.ejemplo) apr.platos.forEach(a => a.intentos.forEach((t, i) => ints.push({ f: t.f || "", h: `<li class="b-a" data-gal><small>${esc(fechaLarga(t.f))} · intento ${i + 1}</small><b>${a.receta && rec(a.receta) ? `<a href="#/recetas/${a.receta}">${esc(a.titulo)}</a>` : esc(a.titulo)}</b><span class="bl">${t.nota} / 5</span>${t.texto ? `<p>${esc(t.texto)}</p>` : ""}${t.fotos?.length ? fotosHTML(t.fotos) : ""}</li>` })));
-  ints.sort((a, b) => b.f.localeCompare(a.f));
-  $("#main").innerHTML = `<div class="ret sec bitac"><h1><i></i>Bitácoras</h1><p class="sub">Las comidas que marcaste como hechas. Toca una para abrir su página, con lo que apuntaste de cada plato y sus fotos en grande.</p>
-    ${cs.length ? [...meses].map(([k, v]) => `<h3 class="est">${esc(nomMes(k))} <small>${v.length}</small></h3><div class="bt-l">${v.map(tarjeta).join("")}</div>`).join("") : `<p class="pie">Todavía no hay comidas. Cuando marques una como hecha con «¿Ya la hicisteis?», tendrá aquí su página.</p>`}
-    ${ints.length ? `<h3 class="est">Intentos de Aprender <small>${ints.length}</small></h3><ol class="b-l">${ints.map(x => x.h).join("")}</ol>` : ""}</div>`;
+  const u = cs[0], resto = cs.slice(1), nf = cs.reduce((n, c) => n + fotosDeCena(c).length, 0);
+  const portada = c => { const fs = fotosDeCena(c), ps = c.platos.filter(p => p.otro || rec(p.id));
+    return `<a class="bt-port" href="#/compra/bitacora/${c.id}"><span class="bt-f">${fs.length ? `<img data-svimg="${fs[0]}" alt="">` : `<span class="bt-ic">${ps.slice(0, 4).map(p => svgIcono(dibPlato(p), 96)).join("")}</span>`}</span>
+      <span class="bt-pt"><small>La última · ${esc(fechaLarga(c.fecha))}</small><b>${esc(c.nombre)}</b>${c.invitados ? `<span class="bl">Con ${esc(c.invitados)} · para ${c.comensales}</span>` : `<span class="bl">Para ${c.comensales}</span>`}${c.nota ? `<span class="bt-cita">${esc(c.nota.length > 220 ? c.nota.slice(0, 220).replace(/\s+\S*$/, "") + "…" : c.nota)}</span>` : ""}${ps.length ? `<span class="bt-carta-l">${ps.map(p => `<span>${svgIcono(dibPlato(p), 22)}${esc(nomPlato(p))}</span>`).join("")}</span>` : ""}<em>Abrir la página →</em></span></a>`; };
+  $("#main").innerHTML = `<div class="ret sec bitac"><h1><i></i>Bitácoras</h1><p class="sub">${cs.length ? `${cs.length} ${cs.length === 1 ? "comida hecha" : "comidas hechas"}${nf ? ` · ${nf} ${nf === 1 ? "foto" : "fotos"}` : ""}. Cada una tiene su página, con lo que apuntaste de cada plato y sus fotos.` : "Las comidas que marcas como hechas. Cada una tiene su página, con lo que apuntaste de cada plato y sus fotos."}</p>
+    ${cs.length ? portada(u) + porMeses(resto, c => c.fecha).map(([k, v]) => `<h3 class="est">${esc(nomMes(k))} <small>${v.length}</small></h3><div class="bt-l">${v.map(tarjetaCena).join("")}</div>`).join("") : `<p class="pie">Todavía no hay comidas. Cuando marques una como hecha con «¿Ya la hicisteis?», tendrá aquí su página.</p>`}</div>`;
+  hidratarFotos(); }
+// la bitácora de Aprender: tus intentos, del más reciente al más antiguo. Va en Aprender, aparte de la de las comidas
+function bitacoraApr() { const ints = []; if (!apr.ejemplo) apr.platos.forEach(a => a.intentos.forEach((t, i) => ints.push({ f: t.f || "", a, t, i })));
+  ints.sort((x, y) => y.f.localeCompare(x.f));
+  const uno = ({ a, t, i }) => `<li class="ba-i" data-gal><div class="ba-c"><small>${esc(fechaLarga(t.f))} · intento ${i + 1}</small><b>${a.receta && rec(a.receta) ? `<a href="#/recetas/${a.receta}">${esc(a.titulo)}</a>` : esc(a.titulo)}</b><span class="ba-n" aria-label="${t.nota} de 5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= t.nota ? "si" : ""}"></i>`).join("")}<em>${t.nota} / 5</em></span></div><div class="ba-t">${t.texto ? `<p>${esc(t.texto)}</p>` : `<p class="pie">Sin apuntes.</p>`}${t.fotos?.length ? fotosHTML(t.fotos) : ""}</div></li>`;
+  $("#main").innerHTML = `<div class="ret sec bitac bitapr"><h1><i></i>Bitácora</h1><p class="sub">${ints.length ? `${ints.length} ${ints.length === 1 ? "intento apuntado" : "intentos apuntados"} en ${new Set(ints.map(x => x.a.id)).size} ${new Set(ints.map(x => x.a.id)).size === 1 ? "plato" : "platos"}. Lo que pasó cada vez que practicaste algo de «Mis platos».` : "Lo que pasó cada vez que practicaste algo de «Mis platos»."}</p>
+    ${ints.length ? porMeses(ints, x => x.f).map(([k, v]) => `<h3 class="est">${esc(nomMes(k))} <small>${v.length}</small></h3><ol class="ba-l">${v.map(uno).join("")}</ol>`).join("") : `<p class="pie">Todavía no hay intentos. Cuando apuntes uno en «Mis platos», saldrá aquí. La bitácora de las comidas está en <a href="#/compra/bitacora">Comidas › Bitácoras</a>.</p>`}</div>`;
   hidratarFotos(); }
 // ── Maquetaciones de la página de una comida: cuatro, todas con el estilo de la web. Cada comida coge una y se puede cambiar ──
 // [nombre, filas de la apertura en 12 columnas (c cabecera, h foto, n cómo fue, k carta, g ingredientes), proporción de la foto, orden en el móvil]
@@ -958,7 +971,7 @@ const ponEstilo = n => { const id = $(".bitp")?.dataset.bitp, c = cmp.cenas.find
 document.addEventListener("change", e => { if (e.target.dataset?.bestilo != null) ponEstilo(+e.target.value); });
 // fotos de la bitácora: se guardan reducidas en este navegador y, con cuenta, también en ella
 const sitioFotos = k => { const [t, a, b] = k.split("|"); if (t === "c") { const c = cmp.cenas.find(x => x.id === a); return c && (b === "" ? c : c.platos[b]); } const pl = apr.platos.find(x => x.id === a); return pl?.intentos[b]; };
-const repintarFotos = () => { const s = document.body.dataset.s; if ($(".bitp")) bitacora($(".bitp").dataset.bitp); else if ($(".bitac")) bitacora(); else if (s === "compra") compra(); else if (s === "aprender") seccion(); else ruta(); };
+const repintarFotos = () => { const s = document.body.dataset.s; if ($(".bitp")) bitacora($(".bitp").dataset.bitp); else if ($(".bitapr")) bitacoraApr(); else if ($(".bitac")) bitacora(); else if (s === "compra") compra(); else if (s === "aprender") seccion(); else ruta(); };
 document.addEventListener("change", async e => { const t = e.target; if (t.dataset?.ftadd == null || !t.files?.length) return; const k = t.dataset.ftadd, o = sitioFotos(k); if (!o) return; let n = 0;
   for (const f of [...t.files].slice(0, 8)) { const id = "bt" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { const r = await MED.reducirFoto(f, 1400); await MED.guardar(id, r.blob); (o.fotos ||= []).push(id); n++; } catch (er) {} }
   if (!n) return avisoBreve("No se ha podido guardar la foto"); (k[0] === "c" ? guardarC : guardarA)(); repintarFotos(); avisoBreve(n === 1 ? "Foto guardada" : n + " fotos guardadas"); });
@@ -1257,7 +1270,7 @@ function compra0() {
     <p class="sub">Elige los platos y cuántos vais a ser: la lista de la compra y el plan del día salen solos.</p>
     ${sinValorar.map(x => `<div class="valora"><span>¿Qué tal fue <b>${esc(x.nombre)}</b> (${fechaCorta(x.fecha)})?</span><button data-cvalorar="${x.id}">Apuntarlo</button></div>`).join("")}
     <div class="cenas"><span class="k">Próximas</span>${cmp.cenas.filter(x => !x.hecha).sort((a, b) => (a.fecha || "9").localeCompare(b.fecha || "9")).map(chipCena(c)).join("")}<button class="nueva" data-cnueva>+ Otra comida</button></div>
-    ${cmp.cenas.some(x => x.hecha) ? `<a class="pasadas-d" href="#/compra/bitacora"><small>Ya hechas</small><b>Bitácoras</b><span>${(n => n ? `${n} ${n === 1 ? "comida hecha" : "comidas hechas"}, con sus fotos y lo que apuntaste` : "Aquí irán tus comidas hechas, con sus fotos y lo que apuntes")(cenasHechas().length)} →</span></a>${(ej => ej.length ? `<div class="cenas pasadas"><span class="k">De ejemplo</span>${ej.map(chipCena(c)).join("")}</div>` : "")(cmp.cenas.filter(x => x.hecha && !cenasHechas().includes(x)))}` : ""}
+    ${cmp.cenas.some(x => x.hecha) ? `<section class="pasadas-d"><header><h2>Bitácoras</h2><a href="#/compra/bitacora">${(n => n > 3 ? `Ver las ${n} →` : "Abrir Bitácoras →")(cenasHechas().length)}</a></header>${cenasHechas().length ? `<div class="bt-l">${cenasHechas().slice(0, 3).map(tarjetaCena).join("")}</div>` : `<p class="pie">Aquí saldrán tus comidas hechas, con sus fotos y lo que apuntes.</p>`}</section>${(ej => ej.length ? `<div class="cenas pasadas"><span class="k">De ejemplo</span>${ej.map(chipCena(c)).join("")}</div>` : "")(cmp.cenas.filter(x => x.hecha && !cenasHechas().includes(x)))}` : ""}
     <section class="cena">
       <input class="cn-nom" data-cnom value="${esc(c.nombre)}" aria-label="Nombre de la comida">
       <div class="fecha-c"><label>Fecha <input type="date" data-cfecha value="${esc(c.fecha || "")}"></label><label>Hora <input type="time" data-chora value="${esc(c.hora || "")}"></label><button class="hecha" data-checha aria-pressed="${!!c.hecha}">${c.hecha ? "✓ Hecha" : "¿Ya la hicisteis?"}</button>${c.lienzo && lienzos().some(l => l.id === c.lienzo) ? `<a class="hecha lz-c" href="#/notas/${c.lienzo}">Abrir su lienzo →</a>` : `<button class="hecha lz-c" data-clienzo>+ Crear lienzo</button>`}</div>
@@ -1732,7 +1745,7 @@ function ruta0() {
   if (s0 !== "lista" && lv) { lv.parar?.(); lv = null; }
   if (s0 === "lista" && id) { document.body.dataset.s = "compra"; cab("compra"); aviso(); if (ck) cerrarCk(); if (notas) { notas.destruir(); notas = null; } return listaVivo(id); }
   const s = RUTAS.includes(s0) ? s0 : "notas";
-  document.body.dataset.s = s; cab(s, s === "aprender" ? (!id || id === "itinerarios" ? "aprender" : id === "cuaderno" ? "aprender/cuaderno" : "aprender/platos") : s === "compra" && id === "bitacora" ? "compra/bitacora" : ""); aviso(); if (ck) cerrarCk();
+  document.body.dataset.s = s; cab(s, s === "aprender" ? (!id || id === "itinerarios" ? "aprender" : id === "cuaderno" ? "aprender/cuaderno" : id === "bitacora" ? "aprender/bitacora" : "aprender/platos") : s === "compra" && id === "bitacora" ? "compra/bitacora" : ""); aviso(); if (ck) cerrarCk();
   if (s !== "notas" && notas) { notas.destruir(); notas = null; }
   if (s === "notas") return pintarNotas(id);
   if (s === "recetas" && ALIAS[id]) { (cmp.variante ??= {})[ALIAS[id][0]] = ALIAS[id][1]; guardarC(); return location.replace("#/recetas/" + ALIAS[id][0]); }
@@ -1740,6 +1753,7 @@ function ruta0() {
   if (x) return receta(x);
   if (s === "aprender" && (!id || id === "itinerarios")) return itinerarios(deco(location.hash.slice(2)).split("/")[2]);
   if (s === "aprender" && id === "cuaderno") return cuaderno();
+  if (s === "aprender" && id === "bitacora") return bitacoraApr();
   if (s === "aprender") return seccion();
   if (s === "compra" && id === "bitacora") return bitacora(deco(location.hash.slice(2)).split("/")[2]);
   if (s === "compra" && id === "carta") return carta();
@@ -1756,7 +1770,8 @@ const paleta = montarPaleta({
   orden: ["Acciones", "Secciones", "Recetas", "Técnica", "Sous vide", "Calculadoras", "Comidas", "Lienzos", "Utensilios"],
   fuente: () => [
     { g: "Acciones", t: "Comida nueva", s: "Comidas", c: COL.compra, inicio: true, k: "crear planificar", run: () => { nuevaCena(); location.hash = "#/compra"; ruta(); $(".cn-nom")?.select(); } },
-    { g: "Acciones", t: "Bitácoras", s: "Lo que has cocinado y cómo fue", c: COL.compra, k: "diario historial fotos hechas", ir: "#/compra/bitacora" },
+    { g: "Acciones", t: "Bitácoras", s: "Las comidas que has hecho y cómo fueron", c: COL.compra, k: "diario historial fotos hechas", ir: "#/compra/bitacora" },
+    { g: "Acciones", t: "Bitácora de Aprender", s: "Tus intentos de cada plato", c: COL.aprender, k: "diario historial intentos practicar", ir: "#/aprender/bitacora" },
     { g: "Acciones", t: "Lienzo nuevo", s: "Notas", c: COL.notas, inicio: true, k: "crear nota", run: () => { location.hash = "#/notas/" + nuevoLienzo(); } },
     ...(cenaSel()?.platos.some(p => !p.otro) ? [{ g: "Acciones", t: `Cocinar «${cenaSel().nombre}»`, s: "Modo cocinar", c: COL.compra, inicio: true, run: cocinarCena }] : []),
     ...SEC.map(([k, n]) => ({ g: "Secciones", t: n, c: COL[k], ir: "#/" + k, inicio: true })),
