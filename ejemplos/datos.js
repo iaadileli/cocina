@@ -313,7 +313,7 @@ const PROPUESTAS = [{
   fuente: ["Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
   sub: "", sale: "4 raciones", pais: "España", tipo: "huevos",
   tags: ["receta", "españa", "huevos", "pescados-y-mariscos", "propuesta"], uso: [],
-  intro: ["La tortilla de las sidrerías vascas: bacalao desalado en lascas y mucha cebolla pochada despacio, con el huevo justo para atarlo. Se cuaja en un momento a fuego fuerte y queda fina y jugosa, casi babosa por dentro; se pone en el centro de la mesa para compartir.", "Hay dos maneras con el interruptor de arriba: con cebolla, la clásica, dulce; y con ajetes, sin cebolla ni pimiento, más verde y con más bacalao. Muchas sidrerías pochan también un pimiento verde con la cebolla; esta va solo con cebolla.", "Con el bacalao salado hay que empezar cuatro o cinco días antes, para desalarlo. Comprado ya desalado, se hace en unos 50 minutos."],
+  intro: ["La tortilla de las sidrerías vascas: bacalao desalado en lascas y mucha cebolla pochada despacio, con el huevo justo para atarlo. Se cuaja en un momento a fuego fuerte y queda fina y jugosa, casi babosa por dentro; se pone en el centro de la mesa para compartir.", "Hay cinco maneras con el interruptor de arriba. Dos propias: con cebolla, la clásica, dulce; y con ajetes, sin cebolla ni pimiento, más verde y con más bacalao. Y tres de cocineros, tal como las dan ellos, para comparar: cambian la verdura, cuánto bacalao lleva cada huevo, cómo se prepara el bacalao y si se le da la vuelta o se dobla. Muchas sidrerías pochan también un pimiento verde con la cebolla; esta va solo con cebolla.", "Con el bacalao salado hay que empezar cuatro o cinco días antes, para desalarlo. Comprado ya desalado, se hace en unos 50 minutos."],
   ing: [
     { cant: "300 g", txt: "bacalao desalado", nota: "en lascas: migas gruesas o un trozo de lomo, ya desalado. Si es salado, unos 230 g en seco: gana peso al desalarse. Ya desalado aguanta poco: en la nevera, tapado, y úsalo en 1–2 días" },
     { cant: "6 ×", txt: "huevos", nota: "grandes (L); sácalos de la nevera un rato antes" },
@@ -367,6 +367,99 @@ const PROPUESTAS = [{
         "Poca sal y al final: el bacalao desalado sigue siendo salado. Prueba antes de añadir.",
         "La sartén, del tamaño justo: con 24 cm para 6 huevos sale de unos 2 cm de grosor. Fuego fuerte y menos de dos minutos en total.",
         "Seguridad: el desalado, siempre en la nevera y con agua fría; a temperatura ambiente, el pescado se estropea.", "Anisakis: el bacalao salado y curado de forma tradicional no necesita congelarse, porque la salazón ya lo resuelve. Si es bacalao fresco o «al punto de sal» sin curar, como aquí queda poco hecho, cómpralo congelado o congélalo antes como indica la AESAN: −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador).",
+        "Seguridad: por dentro el huevo queda poco cuajado. Cómela recién hecha y no guardes lo que sobre. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo (a fuego medio, 2–3 minutos por cada lado, hasta que al apretar el centro no salga líquido) o hazla con huevo pasteurizado."
+      ]
+    } },
+    { id: "berasategui", n: "Berasategui", cambia: {
+      sale: "1 tortilla grande, de 8 huevos", porContrastar: false,
+      fuente: ["«Las 1.150 recetas definitivas», Martín Berasategui (tortilla de bacalao)", "Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
+      intro: ["La versión con más verdura y más bacalao: puerro, cebolleta y pimiento verde pochados muy despacio con un punto de guindilla, y perejil en el huevo.", "El bacalao no va crudo a la sartén: primero se templa unos minutos en el horno o en el microondas, se desmiga y se junta con la verdura hasta que se seca el jugo que suelta.", "La receta da las cantidades y el orden, pero no los tiempos de pochar ni de cuajar: se va a ojo."],
+      ing: [
+        { cant: "650 g", txt: "bacalao desalado", nota: "desmigado o en lomos; comprueba que esté bien desalado" },
+        { cant: "8 ×", txt: "huevos" },
+        { cant: "1 ×", txt: "puerro", nota: "pequeño, picado" },
+        { cant: "1 ×", txt: "cebolleta", nota: "pequeña, picada" },
+        { cant: "1 ×", txt: "pimiento verde", nota: "picado" },
+        { cant: "75 ml", txt: "aceite de oliva", nota: "5 cucharadas, para la verdura; y unas gotas más para el bacalao" },
+        { cant: "", txt: "perejil", nota: "picado" },
+        { cant: "", txt: "guindilla seca", nota: "una pizca, picada" },
+        { cant: "", txt: "sal", nota: "muy poca: el bacalao ya sala" }
+      ],
+      pasos: [
+        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Pochar la verdura", min: "", txt: "Pon el puerro, la cebolleta, el pimiento verde y la guindilla en una cazuela o una sartén con el aceite, a fuego muy suave, para que se hagan despacio." },
+        { t: "Templar el bacalao", min: "5 min", txt: "Pon el bacalao en una bandeja, rociado con unas gotas de aceite, y mételo en el horno o en el microondas unos 5 minutos a 120 °C. Sácalo, quítale la piel y las espinas y desmígalo." },
+        { t: "Bacalao a la verdura", min: "", txt: "Añade el bacalao desmigado a la verdura rehogada y dale unas vueltas, justo hasta que coja calor y se reduzca el jugo que suelte." },
+        { t: "Batir y juntar", min: "", txt: "Bate los huevos y mézclalos con la verdura, el bacalao y el perejil. Sala muy poco." },
+        { t: "Cuajar", min: "", txt: "Cuaja la tortilla sin secarla, para que el centro quede jugoso." }
+      ],
+      claves: [
+        "Mucho más bacalao por huevo que en las otras: unos 80 g por huevo.",
+        "Tres verduras en vez de solo cebolla, y en poca cantidad: aquí manda el bacalao, no el dulce de la cebolla.",
+        "El jugo que suelta el bacalao se reduce en la sartén antes de juntarlo con el huevo: si entra con agua, la tortilla la suelta después.",
+        "Seguridad: el desalado, siempre en la nevera y con agua fría; a temperatura ambiente, el pescado se estropea.",
+        "Anisakis: el bacalao salado y curado de forma tradicional no necesita congelarse, porque la salazón ya lo resuelve. Si es bacalao fresco o «al punto de sal» sin curar, como aquí queda poco hecho, cómpralo congelado o congélalo antes como indica la AESAN: −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador).",
+        "Seguridad: por dentro el huevo queda poco cuajado. Cómela recién hecha y no guardes lo que sobre. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo (a fuego medio, 2–3 minutos por cada lado, hasta que al apretar el centro no salga líquido) o hazla con huevo pasteurizado."
+      ]
+    } },
+    { id: "charo", n: "Charo (Robin Food)", cambia: {
+      sale: "4 raciones", porContrastar: false,
+      fuente: ["Robin Food, David de Jorge: tortilla de bacalao (programa del 22 de enero de 2013)", "Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
+      intro: ["La de sidrería con mucha cebolla y guindilla: el aceite se perfuma primero con la guindilla y con ese aceite se pocha la cebolla.", "El bacalao, desmigado, se rehoga con la cebolla y el perejil antes de echar el huevo.", "La receta da los ingredientes y el orden, pero no los tiempos ni la cantidad de aceite: se va a ojo."],
+      ing: [
+        { cant: "5 ×", txt: "cebolla", nota: "picadas" },
+        { cant: "350 g", txt: "bacalao desalado", nota: "desmigado" },
+        { cant: "", txt: "perejil", nota: "un puñado, picado" },
+        { cant: "7 ×", txt: "huevos" },
+        { cant: "", txt: "aceite de oliva" },
+        { cant: "", txt: "guindilla" },
+        { cant: "", txt: "sal" }
+      ],
+      pasos: [
+        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Perfumar el aceite", min: "", txt: "Pocha la guindilla en una sartén con aceite de oliva." },
+        { t: "Pochar la cebolla", min: "", txt: "Pon la cebolla en otra sartén. Retira la guindilla y escurre su aceite sobre la cebolla; póchala." },
+        { t: "Bacalao y perejil", min: "", txt: "Añade el bacalao y rehógalo todo junto. Añade el perejil y sigue hasta que la mezcla quede homogénea." },
+        { t: "Huevo", min: "", txt: "Añade los huevos batidos y remueve bien para que todo quede cubierto." },
+        { t: "Vuelta", min: "", txt: "Dale la vuelta a la tortilla." }
+      ],
+      claves: [
+        "Mucha cebolla: cinco para 350 g de bacalao y siete huevos.",
+        "La guindilla solo perfuma el aceite: se retira antes de pochar la cebolla.",
+        "El bacalao va desmigado, no en lascas, y se rehoga con la cebolla; en la de cebolla de esta misma receta solo se templa.",
+        "Seguridad: el desalado, siempre en la nevera y con agua fría; a temperatura ambiente, el pescado se estropea.",
+        "Anisakis: el bacalao salado y curado de forma tradicional no necesita congelarse, porque la salazón ya lo resuelve. Si es bacalao fresco o «al punto de sal» sin curar, como aquí queda poco hecho, cómpralo congelado o congélalo antes como indica la AESAN: −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador).",
+        "Seguridad: por dentro el huevo queda poco cuajado. Cómela recién hecha y no guardes lo que sobre. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo (a fuego medio, 2–3 minutos por cada lado, hasta que al apretar el centro no salga líquido) o hazla con huevo pasteurizado."
+      ]
+    } },
+    { id: "roden", n: "Claudia Roden", cambia: {
+      sale: "2 raciones", porContrastar: false,
+      fuente: ["«The Food of Spain», Claudia Roden (tortilla jugosa de bacalao)", "Desalado del lomo: «Felicidad», Carme Ruscalleda y Rosa Rivas (técnica para desalar el bacalao)"],
+      intro: ["Pequeña, para dos, y sin vuelta: se cuaja menos de un minuto y se dobla sobre sí misma, como una tortilla francesa alargada, líquida en el centro.", "Lleva cebolleta y pimiento verde en vez de cebolla, y el bacalao se cuece 3 minutos en agua antes de desmenuzarlo."],
+      ing: [
+        { cant: "8 ×", txt: "cebolleta", nota: "finas, o 4 gordas; en rodajas finas, sin la parte más verde" },
+        { cant: "0,5 ×", txt: "pimiento verde", nota: "sin semillas, picado" },
+        { cant: "45 ml", txt: "aceite de oliva", nota: "3 cucharadas: 1 para la verdura y 2 para cuajar" },
+        { cant: "125 g", txt: "bacalao desalado", nota: "enjuagado y escurrido" },
+        { cant: "4 ×", txt: "huevos", nota: "grandes" },
+        { cant: "", txt: "perejil", nota: "1 cucharada, picado fino" },
+        { cant: "", txt: "sal" }
+      ],
+      pasos: [
+        { t: "Desalar (si el bacalao es salado)", min: "", txt: "Son 4 días y medio. Para un lomo: córtalo en trozos regulares de unos 125 g, cúbrelo con el doble de su peso en agua fría (medio litro para 250 g) y tenlo 4 días en la nevera, a 4 °C. Después pásalo a un colador metido en un recipiente grande, para que quede colgado y no toque el fondo, y cúbrelo con mucha más agua, unos 3 litros para 250 g; déjalo otras 12 horas en la nevera. Prueba una lasca cruda: tiene que saber a mar, no a salazón. Si aún está salado, déjalo más tiempo en el agua; si te pasas, queda soso y no tiene arreglo. Sécalo bien y guárdalo envuelto en papel de cocina, en lo más frío de la nevera. Las migas finas van mucho más rápido: alrededor de un día, cambiando el agua tres veces." },
+        { t: "Sofreír la verdura", min: "", txt: "En una sartén antiadherente grande, de unos 25 cm de base, sofríe la cebolleta y el pimiento con 1 cucharada de aceite a fuego bajo, removiendo, hasta que estén blandos. Añade un poco de sal." },
+        { t: "Cocer el bacalao", min: "3 min", txt: "Pon el bacalao desalado y escurrido en un cazo con agua fría y llévalo despacio a ebullición; después tenlo 3 minutos a un hervor muy suave. Sácalo y, cuando se pueda tocar, quítale la piel y las espinas y rómpelo en trozos pequeños." },
+        { t: "Batir y juntar", min: "", txt: "Bate bien los huevos con un tenedor, con un poco de sal. Añade la cebolleta, el pimiento, el bacalao y el perejil, y mezcla bien." },
+        { t: "Cuajar", min: "", txt: "Limpia la sartén con papel de cocina y pon las 2 cucharadas de aceite que quedan. A fuego fuerte, hasta que casi humee, echa la mezcla inclinando la sartén para que se reparta, y baja a fuego medio. Remueve solo unos segundos, para que parte del huevo líquido de arriba toque el fondo y cuaje. Mueve la sartén para que no se pegue." },
+        { t: "Doblar", min: "", txt: "Antes de un minuto, cuando aún queda huevo líquido, dobla con una espátula un lado hacia el centro y después el otro por encima: queda un óvalo alargado. Córtala por la mitad y pásala a los platos. Tiene que quedar líquida en el centro." }
+      ],
+      claves: [
+        "No se le da la vuelta: se dobla en la sartén.",
+        "El bacalao se cuece antes, 3 minutos; en las otras maneras solo se templa o se rehoga.",
+        "Otra opción de la misma receta: en vez de cebolleta y pimiento, una cebolla picada y un trozo de guindilla.",
+        "Sin bacalao salado, se puede hacer con filetes de merluza o de bacalao fresco.",
+        "Seguridad: el desalado, siempre en la nevera y con agua fría; a temperatura ambiente, el pescado se estropea.",
+        "Anisakis: el bacalao salado y curado de forma tradicional no necesita congelarse, porque la salazón ya lo resuelve. Si es bacalao fresco o «al punto de sal» sin curar, como aquí queda poco hecho, cómpralo congelado o congélalo antes como indica la AESAN: −15 °C o menos al menos 4 días (cuenta 5 desde que entra en el congelador).",
         "Seguridad: por dentro el huevo queda poco cuajado. Cómela recién hecha y no guardes lo que sobre. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo (a fuego medio, 2–3 minutos por cada lado, hasta que al apretar el centro no salga líquido) o hazla con huevo pasteurizado."
       ]
     } }
