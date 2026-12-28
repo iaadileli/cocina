@@ -559,12 +559,36 @@ body.con-relojes .gu-panel{bottom:calc(var(--relojes-h,0px) + 26px);max-height:c
 .bt-f{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#e4e4dd;border:2px solid var(--tinta);overflow:hidden;margin-bottom:6px}.bt-f img{width:100%;height:100%;object-fit:cover;display:block}.bt-ic{display:flex;gap:8px;color:var(--tinta)}
 .bt-tj small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700}.bt-tj b{font-size:22px;line-height:1.15;letter-spacing:-.01em}.bt-tj .bl{font-size:13px;color:var(--gris)}.bt-tj:hover b,.bt-tj:focus-visible b{color:var(--acento)}
 .bitp>*{grid-column:1/-1}.bp-f{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700}
-.bf{display:block;width:100%;padding:0;border:0;background:#ddd;cursor:zoom-in;overflow:hidden}.bf img{width:100%;height:100%;object-fit:cover;display:block}.bp-hero .bf{aspect-ratio:16/9;max-height:78svh}
-.bp-nota{margin:28px 0 4px;max-width:860px;font-size:clamp(20px,2.4vw,28px);line-height:1.35;font-weight:600;border-left:6px solid var(--acento);padding-left:18px;white-space:pre-line}
-.bp-pl{border-top:2px solid var(--tinta);padding:16px 0 8px;margin-top:22px}.bp-pl header{display:flex;gap:14px;align-items:center;position:static;border:0;padding:0;margin:0;background:none}.bp-ic{line-height:0;color:var(--tinta)}.bp-pl h2{margin:0;font-size:26px;letter-spacing:-.01em}.bp-pl h2 a{color:inherit;text-decoration:none}.bp-pl h2 a:hover{color:var(--acento)}.bp-pl header small{display:block;font-size:13px;color:var(--gris)}.bp-pl>p{max-width:760px;font-size:17px;margin:10px 0 0}.bp-pl>.svadd{margin-top:12px}
-.bf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}.bf-g .bf{aspect-ratio:4/3}
+.bf{display:block;width:100%;padding:0;border:0;background:#ddd;cursor:zoom-in;overflow:hidden}.bf img{width:100%;height:100%;object-fit:cover;display:block}
+.bitp .vuelta{flex-wrap:wrap;align-items:center;gap:8px 14px}.bitp .vuelta button,.bp-est select{border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);font:inherit;font-weight:700;font-size:14px;padding:5px 10px;cursor:pointer}.bp-est{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.bp-art{color:var(--tinta);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--cond:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",sans-serif}.bp-art.con-fondo{background:var(--bfondo);padding:clamp(16px,3.2vw,44px);--linea:color-mix(in srgb,var(--tinta) 22%,transparent)}
+.bp-ap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 30px;grid-template-areas:var(--ar);align-items:start}
+.bp-art .bp-cab{grid-area:c;min-width:0;position:static;background:none;border:0;padding:0;margin:0;display:block}.bp-hero{grid-area:h;min-width:0}.bp-nota{grid-area:n;min-width:0}.bp-carta{grid-area:k;min-width:0}.bp-ings{grid-area:g;min-width:0}
+.bp-art h1{margin:8px 0 0;font-size:clamp(40px,6.2vw,92px);line-height:.94;letter-spacing:-.04em;font-weight:800;overflow-wrap:anywhere}.bp-art h1 i{display:none}.bp-con{margin:14px 0 0;font-size:16px;color:var(--gris)}
+.bp-hero .bf{aspect-ratio:var(--hr);max-height:70svh}.bp-hero.n2,.bp-hero.n3{display:grid;grid-template-columns:2fr 1fr;gap:8px}.bp-hero.n2 .bf,.bp-hero.n3 .bf{aspect-ratio:auto;height:100%;max-height:none}.bp-hero.n3 .bf:first-child{grid-row:1/3}.bp-hero.n2,.bp-hero.n3{aspect-ratio:var(--hr);max-height:70svh}
+.bp-bod{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;aspect-ratio:var(--hr);max-height:46svh;width:100%;border:2px solid var(--tinta);color:var(--tinta)}
+.bp-ap small,.bp-pl header small{display:block}.bp-nota>small,.bp-carta>small,.bp-ings>small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gris);border-top:2px solid var(--tinta);padding-top:8px;margin-bottom:10px}
+.bp-nota p{margin:0 0 .7em;font-size:18px;line-height:1.5}.bp-sin{color:var(--gris);font-size:15px!important;font-weight:400!important;font-style:normal!important}
+.bp-carta ol{list-style:none;margin:0;padding:0}.bp-carta li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linea);font-weight:700;font-size:17px;line-height:1.2}.bp-carta li svg{flex:none}.bp-ings p{margin:0;font-size:14px;line-height:1.6;color:var(--gris)}
+.bp-pls{margin-top:34px}.bp-pl{border-top:2px solid var(--tinta);padding:16px 0 8px;margin-top:22px}.bp-pl header{display:flex;gap:14px;align-items:center;position:static;border:0;padding:0;margin:0;background:none}.bp-ic{line-height:0;color:var(--tinta)}.bp-n{display:none;font-size:54px;line-height:.9;font-weight:800;color:var(--acento)}.bp-pl h2{margin:0;font-size:26px;letter-spacing:-.01em}.bp-pl h2 a{color:inherit;text-decoration:none}.bp-pl h2 a:hover{color:var(--acento)}.bp-pl header small{font-size:13px;color:var(--gris)}.bp-tx>p{max-width:760px;font-size:17px;margin:10px 0 0}.bp-tx>.svadd{margin-top:12px}.bp-art .svadd{border-color:currentColor;color:inherit}
+.bf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}.bf-g .bf{aspect-ratio:4/3}
+/* título */
+.t-serif h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1}.t-ital h1{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;line-height:1}.t-cond h1{font-family:var(--cond);text-transform:uppercase;font-weight:800;letter-spacing:-.01em;line-height:.9}.t-fina h1{font-weight:300;letter-spacing:-.045em}.t-xl h1{font-size:clamp(46px,9vw,150px)}
+.t-serif .bp-pl h2,.t-ital .bp-pl h2{font-family:var(--serif);font-size:30px}.t-ital .bp-pl h2{font-style:italic;font-weight:500}.t-cond .bp-pl h2{font-family:var(--cond);text-transform:uppercase;font-size:30px}.t-fina .bp-pl h2{font-weight:400;font-size:30px}
+.centro .bp-cab{text-align:center}.bp-art.filete .bp-cab{border-top:6px solid var(--tinta);border-bottom:2px solid var(--tinta);padding:14px 0 18px}
+/* cómo fue */
+.n-cita .bp-nota p{font-size:clamp(20px,2.2vw,28px);line-height:1.32;font-weight:600}.n-cita .bp-nota{border-left:6px solid var(--acento);padding-left:18px}.n-cita .bp-nota>small{border-top:0;padding-top:0}
+.n-cap .bp-nota p{font-family:var(--serif);font-size:19px;line-height:1.55}.n-cap .bp-nota p:first-of-type:not(.bp-sin)::first-letter{float:left;font-size:4.1em;line-height:.82;font-weight:700;padding:.06em .1em 0 0;color:var(--acento)}
+.n-caja .bp-nota{background:var(--acento);color:var(--bfondo,#fff);padding:18px 20px}.n-caja .bp-nota>small{border-top:0;padding-top:0;color:inherit;opacity:.8}.n-caja .bp-nota p{font-size:19px;font-weight:600}.n-caja .bp-sin{color:inherit;opacity:.85}
+.n-lado .bp-nota p{font-size:16px;line-height:1.55}
+/* platos */
+@media(min-width:900px){.p-2col .bp-pls{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.p-zig .bp-pl.con-f{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.p-zig .bp-pl.con-f .bf-g{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.p-zig .bp-pls .bp-pl.con-f:nth-child(even) .bp-tx{order:2}
+  .p-tarj .bp-pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
+.p-tarj .bp-pls .bp-pl{border:2px solid var(--tinta);padding:16px;margin-top:0;background:color-mix(in srgb,var(--tinta) 5%,transparent)}.p-tarj .bf-g{grid-template-columns:1fr 1fr}
+.p-num .bp-pls .bp-ic{display:none}.p-num .bp-pls .bp-n{display:block}
+@media(max-width:899px){.bp-ap{grid-template-columns:minmax(0,1fr);grid-template-areas:var(--arm);gap:20px}.bp-hero .bf,.bp-hero.n2,.bp-hero.n3{max-height:56svh}.bp-art:not(.con-fondo) .bp-hero{margin:0 calc(-1 * max(2.4vw,14px))}.bp-est{margin-left:0}}
 .bp-nav{display:flex;justify-content:space-between;gap:16px;border-top:2px solid var(--tinta);margin-top:34px;padding-top:14px;font-weight:700}.bp-nav a{color:inherit;text-decoration:none;max-width:46%}.bp-nav a:last-child{text-align:right}.bp-nav small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}.bp-nav a:hover{color:var(--acento)}
-@media(max-width:600px){.bf-g{grid-template-columns:1fr 1fr;gap:6px}.bf-g .bf:first-child:nth-last-child(odd){grid-column:1/-1}.bp-hero{margin:0 calc(-1 * max(2.4vw,14px))}.bp-hero .bf{aspect-ratio:4/3}}
+@media(max-width:600px){.bf-g{grid-template-columns:1fr 1fr;gap:6px}.bf-g .bf:first-child:nth-last-child(odd){grid-column:1/-1}}
 #svver>div{display:flex;gap:10px}#svver button{border:2px solid #fff;background:none;color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}#svver .si{background:#fff;color:#000}body.con-relojes{padding-bottom:120px}
 .aviso-b.des{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}.aviso-b.des button{border:2px solid #fff;background:none;color:#fff;font:inherit;font-weight:800;padding:6px 12px;cursor:pointer;min-height:36px}.aviso-b.des button:hover{background:#fff;color:var(--tinta)}
 .aviso-b{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;background:var(--tinta);color:#fff;font-weight:700;padding:10px 16px;max-width:calc(100vw - 32px)}
@@ -907,18 +931,58 @@ function bitacora(id) { const cs = cenasHechas(); if (id) { const c = cs.find(x 
     ${cs.length ? [...meses].map(([k, v]) => `<h3 class="est">${esc(nomMes(k))} <small>${v.length}</small></h3><div class="bt-l">${v.map(tarjeta).join("")}</div>`).join("") : `<p class="pie">Todavía no hay comidas. Cuando marques una como hecha con «¿Ya la hicisteis?», tendrá aquí su página.</p>`}
     ${ints.length ? `<h3 class="est">Intentos de Aprender <small>${ints.length}</small></h3><ol class="b-l">${ints.map(x => x.h).join("")}</ol>` : ""}</div>`;
   hidratarFotos(); }
+// ── Estilos de la página de una comida: 20 maquetas de revista. Cada comida coge una sola (distinta de las últimas) y se puede cambiar ──
+// [nombre, filas de la apertura en 12 columnas (c cabecera, h foto, n cómo fue, k carta, g ingredientes), proporción de la foto, clases, paleta, orden en el móvil]
+const PALETAS = { crema: ["#f3ecdc", "#1c1a17", "#b3401f", "#6f6557"], noche: ["#15171c", "#f1efe9", "#f2b705", "#a9a79f"], salvia: ["#e4eadf", "#18231b", "#0e5a3c", "#5d6b60"], rosa: ["#f4e4de", "#2a1614", "#c8321f", "#7a625d"], azul: ["#132043", "#f3f1ea", "#ff8a5b", "#a9b1c6"], blanco: ["#ffffff", "#111111", "#2340a8", "#6b6b6b"], mostaza: ["#f2b705", "#111111", "#111111", "#4d3f0c"], pizarra: ["#2b2f33", "#f2f2ef", "#7fd1b9", "#aab0b3"], arena: ["#e9e1d3", "#2b2118", "#6a3db0", "#74685a"] };
+const ESTILOS = [
+  ["Clásica", ["c7 h5", "n7 h5", "k4 g3 h5"], "4/5", "t-sans n-cita p-lista", "", "chnkg"],
+  ["Columna", ["h5 c7", "h5 n7", "h5 k4 g3"], "4/5", "t-serif n-cap p-zig", "crema", "hcnkg"],
+  ["Apertura", ["c12", "h8 n4", "h8 k4", "g12"], "3/2", "t-sans n-lado p-2col", "blanco", "chnkg"],
+  ["Editorial", ["c12", "n4 h8", "k4 h8", "g12"], "3/2", "t-ital n-cap p-lista centro", "", "cnhkg"],
+  ["Tres columnas", ["c12", "k3 h6 n3", "g12"], "1/1", "t-cond n-lado p-tarj centro", "arena", "chkng"],
+  ["Margen", ["c4 h8", "n4 h8", "k6 g6"], "3/2", "t-fina n-lado p-num", "salvia", "chnkg"],
+  ["Póster", ["c9 h3", "n6 k3 h3", "g12"], "3/4", "t-sans t-xl n-cita p-2col", "mostaza", "cnhkg"],
+  ["Diario", ["c12", "n5 h7", "k5 g7"], "4/3", "t-serif n-cap p-lista filete", "blanco", "chnkg"],
+  ["Carta", ["c12", "h4 k4 n4", "g12"], "4/5", "t-ital n-lado p-tarj centro", "rosa", "ckhng"],
+  ["Postal", ["h6 c6", "h6 n6", "k6 g6"], "1/1", "t-cond n-cita p-zig", "", "hcnkg"],
+  ["Noche", ["c6 h6", "n6 h6", "k6 g6"], "1/1", "t-serif n-cita p-lista", "noche", "chnkg"],
+  ["Banda", ["h12", "c8 k4", "n8 k4", "g12"], "21/8", "t-sans n-cap p-2col", "", "hcnkg"],
+  ["Cuaderno", ["c8 k4", "h8 k4", "n12", "g12"], "16/9", "t-fina n-caja p-num", "crema", "ckhng"],
+  ["Mosaico", ["c5 h7", "k5 h7", "n12", "g12"], "4/3", "t-sans n-cita p-tarj mos", "salvia", "chkng"],
+  ["Capitular", ["c12", "n6 h6", "k6 g6"], "1/1", "t-serif t-xl n-cap p-zig centro filete", "", "cnhkg"],
+  ["Revista", ["c12", "h7 n5", "h7 k5", "g12"], "4/3", "t-cond t-xl n-caja p-lista", "azul", "chnkg"],
+  ["Recorte", ["k3 c9", "k3 h9", "n12", "g12"], "16/9", "t-ital n-cita p-2col", "arena", "chkng"],
+  ["Mínima", ["c12", "h6 n6", "k12", "g12"], "3/2", "t-fina n-lado p-lista centro", "blanco", "chnkg"],
+  ["Bodegón", ["n4 c8", "n4 h8", "k6 g6"], "3/2", "t-serif n-caja p-num", "pizarra", "chnkg"],
+  ["Sobremesa", ["c6 n6", "h12", "k6 g6"], "21/8", "t-cond n-lado p-tarj filete", "rosa", "cnhkg"]];
+const areasDe = (filas, sinG) => filas.map(f => f.split(" ").map(t => [t[0], +t.slice(1)])).map(f => sinG ? f.map(([l, n], i) => [l === "g" ? (f[i - 1] || f[i + 1] || ["", 0])[0] : l, n]) : f).filter(f => f[0][0]).map(f => `"${f.flatMap(([l, n]) => Array(n).fill(l)).join(" ")}"`).join(" ");
+// el estilo de una comida: el que eligió o, la primera vez, uno que no lleven las comidas más recientes (se guarda, para que no baile)
+function estiloDe(c, cs) { if (ESTILOS[c.estilo]) return c.estilo;
+  const usados = new Set(cs.filter(x => x !== c && x.estilo != null).slice(0, ESTILOS.length - 1).map(x => x.estilo)); let h = 0; for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  let e = h % ESTILOS.length; while (usados.has(e)) e = (e + 7) % ESTILOS.length; c.estilo = e; guardarC(); return e; }
 function bitacoraUna(c, cs) { const k = cs.indexOf(c), ant = cs[k + 1], sig = cs[k - 1], ps = c.platos.filter(p => p.otro || rec(p.id)), mesa = c.fotos || [];
-  const plato = p => { const x = p.otro ? null : rec(p.id), n = nomPlato(p), datos = [p.quien && "de " + p.quien, p.val && VALT[p.val], p.sobro && (p.sobro === "nada" ? "no sobró nada" : "sobró " + p.sobro)].filter(Boolean);
-    return `<section class="bp-pl"><header><span class="bp-ic">${svgIcono(dibPlato(p), 44)}</span><div><h2>${x ? `<a href="#/recetas/${p.id}">${esc(n)}</a>` : esc(n)}</h2>${datos.length ? `<small>${esc(datos.join(" · "))}</small>` : ""}</div></header>${p.nota ? `<p>${esc(p.nota)}</p>` : ""}${p.fotos?.length ? `<div class="bf-g">${p.fotos.map(f => fotoG(f, n)).join("")}</div>` : ""}${masFoto(`c|${c.id}|${c.platos.indexOf(p)}`)}</section>`; };
+  const ne = estiloDe(c, cs), [nomE, filas, hr, clases, pal, movil] = ESTILOS[ne], col = PALETAS[pal];
+  const ings = [...new Set(ps.flatMap(p => p.otro ? [] : rec(p.id).ing.map(i => i.txt.trim().replace(/^\d[\d–\-.,]*\s*(cucharad(it)?as?|dientes?|ml|g|kg)?\s*(\(.*?\)\s*)?/i, "").replace(/^de\s+/i, "").split(/ \(|,| en | si | o /)[0].trim()).filter(Boolean)))].slice(0, 28);
+  const fsH = (mesa.length ? mesa : ps.flatMap(p => p.fotos || [])).slice(0, clases.includes("mos") ? 3 : 1);
+  const plato = (p, i) => { const x = p.otro ? null : rec(p.id), n = nomPlato(p), datos = [p.quien && "de " + p.quien, p.val && VALT[p.val], p.sobro && (p.sobro === "nada" ? "no sobró nada" : "sobró " + p.sobro)].filter(Boolean);
+    return `<section class="bp-pl${p.fotos?.length ? " con-f" : ""}"><div class="bp-tx"><header><span class="bp-ic">${svgIcono(dibPlato(p), 44)}</span><b class="bp-n">${n2(i)}</b><div><h2>${x ? `<a href="#/recetas/${p.id}">${esc(n)}</a>` : esc(n)}</h2>${datos.length ? `<small>${esc(datos.join(" · "))}</small>` : ""}</div></header>${p.nota ? `<p>${esc(p.nota)}</p>` : ""}${masFoto(`c|${c.id}|${c.platos.indexOf(p)}`)}</div>${p.fotos?.length ? `<div class="bf-g">${p.fotos.map(f => fotoG(f, n)).join("")}</div>` : ""}</section>`; };
   const otra = (o, t) => o ? `<a href="#/compra/bitacora/${o.id}"><small>${t}</small>${esc(o.nombre)}</a>` : "<span></span>";
-  $("#main").innerHTML = `<div class="ret sec bitp" data-bitp="${c.id}"><p class="vuelta no-imp"><a href="#/compra/bitacora">← Bitácoras</a><button data-bcena="${c.id}">Editar la comida</button></p>
-    <p class="bp-f">${esc(fechaLarga(c.fecha))} · comida para ${c.comensales}</p><h1><i></i>${esc(c.nombre)}</h1>${c.invitados ? `<p class="sub">Con ${esc(c.invitados)}</p>` : ""}
-    ${mesa.length ? `<div class="bp-hero">${fotoG(mesa[0], "La mesa")}</div>` : ""}
-    ${c.nota ? `<blockquote class="bp-nota">${esc(c.nota)}</blockquote>` : ""}
+  $("#main").innerHTML = `<div class="ret sec bitp" data-bitp="${c.id}"><p class="vuelta no-imp"><a href="#/compra/bitacora">← Bitácoras</a><button data-bcena="${c.id}">Editar la comida</button><label class="bp-est">Estilo <select data-bestilo aria-label="Estilo de la página">${ESTILOS.map(([n], i) => `<option value="${i}" ${i === ne ? "selected" : ""}>${n2(i)} · ${n}</option>`).join("")}</select></label><button data-bestsig title="Probar el estilo siguiente">Otro estilo →</button></p>
+    <article class="bp-art ${clases}${col ? " con-fondo" : ""}" style="--ar:${esc(areasDe(filas, !ings.length))};--arm:${esc([...movil].filter(l => l !== "g" || ings.length).map(l => `"${l}"`).join(" "))};--hr:${hr}${col ? `;--bfondo:${col[0]};--tinta:${col[1]};--acento:${col[2]};--gris:${col[3]}` : ""}">
+    <div class="bp-ap">
+      <header class="bp-cab"><p class="bp-f">${esc(fechaLarga(c.fecha))} · comida para ${c.comensales}</p><h1><i></i>${esc(c.nombre)}</h1>${c.invitados ? `<p class="bp-con">Con ${esc(c.invitados)}</p>` : ""}</header>
+      <div class="bp-hero n${fsH.length || 1}">${fsH.length ? fsH.map(f => fotoG(f, mesa.length ? "La mesa" : c.nombre)).join("") : `<span class="bp-bod">${ps.slice(0, 4).map(p => svgIcono(dibPlato(p), 96)).join("")}</span>`}</div>
+      <div class="bp-nota"><small>Cómo fue</small>${c.nota ? c.nota.split(/\n+/).filter(t => t.trim()).map(t => `<p>${esc(t)}</p>`).join("") : `<p class="bp-sin">Todavía no has apuntado cómo fue. Toca «Editar la comida» y escríbelo en «Cómo fue».</p>`}</div>
+      <aside class="bp-carta"><small>La carta</small>${ps.length ? `<ol>${ps.map(p => `<li>${svgIcono(dibPlato(p), 26)}<span>${esc(nomPlato(p))}</span></li>`).join("")}</ol>` : `<p class="bp-sin">Sin platos apuntados.</p>`}</aside>
+      ${ings.length ? `<aside class="bp-ings"><small>Ingredientes</small><p>${ings.map(esc).join(" · ")}</p></aside>` : ""}
+    </div>
     <div class="bp-pls">${ps.map(plato).join("")}</div>
-    <section class="bp-pl bp-mesa"><header><div><h2>La mesa</h2></div></header>${mesa.length > 1 ? `<div class="bf-g">${mesa.slice(1).map(f => fotoG(f, "La mesa")).join("")}</div>` : ""}${masFoto(`c|${c.id}|`)}</section>
+    <section class="bp-pl bp-mesa"><div class="bp-tx"><header><div><h2>La mesa</h2></div></header>${masFoto(`c|${c.id}|`)}</div>${mesa.length > fsH.length ? `<div class="bf-g">${mesa.slice(fsH.length).map(f => fotoG(f, "La mesa")).join("")}</div>` : ""}</section>
+    </article>
     <nav class="bp-nav no-imp" aria-label="Otras comidas">${otra(ant, "← Anterior")}${otra(sig, "Siguiente →")}</nav></div>`;
   hidratarFotos(); }
+const ponEstilo = n => { const id = $(".bitp")?.dataset.bitp, c = cmp.cenas.find(x => x.id === id); if (!c) return; c.estilo = ((n % ESTILOS.length) + ESTILOS.length) % ESTILOS.length; guardarC(); const y = scrollY; bitacora(id); scrollTo(0, y); };
+document.addEventListener("change", e => { if (e.target.dataset?.bestilo != null) ponEstilo(+e.target.value); });
 // fotos de la bitácora: se guardan reducidas en este navegador y, con cuenta, también en ella
 const sitioFotos = k => { const [t, a, b] = k.split("|"); if (t === "c") { const c = cmp.cenas.find(x => x.id === a); return c && (b === "" ? c : c.platos[b]); } const pl = apr.platos.find(x => x.id === a); return pl?.intentos[b]; };
 const repintarFotos = () => { const s = document.body.dataset.s; if ($(".bitp")) bitacora($(".bitp").dataset.bitp); else if ($(".bitac")) bitacora(); else if (s === "compra") compra(); else if (s === "aprender") seccion(); else ruta(); };
@@ -1367,6 +1431,7 @@ function svClic(e) { const d = k => e.target.closest(`[data-${k}]`)?.dataset; le
   if ((v = d("ftver"))) { ftVer(v.ftver, e.target); return true; }
   if ((v = d("galir"))) { galIr(+v.galir); return true; }
   if ((v = d("ftborrar"))) { ftBorrar(v.ftborrar); return true; }
+  if (d("bestsig")) { ponEstilo(+$("[data-bestilo]").value + 1); return true; }
   if ((v = d("bcena"))) { cmp.sel = v.bcena; guardarC(); location.hash = "#/compra"; return true; }
   if (d("svcerrar") || e.target.id === "svver") { $("#svver")?.remove(); return true; }
   if ((v = d("svborrar"))) { const [eid, id] = v.svborrar.split("|"); svf.fotos[eid] = (svf.fotos[eid] || []).filter(f => f.id !== id); if (!svf.fotos[eid].length) delete svf.fotos[eid];
