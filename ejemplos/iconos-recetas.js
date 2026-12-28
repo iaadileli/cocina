@@ -33,7 +33,7 @@ export const DIBUJO = {
   "salsa-macha": "m-r-salsa-macha", "salsa-gyudon": "m-r-salsa-gyudon", "salsa-verde-asada": "m-r-salsa-verde-asada", "salsa-verde-cruda": "m-r-salsa-verde-cruda",
   "nam-jim-seafood": "m-r-salsa-seafood", "tare-yakitori": "m-r-salsa-tare", "tsuyu-zaru-soba": "m-soba",
   // huevos
-  "huevos-onsen": "m-r-onsen", "yemas-curadas-soja": "m-yema",
+  "huevos-onsen": "m-r-onsen", "tortilla-bacalao": "m-r-tortilla-bacalao", "yemas-curadas-soja": "m-yema",
   // fermentos
   "nukadoko": "m-nukadoko", "shio-koji": "m-koji", "vinagre-frutas": "m-tarro-tela",
   // caldos y sopas
