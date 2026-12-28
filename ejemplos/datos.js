@@ -7,7 +7,7 @@ export const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;"
 export const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, "$1<i>$2</i>");
 export const sinTilde = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const PAIS = { tailandia: "Tailandia", "japón": "Japón", "españa": "España", italia: "Italia", "reino-unido": "Reino Unido", "bélgica": "Bélgica", china: "China", grecia: "Grecia", "perú": "Perú", "méxico": "México" };
+const PAIS = { tailandia: "Tailandia", "japón": "Japón", "españa": "España", marruecos: "Marruecos", italia: "Italia", "reino-unido": "Reino Unido", "bélgica": "Bélgica", china: "China", grecia: "Grecia", "perú": "Perú", "méxico": "México" };
 
 function trocear(b) {
   const ls = b.texto.split("\n"), o = { id: b.id.replace(/^b-[rte]-/, ""), titulo: "", sub: "", intro: [], sale: "", ing: [], pasos: [], claves: [], uso: [], tags: [] };
@@ -463,7 +463,2532 @@ const PROPUESTAS = [{
       ]
     } }
   ]
-}];
+},
+// ── Recetas añadidas el 28-dic-2026: clásicos de España y de Marruecos, desde los libros ──
+{
+ "id": "tortilla-de-patatas",
+ "titulo": "Tortilla de patatas",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "huevos",
+ "tags": [
+  "receta",
+  "españa",
+  "huevos",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Tortilla de patata confitada, jugosa por dentro y con mordida: la patata se corta a cuchillo en trozos desiguales, se confita despacio y al final se le sube el fuego para que los bordes queden crujientes. Lleva dos yemas más que huevos, y la patata pasa del aceite muy caliente directamente al huevo, que empieza a cuajar mientras se remueve.",
+  "Es una receta de hacer a ojo: las cantidades son orientativas. Se hace igual con cebolla o sin ella; el interruptor de arriba cambia la lista."
+ ],
+ "ing": [
+  {
+   "cant": "800 g",
+   "txt": "patata",
+   "nota": "kennebec, o gallega para freír; pelada"
+  },
+  {
+   "cant": "6 ×",
+   "txt": "huevos",
+   "nota": "grandes (L), a temperatura ambiente"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "yemas de huevo",
+   "nota": "dos yemas más que huevos, sean los que sean"
+  },
+  {
+   "cant": "500 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "el que haga falta para que la patata quede casi cubierta; colado, sirve para otra tortilla"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Cortar la patata",
+   "min": "",
+   "txt": "Corta la patata a cuchillo, en trozos desiguales: clava el cuchillo y gira para arrancar el trozo, como para cachelos, unos finos y otros más gruesos. Así unos se deshacen y ligan con el huevo y otros se quedan enteros. No la laves después de cortarla. Sálala."
+  },
+  {
+   "t": "Confitar",
+   "min": "20–25 min",
+   "txt": "Pon el aceite en una sartén honda a fuego medio-bajo y añade la patata: tiene que quedar casi cubierta y burbujear suave, sin dorarse. Muévela de vez en cuando. Está cuando un trozo grueso se rompe sin resistencia al apretarlo con la espumadera."
+  },
+  {
+   "t": "Subir el fuego",
+   "min": "3–4 min",
+   "txt": "Sube el fuego a fuerte y deja que los bordes de la patata se doren y queden crujientes, moviéndola lo justo para que no se pegue. No la dejes hacerse entera: solo las puntas."
+  },
+  {
+   "t": "Batir el huevo",
+   "min": "",
+   "txt": "Mientras tanto, bate en un bol grande los huevos con las yemas y una pizca de sal. Poco: lo justo para romperlos, que se vean hebras de clara."
+  },
+  {
+   "t": "Patata al huevo",
+   "min": "2–3 min",
+   "txt": "Saca la patata con la espumadera, escurriéndola bien, y échala directamente al bol, tal como sale del aceite, muy caliente. Hazlo en tres o cuatro veces y sin dejar de remover el huevo: se va cuajando con el calor de la patata y la mezcla espesa. Prueba de sal. Déjala reposar un par de minutos."
+  },
+  {
+   "t": "Cuajar",
+   "min": "1 min",
+   "txt": "Vuelca el aceite, con cuidado porque quema, en un cazo o un bol de metal (nunca de plástico) y deja solo una cucharada en la sartén; o usa una antiadherente de unos 24 cm. Ponla a fuego fuerte, vuelca la mezcla y remueve el centro unos segundos con una espátula. Baja el fuego a medio y redondea los bordes."
+  },
+  {
+   "t": "Las vueltas",
+   "min": "2–3 min",
+   "txt": "Dale la vuelta con un plato o una tapa más ancha que la sartén y devuélvela al fuego. Dale varias vueltas cortas, de medio minuto por lado, en vez de dos largas: así coge forma y se dora sin secarse. Sácala cuando al apretar el centro con el dedo ceda todavía un poco."
+  },
+  {
+   "t": "Reposar",
+   "min": "5 min",
+   "txt": "Déjala reposar en el plato antes de cortarla: el centro termina de asentarse con su propio calor."
+  }
+ ],
+ "claves": [
+  "El corte a cuchillo y desigual es lo que da la textura: con la patata en láminas iguales sale una tortilla más compacta y sin mordida.",
+  "Las dos yemas de más dan un interior más cremoso y más color sin añadir clara, que es la que seca la tortilla.",
+  "La patata va al huevo recién sacada del aceite. Ese calor cuaja parte del huevo en el bol y hace que la tortilla necesite muy poca sartén.",
+  "Sal en dos veces: en la patata al cortarla y en el huevo. Prueba la mezcla antes de cuajarla; después ya no tiene arreglo.",
+  "Seguridad: una tortilla jugosa lleva el huevo poco cuajado. Usa huevos frescos y sin fisuras, cómela recién hecha y no la dejes más de dos horas a temperatura ambiente; lo que sobre, a la nevera cuanto antes y para comer al día siguiente como muy tarde. Para embarazadas, niños pequeños, personas mayores o con las defensas bajas, cuájala del todo."
+ ],
+ "fuente": [
+  "Receta de casa, hecha a ojo: las cantidades y los tiempos son orientativos"
+ ],
+ "variantes": [
+  {
+   "id": "sin-cebolla",
+   "n": "Sin cebolla"
+  },
+  {
+   "id": "con-cebolla",
+   "n": "Con cebolla",
+   "cambia": {
+    "ing": [
+     {
+      "cant": "800 g",
+      "txt": "patata",
+      "nota": "kennebec, o gallega para freír; pelada"
+     },
+     {
+      "cant": "250 g",
+      "txt": "cebolla",
+      "nota": "1 grande, en juliana"
+     },
+     {
+      "cant": "6 ×",
+      "txt": "huevos",
+      "nota": "grandes (L), a temperatura ambiente"
+     },
+     {
+      "cant": "2 ×",
+      "txt": "yemas de huevo",
+      "nota": "dos yemas más que huevos, sean los que sean"
+     },
+     {
+      "cant": "500 ml",
+      "txt": "aceite de oliva virgen extra",
+      "nota": "el que haga falta para que la patata quede casi cubierta; colado, sirve para otra tortilla"
+     },
+     {
+      "cant": "",
+      "txt": "sal",
+      "nota": ""
+     }
+    ],
+    "pasos": [
+     {
+      "t": "Cortar la patata",
+      "min": "",
+      "txt": "Corta la patata a cuchillo, en trozos desiguales: clava el cuchillo y gira para arrancar el trozo, como para cachelos, unos finos y otros más gruesos. Así unos se deshacen y ligan con el huevo y otros se quedan enteros. No la laves después de cortarla. Sálala. Corta la cebolla en juliana."
+     },
+     {
+      "t": "Confitar",
+      "min": "20–25 min",
+      "txt": "Pon el aceite en una sartén honda a fuego medio-bajo y añade la patata y la cebolla a la vez: tienen que quedar casi cubiertas y burbujear suave, sin dorarse. Muévelas de vez en cuando. Está cuando un trozo grueso de patata se rompe sin resistencia al apretarlo con la espumadera y la cebolla está transparente y dulce."
+     },
+     {
+      "t": "Subir el fuego",
+      "min": "3–4 min",
+      "txt": "Sube el fuego a fuerte y deja que los bordes de la patata se doren y queden crujientes, moviéndola lo justo para que no se pegue. Vigila la cebolla: tiene que coger color sin quemarse, porque amarga."
+     },
+     {
+      "t": "Batir el huevo",
+      "min": "",
+      "txt": "Mientras tanto, bate en un bol grande los huevos con las yemas y una pizca de sal. Poco: lo justo para romperlos, que se vean hebras de clara."
+     },
+     {
+      "t": "Patata al huevo",
+      "min": "2–3 min",
+      "txt": "Saca la patata y la cebolla con la espumadera, escurriéndolas bien, y échalas directamente al bol, tal como salen del aceite, muy calientes. Hazlo en tres o cuatro veces y sin dejar de remover el huevo: se va cuajando con el calor y la mezcla espesa. Prueba de sal. Déjala reposar un par de minutos."
+     },
+     {
+      "t": "Cuajar",
+      "min": "1 min",
+      "txt": "Vuelca el aceite, con cuidado porque quema, en un cazo o un bol de metal (nunca de plástico) y deja solo una cucharada en la sartén; o usa una antiadherente de unos 24 cm. Ponla a fuego fuerte, vuelca la mezcla y remueve el centro unos segundos con una espátula. Baja el fuego a medio y redondea los bordes."
+     },
+     {
+      "t": "Las vueltas",
+      "min": "2–3 min",
+      "txt": "Dale la vuelta con un plato o una tapa más ancha que la sartén y devuélvela al fuego. Dale varias vueltas cortas, de medio minuto por lado, en vez de dos largas: así coge forma y se dora sin secarse. Sácala cuando al apretar el centro con el dedo ceda todavía un poco."
+     },
+     {
+      "t": "Reposar",
+      "min": "5 min",
+      "txt": "Déjala reposar en el plato antes de cortarla: el centro termina de asentarse con su propio calor."
+     }
+    ]
+   }
+  }
+ ]
+},
+{
+ "id": "paella-valenciana",
+ "titulo": "Paella valenciana",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "arroces",
+ "tags": [
+  "receta",
+  "españa",
+  "arroces",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "El arroz seco de la huerta de Valencia: pollo y conejo dorados en la propia paella, judía verde plana, garrofó, tomate, pimentón, azafrán y agua, sin caldo aparte, porque el caldo se hace en la paella con las carnes antes de echar el arroz. Los caracoles son opcionales; si no los hay, una rama de romero da un aroma parecido. El grano queda suelto, seco y entero, en capa fina, con el fondo tostado: el socarrat.",
+  "Para 4 raciones hace falta una paella de 40 cm de diámetro, medida por arriba (de 45 cm para 6); para 2 o 3 sirve una sartén grande de 30 cm. La capa de arroz tiene que ser fina, de alrededor de un dedo, y no pasar de los remaches de las asas. No lleva proporción fija de agua y arroz: se parte de unos 4 ml de agua por gramo de arroz, se deja reducir 45 minutos con las carnes y se aparta una parte del caldo para ir ajustando."
+ ],
+ "ing": [
+  {
+   "cant": "100 ml",
+   "txt": "aceite de oliva",
+   "nota": ""
+  },
+  {
+   "cant": "500 g",
+   "txt": "pollo",
+   "nota": "muslos y contramuslos, con hueso, en trozos"
+  },
+  {
+   "cant": "330 g",
+   "txt": "conejo",
+   "nota": "en trozos, con hueso"
+  },
+  {
+   "cant": "170 g",
+   "txt": "judía verde plana",
+   "nota": "ferraúra o bajoqueta; despuntada y cortada por la mitad"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "tomate",
+   "nota": "pequeño y maduro; pelado y picado"
+  },
+  {
+   "cant": "2 g",
+   "txt": "Pimentón dulce",
+   "nota": "algo más de media cucharadita"
+  },
+  {
+   "cant": "1350 ml",
+   "txt": "agua",
+   "nota": "aproximada; además, agua hirviendo a mano por si hace falta al final"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "8 ×",
+   "txt": "caracoles",
+   "nota": "opcionales; pequeños, de tierra, ya purgados y cocidos, o de conserva"
+  },
+  {
+   "cant": "1 rama",
+   "txt": "romero",
+   "nota": "opcional, en lugar de los caracoles"
+  },
+  {
+   "cant": "",
+   "txt": "Hebras de azafrán",
+   "nota": "una pizca generosa"
+  },
+  {
+   "cant": "135 g",
+   "txt": "garrofó cocido",
+   "nota": "peso escurrido, de bote; el fresco o congelado entra antes, con las judías verdes"
+  },
+  {
+   "cant": "330 g",
+   "txt": "arroz redondo",
+   "nota": "de grano medio, tipo bomba o de Valencia; sin lavar"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Preparar",
+   "min": "",
+   "txt": "Trocea el pollo y el conejo si no vienen cortados. Despunta las judías y córtalas por la mitad; pela y pica el tomate; escurre el garrofó. Coloca la paella bien nivelada sobre el fuego: si es más grande que el quemador, enciende todos los fuegos que cubra y cuenta con ir moviéndola para que el calor llegue a los bordes."
+  },
+  {
+   "t": "Dorar las carnes",
+   "min": "",
+   "txt": "Calienta el aceite en la paella a fuego fuerte y fríe el pollo y el conejo, dándoles la vuelta, hasta que se doren ligeramente por todos los lados."
+  },
+  {
+   "t": "Verdura, tomate y pimentón",
+   "min": "",
+   "txt": "Añade las judías verdes y, a continuación, el tomate y el pimentón. Remueve y no dejes el pimentón solo en el aceite: se quema en segundos y amarga, así que el agua va enseguida."
+  },
+  {
+   "t": "El caldo",
+   "min": "45 min",
+   "txt": "Vierte el agua, lleva a ebullición y baja el fuego. Sala y deja cocer suavemente unos 45 minutos, hasta que las carnes estén muy tiernas. Buena parte del agua se habrá evaporado; si baja tanto que las carnes quedan en seco antes de tiempo, añade un poco de agua hirviendo. Prueba el caldo: tiene que estar sabroso y un punto subido de sal, porque el arroz se la lleva."
+  },
+  {
+   "t": "Apartar caldo y echar el arroz",
+   "min": "",
+   "txt": "Saca unos 350 ml de caldo y guárdalos calientes al lado. Añade los caracoles o el romero, el azafrán y el garrofó. Sube el fuego y echa el arroz, removiendo solo para repartirlo en una capa igualada. Devuelve del caldo apartado lo justo para que el arroz quede cubierto. Desde aquí no se remueve más."
+  },
+  {
+   "t": "Fuego fuerte",
+   "min": "10 min",
+   "txt": "Cuece 10 minutos a fuego vivo, con hervor en toda la superficie. Si la paella sobresale del fuego, ve girándola para que hierva igual por todas partes."
+  },
+  {
+   "t": "Fuego bajo y socarrat",
+   "min": "8–10 min",
+   "txt": "Baja el fuego y sigue otros 8–10 minutos, hasta que el grano esté tierno pero firme y el caldo se haya consumido. Si se queda seco y se oye crepitar antes de que el arroz esté hecho, añade un poco del caldo apartado. Cuando el arroz ya está y el fondo crepita, se está formando el socarrat: retira la paella antes de que huela a quemado."
+  },
+  {
+   "t": "Reposo",
+   "min": "5–10 min",
+   "txt": "Deja reposar la paella fuera del fuego de 5 a 10 minutos. Si el grano de arriba ha quedado algo duro, cúbrela durante el reposo con un paño limpio húmedo. Retira el romero y sirve en la misma paella."
+  }
+ ],
+ "claves": [
+  "Capa fina y paella ancha: es la superficie de evaporación lo que da el grano seco y suelto. Con más arroz del que admite la paella queda apelmazado; para más comensales, una paella mayor.",
+  "El fuego va de más a menos: vivo los primeros 10 minutos y bajo el resto, 18–20 minutos de arroz en total. El arroz no se lava ni se remueve después de repartirlo, porque soltaría almidón.",
+  "El caldo se corrige de sal antes de echar el arroz, y se tiene siempre a mano caldo o agua hirviendo: cada arroz y cada fuego piden una cantidad algo distinta.",
+  "Pollo y conejo tienen que quedar hechos del todo, sin rosa junto al hueso; con los 45 minutos de cocción previos al arroz lo están.",
+  "Arroz sobrante: no lo dejes a temperatura ambiente. Pásalo a un recipiente bajo para que se enfríe rápido, a la nevera en una hora (dos como mucho), cómelo en un día como mucho y recaliéntalo una sola vez, hasta que humee. Las esporas de Bacillus cereus resisten la cocción y, si el arroz cocido pasa horas templado, producen una toxina que el recalentado no destruye."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Chicken, rabbit, snail and bean paella, paella valenciana; y el capítulo de arroces para el tamaño de la paella, el fuego y el reposo)"
+ ]
+},
+{
+ "id": "arroz-de-marisco",
+ "titulo": "Arroz de marisco",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "arroces",
+ "tags": [
+  "receta",
+  "españa",
+  "arroces",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Arroz seco a la marinera hecho en paella: un sofrito de cebolla, ajo y tomate con pimentón y azafrán, calamar, el arroz rehogado en ese sofrito y, después, caldo de pescado y vino blanco hirviendo. Los langostinos se hacen encima del arroz en la segunda mitad de la cocción y los mejillones se abren aparte, al vapor, y se colocan al final.",
+  "Para 4 raciones, paella de 40 cm de diámetro medida por arriba (de 45 cm para 6), con 100 g de arroz por persona. La proporción es de 1 litro de líquido (750 ml de caldo y 250 ml de vino) para 400 g de arroz, es decir, 2,5 ml por gramo, con algo más de caldo caliente a mano por si el arroz lo pide."
+ ],
+ "ing": [
+  {
+   "cant": "1 ×",
+   "txt": "cebolla",
+   "nota": "grande, picada fina"
+  },
+  {
+   "cant": "75 ml",
+   "txt": "aceite de oliva",
+   "nota": ""
+  },
+  {
+   "cant": "2 ×",
+   "txt": "dientes de ajo",
+   "nota": "pelados y machacados"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "tomates",
+   "nota": "unos 200 g en total; pelados y picados"
+  },
+  {
+   "cant": "2 g",
+   "txt": "azúcar",
+   "nota": "media cucharadita"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "3 g",
+   "txt": "Pimentón dulce",
+   "nota": "una cucharadita"
+  },
+  {
+   "cant": "",
+   "txt": "Hebras de azafrán",
+   "nota": "una buena pizca"
+  },
+  {
+   "cant": "4 ×",
+   "txt": "calamares",
+   "nota": "pequeños, limpios; el cuerpo en anillas y los tentáculos enteros"
+  },
+  {
+   "cant": "400 g",
+   "txt": "arroz redondo",
+   "nota": "de grano medio, tipo bomba o de Valencia; sin lavar"
+  },
+  {
+   "cant": "750 ml",
+   "txt": "caldo de pescado",
+   "nota": "y algo más, caliente, por si hace falta"
+  },
+  {
+   "cant": "250 ml",
+   "txt": "Vino blanco seco",
+   "nota": ""
+  },
+  {
+   "cant": "12 ×",
+   "txt": "langostinos",
+   "nota": "grandes, crudos y con cáscara"
+  },
+  {
+   "cant": "16 ×",
+   "txt": "mejillones",
+   "nota": "o almejas; limpios"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Limpiar el marisco",
+   "min": "20 min",
+   "txt": "Tira los mejillones rotos y los que estén abiertos y no se cierren al golpearlos contra el fregadero. Ráspalos con un cepillo en agua fría, arráncales las barbas y déjalos 20 minutos en agua fría limpia; después sácalos y acláralos una o dos veces más. Corta los calamares: el cuerpo en anillas, los tentáculos enteros."
+  },
+  {
+   "t": "Sofrito",
+   "min": "",
+   "txt": "En la paella, a fuego bajo, pocha la cebolla en el aceite, removiendo a menudo, hasta que esté blanda. Añade el ajo y, antes de que coja color, el tomate. Incorpora el azúcar, sal, el pimentón y el azafrán, remueve y cuece a fuego medio hasta que el tomate quede reducido a una mermelada y el aceite chisporrotee."
+  },
+  {
+   "t": "Calamar y arroz",
+   "min": "1–2 min",
+   "txt": "Añade el calamar y rehógalo un minuto, removiendo. Echa el arroz y remueve hasta que todos los granos queden envueltos en el sofrito. Hasta aquí se puede dejar hecho con 2 horas de antelación como mucho, por el calamar."
+  },
+  {
+   "t": "Caldo y vino",
+   "min": "",
+   "txt": "Lleva a ebullición el caldo con el vino en un cazo y viértelos hirviendo sobre el arroz. Sala: el caldo tiene que saber un poco subido de sal, porque el arroz la absorbe. Remueve bien una sola vez, reparte el arroz en una capa igualada y no lo vuelvas a tocar."
+  },
+  {
+   "t": "Cocer el arroz",
+   "min": "18–20 min",
+   "txt": "Cuece a fuego bajo de 18 a 20 minutos en total, moviendo la paella sobre el fuego para que se haga igual por todas partes. A los 10 minutos coloca los langostinos sobre el arroz y dales la vuelta cuando se pongan rosados por debajo. Si hacia el final el arroz se ve seco y se oye crepitar el fondo antes de que el grano esté hecho, añade un poco de caldo caliente y tapa la paella con papel de aluminio."
+  },
+  {
+   "t": "Mejillones al vapor",
+   "min": "",
+   "txt": "Mientras se hace el arroz, pon los mejillones en una cazuela con un dedo de agua, tapa bien y lleva a ebullición: en cuanto se abren están hechos. Tira los que no se hayan abierto."
+  },
+  {
+   "t": "Socarrat y reposo",
+   "min": "5–10 min",
+   "txt": "Con el grano ya tierno y el caldo consumido, el crepitar del fondo indica que se está formando el socarrat; retira la paella antes de que huela a quemado. Coloca los mejillones abiertos sobre el arroz y deja reposar de 5 a 10 minutos; si el grano de arriba ha quedado algo duro, cubre la paella con un paño limpio húmedo durante el reposo."
+  }
+ ],
+ "claves": [
+  "El sofrito es el sabor del plato: la cebolla blanda y sin dorar, y el tomate reducido hasta que deja de soltar agua y el aceite vuelve a chisporrotear.",
+  "El líquido entra hirviendo y todo de una vez; se remueve una sola vez y ya no se toca, para que el grano no suelte almidón. La regla general de los arroces en paella es fuego fuerte al principio y bajarlo cuando asoman los primeros agujeros en la superficie; aquí el hervor inicial lo da el caldo hirviendo y el resto va a fuego bajo.",
+  "No cargues la paella de marisco: el arroz es lo que lleva el sabor del caldo y del sofrito y no debe quedar tapado. Capa fina, sin pasar de los remaches de las asas.",
+  "Mejillones: antes de cocerlos, fuera los rotos y los abiertos que no se cierran al golpearlos; después de cocerlos, fuera los que no se han abierto. Los langostinos tienen que quedar rosados y opacos del todo.",
+  "Arroz sobrante: no lo dejes a temperatura ambiente. Pásalo a un recipiente bajo para que se enfríe rápido, a la nevera en una hora (dos como mucho), cómelo en un día como mucho y recaliéntalo una sola vez, hasta que humee. Las esporas de Bacillus cereus resisten la cocción y, si el arroz cocido pasa horas templado, producen una toxina que el recalentado no destruye.",
+  "Alérgenos: crustáceos, moluscos y pescado (el caldo); los langostinos, frescos o congelados, pueden llevar sulfitos, y el vino los lleva. El vino hierve con el caldo, pero no pierde todo el alcohol."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Seafood paella, arroz a la marinera; y el capítulo de arroces para el tamaño de la paella, el fuego y el reposo)"
+ ]
+},
+{
+ "id": "salmorejo",
+ "titulo": "Salmorejo",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "caldos-y-sopas",
+ "tags": [
+  "receta",
+  "españa",
+  "caldos-y-sopas",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "La crema fría de Córdoba: tomate crudo, mucho pan, ajo, aceite y vinagre, más espesa y densa que un gazpacho. Se sirve muy fría, con huevo duro picado, jamón serrano y un hilo de aceite por encima.",
+  "El tomate va con su piel: se tritura hasta que solo se ve como puntitos rojos en la crema rosada. La cantidad de ajo, vinagre y azúcar se decide probando."
+ ],
+ "ing": [
+  {
+   "cant": "150–200 g",
+   "txt": "Pan del día anterior, sin corteza",
+   "nota": "blanco; cuanto más pan, más espeso"
+  },
+  {
+   "cant": "750 g",
+   "txt": "tomates maduros",
+   "nota": ""
+  },
+  {
+   "cant": "2–4 ×",
+   "txt": "dientes de ajo",
+   "nota": "pelados y machacados; empieza por 2 y prueba"
+  },
+  {
+   "cant": "130 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "100 ml para la crema y 30 ml para servir"
+  },
+  {
+   "cant": "22–30 ml",
+   "txt": "Vinagre de Jerez",
+   "nota": "o de vino tinto o blanco; de cucharada y media a 2 cucharadas"
+  },
+  {
+   "cant": "2–3 g",
+   "txt": "azúcar",
+   "nota": "de media a tres cuartos de cucharadita, según lo ácido que esté el tomate"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "pimienta negra molida",
+   "nota": ""
+  },
+  {
+   "cant": "2 ×",
+   "txt": "huevos",
+   "nota": "cocidos, pelados y picados; para servir"
+  },
+  {
+   "cant": "100 g",
+   "txt": "jamón serrano",
+   "nota": "picado; para servir"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Cocer los huevos",
+   "min": "10 min",
+   "txt": "Cuece los huevos en agua hirviendo hasta que estén duros, unos 10 minutos. Enfríalos en agua fría, pélalos y guárdalos en la nevera hasta la hora de servir."
+  },
+  {
+   "t": "Migar el pan",
+   "min": "",
+   "txt": "Tritura el pan sin corteza en el robot o la picadora hasta dejarlo en migas finas. Pásalas a un bol grande, el mismo en el que se va a enfriar la crema."
+  },
+  {
+   "t": "Triturar el tomate",
+   "min": "",
+   "txt": "Lava los tomates, córtalos en cuartos y quítales la parte blanca y dura del pedúnculo. No hace falta pelarlos. Tritúralos hasta que la piel solo se vea como puntitos rojos en una crema rosada."
+  },
+  {
+   "t": "Aliñar",
+   "min": "",
+   "txt": "Añade al tomate el ajo machacado, 100 ml de aceite, el vinagre, el azúcar, sal y pimienta. Empieza por la cantidad pequeña de ajo, vinagre y azúcar, tritura bien, prueba y ajusta."
+  },
+  {
+   "t": "Mezclar con el pan",
+   "min": "",
+   "txt": "Vierte la crema de tomate sobre las migas del bol y remueve bien hasta que el pan la absorba y quede una crema espesa y homogénea."
+  },
+  {
+   "t": "Enfriar",
+   "min": "",
+   "txt": "Tapa el bol con film y déjalo en la nevera hasta que esté bien frío. Remueve y prueba de sal antes de servir: en frío los sabores se apagan un poco."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Reparte en cuencos y termina cada uno con un hilo de aceite, el huevo duro picado y el jamón."
+  }
+ ],
+ "claves": [
+  "El tomate manda: muy maduro y con sabor. El azúcar solo corrige la acidez, así que se ajusta probando, igual que el ajo y el vinagre.",
+  "El pan del día anterior, sin corteza, es lo que le da el cuerpo. Con 150 g queda cremoso; con 200 g, denso, casi para comer con tenedor.",
+  "Triturar el tomate el tiempo suficiente evita tener que pelarlo y colarlo: la piel debe quedar reducida a puntitos.",
+  "Lleva tomate y ajo crudos: se guarda siempre tapado en la nevera y se come en uno o dos días. El huevo duro y el jamón se añaden en el momento de servir, no antes."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Cold tomato soup with chopped hard-boiled eggs and ham, salmorejo cordobés con huevos y jamón)"
+ ]
+},
+{
+ "id": "pisto-manchego",
+ "titulo": "Pisto manchego",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "verduras",
+ "tags": [
+  "receta",
+  "españa",
+  "verduras",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Verduras de verano cortadas en dados y fritas despacio en aceite de oliva: cebolla, pimiento, calabacín y tomate en una sartén, y la berenjena aparte, a fuego fuerte, para que quede hecha y no empape de aceite el conjunto. Al final se junta todo un par de minutos.",
+  "Se come caliente, templado o frío, solo, con pan o con un huevo frito encima. Hay versiones sin berenjena, y otras que la pelan, igual que el calabacín."
+ ],
+ "ing": [
+  {
+   "cant": "330 g",
+   "txt": "cebolla",
+   "nota": "una grande y media; pelada y picada gruesa"
+  },
+  {
+   "cant": "100 ml",
+   "txt": "aceite de oliva",
+   "nota": "la mitad para cada sartén"
+  },
+  {
+   "cant": "330 g",
+   "txt": "Pimiento rojo",
+   "nota": "2 piezas, o mezcla de rojo y verde; sin semillas, en cuadrados de 1,5 cm"
+  },
+  {
+   "cant": "330 g",
+   "txt": "Calabacín",
+   "nota": "2 piezas; en dados de 1,5 cm"
+  },
+  {
+   "cant": "330 g",
+   "txt": "tomates maduros",
+   "nota": "3–4 piezas; pelados y en dados"
+  },
+  {
+   "cant": "3–5 g",
+   "txt": "azúcar",
+   "nota": "de una cucharadita escasa a una colmada; al gusto"
+  },
+  {
+   "cant": "330 g",
+   "txt": "Berenjena",
+   "nota": "1 pieza; en dados de 1,5 cm"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "pimienta negra molida",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Cortar",
+   "min": "",
+   "txt": "Pica la cebolla gruesa. Corta el pimiento, el calabacín y la berenjena en dados de 1,5 cm, cada uno por separado. Pela los tomates y córtalos en dados."
+  },
+  {
+   "t": "Cebolla",
+   "min": "",
+   "txt": "En una sartén grande o una paella, calienta la mitad del aceite a fuego medio-bajo y fríe la cebolla, removiendo a menudo, hasta que empiece a ablandarse."
+  },
+  {
+   "t": "Pimiento y calabacín",
+   "min": "",
+   "txt": "Añade el pimiento y, cuando empiece a ablandarse, el calabacín. Sazona con sal y pimienta y sigue cocinando, dando vueltas a la verdura con cuidado, hasta que todo esté tierno."
+  },
+  {
+   "t": "Tomate",
+   "min": "",
+   "txt": "Añade el tomate y el azúcar y deja cocer hasta que se haya evaporado el líquido."
+  },
+  {
+   "t": "Berenjena",
+   "min": "10–15 min",
+   "txt": "Mientras, en otra sartén grande, fríe la berenjena en el resto del aceite a fuego fuerte, removiendo y dándole la vuelta con una espumadera. Al principio absorbe mucho aceite y luego va soltando la mayor parte. Cuando esté blanda y bien hecha, sácala y escúrrela sobre papel de cocina."
+  },
+  {
+   "t": "Juntar",
+   "min": "2 min",
+   "txt": "Pasa la berenjena a la sartén de las demás verduras, mezcla con cuidado y cocina todo junto un par de minutos más. Prueba de sal."
+  }
+ ],
+ "claves": [
+  "Cada verdura entra cuando la anterior empieza a ablandarse: así todas llegan tiernas a la vez y ninguna se deshace.",
+  "La berenjena va aparte y a fuego fuerte. Chupa aceite al principio y lo devuelve cuando está hecha; por eso se escurre sobre papel antes de juntarla.",
+  "El tomate se cuece hasta que no quede líquido: el pisto debe quedar jugoso de aceite, no aguado.",
+  "Los dados del mismo tamaño, de 1,5 cm, se hacen por igual y dan el aspecto del plato.",
+  "Aguanta bien de un día para otro en la nevera, tapado."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Sautéed vegetable medley, pisto manchego)"
+ ]
+},
+{
+ "id": "lentejas-estofadas",
+ "titulo": "Lentejas estofadas",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "legumbres-y-tofu",
+ "tags": [
+  "receta",
+  "españa",
+  "legumbres-y-tofu",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Las lentejas de casa: un sofrito suave de cebolleta, puerro y zanahoria con un poco de tomate y pimentón, las lentejas rehogadas en él, agua fría y un chorizo fresco entero que cuece con ellas. Al final, un refrito de ajos volcado encima.",
+  "El chorizo se escalda antes para que suelte la primera grasa y no se quede en el guiso. Quedan melosas y con el caldo justo."
+ ],
+ "ing": [
+  {
+   "cant": "300 g",
+   "txt": "lentejas",
+   "nota": "secas"
+  },
+  {
+   "cant": "½ ×",
+   "txt": "chorizo fresco",
+   "nota": "algo picante; una pieza pequeña entera también vale"
+  },
+  {
+   "cant": "½ ×",
+   "txt": "cebolleta",
+   "nota": "picada"
+  },
+  {
+   "cant": "½ ×",
+   "txt": "puerro",
+   "nota": "solo el blanco; picado"
+  },
+  {
+   "cant": "½ ×",
+   "txt": "zanahoria",
+   "nota": "picada"
+  },
+  {
+   "cant": "15 ml",
+   "txt": "salsa de tomate",
+   "nota": "1 cucharada"
+  },
+  {
+   "cant": "1 pizca",
+   "txt": "Pimentón dulce de la Vera",
+   "nota": ""
+  },
+  {
+   "cant": "1 ×",
+   "txt": "dientes de ajo",
+   "nota": "fileteado; para el refrito"
+  },
+  {
+   "cant": "40 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "cucharada y media para el sofrito y 1 cucharada para el refrito"
+  },
+  {
+   "cant": "",
+   "txt": "agua",
+   "nota": "fría; hasta cubrir las lentejas dos dedos"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Escaldar el chorizo",
+   "min": "",
+   "txt": "Pincha el chorizo con un tenedor y ponlo en un cazo con agua fría al fuego. En cuanto rompa a hervir, sácalo y escúrrelo. Así suelta la primera grasa y no se queda en las lentejas."
+  },
+  {
+   "t": "Sofrito",
+   "min": "5 min",
+   "txt": "En una cazuela amplia, a fuego suave, pon cucharada y media de aceite con la cebolleta, el puerro y la zanahoria picados y unos granos de sal. Rehoga unos 5 minutos, sin que cojan color. Añade la salsa de tomate y el pimentón y remueve."
+  },
+  {
+   "t": "Rehogar las lentejas",
+   "min": "2 min",
+   "txt": "Lava las lentejas, escúrrelas y échalas a la cazuela. Dales vueltas con el sofrito unos 2 minutos."
+  },
+  {
+   "t": "Cocer",
+   "min": "50 min",
+   "txt": "Cubre con agua fría, unos dos dedos por encima de las lentejas. Mete el chorizo escaldado y deja cocer suavemente 50 minutos. Vigila el agua y añade un poco, fría, si se quedan sin caldo."
+  },
+  {
+   "t": "Refrito",
+   "min": "",
+   "txt": "Calienta el resto del aceite en una sartén a fuego fuerte. Cuando esté muy caliente, echa el ajo fileteado, dóralo muy rápido, sin que se queme, y vuélcalo con su aceite sobre las lentejas, todavía al fuego."
+  },
+  {
+   "t": "Terminar",
+   "min": "",
+   "txt": "Deja hervir suavemente unos minutos más. Comprueba que las lentejas están tiernas y sabrosas, corrige de sal y retira del fuego. Saca el chorizo, córtalo en rodajas gruesas y devuélvelo al guiso."
+  }
+ ],
+ "claves": [
+  "Hervor suave todo el tiempo: a borbotones las lentejas se despellejan y se rompen.",
+  "El sofrito va sin color y a fuego bajo; el pimentón entra con el tomate, que lo protege de quemarse y amargar.",
+  "El ajo del refrito se dora en segundos: si se pasa, amarga todo el guiso.",
+  "La sal, al final y probando: el chorizo sala el caldo mientras cuece.",
+  "Las lentejas tienen que quedar del todo tiernas, nunca duras por dentro. Las sobras se enfrían pronto, se guardan en la nevera y se recalientan hasta que hiervan."
+ ],
+ "fuente": [
+  "«Las 1.150 recetas definitivas», Martín Berasategui (Lentejas con chorizo)"
+ ]
+},
+{
+ "id": "cocido-madrileno",
+ "titulo": "Cocido madrileño",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "legumbres-y-tofu",
+ "tags": [
+  "receta",
+  "españa",
+  "legumbres-y-tofu",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Garbanzos, carnes y verduras cocidos a la vez en tres ollas y servidos por partes: primero la sopa de fideos hecha con el caldo, luego las verduras y al final los garbanzos con las carnes y los embutidos. También se puede sacar todo a la mesa de una vez.",
+  "No es difícil, solo largo: los garbanzos se ponen a remojo la víspera y la olla grande cuece de 2 a 3 horas a fuego muy bajo. Con las sobras se hacen croquetas y ropa vieja."
+ ],
+ "ing": [
+  {
+   "cant": "235 g",
+   "txt": "garbanzos secos",
+   "nota": "en remojo desde la noche anterior"
+  },
+  {
+   "cant": "335 g",
+   "txt": "morcillo de ternera deshuesado",
+   "nota": "en una pieza"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "huesos de tuétano",
+   "nota": "de vaca o ternera, o un trozo de hueso de jamón"
+  },
+  {
+   "cant": "135 g",
+   "txt": "panceta fresca",
+   "nota": "en una pieza; o tocino entreverado"
+  },
+  {
+   "cant": "3 ×",
+   "txt": "contramuslos de pollo",
+   "nota": ""
+  },
+  {
+   "cant": "1 ×",
+   "txt": "cebolla",
+   "nota": "pequeña; pelada y entera, con los clavos pinchados"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "Clavos de olor",
+   "nota": ""
+  },
+  {
+   "cant": "2 ×",
+   "txt": "zanahoria",
+   "nota": "peladas"
+  },
+  {
+   "cant": "5 ×",
+   "txt": "patata",
+   "nota": "nuevas y pequeñas; peladas"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "apio",
+   "nota": "1 tallo grande"
+  },
+  {
+   "cant": "165 g",
+   "txt": "repollo",
+   "nota": "o col rizada; en cuartos, cortado por el tronco para que no se deshoje"
+  },
+  {
+   "cant": "165 g",
+   "txt": "judías verdes",
+   "nota": "planas; opcional"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "nabos",
+   "nota": "pelados y partidos por la mitad; opcional"
+  },
+  {
+   "cant": "135 g",
+   "txt": "chorizo",
+   "nota": "de guisar, semicurado"
+  },
+  {
+   "cant": "135 g",
+   "txt": "morcilla",
+   "nota": "mejor de cebolla"
+  },
+  {
+   "cant": "65–100 g",
+   "txt": "fideos finos",
+   "nota": "partidos en trozos pequeños"
+  },
+  {
+   "cant": "40 ml",
+   "txt": "aceite de oliva",
+   "nota": "para rehogar el repollo"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "dientes de ajo",
+   "nota": "pelado y entero; para el repollo"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "pimienta negra molida",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "pan",
+   "nota": "opcional; en rebanadas tostadas, para el tuétano"
+  },
+  {
+   "cant": "",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "opcional; en la mesa"
+  },
+  {
+   "cant": "",
+   "txt": "encurtidos",
+   "nota": "opcional; pepinillos, cebolletas y guindillas en vinagre"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Remojo",
+   "min": "",
+   "txt": "La noche anterior, pon los garbanzos en un bol grande con agua abundante, que los cubra de sobra: doblan de tamaño."
+  },
+  {
+   "t": "Carnes al fuego",
+   "min": "",
+   "txt": "Pon el morcillo, los huesos, la panceta y los contramuslos en una olla muy grande y cúbrelos con agua, unos 4 cm por encima. Lleva a ebullición, deja hervir suave unos minutos y retira la espuma que suba."
+  },
+  {
+   "t": "Garbanzos y cocción",
+   "min": "2–3 h",
+   "txt": "Escurre los garbanzos y échalos a la olla con la cebolla pinchada con los clavos. Cuece a fuego muy bajo de 2 a 3 horas, hasta que las carnes estén muy tiernas. Sala con generosidad cuando lleve más o menos 1 hora. Espuma de vez en cuando y ve añadiendo agua para que las carnes sigan bien cubiertas: tiene que sobrar caldo para la sopa."
+  },
+  {
+   "t": "Verduras",
+   "min": "20 min",
+   "txt": "Media hora antes de servir, cuece en otra olla grande, con agua con sal, las zanahorias, las patatas, el apio y el repollo, y las judías verdes y los nabos si los pones, unos 20 minutos. Escúrrelas vertiendo su agua de cocción en la olla de las carnes, para aumentar el caldo."
+  },
+  {
+   "t": "Embutidos",
+   "min": "20 min",
+   "txt": "A la vez, en una tercera cazuela, cuece el chorizo en agua 10 minutos. Añade la morcilla y deja otros 10 minutos a fuego muy suave: si cuece fuerte o demasiado tiempo, revienta."
+  },
+  {
+   "t": "La sopa",
+   "min": "5 min",
+   "txt": "Cuela a otra cazuela alrededor de 1,3 litros de caldo, dejando el resto en la olla para que las carnes no se sequen. Desgrásalo, llévalo a ebullición, echa los fideos, sazona con sal y pimienta y cuece 5 minutos, hasta que estén blandos. Sírvela de primero."
+  },
+  {
+   "t": "Las verduras",
+   "min": "",
+   "txt": "Rehoga el repollo en el aceite, a fuego medio, con el diente de ajo entero para que le dé sabor. Sirve las verduras escurridas en una fuente."
+  },
+  {
+   "t": "Garbanzos y carnes",
+   "min": "",
+   "txt": "Recalienta los garbanzos, las carnes y los embutidos en el caldo que quedó en la olla y pásalos a una fuente honda. Corta las carnes en trozos y el chorizo y la morcilla en rodajas gruesas. El tuétano de los huesos se unta en las rebanadas de pan tostado. En la mesa, aceite de oliva virgen extra y los encurtidos."
+  }
+ ],
+ "claves": [
+  "Fuego muy bajo y paciencia: el cocido no hierve a borbotones, apenas tiembla. Así el caldo sale limpio y los garbanzos enteros.",
+  "Espumar al principio y de vez en cuando, y reponer agua para que todo siga cubierto: el caldo de la sopa sale de ahí.",
+  "La sal, cuando lleve una hora de cocción y con generosidad: es mucha agua y mucha carne.",
+  "La morcilla es lo más delicado: fuego mínimo y solo 10 minutos, o se deshace. Por eso los embutidos van en cazuela aparte, y además no tiñen ni engrasan el caldo.",
+  "Los garbanzos secos necesitan el remojo de toda la noche y deben quedar completamente tiernos; el agua del remojo se tira. El pollo queda de sobra hecho con las horas de cocción.",
+  "Las sobras se enfrían pronto y se guardan en la nevera, el caldo por un lado y las carnes y garbanzos por otro; al usarlas, se recalientan hasta que hiervan."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Boiled meats and chickpeas with vegetables, cocido madrileño)"
+ ]
+},
+{
+ "id": "croquetas-de-jamon",
+ "titulo": "Croquetas de jamón",
+ "sub": "",
+ "sale": "8 raciones",
+ "pais": "España",
+ "tipo": "carnes",
+ "tags": [
+  "receta",
+  "españa",
+  "carnes",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Croquetas de bechamel muy cremosa, con poca harina para la leche que llevan, jamón ibérico picado fino, un poco de cebolla pochada y huevo cocido. La masa se hace un día y se fríe al siguiente: necesita una noche entera de nevera para poder darle forma.",
+  "Con estas cantidades sale algo más de 1 kg de masa. Las raciones son una estimación: unas 5 croquetas medianas por persona como entrante."
+ ],
+ "ing": [
+  {
+   "cant": "30 g",
+   "txt": "cebolla",
+   "nota": "picada muy fina"
+  },
+  {
+   "cant": "25 g",
+   "txt": "mantequilla",
+   "nota": "y un poco más para untar la masa"
+  },
+  {
+   "cant": "25 ml",
+   "txt": "aceite de oliva",
+   "nota": ""
+  },
+  {
+   "cant": "80 g",
+   "txt": "harina de trigo",
+   "nota": "para la bechamel"
+  },
+  {
+   "cant": "1100 ml",
+   "txt": "leche entera",
+   "nota": ""
+  },
+  {
+   "cant": "100 g",
+   "txt": "jamón ibérico",
+   "nota": "puntas, cortadas muy finas"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "huevos",
+   "nota": "cocido y picado"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": "se prueba al final: el jamón ya sala"
+  },
+  {
+   "cant": "",
+   "txt": "harina de trigo",
+   "nota": "para rebozar"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "huevos",
+   "nota": "batidos, para rebozar; los que hagan falta"
+  },
+  {
+   "cant": "",
+   "txt": "pan rallado",
+   "nota": "para rebozar"
+  },
+  {
+   "cant": "",
+   "txt": "Aceite para freír",
+   "nota": "abundante, para que las croquetas queden cubiertas"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Preparar",
+   "min": "",
+   "txt": "Corta el jamón muy fino. Pica el huevo cocido y la cebolla."
+  },
+  {
+   "t": "Pochar la cebolla",
+   "min": "",
+   "txt": "En una cazuela amplia, funde la mantequilla con el aceite de oliva a fuego suave y pocha la cebolla hasta que esté blanda y transparente, sin que tome color."
+  },
+  {
+   "t": "Cocer la harina",
+   "min": "20 min",
+   "txt": "Añade la harina, mezcla bien con la grasa y la cebolla y deja que se cueza unos 20 minutos a fuego muy suave, removiendo a menudo para que no se agarre ni se tueste."
+  },
+  {
+   "t": "Bechamel",
+   "min": "",
+   "txt": "Ve añadiendo la leche poco a poco, según la vaya pidiendo la masa, sin dejar de remover. Deja que cueza, siempre removiendo y rascando el fondo, hasta que espese bien y quede untuosa y cremosa. Con tanta leche tarda: no la retires antes de tiempo."
+  },
+  {
+   "t": "Jamón y huevo",
+   "min": "1 min",
+   "txt": "Añade el jamón y el huevo picado, mezcla y deja 1 minuto más al fuego. Prueba el punto de sal y corrige si hace falta."
+  },
+  {
+   "t": "Enfriar",
+   "min": "24 h",
+   "txt": "Vuelca la masa en una bandeja forrada con papel film, en una capa no muy gruesa. Unta la superficie con un poco de mantequilla y cúbrela con film pegado a la masa, para que no haga costra. En cuanto deje de humear, a la nevera: un día entero, hasta que esté sólida."
+  },
+  {
+   "t": "Formar y rebozar",
+   "min": "",
+   "txt": "Al día siguiente, forma las croquetas y pásalas por harina, huevo batido y pan rallado. Ve dejándolas ordenadas en una bandeja, sin que se toquen para que no se estropeen."
+  },
+  {
+   "t": "Freír",
+   "min": "",
+   "txt": "Fríelas en aceite abundante y bien caliente, unos 175–180 °C, en tandas pequeñas para que el aceite no se enfríe, hasta que estén doradas por todos lados. Sácalas a papel de cocina y sírvelas enseguida."
+  }
+ ],
+ "claves": [
+  "La bechamel lleva poca harina para tanta leche, por eso queda tan cremosa; a cambio pide paciencia en el fuego y un día entero de frío antes de poder formarla.",
+  "Seguridad de la masa: es leche cocida con harina, y a temperatura ambiente se estropea pronto. Extendida en capa fina, tapada con film a piel y a la nevera cuanto antes; no más de 2 horas fuera. Hecha la masa, fórmala y fríela en 1–2 días, o congela las croquetas ya rebozadas y fríelas sin descongelar.",
+  "El rebozado tiene que cerrar toda la croqueta: por una grieta se sale la bechamel y salpica el aceite. Si la masa se ablanda al formarlas, vuelve a enfriarlas antes de freír.",
+  "Aceite: caliente pero sin humear. Si echa humo, se ha quemado y hay que cambiarlo. Llena la sartén o el cazo como mucho hasta la mitad y fríe pocas croquetas cada vez.",
+  "Si el aceite prende, nunca le eches agua: apaga el fuego y tapa con una tapadera.",
+  "Alérgenos: leche, gluten y huevo."
+ ],
+ "fuente": [
+  "«Las 1.150 recetas definitivas», Martín Berasategui (Croquetas de jamón)"
+ ]
+},
+{
+ "id": "pulpo-a-feira",
+ "titulo": "Pulpo á feira",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "pescados-y-mariscos",
+ "tags": [
+  "receta",
+  "españa",
+  "pescados-y-mariscos",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "El pulpo de las ferias y fiestas de Galicia, «polbo á feira»: cocido entero en agua, cortado con tijeras en bocados y servido sobre patata cocida, con aceite de oliva, sal gruesa y pimentón. En el resto de España se conoce como pulpo a la gallega.",
+  "El pulpo hay que ablandarlo antes de cocerlo. Antiguamente se golpeaba; hoy se ablanda congelándolo, así que se parte de pulpo congelado y descongelado. Lo tradicional es servirlo en un plato redondo de madera."
+ ],
+ "ing": [
+  {
+   "cant": "850 g",
+   "txt": "pulpo",
+   "nota": "congelado y descongelado en la nevera; limpio"
+  },
+  {
+   "cant": "330 g",
+   "txt": "patata",
+   "nota": "de carne firme, para cocer"
+  },
+  {
+   "cant": "60 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "como máximo; para las patatas y para regar el pulpo"
+  },
+  {
+   "cant": "5 g",
+   "txt": "Pimentón dulce",
+   "nota": "o un poco de pimentón picante, o mezcla de los dos"
+  },
+  {
+   "cant": "",
+   "txt": "sal gruesa",
+   "nota": "para el agua y para servir"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Limpiar",
+   "min": "",
+   "txt": "Si el pulpo no viene limpio, corta hasta la mitad el músculo que une los tentáculos con el interior de la cabeza y vacía la cabeza: la bolsa de tinta, las vísceras gelatinosas y el pico duro. Quita con un cuchillo la boca, los ojos y el cartílago de alrededor. Dale la vuelta a la cabeza y lávala bajo el grifo de agua fría, y lava bien el cuerpo y las ventosas."
+  },
+  {
+   "t": "Cocer el pulpo",
+   "min": "30–45 min",
+   "txt": "Pon a hervir agua abundante, ligeramente salada, en una olla grande. Echa el pulpo y cuécelo tapado, a hervor suave, de 30 a 45 minutos, hasta que esté tierno. Para saberlo, corta con las tijeras un trozo de tentáculo y pruébalo: no tiene que estar gomoso."
+  },
+  {
+   "t": "Patatas",
+   "min": "",
+   "txt": "Mientras, pela las patatas y cuécelas en agua hasta que estén tiernas. Córtalas en rodajas de 1 cm de grosor y repártelas en una fuente ancha y baja que pueda ir al horno. Riégalas con aceite y dales la vuelta para que se impregnen."
+  },
+  {
+   "t": "Calentar las patatas",
+   "min": "10 min",
+   "txt": "Antes de servir, calienta la fuente de patatas unos 10 minutos en el horno, precalentado a 160 °C."
+  },
+  {
+   "t": "Cortar",
+   "min": "",
+   "txt": "Saca el pulpo del agua. Si no se va a servir enseguida, déjalo entero, guarda el agua de cocción en la olla y, antes de servir, ponla a hervir de nuevo y sumerge el pulpo para calentarlo. Corta la cabeza con las tijeras y apártala: lo bueno son los tentáculos. Corta los tentáculos en bocados con las tijeras y repártelos sobre las patatas."
+  },
+  {
+   "t": "Aliñar y servir",
+   "min": "",
+   "txt": "Riega con aceite de oliva generosamente, espolvorea sal gruesa y termina con el pimentón, dulce, picante o mezcla. Se sirve caliente."
+  }
+ ],
+ "claves": [
+  "La congelación es lo que ablanda el pulpo: fresco y sin congelar ni golpear, queda duro y gomoso.",
+  "También es costumbre «asustarlo» antes de cocerlo: sumergirlo en el agua hirviendo 10 segundos y sacarlo, tres veces seguidas.",
+  "El tiempo depende del tamaño: prueba un trozo de tentáculo a partir de los 30 minutos. Tierno, pero firme al morder.",
+  "Descongela el pulpo en la nevera, no en la encimera, y cuécelo en cuanto esté descongelado.",
+  "Lo que sobre, tapado a la nevera antes de 2 horas y para comer en 1–2 días.",
+  "Alérgenos: es un molusco."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Boiled octopus with potatoes, pulpo a la feria)"
+ ]
+},
+{
+ "id": "marmitako",
+ "titulo": "Marmitako",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "pescados-y-mariscos",
+ "tags": [
+  "receta",
+  "españa",
+  "pescados-y-mariscos",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Guiso marinero vasco de patata con bonito o atún. La patata se cuece en un caldo corto hecho con las pieles y las espinas del propio pescado, sobre un fondo de pimientos, cebolleta, pimiento choricero y salsa de tomate. El pescado no se guisa: se saltea aparte, en dados y muy rápido, y se añade al final para que no se seque.",
+  "Las raciones son una estimación: una patata grande y 100 g de pescado limpio por persona."
+ ],
+ "ing": [
+  {
+   "cant": "500 g",
+   "txt": "pieles y espinas de atún o de bonito",
+   "nota": "para el caldo; se piden en la pescadería al comprar el pescado"
+  },
+  {
+   "cant": "30 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "para el caldo"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "zanahoria",
+   "nota": "en rodajas, para el caldo"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "dientes de ajo",
+   "nota": "pelado, para el caldo"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "cebolla",
+   "nota": "troceada, para el caldo"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "puerro",
+   "nota": "troceado, para el caldo"
+  },
+  {
+   "cant": "",
+   "txt": "agua",
+   "nota": "abundante, para cubrir el caldo"
+  },
+  {
+   "cant": "60 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "para el guiso"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "pimiento morrón rojo",
+   "nota": "picado"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "pimientos verdes",
+   "nota": "picados"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "pimientos choriceros",
+   "nota": "remojados en agua hasta que se ablanden; solo la pulpa, raspada con una cuchara"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "cebolleta",
+   "nota": "picada"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "dientes de ajo",
+   "nota": "picado, para el guiso"
+  },
+  {
+   "cant": "4 ×",
+   "txt": "patata",
+   "nota": "grandes"
+  },
+  {
+   "cant": "250 ml",
+   "txt": "salsa de tomate",
+   "nota": "una taza"
+  },
+  {
+   "cant": "30 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "para saltear el pescado"
+  },
+  {
+   "cant": "400 g",
+   "txt": "atún o bonito",
+   "nota": "limpio, en dados"
+  },
+  {
+   "cant": "",
+   "txt": "perejil",
+   "nota": "picado"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "guindilla",
+   "nota": "opcional: una punta, picada"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Caldo",
+   "min": "15 min",
+   "txt": "En una cazuela, rehoga las pieles y las espinas en el aceite a fuego fuerte y añade la zanahoria, el ajo entero, la cebolla y el puerro. Cubre con agua abundante, sala ligeramente y deja hervir fuerte unos 15 minutos. Cuela y reserva el caldo."
+  },
+  {
+   "t": "Fondo de verduras",
+   "min": "5 min",
+   "txt": "En la cazuela del guiso, rehoga a fuego suave en el aceite los pimientos rojo y verdes y la cebolleta, todo picado, durante 5 minutos. Si quieres que pique, añade aquí la punta de guindilla. Añade el ajo picado y dale unas vueltas."
+  },
+  {
+   "t": "Patatas",
+   "min": "",
+   "txt": "Pela las patatas y cáscalas: clava el cuchillo y arranca cada trozo sin terminar el corte, para que suelten almidón y liguen el caldo. Rehógalas unos minutos en el fondo de verduras. Añade la pulpa de los pimientos choriceros y la salsa de tomate y rehoga unos minutos más."
+  },
+  {
+   "t": "Guisar",
+   "min": "",
+   "txt": "Cubre las patatas con abundante caldo, sala y cuece a fuego lento hasta que la patata esté tierna."
+  },
+  {
+   "t": "Saltear el pescado",
+   "min": "",
+   "txt": "Cuando la patata esté hecha, calienta mucho una sartén con el aceite. Sala los dados de atún o bonito y saltéalos muy rápido, lo justo para que se marquen por fuera y no se sequen."
+  },
+  {
+   "t": "Juntar y servir",
+   "min": "",
+   "txt": "Vuelca el pescado sobre las patatas guisadas, rectifica de sal y espolvorea el perejil. Sirve enseguida: si se mantiene mucho tiempo al calor, el pescado se seca."
+  }
+ ],
+ "claves": [
+  "La patata cascada, no cortada: el almidón que suelta es lo que da cuerpo al caldo.",
+  "El pescado entra al final: salteado aparte y a la cazuela justo antes de servir.",
+  "El caldo de pieles y espinas hierve fuerte y poco tiempo; se cuela bien para que no queden espinas.",
+  "Anisakis: si el pescado va a quedar rosado por dentro, congélalo antes. En casa, la AESAN recomienda −15 °C o menos al menos 4 días (contando 5 desde que entra en el congelador), o comprarlo ya congelado; comprueba que sigue así en aesan.gob.es. Sin congelación previa, que los dados queden hechos del todo: 60 °C en el centro durante 1 minuto.",
+  "Histamina: el atún y el bonito mal refrigerados la producen, y la cocción no la destruye. Pescado muy fresco, siempre en frío hasta el momento de cocinarlo.",
+  "La pulpa del pimiento choricero entra con la salsa de tomate y se rehoga con ella unos minutos antes de mojar con el caldo."
+ ],
+ "fuente": [
+  "«Las 1.150 recetas definitivas», Martín Berasategui (Marmitako de atún/bonito)"
+ ]
+},
+{
+ "id": "merluza-en-salsa-verde",
+ "titulo": "Merluza en salsa verde",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "pescados-y-mariscos",
+ "tags": [
+  "receta",
+  "españa",
+  "pescados-y-mariscos",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Lomos de merluza hechos a fuego muy suave en una salsa corta de aceite, ajo, una pizca de harina y caldo de pescado, con almejas abiertas en la misma cazuela y perejil picado al final. Es un plato de la cocina vasca: rápido, de pocos ingredientes, en el que manda el punto del pescado."
+ ],
+ "ing": [
+  {
+   "cant": "4 ×",
+   "txt": "lomos de merluza",
+   "nota": "sin espinas y con su piel; de unos 200 g cada uno"
+  },
+  {
+   "cant": "3 ×",
+   "txt": "dientes de ajo",
+   "nota": "picados"
+  },
+  {
+   "cant": "45 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "harina de trigo",
+   "nota": "una pizca"
+  },
+  {
+   "cant": "200 ml",
+   "txt": "caldo de pescado",
+   "nota": ""
+  },
+  {
+   "cant": "20 ×",
+   "txt": "almejas",
+   "nota": "grandes, vivas y purgadas"
+  },
+  {
+   "cant": "",
+   "txt": "perejil",
+   "nota": "picado"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Base de la salsa",
+   "min": "1 min",
+   "txt": "En una cazuela ancha y baja, pon el aceite con el ajo picado, en frío, y calienta. Cuando el ajo empiece a bailar, añade la pizca de harina y rehógala unos segundos, sin que tome color. Añade el caldo de pescado y deja hervir 1 minuto."
+  },
+  {
+   "t": "Merluza, piel arriba",
+   "min": "5 min",
+   "txt": "Sala los lomos y ponlos en la salsa con la piel hacia arriba. Tenlos a fuego muy suave durante 5 minutos."
+  },
+  {
+   "t": "Dar la vuelta",
+   "min": "2 min",
+   "txt": "Da la vuelta a los lomos con una espátula, con cuidado de no romperlos, y déjalos otros 2 minutos, siempre a fuego suave."
+  },
+  {
+   "t": "Almejas",
+   "min": "",
+   "txt": "Justo antes de retirar el pescado del fuego, añade las almejas y tapa la cazuela. Ve sacándolas a un plato según se abran, para que no se pasen. Cuando se haya abierto la última, vuelve a meterlas todas. Si alguna se resiste, tírala."
+  },
+  {
+   "t": "Perejil y servir",
+   "min": "",
+   "txt": "Espolvorea el perejil picado y sirve enseguida, con la salsa por encima."
+  }
+ ],
+ "claves": [
+  "El fuego, muy suave todo el tiempo: la merluza se rompe y se seca si la salsa hierve fuerte.",
+  "El ajo no tiene que dorarse ni la harina tomar color: la salsa debe quedar clara y verde.",
+  "Las almejas, vivas: antes de cocinarlas, desecha las rotas y las que estén abiertas y no se cierren al tocarlas; después, las que no se abran.",
+  "Anisakis: aquí la merluza va cocinada. Tiene que quedar opaca hasta el centro (60 °C al menos 1 minuto); como orientación de la AESAN, una pieza de unos 2,5 cm de grosor necesita unos 10 minutos en total, dándole la vuelta a los 5, así que con lomos gruesos hay que alargar el tiempo. Si se quiere dejar poco hecha, hay que congelarla antes: la AESAN recomienda −15 °C o menos al menos 4 días (contando 5 desde que entra en el congelador); comprueba que sigue así en aesan.gob.es.",
+  "Alérgenos: pescado, moluscos y gluten (la harina)."
+ ],
+ "fuente": [
+  "«Las 1.150 recetas definitivas», Martín Berasategui (Merluza en salsa verde con almejas)"
+ ]
+},
+{
+ "id": "bacalao-al-pil-pil",
+ "titulo": "Bacalao al pil-pil",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "pescados-y-mariscos",
+ "tags": [
+  "receta",
+  "españa",
+  "pescados-y-mariscos",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Tajadas de bacalao desalado confitadas en aceite templado con ajo y guindilla, y una salsa amarilla y ligada que no lleva nada más: la gelatina que suelta el pescado emulsiona el aceite al mover la cazuela en vaivén. Primero se confitan los ajos, después el bacalao en ese mismo aceite, y al final se liga la salsa en otra cazuela añadiendo el aceite poco a poco.",
+  "Se parte de bacalao ya desalado. Si es salado, hay que desalarlo antes: está explicado en la técnica «Desalar bacalao»."
+ ],
+ "ing": [
+  {
+   "cant": "4 ×",
+   "txt": "bacalao desalado",
+   "nota": "en tajadas de lomo con su piel, una por persona; muy bien secas con papel"
+  },
+  {
+   "cant": "",
+   "txt": "aceite de oliva",
+   "nota": "suave; el necesario para cubrir las tajadas en la cazuela"
+  },
+  {
+   "cant": "12 ×",
+   "txt": "dientes de ajo",
+   "nota": "pelados y enteros"
+  },
+  {
+   "cant": "",
+   "txt": "guindilla",
+   "nota": "una punta de cayena"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Desalar (si el bacalao es salado)",
+   "min": "",
+   "tec": "desalar-bacalao",
+   "txt": "Si el bacalao es salado, desálalo antes siguiendo la técnica «Desalar bacalao» y pruébalo de sal antes de empezar. Si se compra ya desalado, este paso no hace falta."
+  },
+  {
+   "t": "Secar el bacalao",
+   "min": "",
+   "txt": "Seca muy bien las tajadas con papel de cocina, por la carne y por la piel. Déjalas fuera de la nevera mientras se hacen los ajos."
+  },
+  {
+   "t": "Confitar los ajos",
+   "min": "45 min",
+   "txt": "Elige una cazuela baja en la que quepan justas las cuatro tajadas. Pon el aceite, los dientes de ajo y la guindilla, y tenlo a fuego muy suave unos 45 minutos, hasta que los ajos estén tiernos y ligeramente dorados. Sácalos con una espumadera y resérvalos; el aceite se queda en la cazuela."
+  },
+  {
+   "t": "Confitar el bacalao",
+   "min": "10 min",
+   "txt": "Deja que el aceite se temple. Mete las tajadas con la piel hacia arriba y cuécelas muy suavemente unos 10 minutos: el aceite no tiene que freír, solo borbotear de vez en cuando. Retira la cazuela del fuego."
+  },
+  {
+   "t": "Cambiar de cazuela",
+   "min": "",
+   "txt": "Escurre el bacalao con cuidado y pásalo a otra cazuela igual, con solo una pizca del aceite que se ha usado. Guarda el resto del aceite, templado, en un cazo o una jarra."
+  },
+  {
+   "t": "Ligar el pil-pil",
+   "min": "",
+   "txt": "Pon la cazuela a fuego suave y muévela en vaivén, sin parar, para que la gelatina del pescado ligue el aceite y empiece a formarse la salsa amarilla. Ve añadiendo el aceite templado poco a poco, sin dejar de mover, hasta tener la salsa. No tiene que quedar muy espesa."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Coloca los ajos confitados sobre las tajadas y sirve enseguida, en la misma cazuela o en platos calientes."
+  }
+ ],
+ "claves": [
+  "El bacalao, muy seco, y el aceite, templado: si el aceite está caliente, el pescado se fríe, no suelta su gelatina y la salsa no liga.",
+  "La piel es la que más gelatina tiene. No se quita, y las tajadas van con la piel hacia arriba mientras se confitan.",
+  "La salsa se liga con poco aceite al principio y añadiendo el resto poco a poco. Si se echa todo de golpe, no emulsiona.",
+  "Se sirve en el momento: al recalentarla fuerte, la salsa se corta.",
+  "El bacalao desalado aguanta poco: en la nevera, tapado, y cocinado en 1–2 días. Los ajos confitados que sobren no se guardan en aceite a temperatura ambiente: a la nevera y gastados en pocos días.",
+  "Alérgenos: pescado."
+ ],
+ "fuente": [
+  "«Las 1.150 recetas definitivas», Martín Berasategui (Bacalao al pilpil)"
+ ]
+},
+{
+ "id": "pollo-al-ajillo",
+ "titulo": "Pollo al ajillo",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "carnes",
+ "tags": [
+  "receta",
+  "españa",
+  "carnes",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Pollo troceado, dorado en aceite de oliva y guisado con muchos dientes de ajo enteros, laurel, vino blanco y un poco de caldo. Los ajos, pelados y dorados despacio, quedan blandos, dulces y suaves, y se comen con el pollo; la salsa pide patatas o pan para mojar.",
+  "Un pollo de 1,5 kg da para 4 raciones abundantes, o para 6 si hay más platos."
+ ],
+ "ing": [
+  {
+   "cant": "1 ×",
+   "txt": "pollo",
+   "nota": "de 1,5 kg; cortado en 6 trozos"
+  },
+  {
+   "cant": "60 ml",
+   "txt": "aceite de oliva",
+   "nota": "4 cucharadas"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "cabezas de ajo",
+   "nota": "1 o 2, al gusto; los dientes pelados y enteros"
+  },
+  {
+   "cant": "3 ×",
+   "txt": "hojas de laurel",
+   "nota": "mejor frescas"
+  },
+  {
+   "cant": "250 ml",
+   "txt": "Vino blanco seco",
+   "nota": "o jerez seco"
+  },
+  {
+   "cant": "250 ml",
+   "txt": "caldo de pollo",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "Pimienta negra recién molida",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Dorar el pollo",
+   "min": "",
+   "txt": "Calienta el aceite en una cazuela ancha de fondo grueso, o en una sartén grande. Pon los trozos de pollo en una sola capa (por tandas si no caben) y dóralos ligeramente por todos los lados a fuego medio. Salpimiéntalos y sácalos a un plato."
+  },
+  {
+   "t": "Dorar los ajos",
+   "min": "",
+   "txt": "En el mismo aceite, a fuego bajo, fríe los dientes de ajo removiendo y dándoles la vuelta, hasta que estén apenas dorados. No deben oscurecerse."
+  },
+  {
+   "t": "Guisar tapado",
+   "min": "10 min",
+   "txt": "Devuelve el pollo a la cazuela, añade el laurel y vierte el vino y el caldo. Lleva a ebullición, baja el fuego, tapa y cuece a fuego suave 10 minutos, dando la vuelta a los trozos."
+  },
+  {
+   "t": "Terminar destapado",
+   "min": "10–15 min",
+   "txt": "Saca los trozos de pechuga cuando estén hechos. Sigue cociendo los muslos y contramuslos, ya sin tapa, otros 10–15 minutos, hasta que al cortarlos junto al hueso no quede carne rosada."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Devuelve la pechuga a la cazuela, caliéntala en la salsa y sirve con los ajos, con patatas o con pan."
+  }
+ ],
+ "claves": [
+  "Dorar en una sola capa y sin amontonar: si la cazuela se llena, el pollo cuece en su jugo y no coge color.",
+  "Los ajos, a fuego bajo y solo hasta que cojan un dorado claro: el ajo quemado amarga toda la salsa.",
+  "La pechuga se hace antes que el muslo. Sacarla en cuanto está hecha y devolverla al final evita que se seque.",
+  "La forma más habitual es con los dientes de ajo sin pelar, que se retiran antes de servir. Pelados y enteros se deshacen en la boca y se comen.",
+  "El pollo tiene que quedar hecho del todo: sin carne rosada junto al hueso y con los jugos claros; con termómetro, 75 °C en la parte más gruesa. El pollo crudo no se lava, y la tabla, el cuchillo y las manos se lavan con agua caliente y jabón después de tocarlo.",
+  "Las sobras, a la nevera antes de dos horas y gastadas en 2–3 días, recalentadas hasta que hiervan."
+ ],
+ "fuente": [
+  "«The Food of Spain», Claudia Roden (Garlic chicken, pollo al ajillo)"
+ ]
+},
+{
+ "id": "fabada-asturiana",
+ "titulo": "Fabada asturiana",
+ "sub": "",
+ "sale": "6 raciones",
+ "pais": "España",
+ "tipo": "legumbres-y-tofu",
+ "tags": [
+  "receta",
+  "españa",
+  "legumbres-y-tofu",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Fabes guisadas muy despacio con su compango: chorizo, morcilla, lacón y panceta. Todo va a la olla a la vez, en frío, con el agua del remojo, un poco de cebolla, ajo, perejil, aceite y pimentón; el azafrán entra al final. Dos horas y media de fuego mínimo y una hora de reposo, que es cuando el caldo termina de trabarse.",
+  "Hay que empezar la víspera: las fabes necesitan 8 horas de remojo. Si el lacón y la panceta son salados, se ponen en remojo dos días antes. Medio kilo de fabes da para unas 6 raciones; es una estimación."
+ ],
+ "ing": [
+  {
+   "cant": "500 g",
+   "txt": "fabes",
+   "nota": "secas; de la última cosecha si puede ser"
+  },
+  {
+   "cant": "2000 ml",
+   "txt": "agua",
+   "nota": "mineral o blanda, para el remojo y la cocción; algo más, fría, por si hace falta durante el guiso"
+  },
+  {
+   "cant": "¼ ×",
+   "txt": "cebolla dulce",
+   "nota": "en un trozo"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "dientes de ajo",
+   "nota": "pelado y entero"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "ramo de perejil",
+   "nota": "atado"
+  },
+  {
+   "cant": "75 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": ""
+  },
+  {
+   "cant": "150 g",
+   "txt": "panceta de cerdo",
+   "nota": "ya desalada, en un trozo"
+  },
+  {
+   "cant": "100 g",
+   "txt": "lacón",
+   "nota": "ya desalado, en un trozo"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "chorizo asturiano",
+   "nota": "pequeño; ahumado, de guisar"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "morcilla asturiana",
+   "nota": "pequeña; ahumada"
+  },
+  {
+   "cant": "4 g",
+   "txt": "Pimentón dulce",
+   "nota": "media cucharada"
+  },
+  {
+   "cant": "",
+   "txt": "Hebras de azafrán",
+   "nota": "un pellizco"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": "al final: depende de lo que suelte el compango"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Desalar el lacón y la panceta",
+   "min": "48 h",
+   "txt": "Si son salados, ponlos en un recipiente con agua fría abundante, en la nevera, durante dos días. Si se compran ya desalados, este paso no hace falta."
+  },
+  {
+   "t": "Remojar las fabes",
+   "min": "8 h",
+   "txt": "Lava las fabes y ponlas en remojo en los 2 litros de agua durante 8 horas, en un sitio fresco o en la nevera. El agua no se tira: se guisa con ella."
+  },
+  {
+   "t": "Montar la olla",
+   "min": "",
+   "txt": "En una olla ancha y baja (unos 34 cm) pon las fabes con su agua de remojo, la cebolla, el ajo, el perejil, el aceite, la panceta, el lacón, el chorizo, la morcilla y el pimentón. Todo en frío."
+  },
+  {
+   "t": "Hervir y espumar",
+   "min": "10 min",
+   "txt": "Pon la olla a fuego fuerte hasta que rompa a hervir. Mantén un hervor franco unos 10 minutos y retira con una espumadera la espuma y las impurezas que suban."
+  },
+  {
+   "t": "Guisar a fuego mínimo",
+   "min": "2 h",
+   "txt": "Baja el fuego al mínimo, sin que se pierda un hervor muy suave, y deja que se hagan lentamente 2 horas, sin remover con cuchara: mueve la olla por las asas de vez en cuando. Las fabes tienen que estar siempre cubiertas; si hace falta, añade agua fría poco a poco."
+  },
+  {
+   "t": "Azafrán y sal",
+   "min": "30 min",
+   "txt": "Añade el azafrán, prueba y rectifica de sal. Guisa 30 minutos más. Las fabes tienen que quedar enteras y mantecosas por dentro; si aún están firmes, déjalas un rato más. Prueba otra vez la sal."
+  },
+  {
+   "t": "Reposar y servir",
+   "min": "1 h",
+   "txt": "Retira el perejil, la cebolla y el ajo, y deja la fabada 1 hora en reposo, fuera del fuego. Corta el chorizo, la morcilla, el lacón y la panceta en trozos y sírvelos con las fabes, bien calientes."
+  }
+ ],
+ "claves": [
+  "Fuego mínimo y la olla quieta: con un hervor fuerte durante el guiso las fabes se despellejan y se rompen. Se mueve la olla, no se mete la cuchara.",
+  "Las fabes, siempre cubiertas de líquido. El agua que se añade va fría y en poca cantidad.",
+  "La sal, al final: el lacón, la panceta y los embutidos sueltan la suya y no se sabe cuánta hasta probar.",
+  "El reposo cuenta como parte de la receta: el caldo se traba y el sabor se asienta. De un día para otro está mejor.",
+  "Las alubias secas no se comen poco hechas: crudas o a medio cocer tienen una lectina que sienta mal y que solo se destruye con un hervor de verdad. Por eso la olla tiene que hervir con fuerza al principio antes de bajar el fuego, y las fabes quedar tiernas del todo.",
+  "Las sobras, enfriadas pronto y a la nevera antes de dos horas; aguantan 2–3 días. Al recalentar, que vuelva a hervir, despacio y moviendo la olla."
+ ],
+ "fuente": [
+  "«Las 1.150 recetas definitivas», Martín Berasategui (Fabada asturiana)"
+ ]
+},
+{
+ "id": "patatas-a-la-riojana",
+ "titulo": "Patatas a la riojana",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "España",
+ "tipo": "verduras",
+ "tags": [
+  "receta",
+  "españa",
+  "verduras",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Guiso de patatas con chorizo: un sofrito de cebolla y pimiento verde, ajo, laurel, pimentón y una guindilla, y las patatas cascadas, no cortadas, para que suelten almidón y engorden el caldo. Queda caldoso, de cuchara, con el color y el sabor del chorizo y un punto picante.",
+  "Con 1 kg de patatas y dos chorizos sale un plato único para cuatro."
+ ],
+ "ing": [
+  {
+   "cant": "1000 g",
+   "txt": "patata",
+   "nota": "nueva"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "chorizo",
+   "nota": "de guisar; en rodajas"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "cebolla",
+   "nota": "picada"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "pimiento verde",
+   "nota": "picado"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "dientes de ajo",
+   "nota": "picados finos"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "hojas de laurel",
+   "nota": ""
+  },
+  {
+   "cant": "1 ×",
+   "txt": "guindilla",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "Pimentón dulce",
+   "nota": "al gusto"
+  },
+  {
+   "cant": "",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "un poco, para el sofrito"
+  },
+  {
+   "cant": "",
+   "txt": "agua",
+   "nota": "la justa para cubrir"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Sofrito",
+   "min": "",
+   "txt": "Pica la cebolla y el pimiento verde y póchalos en una cazuela amplia con un poco de aceite, a fuego medio. Cuando estén un poco dorados, añade los ajos picados finos y el laurel. Sazona."
+  },
+  {
+   "t": "Cascar las patatas",
+   "min": "",
+   "txt": "Pela las patatas y rómpelas en trozos de bocado: mete el cuchillo hasta la mitad y arranca el trozo girando la hoja, de forma que haga «clac». Corta los chorizos en rodajas."
+  },
+  {
+   "t": "Guisar",
+   "min": "40 min",
+   "txt": "Añade las patatas y el chorizo al sofrito. Cubre con agua, pon un poco de sal, la guindilla y el pimentón, y deja cocer 40 minutos a fuego no muy vivo, hasta que la patata esté tierna y el caldo trabado."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Prueba de sal, retira el laurel y la guindilla y sirve caliente, en plato hondo."
+  }
+ ],
+ "claves": [
+  "La patata se casca, no se corta: la rotura irregular suelta almidón y es lo que espesa el caldo sin harina.",
+  "El agua, solo hasta cubrir. Con demasiada queda una sopa; si al final está muy líquido, aplasta un par de trozos de patata contra la cazuela y dale un hervor.",
+  "Fuego tranquilo: con un hervor fuerte la patata se deshace por fuera antes de hacerse por dentro.",
+  "Poca sal al principio, porque el chorizo aporta la suya, y la guindilla entera, para poder retirarla.",
+  "Las sobras, a la nevera antes de dos horas y gastadas en 2–3 días, recalentadas hasta que hiervan. Al día siguiente el caldo está más espeso: se aligera con un poco de agua."
+ ],
+ "fuente": [
+  "«Gran recetario. Legumbres, verduras y hortalizas», Karlos Arguiñano (Patatas a la riojana)"
+ ]
+},
+{
+ "id": "cuscus-siete-verduras",
+ "titulo": "Cuscús de siete verduras",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "Marruecos",
+ "tipo": "carnes",
+ "tags": [
+  "receta",
+  "marruecos",
+  "carnes",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "El cuscús de los viernes en Marruecos: sémola hecha al vapor en dos tandas sobre el caldo en el que se cuecen el cordero, los garbanzos y las verduras. Las siete clásicas son zanahoria, calabacín, col, calabaza, nabo, habas y tomate (aquí va sin calabaza), pero se cambia según la temporada: berenjena, patata o boniato también valen. La sémola es la normal, fina o mediana, no la precocida; se moja, se cuece al vapor, se vuelve a mojar y se cuece otra vez, y así queda suelta y esponjosa. Se sirve en una fuente, con la sémola en montaña, la carne arriba, las verduras alrededor y el caldo aparte. Los garbanzos se ponen en remojo la víspera."
+ ],
+ "ing": [
+  {
+   "cant": "335 g",
+   "txt": "sémola de cuscús",
+   "nota": "fina o mediana; no precocida. La de tienda marroquí: la de supermercado casi siempre es precocida"
+  },
+  {
+   "cant": "4 g",
+   "txt": "sal",
+   "nota": "para la sémola; y más para el caldo, al gusto"
+  },
+  {
+   "cant": "40 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": "10 ml para la sémola y 30 ml para el caldo"
+  },
+  {
+   "cant": "60 g",
+   "txt": "mantequilla",
+   "nota": "sin sal; 20 g derretida para la sémola y 40 g para el caldo"
+  },
+  {
+   "cant": "65 g",
+   "txt": "garbanzos secos",
+   "nota": "en remojo desde la víspera, con una pizca de bicarbonato"
+  },
+  {
+   "cant": "",
+   "txt": "bicarbonato",
+   "nota": "una pizca, para el remojo"
+  },
+  {
+   "cant": "335 g",
+   "txt": "cordero sin hueso",
+   "nota": "cuello o carne del jarrete, en trozos grandes"
+  },
+  {
+   "cant": "",
+   "txt": "Hebras de azafrán",
+   "nota": "un buen pellizco"
+  },
+  {
+   "cant": "200 g",
+   "txt": "cebolla",
+   "nota": "en cuartos"
+  },
+  {
+   "cant": "265 g",
+   "txt": "tomate troceado en conserva",
+   "nota": ""
+  },
+  {
+   "cant": "1,5 g",
+   "txt": "pimienta negra molida",
+   "nota": "unos dos tercios de cucharadita"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "col picuda",
+   "nota": "pequeña; sin las hojas de fuera y en cuartos"
+  },
+  {
+   "cant": "100 g",
+   "txt": "zanahoria",
+   "nota": "pequeñas y enteras, o en trozos largos"
+  },
+  {
+   "cant": "100 g",
+   "txt": "Calabacín",
+   "nota": "pequeños y enteros, o en trozos largos"
+  },
+  {
+   "cant": "100 g",
+   "txt": "nabo",
+   "nota": "pequeños y enteros, o en cuartos"
+  },
+  {
+   "cant": "100 g",
+   "txt": "habas",
+   "nota": "congeladas, con su piel"
+  },
+  {
+   "cant": "",
+   "txt": "perejil",
+   "nota": "unas ramas, picado fino"
+  },
+  {
+   "cant": "",
+   "txt": "cilantro",
+   "nota": "unas ramas, picado fino"
+  },
+  {
+   "cant": "35 g",
+   "txt": "pasas sultanas",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "guindilla seca",
+   "nota": "en copos, una pizca o al gusto"
+  },
+  {
+   "cant": "",
+   "txt": "harissa",
+   "nota": "para servir, aparte"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Remojo",
+   "min": "12 h",
+   "txt": "La víspera, pon los garbanzos en agua abundante con una pizca de bicarbonato. Si hace calor en la cocina, en la nevera."
+  },
+  {
+   "t": "Mojar la sémola",
+   "min": "",
+   "txt": "Pon la sémola en una fuente ancha y baja. Disuelve los 4 g de sal en 105 ml de agua y ve rociando la sémola con la mano, poco a poco, mientras la peinas con los dedos para que absorba el agua por igual. Cuando se acabe el agua, añade 10 ml de aceite y mezcla, deshaciendo los grumos entre las manos. Pásala a la parte de arriba de la cuscusera, sin apretarla. La cuscusera es una olla de dos pisos: abajo hierve el caldo y arriba, en un recipiente con el fondo agujereado que encaja en la boca de la olla, se hace la sémola con el vapor que sube. Sin cuscusera: un colador metálico forrado con una gasa, que encaje bien en la boca de una olla honda y quede por encima del caldo, sin tocarlo. La sémola espera así mientras se hace el caldo."
+  },
+  {
+   "t": "Caldo",
+   "min": "45 min",
+   "txt": "Escurre y enjuaga los garbanzos y ponlos en la parte de abajo de la cuscusera con el cordero, el azafrán, la cebolla, el tomate, 1 litro de agua, la pimienta y sal. Lleva a ebullición y cuece 45 minutos, o hasta que la carne y los garbanzos estén tiernos; si el caldo baja mucho, repón agua caliente. Añade entonces 30 ml de aceite y 40 g de mantequilla."
+  },
+  {
+   "t": "Primer vapor",
+   "min": "15 min",
+   "txt": "Con el caldo hirviendo, encaja encima la parte de arriba con la sémola, tapa y deja que se haga al vapor 15 minutos."
+  },
+  {
+   "t": "Trabajar la sémola",
+   "min": "",
+   "txt": "Retira la parte de arriba y tapa la olla para que la carne siga cociendo. Vuelca la sémola en la fuente y rocíala con otros 105 ml de agua, removiendo con una cuchara de madera porque quema. Cuando haya absorbido el agua y no queden grumos, mezcla 20 g de mantequilla derretida. Tapa la fuente y deja que se hinche mientras sigues."
+  },
+  {
+   "t": "Col",
+   "min": "15 min",
+   "txt": "Echa la col al caldo y cuece 15 minutos."
+  },
+  {
+   "t": "Verduras y segundo vapor",
+   "min": "15 min",
+   "txt": "Añade al caldo las zanahorias, los calabacines, los nabos, las habas, el perejil, el cilantro, las pasas y la guindilla. Devuelve la sémola a la parte de arriba, ponla sobre el caldo y déjala al vapor, esta vez sin tapar, 15 minutos o hasta que la carne y las verduras estén tiernas. Prueba el caldo de sal."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Amontona la sémola en una fuente grande y poco honda, en forma de pirámide, y aplana la punta. La carne va arriba y las verduras alrededor, apoyadas en los lados. El caldo, en una salsera, y la harissa aparte para quien lo quiera picante."
+  }
+ ],
+ "claves": [
+  "El agua se añade a la sémola en dos veces y poco a poco: primero en frío, antes del primer vapor, y otra vez en caliente, entre los dos vapores. Hay que deshacer todos los grumos cada vez.",
+  "Dos vapores bastan para que quede esponjosa. La sémola precocida, que solo se hidrata con agua hirviendo, es más cómoda pero nunca queda igual de suelta.",
+  "La parte de arriba no debe tocar el caldo: la sémola se hace con el vapor, no hervida.",
+  "Las verduras entran por orden de dureza y no se pasan: tienen que llegar enteras a la fuente.",
+  "Los garbanzos secos van siempre remojados y cocidos hasta que estén tiernos del todo; el bicarbonato del remojo acorta la cocción. Si después de los tiempos indicados siguen duros, alarga el caldo antes de echar las verduras.",
+  "Las sobras, a la nevera en menos de 2 horas, con la sémola y el caldo por separado; se recalientan hasta que hiervan (el caldo) o humeen (la sémola, al vapor)."
+ ],
+ "fuente": [
+  "«Feast: Food of the Islamic World», Anissa Helou (Couscous with Seven Vegetables / Kseksû bidawi)"
+ ]
+},
+{
+ "id": "harira",
+ "titulo": "Harira",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "Marruecos",
+ "tipo": "caldos-y-sopas",
+ "tags": [
+  "receta",
+  "marruecos",
+  "caldos-y-sopas",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Sopa marroquí de legumbres, con poca carne, pocas verduras y muchas hierbas y especias: garbanzos, lentejas, cordero o ternera, tomate, apio, jengibre, canela y azafrán. Lo que la distingue es el final: se liga con harina desleída en agua, que le da una textura aterciopelada, y se termina con limón, cilantro y perejil. Es la sopa con la que se rompe el ayuno cada tarde de Ramadán, servida con cuartos de limón y acompañada de dátiles y dulces de miel; fuera de esas fechas es cena de plato único. Los garbanzos se ponen en remojo la víspera."
+ ],
+ "ing": [
+  {
+   "cant": "80 g",
+   "txt": "garbanzos secos",
+   "nota": "en remojo desde la víspera"
+  },
+  {
+   "cant": "180 g",
+   "txt": "cordero sin hueso",
+   "nota": "paletilla o cuello; o ternera. En dados de algo más de 1 cm"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "hueso de caña",
+   "nota": "opcional; lavado"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "cebolla",
+   "nota": "grande, picada gruesa"
+  },
+  {
+   "cant": "60 g",
+   "txt": "lentejas castellanas",
+   "nota": "o pardinas; enjuagadas"
+  },
+  {
+   "cant": "180 g",
+   "txt": "tomate maduro",
+   "nota": "pelado y picado"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "apio",
+   "nota": "tallos, en dados, con algunas hojas"
+  },
+  {
+   "cant": "6 g",
+   "txt": "concentrado de tomate",
+   "nota": "una cucharadita colmada"
+  },
+  {
+   "cant": "1 g",
+   "txt": "pimienta negra molida",
+   "nota": "media cucharadita escasa"
+  },
+  {
+   "cant": "1 g",
+   "txt": "jengibre molido",
+   "nota": "media cucharadita escasa"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "Rama de canela",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "Hebras de azafrán",
+   "nota": "un pellizco; o media cucharadita escasa de cúrcuma"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "15 g",
+   "txt": "harina de trigo",
+   "nota": "2 cucharadas"
+  },
+  {
+   "cant": "55 g",
+   "txt": "fideos cabello de ángel",
+   "nota": "opcional; rotos con la mano. O pasta pequeña de sopa, tipo lengua de pájaro"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "limón",
+   "nota": "el zumo de medio para la sopa y el resto en cuartos, para servir"
+  },
+  {
+   "cant": "",
+   "txt": "cilantro",
+   "nota": "picado, unas 5 cucharadas"
+  },
+  {
+   "cant": "",
+   "txt": "perejil",
+   "nota": "picado, unas 2 cucharadas"
+  },
+  {
+   "cant": "",
+   "txt": "dátiles",
+   "nota": "opcional, para acompañar"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Remojo",
+   "min": "12 h",
+   "txt": "La víspera, pon los garbanzos en agua abundante. Si hace calor en la cocina, en la nevera."
+  },
+  {
+   "t": "Hueso",
+   "min": "",
+   "txt": "Si usas el hueso de caña, escáldalo unos minutos en agua hirviendo y tira esa agua."
+  },
+  {
+   "t": "Carne y garbanzos",
+   "min": "1 h",
+   "txt": "Pon en una olla grande el hueso, la carne, la cebolla y los garbanzos escurridos. Cubre con 1,25 litros de agua y lleva a ebullición. Espuma y cuece tapado, a fuego suave, 1 hora. Si has puesto hueso, sácalo, vacía el tuétano con un cuchillo y echa el tuétano a la sopa; el hueso se tira."
+  },
+  {
+   "t": "Lentejas y especias",
+   "min": "15 min",
+   "txt": "Añade las lentejas, el tomate, el apio, el concentrado de tomate, la pimienta, el jengibre, la canela y el azafrán. Cuece 15 minutos más, reponiendo agua si baja el nivel. La sal, cuando las lentejas empiecen a ablandarse."
+  },
+  {
+   "t": "Ligazón",
+   "min": "10 min",
+   "txt": "Mientras, pon la harina en un cazo y añade 215 ml de agua fría, poco a poco y batiendo fuerte con una cuchara de madera para que no haga grumos. Ponlo a fuego medio y remueve sin parar hasta que espese; después déjalo cocer 10 minutos al mínimo, removiendo a menudo para que no se pegue."
+  },
+  {
+   "t": "Ligar",
+   "min": "",
+   "txt": "Vierte la ligazón en la sopa, removiendo con energía, y cuece unos minutos hasta que la sopa quede ligera y cremosa."
+  },
+  {
+   "t": "Pasta y hierbas",
+   "min": "10 min",
+   "txt": "Antes de echar la pasta, prueba los garbanzos y las lentejas: si aún están duros, sigue cociendo hasta que estén tiernos. Echa entonces los fideos, el zumo de medio limón, el cilantro y el perejil, y cuece unos 10 minutos más; si la pasta es cabello de ángel, que se hace en mucho menos, échala al final según el tiempo del paquete. Rectifica de sal."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Muy caliente, con cuartos de limón para exprimir en el plato y, si se quiere, dátiles."
+  }
+ ],
+ "claves": [
+  "La ligazón de harina se cuece aparte antes de echarla: así no sabe a harina cruda ni hace grumos. Se vierte despacio y removiendo.",
+  "La sal entra cuando las lentejas ya empiezan a ablandarse, no al principio.",
+  "La sopa se puede hacer con mucha antelación, pero la pasta se añade solo 10–15 minutos antes de servir: si espera en la sopa, se hincha y se deshace.",
+  "Los garbanzos secos van siempre remojados y cocidos hasta que estén tiernos del todo; si son viejos o el agua es dura pueden necesitar más de la hora indicada. Alarga esa primera cocción antes de añadir las lentejas.",
+  "Las sobras, a la nevera en menos de 2 horas y recalentadas hasta que hiervan. Al enfriarse espesa: se aligera con un poco de agua."
+ ],
+ "fuente": [
+  "«Arabesque», Claudia Roden (Chickpea and Lentil Soup / Harira)"
+ ]
+},
+{
+ "id": "tajin-pollo-limon",
+ "titulo": "Tajín de pollo con limón",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "Marruecos",
+ "tipo": "carnes",
+ "tags": [
+  "receta",
+  "marruecos",
+  "carnes",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "El guiso de pollo más conocido de Marruecos: pollo troceado, cocido despacio con cebolla rallada, ajo, azafrán y jengibre, y terminado con piel de limón confitado en sal, aceitunas, cilantro y perejil. La salsa se reduce al final hasta quedar espesa y untuosa. Se hace en una cazuela ancha, donde quepan los trozos en una sola capa, y se come con pan. El limón confitado se compra hecho o se prepara en casa, pero tarda alrededor de un mes en estar listo."
+ ],
+ "ing": [
+  {
+   "cant": "45 ml",
+   "txt": "aceite de oliva virgen extra",
+   "nota": ""
+  },
+  {
+   "cant": "2 ×",
+   "txt": "cebolla",
+   "nota": "rallada o picada muy fina"
+  },
+  {
+   "cant": "3 ×",
+   "txt": "dientes de ajo",
+   "nota": "2 o 3, machacados"
+  },
+  {
+   "cant": "",
+   "txt": "Hebras de azafrán",
+   "nota": "media cucharadita, machacadas; o azafrán molido"
+  },
+  {
+   "cant": "",
+   "txt": "jengibre molido",
+   "nota": "entre un cuarto y media cucharadita"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "pollo",
+   "nota": "entero, cortado en 6 u 8 trozos"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "pimienta negra molida",
+   "nota": ""
+  },
+  {
+   "cant": "300 ml",
+   "txt": "agua",
+   "nota": "y algo más si se seca"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "limón",
+   "nota": "el zumo de medio"
+  },
+  {
+   "cant": "",
+   "txt": "cilantro",
+   "nota": "picado, 2 cucharadas"
+  },
+  {
+   "cant": "",
+   "txt": "perejil",
+   "nota": "picado, 2 cucharadas"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "limón confitado en sal",
+   "nota": "grande, o 2 pequeños; solo la piel. Se vende también como limón encurtido o en salmuera"
+  },
+  {
+   "cant": "16 ×",
+   "txt": "aceitunas verdes o moradas",
+   "nota": "de 12 a 16; pueden ir con hueso"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Limón y aceitunas",
+   "min": "",
+   "txt": "Saca la pulpa del limón confitado y tírala; enjuaga la piel bajo el grifo para quitarle la sal y córtala en cuartos o en tiras. Prueba las aceitunas: si están muy saladas, déjalas en agua hasta 1 hora, cambiándola dos veces."
+  },
+  {
+   "t": "Sofrito",
+   "min": "",
+   "txt": "En una cazuela ancha o una sartén de fondo grueso donde quepa el pollo en una capa, calienta el aceite y rehoga la cebolla a fuego suave, removiendo, hasta que se ablande. Añade el ajo, el azafrán y el jengibre y mezcla."
+  },
+  {
+   "t": "Pollo",
+   "min": "15 min",
+   "txt": "Pon los trozos de pollo, salpimienta y vierte los 300 ml de agua. Lleva a ebullición, baja el fuego y cuece tapado, a hervor suave, dándoles la vuelta varias veces y añadiendo un poco de agua si se seca. A los 15 minutos, saca las pechugas y resérvalas."
+  },
+  {
+   "t": "Muslos",
+   "min": "25 min",
+   "txt": "Sigue cociendo el resto de los trozos, tapado, unos 25 minutos más. Comprueba que los muslos están hechos (el jugo sale transparente al pincharlos junto al hueso) y devuelve entonces las pechugas a la cazuela, con el jugo que hayan soltado."
+  },
+  {
+   "t": "Final",
+   "min": "5–10 min",
+   "txt": "Añade a la salsa el zumo de medio limón, el cilantro, el perejil, la piel de limón confitado y las aceitunas. Cuece destapado de 5 a 10 minutos, hasta que la salsa reduzca y quede espesa y untuosa. Si queda demasiado líquido, saca el pollo, reduce la salsa sola y devuélvelo para calentarlo. Las pechugas, que salieron a los 15 minutos, tienen que acabar de hacerse en este rato: comprueba la más gruesa antes de servir."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "En una fuente, con la salsa, las aceitunas y la piel de limón por encima del pollo, y pan para mojar."
+  }
+ ],
+ "claves": [
+  "Las pechugas se hacen antes que los muslos: sacarlas a los 15 minutos y devolverlas al final evita que se sequen.",
+  "La cebolla se ablanda sin dorarse, y es la que da cuerpo a la salsa al deshacerse.",
+  "Del limón confitado se usa solo la piel, enjuagada. Con ella y las aceitunas el guiso ya lleva mucha sal: sala poco al principio y rectifica al final.",
+  "La salsa tiene que acabar corta y espesa, no caldosa: se reduce destapada.",
+  "El pollo tiene que quedar hecho por dentro: sin carne rosada junto al hueso y con el jugo transparente; con termómetro, 74 °C en el centro de la pieza más gruesa. Si los trozos son grandes, alarga la cocción.",
+  "Limón confitado casero: limones sin encerar cortados en cuartos sin llegar a separarlos, rellenos de sal, apretados en un bote esterilizado y cubiertos del todo a los 3–4 días con zumo de limón; al menos un mes en sitio fresco."
+ ],
+ "fuente": [
+  "«Arabesque», Claudia Roden (Tagine of Chicken with Preserved Lemon and Olives / Tagine djaj bi zaytoun wal hamid; y «About Preserved Lemons»)"
+ ]
+},
+{
+ "id": "falafel",
+ "titulo": "Falafel",
+ "sub": "",
+ "sale": "4 raciones",
+ "pais": "",
+ "tipo": "legumbres-y-tofu",
+ "tags": [
+  "receta",
+  "legumbres-y-tofu",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Bolas fritas de garbanzo seco, remojado y triturado en crudo con cebolla, ajo, perejil y cilantro, y sazonado con comino y cilantro molido. El garbanzo no se cuece antes, ni vale el cocido o de bote: se hace en la fritura, y por eso el falafel queda crujiente por fuera y ligero por dentro. Salen entre 30 y 40 piezas, según el tamaño. Se comen recién fritas, con pan de pita, salsa de tahini, verduras y encurtidos. Los garbanzos se ponen en remojo la víspera."
+ ],
+ "ing": [
+  {
+   "cant": "250 g",
+   "txt": "garbanzos secos",
+   "nota": "crudos: no valen cocidos ni de bote. En remojo desde la víspera y escurridos"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "cebolla",
+   "nota": "pelada y en trozos"
+  },
+  {
+   "cant": "2 ×",
+   "txt": "dientes de ajo",
+   "nota": "pequeños"
+  },
+  {
+   "cant": "",
+   "txt": "perejil",
+   "nota": "picado, 2 cucharadas"
+  },
+  {
+   "cant": "",
+   "txt": "cilantro",
+   "nota": "picado, 2 cucharadas"
+  },
+  {
+   "cant": "1 ×",
+   "txt": "chile rojo o verde",
+   "nota": "fresco; opcional"
+  },
+  {
+   "cant": "2 g",
+   "txt": "Comino molido",
+   "nota": "1 cucharadita"
+  },
+  {
+   "cant": "2 g",
+   "txt": "cilantro molido",
+   "nota": "1 cucharadita"
+  },
+  {
+   "cant": "6 g",
+   "txt": "sal",
+   "nota": "1 cucharadita"
+  },
+  {
+   "cant": "4 g",
+   "txt": "levadura química",
+   "nota": "1 cucharadita; es el polvo de hornear de repostería, no levadura de panadería. Se añade justo antes de freír"
+  },
+  {
+   "cant": "",
+   "txt": "aceite vegetal",
+   "nota": "para freír, 5–7 cm de fondo"
+  },
+  {
+   "cant": "",
+   "txt": "pan de pita",
+   "nota": "para servir"
+  },
+  {
+   "cant": "",
+   "txt": "salsa de tahini",
+   "nota": "para servir; tahini batido con zumo de limón, yogur, agua y sal"
+  },
+  {
+   "cant": "",
+   "txt": "verduras y encurtidos",
+   "nota": "para servir"
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Remojo",
+   "min": "12 h",
+   "txt": "La víspera, pon los garbanzos en agua abundante, que doblan de tamaño. En la nevera, porque después no se cuecen en agua. Escúrrelos bien."
+  },
+  {
+   "t": "Triturar",
+   "min": "",
+   "txt": "Tritura en el robot la cebolla, el ajo, el perejil, el cilantro y el chile hasta que queden picados finos. Añade los garbanzos escurridos y sigue triturando, parando para bajar lo que se pega a las paredes, hasta tener una pasta gruesa que se una al apretarla: más granulosa que un hummus."
+  },
+  {
+   "t": "Sazonar",
+   "min": "",
+   "txt": "Pasa la pasta a un bol y mezcla bien el comino, el cilantro molido y la sal. Si no se fríe enseguida, se guarda tapada en la nevera."
+  },
+  {
+   "t": "Aceite",
+   "min": "",
+   "txt": "Pon 5–7 cm de aceite en un wok o en una olla honda, sin pasar de la mitad de su altura, y caliéntalo a fuego medio-alto hasta 180 °C. Sin termómetro: un pellizco de masa tiene que burbujear enseguida y subir a la superficie."
+  },
+  {
+   "t": "Formar",
+   "min": "",
+   "txt": "Mientras se calienta, espolvorea la levadura química sobre la masa y mezcla bien. Forma las piezas con un molde de falafel o, a mano, en bolas del tamaño de una nuez, apenas aplastadas entre las palmas."
+  },
+  {
+   "t": "Freír",
+   "min": "5 min",
+   "txt": "Echa las bolas al aceite de una en una y por tandas, sin llenarlo, y fríelas unos 5 minutos, hasta que tengan un dorado oscuro. Sácalas con una espumadera a papel de cocina."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Calientes, con pan de pita, salsa de tahini, verduras y encurtidos."
+  }
+ ],
+ "claves": [
+  "El garbanzo va remojado pero crudo. Con garbanzo cocido o de bote la masa queda húmeda y pastosa y se deshace en el aceite.",
+  "La pasta, gruesa: si se tritura hasta dejarla fina, el falafel sale denso en vez de ligero.",
+  "La levadura química entra en el último momento, justo antes de formar y freír.",
+  "Aceite a 180 °C y pocas piezas cada vez, para que no baje la temperatura: más frío, absorben aceite y se rompen; más caliente, se queman por fuera con el centro crudo. La masa es legumbre cruda: no se prueba sin freír, y cada pieza tiene que quedar hecha hasta el centro; abre una de la primera tanda para comprobarlo.",
+  "Con el aceite: recipiente hondo, lleno como mucho hasta la mitad; las piezas se dejan caer cerca de la superficie para no salpicar, y nunca se echa agua a un aceite que arde: se tapa y se apaga el fuego.",
+  "La masa sin levadura aguanta un par de días en la nevera, o un par de meses congelada."
+ ],
+ "fuente": [
+  "«The Palestinian Table», Reem Kassis (Falafel)"
+ ]
+}
+];
 // Retoques a mano, por encima de todo lo demás: títulos sin redundancias («Cottage pie», no «Cottage pie de ternera…») y cambios de texto.
 // `texto` son pares [lo que pone, lo que debe poner], y se aplican a intro, pasos y claves.
 const RETOQUES = {
@@ -698,7 +3223,329 @@ const retocar = r => { retocarSeg(r); const t = RETOQUES[r.id]; if (!t) return r
   for (const [a, b] of t.texto || []) for (const k of ["intro", "pasos", "claves"]) r[k] = JSON.parse(JSON.stringify(r[k]).split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)));
   return r; };
 const limpiar = r => { const l = LIMPIAS[r.id]; if (!l) return retocar(r); if (l.titulo) r.titulo = l.titulo; for (const k of ["intro", "ing", "pasos", "claves", "uso"]) if (Array.isArray(l[k])) r[k] = l[k]; r.explica = l.explica || null; r.historia = l.historia || ""; r.tradicional = l.tradicional || null; return retocar(r); };
-export const recetas = [...BASE.filter(b => b.id.startsWith("b-r-") || (b.id.startsWith("b-t-") && /#receta\b/.test(b.texto))).map(trocear), ...PROPUESTAS].map(limpiar).sort(porTitulo);
+// Repaso del 28-dic-2026, receta por receta: `seg` son pares [texto que hay, texto que debe haber] sobre la receta entera (también sus maneras);
+// `ingMas`, ingredientes que faltaban en la lista; `fuente` es el libro con el que se ha contrastado, y quita la marca de «por contrastar».
+const REPASO = {
+ "arroz-glutinoso": {
+  "seg": [
+   [
+    "Vapor 12–15 minutos.",
+    "Vapor 15 minutos (20 si el remojo ha sido de solo 4 horas)."
+   ],
+   [
+    "y otros 10 minutos",
+    "y otros 10–15 minutos"
+   ]
+  ],
+  "fuente": [
+   "«The Simple Art of Rice», JJ Johnson y Danica Novgorodoff (Laotian Sticky Rice)"
+  ]
+ },
+ "khao-khua": {
+  "seg": [
+   [
+    "Muélelo grueso",
+    "Déjalo enfriar y muélelo grueso"
+   ]
+  ],
+  "fuente": [
+   "«The Science of Spice», Stuart Farrimond (Khao kua)"
+  ]
+ },
+ "khao-khluk-kapi": {
+  "seg": [
+   [
+    "(guardado como mucho 2 horas después de cocerlo; AESAN)",
+    "(metido en la nevera antes de 2 horas desde que se coció; AESAN)"
+   ]
+  ]
+ },
+ "prik-pon": {
+  "seg": [
+   [
+    "Deja la mitad gruesa, en el mortero.",
+    "Machaca la mitad en el mortero y déjala gruesa, en copos."
+   ]
+  ]
+ },
+ "curry-verde-tailandes": {
+  "seg": [
+   [
+    "Prueba la salsa antes de meter el pollo, que luego ya no hay vuelta atrás.",
+    "La cantidad de pasta se decide antes de meter el pollo: la que se añada después ya no se fríe y sabe a cruda."
+   ]
+  ],
+  "fuente": [
+   "«Take One Fish», Josh Niland (Spanish mackerel green curry)",
+   "«From Scratch», Michael Ruhlman (Thai Green Curry)"
+  ]
+ },
+ "nam-tok-lengua": {
+  "seg": [
+   [
+    "Pélala en caliente y enfríala.",
+    "Pélala en caliente y enfríala en su líquido de cocción, en la nevera antes de 2 horas."
+   ]
+  ]
+ },
+ "nam-tok-jugoso-neng": {
+  "seg": [
+   [
+    "El khao khua al final, y a la mesa enseguida.",
+    "El khao khua, la cebolla morada y la menta al final, y a la mesa enseguida, con la judía larga cruda al lado."
+   ]
+  ]
+ },
+ "nam-tok-magret": {
+  "seg": [
+   [
+    "; el atún, no",
+    ""
+   ]
+  ]
+ },
+ "palometa-nigiri-aburi": {
+  "seg": [
+   [
+    "El soplete solo tuesta la superficie: no basta: hace falta",
+    "El soplete solo tuesta la superficie y no basta: hace falta"
+   ]
+  ],
+  "fuente": [
+   "«A Visual Guide to Sushi-Making at Home», Hiro Sone y Lissa Doumani (cómo cortar el pescado para nigiri, cómo formar el nigiri-zushi, soplete sobre la piel)",
+   "AESAN: recomendaciones sobre anisakis",
+   "Reglamento (CE) 853/2004, modificado por el Reglamento (UE) 1276/2011: congelación de pescado para consumo en crudo"
+  ]
+ },
+ "tortilla-bacalao": {
+  "seg": [
+   [
+    "Fuego fuerte y menos de dos minutos en total.",
+    "Fuego fuerte y menos de dos minutos y medio en total."
+   ],
+   [
+    "Hay cinco maneras con el interruptor de arriba. Dos propias: con cebolla, la clásica, dulce; y con ajetes, sin cebolla ni pimiento, más verde y con más bacalao. Y tres de cocineros, tal como las dan ellos, para comparar: cambian la verdura, cuánto bacalao lleva cada huevo, cómo se prepara el bacalao y si se le da la vuelta o se dobla. Muchas sidrerías pochan también un pimiento verde con la cebolla; esta va solo con cebolla.",
+    "Hay cinco maneras en el interruptor de arriba: dos propias y tres de libro o de cocinero, tal como las dan ellos. La tabla «Comparar las 5 maneras» las pone lado a lado."
+   ]
+  ]
+ },
+ "anchoas-salazon": {
+  "seg": [
+   [
+    "a -20 °C al menos 5 días",
+    "a −15 °C o menos al menos 4 días"
+   ],
+   [
+    "compra el bocarte ya congelado.",
+    "compra el bocarte ya congelado. Descongélalo en la nevera antes de descabezarlo."
+   ],
+   [
+    "Si es muy magro, la anchoa",
+    "Si el bocarte es muy magro, la anchoa"
+   ]
+  ]
+ },
+ "cottage-pie-ternera-deshilachada": {
+  "seg": [
+   [
+    "o otra grasa",
+    "u otra grasa"
+   ]
+  ]
+ },
+ "lengua-sous-vide-glaseada": {
+  "seg": [
+   [
+    "horas, en 1–2 días, y se recalienta",
+    "horas; se come en 1–2 días y se recalienta"
+   ]
+  ]
+ },
+ "palometa-nigiri-yubiki": {
+  "seg": [
+   [
+    "El agua hirviendo solo toca la piel: no basta: hace falta",
+    "El agua hirviendo solo toca la piel y no basta: hace falta"
+   ],
+   [
+    "se escalda la piel con agua hirviendo y se corta en hielo, para",
+    "se escalda la piel con agua hirviendo y se enfría enseguida en agua con hielo, para"
+   ]
+  ],
+  "ingMas": [
+   {
+    "cant": "",
+    "txt": "sal fina",
+    "nota": "un poco, para la piel antes de escaldar"
+   }
+  ]
+ },
+ "nukadoko": {
+  "seg": [
+   [
+    "Entierra dentro el kombu, las guindillas y el ajo.",
+    "Entierra dentro el kombu, las guindillas y el ajo, y lo opcional si lo usas: el jengibre, la piel de limón y la mostaza en polvo, esta bien mezclada con el salvado."
+   ]
+  ]
+ },
+ "picantones-rellenos": {
+  "seg": [
+   [
+    "con termómetro hasta 72 °C",
+    "con termómetro hasta 74 °C"
+   ],
+   [
+    "debajo de la fuente absorben",
+    "en la fuente, debajo de los picantones, absorben"
+   ]
+  ]
+ },
+ "salsa-macha": {
+  "seg": [
+   [
+    "La salsa macha de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Es una versión triturada",
+    "Es una versión triturada"
+   ],
+   [
+    "con trozos, que Stupak conoció en Veracruz, y aguanta",
+    "con trozos de Veracruz, y aguanta"
+   ],
+   [
+    "Stupak dice que sabe como un cruce",
+    "Sabe como un cruce"
+   ],
+   [
+    "también sale, según él: hay",
+    "también sale: hay"
+   ]
+  ],
+  "fuente": [
+   "«Tacos: Recipes and Provocations», Alex Stupak y Jordana Rothman (Salsa Macha)"
+  ]
+ },
+ "salsa-gyudon": {
+  "seg": [
+   [
+    "dashi como base líquida (3–4 veces)",
+    "dashi como base líquida (2–3 veces la soja)"
+   ]
+  ]
+ },
+ "salsa-verde-asada": {
+  "seg": [
+   [
+    "Es la «Roasted Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Él la prefiere a la cruda y a la hervida: asar",
+    "Salsa verde de tomatillo asado, pasada a gramos. Entre la cruda, la hervida y la asada, el libro se queda con esta: asar"
+   ]
+  ],
+  "fuente": [
+   "«Tacos: Recipes and Provocations», Alex Stupak y Jordana Rothman (Roasted Salsa Verde)"
+  ]
+ },
+ "salsa-verde-cruda": {
+  "seg": [
+   [
+    "Es la «Raw Salsa Verde» de Alex Stupak en «Tacos: Recipes and Provocations», pasada a gramos. Mismas proporciones",
+    "Salsa verde de tomatillo crudo, pasada a gramos. Mismas proporciones"
+   ]
+  ],
+  "fuente": [
+   "«Tacos: Recipes and Provocations», Alex Stupak y Jordana Rothman (Raw Salsa Verde)"
+  ]
+ },
+ "salt-beef-brick-lane": {
+  "seg": [
+   [
+    "el mismo curado que la pastrami",
+    "el mismo curado que el pastrami"
+   ],
+   [
+    "La pastrami neoyorquina clásica",
+    "El pastrami neoyorquino clásico"
+   ]
+  ]
+ },
+ "sopa-palometa": {
+  "seg": [
+   [
+    "gotas de usukuchi, y el caldo es solo agua, kombu y sake, para que sepa a pescado. Aquí",
+    "gotas de usukuchi. Aquí"
+   ]
+  ]
+ },
+ "spaghetti-alle-vongole": {
+  "seg": [
+   [
+    "en cuanto abran (pasarse las acartona).",
+    "en cuanto abran (pasarse las acartona); las que no se abran, a la basura."
+   ]
+  ]
+ },
+ "tare-yakitori": {
+  "seg": [
+   [
+    "vuelve a la brasa a que se lacree",
+    "vuelve a la brasa a que se laquee"
+   ],
+   [
+    "no se agarra al pollo y no lacrea",
+    "no se agarra al pollo y no laquea"
+   ]
+  ]
+ },
+ "tofu-steak-tsuyu-ankake": {
+  "seg": [
+   [
+    "Sin freidora, lo más cercano",
+    "Sin freír en aceite, lo más cercano"
+   ],
+   [
+    "hasta que napa la cuchara",
+    "hasta que nape la cuchara"
+   ]
+  ]
+ },
+ "tsuyu-zaru-soba": {
+  "seg": [
+   [
+    "Sirve el tsuyu frío con cebollín picado",
+    "Sirve el tsuyu frío con la cebolleta picada"
+   ],
+   [
+    "cebollín picado (negi)",
+    "cebolleta picada (negi)"
+   ]
+  ]
+ },
+ "vinagre-frutas": {
+  "seg": [
+   [
+    "todo a un tarro ancho, tapado",
+    "la fruta, el agua y el azúcar (y la levadura, si la usas) a un tarro ancho, tapado"
+   ]
+  ]
+ },
+ "yemas-curadas-soja": {
+  "seg": [
+   [
+    "sirve para dos o tres tandas más.",
+    "sirve para dos o tres tandas más; si ha tenido yemas crudas, hiérvela antes de guardarla (mira las claves)."
+   ]
+  ]
+ },
+ "larb-khua": {
+  "seg": [
+   [
+    "Pasos de elaboración propia, a partir de los ingredientes.",
+    ""
+   ]
+  ]
+ }
+};
+const repasar = r => { const t = REPASO[r.id]; if (!t) return r; let s = JSON.stringify(r);
+  for (const [a, b] of t.seg || []) s = s.split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1));
+  r = JSON.parse(s); if (Array.isArray(r.claves)) r.claves = r.claves.filter(Boolean); if (t.ingMas) r.ing.push(...t.ingMas); if (t.fuente) { r.fuente = t.fuente; delete r.porContrastar; } return r; };
+export const recetas = [...BASE.filter(b => b.id.startsWith("b-r-") || (b.id.startsWith("b-t-") && /#receta\b/.test(b.texto))).map(trocear), ...PROPUESTAS].map(limpiar).map(repasar).sort(porTitulo);
 export const utensilios = BASE.filter(b => b.id.startsWith("b-e-")).map(trocear).sort(porTitulo);
 export const receta = id => recetas.find(r => r.id === (ALIAS[id]?.[0] || id));
 

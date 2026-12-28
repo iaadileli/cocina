@@ -48,6 +48,11 @@ export const REGLAS = [
   [/papaya/, "m-papaya"], [/mango/, "l-mango"], [/fruta/, "l-apple"], [/^verduras?\b/, "m-zanahoria"],
   // frutos secos y semillas
   [/cacahuete/, "m-cacahuete"], [/sesamo/, "m-sesamo"], [/cafe/, "h-coffee-beans"], [/matcha/, "m-matcha"],
+  // clásicos de España y de Marruecos (28-dic-2026)
+  [/jamon|lacon/, "l-ham"], [/chorizo/, "m-chorizo"], [/morcilla/, "m-morcilla"], [/cordero/, "m-cordero"], [/conejo/, "l-rabbit"], [/caracol/, "m-caracol"],
+  [/huesos? de (cana|tuetano)/, "l-bone"], [/pulpo/, "h-octopus"], [/calamar/, "m-calamar"], [/mejillon/, "m-mejillon"], [/langostino/, "l-shrimp"], [/merluza/, "l-fish"],
+  [/romero/, "m-romero"], [/garrofo/, "m-garrofo"], [/\bhabas?\b/, "m-habas"], [/\bnabos?\b/, "m-nabo"], [/datil/, "m-datil"], [/\bpasas\b/, "m-pasas"],
+  [/cuscus/, "m-cuscus"], [/harissa/, "m-pasta-curry"], [/tahini/, "m-sesamo"], [/^encurtidos/, "m-encurtidos"], [/cabezas? de ajo/, "m-ajo"],
   // carne y aves
   [/^lengua/, "m-lengua"], [/higado/, "m-higado"], [/molleja/, "m-molleja"], [/alitas?/, "m-alitas"], [/cerdo picad|carne (de \w+ )?picada/, "m-carne-picada"],
   [/manteca/, "m-manteca"], [/costilla/, "m-costillas"], [/panceta/, "l-bacon"], [/magret/, "m-magret"],

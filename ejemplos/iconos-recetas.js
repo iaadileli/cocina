@@ -40,6 +40,11 @@ export const DIBUJO = {
   "sopa-palometa": "m-r-ushiojiru", "arajiru-chicharro": "m-r-arajiru", "tororo-jiru": "m-nagaimo",
   // pastas
   "spaghetti-alle-vongole": "m-r-vongole",
+  // clásicos de España y de Marruecos (28-dic-2026)
+  "tortilla-de-patatas": "m-tortilla-patata", "paella-valenciana": "m-paella", "arroz-de-marisco": "m-r-arroz-marisco", "croquetas-de-jamon": "m-croquetas",
+  "salmorejo": "m-r-salmorejo", "pisto-manchego": "m-r-pisto", "lentejas-estofadas": "m-r-lentejas", "cocido-madrileno": "m-r-cocido", "pulpo-a-feira": "m-r-pulpo-feira",
+  "marmitako": "m-r-marmitako", "merluza-en-salsa-verde": "m-r-merluza-verde", "bacalao-al-pil-pil": "m-r-pil-pil", "pollo-al-ajillo": "m-r-pollo-ajillo",
+  "fabada-asturiana": "m-r-fabada", "patatas-a-la-riojana": "m-r-riojana", "cuscus-siete-verduras": "m-cuscus", "harira": "m-r-harira", "tajin-pollo-limon": "m-r-tajin", "falafel": "m-r-falafel",
 };
 export const POR_TIPO = { salsas: "m-r-salsa-roja", carnes: "l-beef", bases: "h-jar", bebidas: "l-glass-water", verduras: "m-zanahoria", "pescados-y-mariscos": "l-fish",
   "legumbres-y-tofu": "m-alubias", fermentos: "m-tarro-airlock", arroces: "m-arroz", huevos: "l-egg", "caldos-y-sopas": "m-caldo", pastas: "m-espagueti", "conservas-y-curados": "m-tarro-conserva" };

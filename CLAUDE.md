@@ -43,7 +43,7 @@ Va como un objeto más al final de `PROPUESTAS`, en `ejemplos/datos.js` (la list
   id: "palometa-nigiri-aburi",                  // minúsculas, sin tildes, con guiones; único
   titulo: "Nigiris de palometa en aburi",                // corto: sin paréntesis ni dos puntos, 40 letras como mucho
   sub: "", sale: "4 raciones",                  // «N raciones» → la web escala por comensales. Si es una tanda, «1 bote», «unos 500 g»…
-  pais: "Japón",                                // uno de: Tailandia, Japón, España, Italia, Reino Unido, Bélgica, China, Grecia, Perú, México (o "")
+  pais: "Japón",                                // uno de: Tailandia, Japón, España, Marruecos, Italia, Reino Unido, Bélgica, China, Grecia, Perú, México (o "")
   tipo: "pescados-y-mariscos",                  // salsas, carnes, bases, bebidas, verduras, pescados-y-mariscos, legumbres-y-tofu, fermentos, arroces, huevos, caldos-y-sopas, pastas, conservas-y-curados
   tags: ["receta", "japón", "pescados-y-mariscos", "propuesta"], uso: [],
   intro: ["Qué es el plato y cómo queda. Sin nombres de cocineros, blogs ni medios."],
