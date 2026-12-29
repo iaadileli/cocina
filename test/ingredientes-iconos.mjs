@@ -55,7 +55,7 @@ export const REGLAS = [
   [/cuscus/, "m-cuscus"], [/harissa/, "m-pasta-curry"], [/tahini/, "m-sesamo"], [/^encurtidos/, "m-encurtidos"], [/cabezas? de ajo/, "m-ajo"],
   // carne y aves
   [/^lengua/, "m-lengua"], [/higado/, "m-higado"], [/molleja/, "m-molleja"], [/alitas?/, "m-alitas"], [/cerdo picad|carne (de \w+ )?picada/, "m-carne-picada"],
-  [/manteca/, "m-manteca"], [/costilla/, "m-costillas"], [/panceta/, "l-bacon"], [/magret/, "m-magret"],
+  [/grasa de (oca|pato)/, "m-grasa-oca"], [/manteca/, "m-manteca"], [/costilla/, "m-costillas"], [/panceta/, "l-bacon"], [/magret/, "m-magret"],
   [/picanton/, "m-pollo-asado"], [/muslo|pollo/, "l-drumstick"],
   [/carne|vacuno|ternera|anojo|redondo|\bpresa\b/, "l-beef"],
   // pescado y marisco

@@ -2987,6 +2987,173 @@ const PROPUESTAS = [{
  "fuente": [
   "«The Palestinian Table», Reem Kassis (Falafel)"
  ]
+},
+{
+ "id": "galette-de-patata",
+ "titulo": "Galette de patata",
+ "sub": "",
+ "sale": "6 raciones",
+ "pais": "",
+ "tipo": "verduras",
+ "tags": [
+  "receta",
+  "verduras",
+  "propuesta"
+ ],
+ "uso": [],
+ "intro": [
+  "Torta de patata cortada en láminas casi transparentes, puestas en capas con mantequilla y tomillo y hecha al horno hasta que queda dorada por arriba y tierna por dentro. Se saca del molde y se corta en porciones. Es una guarnición: va bien con cordero.",
+  "Tiene dos maneras, y el interruptor de arriba cambia la lista y los pasos: en láminas y al horno, o rallada y en sartén, que queda crujiente por las dos caras."
+ ],
+ "ing": [
+  {
+   "cant": "5 ×",
+   "txt": "patata harinosa",
+   "nota": "medianas"
+  },
+  {
+   "cant": "90 g",
+   "txt": "mantequilla",
+   "nota": ""
+  },
+  {
+   "cant": "4 ×",
+   "txt": "tomillo fresco",
+   "nota": "ramas; solo se usan las hojas"
+  },
+  {
+   "cant": "",
+   "txt": "sal",
+   "nota": ""
+  },
+  {
+   "cant": "",
+   "txt": "pimienta negra molida",
+   "nota": ""
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Horno",
+   "min": "",
+   "txt": "Enciende el horno a 200 °C."
+  },
+  {
+   "t": "Cortar",
+   "min": "",
+   "txt": "Pela las patatas y córtalas en láminas muy finas, tanto que casi se vea a través de ellas. Con mandolina salen todas iguales: úsala con el protector puesto. Lo mejor es cortar y montar seguido. Solo si vas despacio, ve dejándolas en un bol con agua fría para que no se oscurezcan, y sécalas bien con un paño antes de montarlas."
+  },
+  {
+   "t": "Molde",
+   "min": "",
+   "txt": "Derrite la mantequilla. Pinta con ella el fondo y las paredes de un molde redondo, o de uno rectangular de bizcocho. Fórralo con papel de horno, que se pega a la mantequilla, dejando que sobresalga por dos lados: servirá para sacar la torta."
+  },
+  {
+   "t": "Capas",
+   "min": "",
+   "txt": "Cubre el fondo con una capa de láminas, píntala con mantequilla y échale sal, pimienta y unas hojas de tomillo. Sigue poniendo capas, con mantequilla, sal, pimienta y tomillo cada dos o tres, hasta acabar la patata. Vierte por encima la mantequilla que quede."
+  },
+  {
+   "t": "Hornear",
+   "min": "40–50 min",
+   "txt": "Hornea de 40 a 50 minutos, hasta que la superficie esté dorada y una brocheta atraviese las capas sin ninguna resistencia."
+  },
+  {
+   "t": "Servir",
+   "min": "",
+   "txt": "Déjala reposar unos minutos fuera del horno. Sácala tirando hacia arriba del papel por los dos lados que sobresalen, con cuidado, porque puede gotear mantequilla muy caliente, y córtala en seis porciones. Si se desmonta al cortarla, se vuelven a juntar las láminas."
+  }
+ ],
+ "claves": [
+  "El grosor de la lámina es lo que cuenta: muy fina y toda igual, para que todas se hagan a la vez y queden tiernas.",
+  "Patata harinosa, que es la que mejor resultado da. Y mejor sin pasarla por agua: el agua se lleva parte del almidón de la superficie.",
+  "La sal, la pimienta y el tomillo se reparten entre las capas, no solo por arriba: la patata del centro no coge sazón de otra manera.",
+  "La brocheta manda más que el reloj: si encuentra resistencia en el centro, le falta horno aunque esté dorada."
+ ],
+ "fuente": [
+  "«Tender», Nigel Slater (Potato cake with thyme)"
+ ],
+ "variantes": [
+  {
+   "id": "laminas",
+   "n": "En láminas, al horno"
+  },
+  {
+   "id": "rallada",
+   "n": "Rallada, en sartén",
+   "cambia": {
+    "sale": "4 raciones",
+    "intro": [
+     "Torta fina de patata rallada en hebras, hecha en sartén con grasa de oca y ajo hasta que queda dorada y crujiente por las dos caras. Se sirve caliente, recién hecha, directamente de la sartén.",
+     "Tiene dos maneras, y el interruptor de arriba cambia la lista y los pasos: en láminas y al horno, o rallada y en sartén."
+    ],
+    "ing": [
+     {
+      "cant": "500 g",
+      "txt": "patata",
+      "nota": "harinosa y seca, de las de freír"
+     },
+     {
+      "cant": "40 g",
+      "txt": "grasa de oca",
+      "nota": "unas 3 cucharadas; también vale mantequilla"
+     },
+     {
+      "cant": "4 ×",
+      "txt": "dientes de ajo",
+      "nota": "pelados"
+     },
+     {
+      "cant": "",
+      "txt": "sal",
+      "nota": ""
+     },
+     {
+      "cant": "",
+      "txt": "sal en escamas",
+      "nota": "para servir"
+     }
+    ],
+    "pasos": [
+     {
+      "t": "Rallar",
+      "min": "",
+      "txt": "Pela las patatas y rállalas finas, en hebras del grosor de un hilo de lana de tejer. A mano se puede, pero con el disco de rallar medio-fino de un robot son unos segundos. Rállalas justo antes de cocinarlas, porque se oscurecen, y no las laves."
+     },
+     {
+      "t": "A la sartén",
+      "min": "",
+      "txt": "Derrite la grasa en una sartén ancha y baja, antiadherente o de hierro bien curado, y echa la patata rallada, repartida en una capa uniforme. Échale un poco de sal. Aplasta los dientes de ajo y mételos entre las hebras, sin que toquen el fondo."
+     },
+     {
+      "t": "Primera cara",
+      "min": "15–20 min",
+      "txt": "Hazla a fuego entre bajo y medio de 15 a 20 minutos, hasta que la cara de abajo esté dorada y crujiente. Mientras se hace, ve despegando los bordes con una espátula y metiéndola cada vez más por debajo, hasta que la torta se deslice suelta por la sartén."
+     },
+     {
+      "t": "Vuelta",
+      "min": "",
+      "txt": "Si queda grasa suelta en la sartén, retírala antes. Pon encima un plato llano más ancho que la sartén, que aguante el calor, sujétalo con firmeza con un paño y da la vuelta a todo de un solo movimiento decidido, lejos del cuerpo. Desliza la torta de nuevo a la sartén y dora la otra cara al mismo fuego."
+     },
+     {
+      "t": "Servir",
+      "min": "",
+      "txt": "Cuando esté bien dorada, échale una pizca de sal en escamas y sírvela enseguida, caliente y crujiente."
+     }
+    ],
+    "claves": [
+     "Fuego entre bajo y medio y sin prisa: con el fuego fuerte se quema por fuera antes de hacerse el centro.",
+     "La patata, sin lavar: el almidón de la superficie es lo que une las hebras.",
+     "No se le da la vuelta hasta que se mueve suelta por la sartén: si aún está pegada, se rompe.",
+     "La vuelta es el momento de cuidado: la sartén lleva grasa muy caliente.",
+     "Se come al momento: al enfriarse pierde el crujiente."
+    ],
+    "fuente": [
+     "«Tender», Nigel Slater (A crisp cake of shredded potato)"
+    ]
+   }
+  }
+ ]
 }
 ];
 // Retoques a mano, por encima de todo lo demás: títulos sin redundancias («Cottage pie», no «Cottage pie de ternera…») y cambios de texto.
