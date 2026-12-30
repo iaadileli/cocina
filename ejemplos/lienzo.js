@@ -280,7 +280,7 @@ const guardarL = (id, st) => { try { localStorage.setItem("ejemplos-lienzo-" + i
 export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
   if (!document.getElementById("css-lienzo")) { const s = document.createElement("style"); s.id = "css-lienzo"; s.textContent = CSS; document.head.appendChild(s); }
   const movil = matchMedia("(max-width:760px)").matches;
-  cont.innerHTML = `<div class="nts ${movil ? "uno" : ""}"><div class="panes"></div><div class="herr" role="toolbar" aria-label="Herramientas"></div></div><input type="file" accept="image/*" hidden>`;
+  cont.innerHTML = `<div class="nts uno"><div class="panes"></div><div class="herr" role="toolbar" aria-label="Herramientas"></div></div><input type="file" accept="image/*" hidden>`;
   const raiz = cont.firstElementChild, fileIn = cont.querySelector("input[type=file]");
   const PALETA = op.colores || COLORES, tinte = c => PALETA.includes(c) ? c : PALETA[0], tinteH = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : "#f2b705";
   let modo = "mover", color = PALETA[0], activo = 0, espacio = false, pop = null, porta = null, pegarT = 0;
@@ -795,7 +795,7 @@ export function montarNotas(cont, ids, alCambiar = () => {}, op = {}) {
     const est = estrecho(), uno = raiz.classList.contains("uno"), sl = lapiz();
     const audio = rec ? `<button data-h="audio" class="rec" aria-label="Parar la grabación">${ico("pausa")}<span>${est ? "" : "Parar "}${Math.floor(rec.seg / 60)}:${String(rec.seg % 60).padStart(2, "0")}</span></button>` : b("audio", "Audio");
     const iconosB = op.iconos ? "" : `<button data-h="iconos" aria-label="Iconos" title="Iconos" aria-pressed="${!!raiz.querySelector(".pnl-ic")}">${ICO.svgIcono("m-zanahoria", 20)}<span class="tl">Iconos</span></button>`;
-    const unoB = b(uno ? "dos" : "uno", uno ? "Dos lienzos" : "Un lienzo", { cls: "solo" }), dedoB = sl ? b("dedo", "Dibujar con el dedo", { pr: sl === "dedo", cls: "solo", tit: "Con Apple Pencil el dedo solo mueve; actívalo para dibujar también con el dedo" }) : "";
+    const unoB = "", dedoB = sl ? b("dedo", "Dibujar con el dedo", { pr: sl === "dedo", cls: "solo", tit: "Con Apple Pencil el dedo solo mueve; actívalo para dibujar también con el dedo" }) : "";
     const desh = b("deshacer", "Deshacer", { cls: "solo", tit: "Deshacer (⌘Z)" }), sep = `<span class="sep"></span>`;
     if (est) { // móvil: lo de siempre a la vista y el resto en «Más» (cabe en 360 px)
       const enMas = ["resaltar", "nota", "forma", "conector"].includes(modo);

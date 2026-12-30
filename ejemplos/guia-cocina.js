@@ -168,7 +168,7 @@ export const GUIA_COCINA = {
    "sel": ".pane.activo, .pane",
    "ruta": "notas",
    "t": "El lienzo",
-   "txt": "Es la hoja donde apuntas y dibujas; el fondo lleva puntitos para guiarte. Arrastra para moverte por ella; para acercarte, gira la rueda del ratón con ⌘ pulsada (Ctrl en Windows). En el ordenador ves dos lienzos a la vez.",
+   "txt": "Es la hoja donde apuntas y dibujas; el fondo lleva puntitos para guiarte. Arrastra para moverte por ella; para acercarte, gira la rueda del ratón con ⌘ pulsada (Ctrl en Windows).",
    "txtMovil": "Es el lienzo, la hoja donde apuntas y dibujas. Arrastra con el dedo para moverte y pellizca con dos dedos para acercarte o alejarte."
   },
   "notas.nombre": {
@@ -301,17 +301,11 @@ export const GUIA_COCINA = {
    "t": "Deshacer",
    "txt": "Quita lo último que hiciste en el lienzo en el que estás. En el ordenador, también con ⌘ y la tecla Z."
   },
-  "notas.uno": {
-   "sel": "[data-h='uno'], [data-h='dos']",
-   "ruta": "notas",
-   "t": "Uno o dos lienzos",
-   "txt": "Para ver un solo lienzo o dos, uno al lado del otro. En el ordenador, con dos abiertos puedes copiar algo de uno (⌘ y C) y pegarlo en el otro (⌘ y V)."
-  },
   "notas.mas": {
    "sel": "[data-h='mas']",
    "ruta": "notas",
    "t": "Más herramientas",
-   "txt": "En el móvil no cabe todo abajo. Aquí está lo que falta: el Resaltador (como un fosforito), la Nota (un pósit), el Conector (flechas que unen cosas), las Formas, la Foto y ver uno o dos lienzos."
+   "txt": "En el móvil no cabe todo abajo. Aquí está lo que falta: el Resaltador (como un fosforito), la Nota (un pósit), el Conector (flechas que unen cosas), las Formas y la Foto."
   },
   "notas.zoom": {
    "sel": ".pane.activo .zoom, .pane .zoom",
@@ -1441,6 +1435,7 @@ export const GUIA_COCINA = {
   }
  },
  "novedades": [
+  { "f": "2026-12-30a", "t": "Notas: un solo lienzo a la vista", "txt": "Notas abre ahora con un único lienzo, a todo el ancho. Para pasar a otro, tócalo en la lista de lienzos. Lo que copies en uno (⌘ y C) se puede pegar en otro (⌘ y V) después de cambiar.", "ir": "#/notas" },
   { "f": "2026-12-29a", "t": "Receta nueva: galette de patata", "txt": "Torta de patata con dos maneras: en láminas finas, por capas con mantequilla y tomillo, al horno; o rallada y hecha en sartén, crujiente por las dos caras. El interruptor «Manera» cambia la lista y los pasos.", "ir": "#/recetas/galette-de-patata" },
   { "f": "2026-12-28f", "t": "Clásicos de España y de Marruecos, y un repaso a todas las recetas", "txt": "Hay 19 recetas nuevas: tortilla de patatas, paella valenciana, arroz de marisco, croquetas, salmorejo, pisto, lentejas, cocido, pulpo á feira, marmitako, merluza en salsa verde, bacalao al pil-pil, pollo al ajillo, fabada y patatas a la riojana; y de Marruecos, cuscús, harira y tajín de pollo, además de falafel. La lista de recetas enseña ahora el tiempo de cada una, y las recetas con tres maneras o más traen una tabla que las compara. Se han repasado una por una las recetas que ya había.", "ir": "#/recetas" },
   { "f": "2026-12-28e", "t": "Dos bitácoras: la de las comidas y la de Aprender", "txt": "La bitácora de las comidas abre ahora con la última comida en grande, como una portada, y debajo las demás por meses. En Comidas se ven las tres últimas nada más entrar. Los intentos de «Mis platos» ya no salen ahí: tienen su propia bitácora, en Aprender › Bitácora.", "ir": "#/compra/bitacora" },

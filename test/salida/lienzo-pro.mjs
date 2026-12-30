@@ -120,9 +120,9 @@ const solapa = (a, c) => a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y
   ok("⌥ + arrastrar duplica", (await st(p)).items.length === nAll + 1 && (await st(p)).items.filter(t => t.txt === s4.txt).length === 2);
   // copiar y pegar entre lienzos
   await p.keyboard.press("Escape"); await p.waitForTimeout(500); const n1 = (await st(p, "ideas"))?.items.length ?? 4; await p.mouse.click(a.x + 20, a.y + 20); await p.keyboard.press("Meta+c");
-  const pane2 = await p.locator(".pane").nth(1).boundingBox(); await p.mouse.click(pane2.x + pane2.width * .5, pane2.y + pane2.height * .75); await p.keyboard.press("Meta+v"); await p.waitForTimeout(300);
+  await p.locator("#lz li").nth(1).click(); await p.waitForTimeout(500); const pane2 = await p.locator(".pane").first().boundingBox(); await p.mouse.click(pane2.x + pane2.width * .5, pane2.y + pane2.height * .75); await p.keyboard.press("Meta+v"); await p.waitForTimeout(300);
   ok("⌘C/⌘V pega en el otro lienzo", (await st(p, "ideas"))?.items.length === n1 + 1 && (await st(p, "ideas")).items.at(-1).txt === "Cena mexicana");
-  await p.keyboard.press("Meta+z"); ok("⌘Z deshace el pegado", ((await st(p, "ideas"))?.items.length ?? 4) === n1);
+  await p.keyboard.press("Meta+z"); ok("⌘Z deshace el pegado", ((await st(p, "ideas"))?.items.length ?? 4) === n1); await p.locator("#lz li").nth(0).click(); await p.waitForTimeout(500);
   // ⇧1 y ⇧2
   await p.waitForTimeout(500); await p.mouse.click(a.x + 20, a.y + 20); await p.keyboard.press("Shift+Digit2"); await p.waitForTimeout(100); const sz = (await st(p)).s;
   await p.keyboard.press("Shift+Digit1"); await p.waitForTimeout(100); ok("⇧2 encaja lo elegido y ⇧1 todo", sz > (await st(p)).s, `${sz} > ${(await st(p)).s}`);
@@ -191,11 +191,11 @@ const solapa = (a, c) => a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y
   await p.keyboard.press("Meta+z"); ok("⌘Z deshace el duplicado", (await st(p)).items.length === ids0.size);
   // copiar al otro lienzo
   await p.mouse.click(a3.x + 20, a3.y + 20); await p.keyboard.down("Shift"); await p.mouse.click(c3.x + 10, c3.y + 10); await p.keyboard.up("Shift"); await p.keyboard.press("Meta+c");
-  const pane2 = await p.locator(".pane").nth(1).boundingBox(); await p.mouse.click(pane2.x + pane2.width * .5, pane2.y + pane2.height * .75); await p.keyboard.press("Meta+v"); await p.waitForTimeout(300);
+  await p.locator("#lz li").nth(1).click(); await p.waitForTimeout(500); const pane2 = await p.locator(".pane").first().boundingBox(); await p.mouse.click(pane2.x + pane2.width * .5, pane2.y + pane2.height * .75); await p.keyboard.press("Meta+v"); await p.waitForTimeout(300);
   const id2 = (await st(p, "ideas"))?.items || [], cx2 = id2.filter(t => t.t === "cx");
   // van los dos: el que las une y el que sale suelto de s4
   ok("copiar dos cajas unidas a otro lienzo lleva sus conectores", cx2.length === 2 && cx2.every(t => id2.some(x => x.id === t.a) && (t.b === null || id2.some(x => x.id === t.b))) && cx2.some(t => t.b), `${cx2.length} conectores`);
-  ok("el conector pegado se dibuja", await p.evaluate(id => !!document.querySelectorAll(".pane")[1].querySelector(`g[data-id="${id}"] path.cxl`), cx2[0]?.id));
+  ok("el conector pegado se dibuja", await p.evaluate(id => !!document.querySelectorAll(".pane")[0].querySelector(`g[data-id="${id}"] path.cxl`), cx2[0]?.id)); await p.locator("#lz li").nth(0).click(); await p.waitForTimeout(500);
   // lienzo viejo sin ids: se les da uno al abrir
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("ejemplos-lienzo-cena")); delete s.items.find(t => t.id === "s6").id; localStorage.setItem("ejemplos-lienzo-cena", JSON.stringify(s)); });
   await p.reload(); await p.waitForTimeout(900); await pane.locator(".it").first().click(); await p.keyboard.press("ArrowRight");
